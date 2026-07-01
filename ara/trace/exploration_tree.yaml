@@ -1,0 +1,69 @@
+tree:
+  - id: N01
+    type: decision
+    title: "Implement CosmoOnto v0.2 alignment"
+    provenance: user
+    timestamp: "2026-07-01T12:59"
+    choice: >
+      User approved build-mode implementation of the planned v0.2 alignment across ontology,
+      RO-Crate metadata, prototype KG, SPARQL queries, README, and draft version label.
+    alternatives: []
+    evidence:
+      - "User instruction: yes, go!"
+      - "Validation passed for JSON, Turtle, SPARQL parsing, KG query patterns, and hasPart membership."
+    status: resolved
+    children:
+      - id: N02
+        type: experiment
+        title: "Resolve RO-Crate isPartOf validation warning"
+        provenance: ai-executed
+        timestamp: "2026-07-01T13:04"
+        evidence:
+          - "NovaCrate reported wrongRefType because data FITS entities used isPartOf to reference Project-typed survey nodes."
+          - "Removed isPartOf edges and kept producedBy survey links."
+          - "python -m json.tool ro-crate-metadata.json completed successfully."
+          - "Search confirmed no isPartOf remains in ro-crate-metadata.json."
+        result: "RO-Crate metadata no longer contains the invalid isPartOf-to-Project references."
+        status: resolved
+        children:
+          - id: N03
+            type: experiment
+            title: "Package NovaCrate-ready zip"
+            provenance: ai-executed
+            timestamp: "2026-07-01T13:10"
+            evidence:
+              - "User reported folder import still failed and requested a zip with everything in it."
+              - "Created /home/casas/Cosmo/CosmoOnto-novacrate-v0.2.zip from the crate root."
+              - "Verified ro-crate-metadata.json exists at archive root."
+              - "Verified all 15 hasPart entries are present in the zip."
+              - "Verified no :Zone.Identifier entries are present in the zip."
+            result: "NovaCrate-ready zip is available for import."
+            status: resolved
+            children:
+              - id: N04
+                type: experiment
+                title: "Surface numeric values in NovaCrate demo"
+                provenance: ai-executed
+                timestamp: "2026-07-01T13:15"
+                evidence:
+                  - "User reported clean validation but parameter pages did not show actual numbers or config content."
+                  - "Added numeric posterior values to parameter and constraint descriptions."
+                  - "Added text previews to CLASS, prior, sampler, and posterior summary file entities."
+                  - "JSON validation passed and zip verification confirmed root metadata, all hasPart entries, and updated previews."
+                result: "Updated NovaCrate zip exposes values and small config contents in metadata views."
+                status: resolved
+                children:
+                  - id: N05
+                    type: experiment
+                    title: "Make SPARQL demo executable"
+                    provenance: ai-executed
+                    timestamp: "2026-07-01T17:11"
+                    evidence:
+                      - "User decided SPARQL queries and provenance traceability are the primary demo points."
+                      - "User requested runnable script plus saved Markdown results, and a query over the RO-Crate metadata itself."
+                      - "Added kg/run_queries.py, q5-crate-provenance.sparql, and kg/results/*.md."
+                      - "Applied constraints-only cleanup by removing numeric posterior values from parameter descriptions while keeping them on ParameterConstraint nodes."
+                      - "Validation passed: JSON syntax, RDF parsing, SPARQL parsing, query execution, and hasPart/@graph coverage."
+                    result: "SPARQL demonstration is now executable from the repo and has committed per-query result tables."
+                    status: resolved
+                    children: []

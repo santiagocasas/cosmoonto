@@ -1,0 +1,62 @@
+{
+  "@context": {
+    "cosmo": "ontology/cosmo-onto.ttl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "measures": {
+      "@id": "cosmo:measures",
+      "@type": "@id"
+    },
+    "producedBy": {
+      "@id": "cosmo:producedBy",
+      "@type": "@id"
+    },
+    "constrains": {
+      "@id": "cosmo:constrains",
+      "@type": "@id"
+    },
+    "quantifies": {
+      "@id": "cosmo:quantifies",
+      "@type": "@id"
+    },
+    "assumesModel": {
+      "@id": "cosmo:assumesModel",
+      "@type": "@id"
+    },
+    "employsLikelihood": {
+      "@id": "cosmo:employsLikelihood",
+      "@type": "@id"
+    },
+    "usesPrior": {
+      "@id": "cosmo:usesPrior",
+      "@type": "@id"
+    },
+    "usesTheoryCode": {
+      "@id": "cosmo:usesTheoryCode",
+      "@type": "@id"
+    },
+    "usesSampler": {
+      "@id": "cosmo:usesSampler",
+      "@type": "@id"
+    },
+    "hasParameter": {
+      "@id": "cosmo:hasParameter",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "cosmo:derivedFrom",
+      "@type": "@id"
+    },
+    "degenerateWith": {
+      "@id": "cosmo:degenerateWith",
+      "@type": "@id"
+    },
+    "summarisedBy": {
+      "@id": "cosmo:summarisedBy",
+      "@type": "@id"
+    },
+    "centralValue": "cosmo:centralValue",
+    "uncertaintyPlus": "cosmo:uncertaintyPlus",
+    "uncertaintyMinus": "cosmo:uncertaintyMinus",
+    "confidenceLevel": "cosmo:confidenceLevel"
+  }
+}

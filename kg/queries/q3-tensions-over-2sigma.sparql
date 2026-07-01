@@ -1,0 +1,15 @@
+PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?metric ?metricLabel ?sigma ?constraintA ?labelA ?constraintB ?labelB
+WHERE {
+  ?metric a cosmo:TensionMetric ;
+    cosmo:tensionSigma ?sigma ;
+    prov:wasDerivedFrom ?constraintA, ?constraintB .
+  FILTER(?sigma > 2 && STR(?constraintA) < STR(?constraintB))
+  OPTIONAL { ?metric rdfs:label ?metricLabel . }
+  OPTIONAL { ?constraintA rdfs:label ?labelA . }
+  OPTIONAL { ?constraintB rdfs:label ?labelB . }
+}
+ORDER BY DESC(?sigma)

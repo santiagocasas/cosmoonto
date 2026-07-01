@@ -1,0 +1,19 @@
+PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?constraint ?constraintName ?parameter ?parameterName ?centralValue ?uncertaintyPlus ?uncertaintyMinus ?run ?runName ?source ?sourceName
+WHERE {
+  ?constraint cosmo:quantifies ?parameter ;
+    cosmo:centralValue ?centralValue ;
+    cosmo:uncertaintyPlus ?uncertaintyPlus ;
+    cosmo:uncertaintyMinus ?uncertaintyMinus ;
+    prov:wasGeneratedBy ?run ;
+    cosmo:derivedFrom ?source .
+
+  OPTIONAL { ?constraint schema:name ?constraintName . }
+  OPTIONAL { ?parameter schema:name ?parameterName . }
+  OPTIONAL { ?run schema:name ?runName . }
+  OPTIONAL { ?source schema:name ?sourceName . }
+}
+ORDER BY ?parameterName

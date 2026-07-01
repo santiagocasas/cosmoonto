@@ -1,0 +1,220 @@
+@base <../> .
+@prefix cosmo: <ontology/cosmo-onto.ttl#> .
+@prefix ex: <https://example.org/cosmo-onto/kg/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:flat-lcdm a cosmo:CosmologicalModel ;
+  rdfs:label "Flat Lambda-CDM" ;
+  cosmo:hasParameter ex:h0, ex:omega-m, ex:omega-b, ex:ns, ex:sigma8, ex:s8 .
+
+ex:h0 a cosmo:CosmologicalParameter ;
+  rdfs:label "H0" .
+
+ex:omega-m a cosmo:CosmologicalParameter ;
+  rdfs:label "Omega_m" ;
+  cosmo:degenerateWith ex:sigma8 .
+
+ex:omega-b a cosmo:CosmologicalParameter ;
+  rdfs:label "Omega_b" .
+
+ex:ns a cosmo:CosmologicalParameter ;
+  rdfs:label "n_s" .
+
+ex:sigma8 a cosmo:CosmologicalParameter ;
+  rdfs:label "sigma_8" ;
+  cosmo:degenerateWith ex:omega-m .
+
+ex:s8 a cosmo:DerivedCosmologicalParameter ;
+  rdfs:label "S_8" ;
+  cosmo:derivedFrom ex:sigma8, ex:omega-m .
+
+ex:planck-2018 a cosmo:Survey ;
+  rdfs:label "Planck 2018 TT+TE+EE+lowE+lensing" .
+
+ex:desi-dr1 a cosmo:Survey ;
+  rdfs:label "DESI DR1 BAO" .
+
+ex:kids-1000 a cosmo:Survey ;
+  rdfs:label "KiDS-1000" .
+
+ex:des-y3 a cosmo:Survey ;
+  rdfs:label "DES Y3" .
+
+ex:planck-2018-analysis a cosmo:InferenceProcess ;
+  rdfs:label "Planck 2018 baseline cosmological inference" ;
+  cosmo:assumesModel ex:flat-lcdm ;
+  prov:wasAssociatedWith ex:planck-2018 .
+
+ex:desi-dr1-analysis a cosmo:InferenceProcess ;
+  rdfs:label "DESI DR1 BAO cosmological inference" ;
+  cosmo:assumesModel ex:flat-lcdm ;
+  prov:wasAssociatedWith ex:desi-dr1 .
+
+ex:kids-1000-analysis a cosmo:InferenceProcess ;
+  rdfs:label "KiDS-1000 weak-lensing cosmological inference" ;
+  cosmo:assumesModel ex:flat-lcdm ;
+  prov:wasAssociatedWith ex:kids-1000 .
+
+ex:des-y3-analysis a cosmo:InferenceProcess ;
+  rdfs:label "DES Y3 weak-lensing cosmological inference" ;
+  cosmo:assumesModel ex:flat-lcdm ;
+  prov:wasAssociatedWith ex:des-y3 .
+
+ex:planck-h0 a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 H0 constraint" ;
+  cosmo:quantifies ex:h0 ;
+  cosmo:centralValue 67.36 ;
+  cosmo:uncertaintyPlus 0.54 ;
+  cosmo:uncertaintyMinus 0.54 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis .
+
+ex:planck-omega-m a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 Omega_m constraint" ;
+  cosmo:quantifies ex:omega-m ;
+  cosmo:centralValue 0.3153 ;
+  cosmo:uncertaintyPlus 0.0073 ;
+  cosmo:uncertaintyMinus 0.0073 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis .
+
+ex:planck-sigma8 a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 sigma_8 constraint" ;
+  cosmo:quantifies ex:sigma8 ;
+  cosmo:centralValue 0.8111 ;
+  cosmo:uncertaintyPlus 0.0060 ;
+  cosmo:uncertaintyMinus 0.0060 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis .
+
+ex:planck-s8 a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 S_8 constraint" ;
+  cosmo:quantifies ex:s8 ;
+  cosmo:centralValue 0.832 ;
+  cosmo:uncertaintyPlus 0.013 ;
+  cosmo:uncertaintyMinus 0.013 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis ;
+  cosmo:inTensionWith ex:kids-s8, ex:des-y3-s8 .
+
+ex:planck-ns a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 n_s constraint" ;
+  cosmo:quantifies ex:ns ;
+  cosmo:centralValue 0.9649 ;
+  cosmo:uncertaintyPlus 0.0042 ;
+  cosmo:uncertaintyMinus 0.0042 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis .
+
+ex:planck-omega-b a cosmo:ParameterConstraint ;
+  rdfs:label "Planck 2018 Omega_b constraint" ;
+  cosmo:quantifies ex:omega-b ;
+  cosmo:centralValue 0.0493 ;
+  cosmo:uncertaintyPlus 0.0003 ;
+  cosmo:uncertaintyMinus 0.0003 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:planck-2018 ;
+  prov:wasGeneratedBy ex:planck-2018-analysis .
+
+ex:desi-h0 a cosmo:ParameterConstraint ;
+  rdfs:label "DESI DR1 H0 constraint" ;
+  cosmo:quantifies ex:h0 ;
+  cosmo:centralValue 68.52 ;
+  cosmo:uncertaintyPlus 0.62 ;
+  cosmo:uncertaintyMinus 0.62 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:desi-dr1 ;
+  prov:wasGeneratedBy ex:desi-dr1-analysis .
+
+ex:desi-omega-m a cosmo:ParameterConstraint ;
+  rdfs:label "DESI DR1 Omega_m constraint" ;
+  cosmo:quantifies ex:omega-m ;
+  cosmo:centralValue 0.295 ;
+  cosmo:uncertaintyPlus 0.015 ;
+  cosmo:uncertaintyMinus 0.015 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:desi-dr1 ;
+  prov:wasGeneratedBy ex:desi-dr1-analysis .
+
+ex:kids-s8 a cosmo:ParameterConstraint ;
+  rdfs:label "KiDS-1000 S_8 constraint" ;
+  cosmo:quantifies ex:s8 ;
+  cosmo:centralValue 0.759 ;
+  cosmo:uncertaintyPlus 0.024 ;
+  cosmo:uncertaintyMinus 0.021 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:kids-1000 ;
+  prov:wasGeneratedBy ex:kids-1000-analysis ;
+  cosmo:inTensionWith ex:planck-s8 .
+
+ex:kids-omega-m a cosmo:ParameterConstraint ;
+  rdfs:label "KiDS-1000 Omega_m constraint" ;
+  cosmo:quantifies ex:omega-m ;
+  cosmo:centralValue 0.27 ;
+  cosmo:uncertaintyPlus 0.04 ;
+  cosmo:uncertaintyMinus 0.04 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:kids-1000 ;
+  prov:wasGeneratedBy ex:kids-1000-analysis .
+
+ex:kids-sigma8 a cosmo:ParameterConstraint ;
+  rdfs:label "KiDS-1000 sigma_8 constraint" ;
+  cosmo:quantifies ex:sigma8 ;
+  cosmo:centralValue 0.76 ;
+  cosmo:uncertaintyPlus 0.04 ;
+  cosmo:uncertaintyMinus 0.04 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:kids-1000 ;
+  prov:wasGeneratedBy ex:kids-1000-analysis .
+
+ex:des-y3-s8 a cosmo:ParameterConstraint ;
+  rdfs:label "DES Y3 S_8 constraint" ;
+  cosmo:quantifies ex:s8 ;
+  cosmo:centralValue 0.776 ;
+  cosmo:uncertaintyPlus 0.017 ;
+  cosmo:uncertaintyMinus 0.017 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:des-y3 ;
+  prov:wasGeneratedBy ex:des-y3-analysis ;
+  cosmo:inTensionWith ex:planck-s8 .
+
+ex:des-y3-omega-m a cosmo:ParameterConstraint ;
+  rdfs:label "DES Y3 Omega_m constraint" ;
+  cosmo:quantifies ex:omega-m ;
+  cosmo:centralValue 0.339 ;
+  cosmo:uncertaintyPlus 0.032 ;
+  cosmo:uncertaintyMinus 0.031 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:des-y3 ;
+  prov:wasGeneratedBy ex:des-y3-analysis .
+
+ex:des-y3-sigma8 a cosmo:ParameterConstraint ;
+  rdfs:label "DES Y3 sigma_8 constraint" ;
+  cosmo:quantifies ex:sigma8 ;
+  cosmo:centralValue 0.733 ;
+  cosmo:uncertaintyPlus 0.039 ;
+  cosmo:uncertaintyMinus 0.049 ;
+  cosmo:confidenceLevel 0.68 ;
+  cosmo:producedBy ex:des-y3 ;
+  prov:wasGeneratedBy ex:des-y3-analysis .
+
+ex:planck-kids-s8-tension a cosmo:TensionMetric ;
+  rdfs:label "Planck 2018 versus KiDS-1000 S_8 tension" ;
+  cosmo:tensionSigma 2.5 ;
+  prov:wasDerivedFrom ex:planck-s8, ex:kids-s8 .
+
+ex:planck-des-y3-s8-tension a cosmo:TensionMetric ;
+  rdfs:label "Planck 2018 versus DES Y3 S_8 tension" ;
+  cosmo:tensionSigma 2.3 ;
+  prov:wasDerivedFrom ex:planck-s8, ex:des-y3-s8 .
+
+ex:planck-s8 cosmo:tensionQuantifiedBy ex:planck-kids-s8-tension, ex:planck-des-y3-s8-tension .
+ex:kids-s8 cosmo:tensionQuantifiedBy ex:planck-kids-s8-tension .
+ex:des-y3-s8 cosmo:tensionQuantifiedBy ex:planck-des-y3-s8-tension .

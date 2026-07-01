@@ -1,0 +1,16 @@
+PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX ex: <https://example.org/cosmo-onto/kg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?constraint ?constraintLabel ?experiment ?experimentLabel ?centralValue ?uncertaintyPlus ?uncertaintyMinus
+WHERE {
+  ?constraint a cosmo:ParameterConstraint ;
+    cosmo:quantifies ex:s8 ;
+    cosmo:producedBy ?experiment ;
+    cosmo:centralValue ?centralValue ;
+    cosmo:uncertaintyPlus ?uncertaintyPlus ;
+    cosmo:uncertaintyMinus ?uncertaintyMinus .
+  OPTIONAL { ?constraint rdfs:label ?constraintLabel . }
+  OPTIONAL { ?experiment rdfs:label ?experimentLabel . }
+}
+ORDER BY ?experimentLabel

@@ -1,0 +1,223 @@
+@prefix cosmo: <cosmo-onto.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cosmo: a owl:Ontology ;
+  owl:versionInfo "CosmoOnto v0.2" ;
+  rdfs:label "CosmoOnto" ;
+  rdfs:comment "A minimal OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate." .
+
+cosmo:Survey a owl:Class ;
+  rdfs:subClassOf prov:Organization ;
+  rdfs:label "Survey" ;
+  skos:altLabel "Experiment" ;
+  rdfs:comment "A cosmological or astronomical observing programme that produces data products." .
+
+cosmo:SurveyDataProduct a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Survey data product" ;
+  rdfs:comment "A data product produced by or associated with a survey." .
+
+cosmo:Observable a owl:Class ;
+  rdfs:label "Observable" ;
+  rdfs:comment "A measurable or inferred quantity used to connect cosmological models with data." .
+
+cosmo:Likelihood a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Likelihood" ;
+  rdfs:comment "A statistical likelihood used to compare cosmological model predictions with data." .
+
+cosmo:CosmologicalModel a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Cosmological model" ;
+  rdfs:comment "An information entity representing assumptions about cosmological dynamics, contents, and parameters." .
+
+cosmo:CosmologicalParameter a owl:Class ;
+  rdfs:label "Cosmological parameter" ;
+  rdfs:comment "A parameter appearing in a cosmological model or inference context." .
+
+cosmo:DerivedCosmologicalParameter a owl:Class ;
+  rdfs:subClassOf cosmo:CosmologicalParameter ;
+  rdfs:label "Derived cosmological parameter" ;
+  rdfs:comment "A cosmological parameter derived from one or more base parameters." .
+
+cosmo:TheoryCode a owl:Class ;
+  rdfs:subClassOf prov:SoftwareAgent ;
+  rdfs:label "Theory code" ;
+  rdfs:comment "Software used to compute cosmological theory predictions." .
+
+cosmo:BoltzmannCode a owl:Class ;
+  rdfs:subClassOf cosmo:TheoryCode ;
+  rdfs:label "Boltzmann code" ;
+  skos:altLabel "Einstein-Boltzmann solver" ;
+  rdfs:comment "A theory code that solves the cosmological Boltzmann equations." .
+
+cosmo:Sampler a owl:Class ;
+  rdfs:subClassOf prov:SoftwareAgent ;
+  rdfs:label "Sampler" ;
+  rdfs:comment "Software used to sample or explore a posterior distribution." .
+
+cosmo:TheoryConfiguration a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Theory configuration" ;
+  rdfs:comment "Configuration for a cosmological theory code." .
+
+cosmo:SamplerConfiguration a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Sampler configuration" ;
+  rdfs:comment "Configuration for a sampler used in an inference process." .
+
+cosmo:PriorSpecification a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Prior specification" ;
+  rdfs:comment "A specification of prior distributions used in an inference process." .
+
+cosmo:InferenceProcess a owl:Class ;
+  rdfs:subClassOf prov:Activity ;
+  rdfs:label "Inference process" ;
+  rdfs:comment "A computational or statistical process that estimates cosmological parameters from data." .
+
+cosmo:PosteriorSample a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Posterior sample" ;
+  rdfs:comment "A set of samples from a posterior distribution." .
+
+cosmo:PosteriorSummary a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Posterior summary" ;
+  rdfs:comment "A data product summarising posterior constraints." .
+
+cosmo:ParameterConstraint a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Parameter constraint" ;
+  rdfs:comment "A numerical constraint on a cosmological parameter." .
+
+cosmo:TensionMetric a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Tension metric" ;
+  rdfs:comment "A numerical metric quantifying tension between constraints or experiments." .
+
+cosmo:measures a owl:ObjectProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range cosmo:Observable ;
+  rdfs:label "measures" ;
+  rdfs:comment "Relates a data product to the observable it measures." .
+
+cosmo:producedBy a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:wasAttributedTo ;
+  rdfs:label "produced by" ;
+  rdfs:comment "Relates a data product or constraint to the survey, collaboration, or agent that produced it." .
+
+cosmo:hasParameter a owl:ObjectProperty ;
+  rdfs:domain cosmo:CosmologicalModel ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "has parameter" ;
+  rdfs:comment "Relates a cosmological model to one of its parameters." .
+
+cosmo:derivedFrom a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:wasDerivedFrom ;
+  rdfs:label "derived from" ;
+  rdfs:comment "Relates a derived parameter, constraint, or data product to the entity from which it was derived." .
+
+cosmo:degenerateWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:domain cosmo:CosmologicalParameter ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "degenerate with" ;
+  rdfs:comment "Relates two parameters whose effects on observables are partially confounded in an inference context." .
+
+cosmo:assumesModel a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:used ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:CosmologicalModel ;
+  rdfs:label "assumes model" ;
+  rdfs:comment "Relates an inference process to the cosmological model assumed in that process." .
+
+cosmo:employsLikelihood a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:used ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:Likelihood ;
+  rdfs:label "employs likelihood" ;
+  rdfs:comment "Relates an inference process to the likelihood it employs." .
+
+cosmo:usesPrior a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:used ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:PriorSpecification ;
+  rdfs:label "uses prior" ;
+  rdfs:comment "Relates an inference process to the prior specification it uses." .
+
+cosmo:usesTheoryCode a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:wasAssociatedWith ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:TheoryCode ;
+  rdfs:label "uses theory code" ;
+  rdfs:comment "Relates an inference process to the theory code used to compute model predictions." .
+
+cosmo:usesSampler a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:wasAssociatedWith ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:Sampler ;
+  rdfs:label "uses sampler" ;
+  rdfs:comment "Relates an inference process to the sampler used to explore posterior distributions." .
+
+cosmo:constrains a owl:ObjectProperty ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "constrains" ;
+  rdfs:comment "Relates a data product, posterior summary, or constraint to a cosmological parameter it constrains." .
+
+cosmo:quantifies a owl:ObjectProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "quantifies" ;
+  rdfs:comment "Relates a parameter constraint to the parameter it quantifies." .
+
+cosmo:summarisedBy a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:wasDerivedFrom ;
+  rdfs:label "summarised by" ;
+  rdfs:comment "Relates a posterior sample or result set to a summary derived from it." .
+
+cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:label "in tension with" ;
+  rdfs:comment "Relates constraints or experiments whose reported values are in statistical tension." .
+
+cosmo:tensionQuantifiedBy a owl:ObjectProperty ;
+  rdfs:range cosmo:TensionMetric ;
+  rdfs:label "tension quantified by" ;
+  rdfs:comment "Relates a tension relation to the metric that quantifies it." .
+
+cosmo:centralValue a owl:DatatypeProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "central value" .
+
+cosmo:uncertaintyPlus a owl:DatatypeProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "upper uncertainty" .
+
+cosmo:uncertaintyMinus a owl:DatatypeProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "lower uncertainty" .
+
+cosmo:confidenceLevel a owl:DatatypeProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "confidence level" .
+
+cosmo:tensionSigma a owl:DatatypeProperty ;
+  rdfs:domain cosmo:TensionMetric ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "tension sigma" .
+
+cosmo:parameterUnit a owl:DatatypeProperty ;
+  rdfs:range xsd:string ;
+  rdfs:label "parameter unit" .
+
+cosmo:fiducialValue a owl:DatatypeProperty ;
+  rdfs:domain cosmo:CosmologicalParameter ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "fiducial value" .

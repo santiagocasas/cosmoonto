@@ -1,0 +1,17 @@
+PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?constraint ?constraintLabel ?parameter ?parameterLabel ?process ?processLabel ?survey ?surveyLabel
+WHERE {
+  ?constraint a cosmo:ParameterConstraint ;
+    cosmo:quantifies ?parameter ;
+    prov:wasGeneratedBy ?process .
+  OPTIONAL { ?constraint cosmo:producedBy ?survey . }
+  OPTIONAL { ?process prov:wasAssociatedWith ?survey . }
+  OPTIONAL { ?constraint rdfs:label ?constraintLabel . }
+  OPTIONAL { ?parameter rdfs:label ?parameterLabel . }
+  OPTIONAL { ?process rdfs:label ?processLabel . }
+  OPTIONAL { ?survey rdfs:label ?surveyLabel . }
+}
+ORDER BY ?surveyLabel ?parameterLabel

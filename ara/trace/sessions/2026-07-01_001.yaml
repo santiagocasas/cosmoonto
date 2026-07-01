@@ -1,0 +1,104 @@
+session:
+  id: "2026-07-01_001"
+  date: "2026-07-01"
+  started: "2026-07-01T12:59"
+  last_turn: "2026-07-01T17:11"
+  turn_count: 5
+  summary: "Implemented CosmoOnto v0.2 alignment, fixed validation warning, packaged a NovaCrate-ready zip, added demo-visible value previews, and made the SPARQL demo executable with saved results."
+
+events_logged:
+  - turn: 1
+    type: decision
+    id: "N01"
+    routing: direct
+    provenance: user
+    summary: "Approved and executed CosmoOnto v0.2 repository alignment."
+  - turn: 2
+    type: experiment
+    id: "N02"
+    routing: direct
+    provenance: ai-executed
+    summary: "Removed invalid isPartOf edges from FITS entities and verified JSON plus absence of isPartOf."
+  - turn: 3
+    type: experiment
+    id: "N03"
+    routing: direct
+    provenance: ai-executed
+    summary: "Created NovaCrate-ready zip with metadata at archive root and all hasPart files present."
+  - turn: 4
+    type: experiment
+    id: "N04"
+    routing: direct
+    provenance: ai-executed
+    summary: "Added numeric summaries and text previews to RO-Crate metadata and refreshed NovaCrate zip."
+  - turn: 5
+    type: experiment
+    id: "N05"
+    routing: direct
+    provenance: ai-executed
+    summary: "Added runnable SPARQL query runner, crate-targeted q5 query, saved Markdown result tables, and constraints-only metadata cleanup."
+
+ai_actions:
+  - turn: 1
+    action: "Rewrote ontology/context, enriched RO-Crate metadata, added sampler config, created prototype KG and SPARQL queries, updated README and draft version, and ran validations."
+    provenance: ai-executed
+    files_changed:
+      - "ontology/cosmo-onto.ttl"
+      - "ontology/cosmo-context.jsonld"
+      - "ro-crate-metadata.json"
+      - "config/sampler_config.yaml"
+      - "kg/prototype-kg.ttl"
+      - "kg/README.md"
+      - "kg/queries/q1-s8-constraints.sparql"
+      - "kg/queries/q2-degenerate-parameters.sparql"
+      - "kg/queries/q3-tensions-over-2sigma.sparql"
+      - "kg/queries/q4-posterior-provenance.sparql"
+      - "README.md"
+      - "draft/cosmo-onto-paper-draft.md"
+  - turn: 2
+    action: "Removed two RO-Crate isPartOf edges pointing from FITS files to Project-typed survey entities; reran JSON validation and confirmed no isPartOf remains."
+    provenance: ai-executed
+    files_changed:
+      - "ro-crate-metadata.json"
+  - turn: 3
+    action: "Created /home/casas/Cosmo/CosmoOnto-novacrate-v0.2.zip and verified root metadata placement, all 15 hasPart entries, and absence of Zone.Identifier entries."
+    provenance: ai-executed
+    files_changed:
+      - "/home/casas/Cosmo/CosmoOnto-novacrate-v0.2.zip"
+  - turn: 4
+    action: "Added demo-visible posterior numbers to parameter and constraint descriptions, embedded text previews for CLASS/prior/sampler/posterior files, validated JSON, and refreshed the NovaCrate zip."
+    provenance: ai-executed
+    files_changed:
+      - "ro-crate-metadata.json"
+      - "/home/casas/Cosmo/CosmoOnto-novacrate-v0.2.zip"
+  - turn: 5
+    action: "Added kg/run_queries.py, q5-crate-provenance.sparql, generated kg/results/*.md, registered new files in ro-crate-metadata.json, removed numeric values from parameter descriptions, updated kg/README.md, and ran validations."
+    provenance: ai-executed
+    files_changed:
+      - "kg/run_queries.py"
+      - "kg/queries/q5-crate-provenance.sparql"
+      - "kg/results/q1-s8-constraints.md"
+      - "kg/results/q2-degenerate-parameters.md"
+      - "kg/results/q3-tensions-over-2sigma.md"
+      - "kg/results/q4-posterior-provenance.md"
+      - "kg/results/q5-crate-provenance.md"
+      - "kg/README.md"
+      - "ro-crate-metadata.json"
+
+claims_touched: []
+
+key_context:
+  - turn: 1
+    excerpt: "User instruction: yes, go!"
+  - turn: 2
+    excerpt: "User approved fixing isPartOf warnings after NovaCrate validation reported wrongRefType on Project targets."
+  - turn: 3
+    excerpt: "User requested a zip with everything in it for NovaCrate import after folder import still failed."
+  - turn: 4
+    excerpt: "User asked why parameter pages did not show actual numbers or CLASS config content in NovaCrate."
+  - turn: 5
+    excerpt: "User requested Markdown query results, per-query files, and applying the pending constraints-only cleanup: 'GO!'"
+
+open_threads: []
+
+ai_suggestions_pending: []

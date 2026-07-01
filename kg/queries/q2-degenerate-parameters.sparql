@@ -1,0 +1,11 @@
+PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?parameterA ?labelA ?parameterB ?labelB
+WHERE {
+  ?parameterA cosmo:degenerateWith ?parameterB .
+  FILTER(STR(?parameterA) < STR(?parameterB))
+  OPTIONAL { ?parameterA rdfs:label ?labelA . }
+  OPTIONAL { ?parameterB rdfs:label ?labelB . }
+}
+ORDER BY ?labelA ?labelB

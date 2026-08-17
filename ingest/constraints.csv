@@ -1,0 +1,26 @@
+experiment_id,experiment_label,reference,parameter_id,parameter_label,central,unc_plus,unc_minus,confidence_level,model_id,notes
+# ---------------------------------------------------------------------------
+# CosmoOnto constraint ingestion table
+# One row per parameter constraint. Edit this file to add new experiments.
+# Run: python ingest/build_kg.py
+#
+# experiment_id : URL-safe slug (used as TTL filename and IRI fragment)
+# parameter_id  : must match an entry in ingest/parameters.csv or be auto-created
+# model_id      : slug for the assumed cosmological model (e.g. flat-lcdm, w0wacdm)
+# confidence_level : default 0.68 (1-sigma)
+# ---------------------------------------------------------------------------
+#
+# EXAMPLES (uncomment to activate):
+#
+# planck-2018,Planck 2018 TT+TE+EE+lowE+lensing,Planck Collaboration 2020,h0,H_0,67.36,0.54,0.54,0.68,flat-lcdm,
+# planck-2018,Planck 2018 TT+TE+EE+lowE+lensing,Planck Collaboration 2020,omega-m,Omega_m,0.3153,0.0073,0.0073,0.68,flat-lcdm,
+# planck-2018,Planck 2018 TT+TE+EE+lowE+lensing,Planck Collaboration 2020,sigma8,sigma_8,0.8111,0.0060,0.0060,0.68,flat-lcdm,
+# planck-2018,Planck 2018 TT+TE+EE+lowE+lensing,Planck Collaboration 2020,s8,S_8,0.832,0.013,0.013,0.68,flat-lcdm,derived
+# desi-dr1,DESI DR1 BAO,DESI Collaboration 2024,h0,H_0,68.52,0.62,0.62,0.68,flat-lcdm,
+# desi-dr1,DESI DR1 BAO,DESI Collaboration 2024,omega-m,Omega_m,0.295,0.015,0.015,0.68,flat-lcdm,
+# kids-1000,KiDS-1000,Asgari et al. 2021,s8,S_8,0.759,0.024,0.021,0.68,flat-lcdm,
+# des-y3,DES Y3,Abbott et al. 2022,s8,S_8,0.776,0.017,0.017,0.68,flat-lcdm,
+#
+# Dark-energy example (requires w0/wa in parameters.csv and model_id = w0wacdm):
+# desi-dr2,DESI DR2 BAO+CMB,DESI Collaboration 2026,w0,w_0,-0.827,0.063,0.063,0.68,w0wacdm,
+# desi-dr2,DESI DR2 BAO+CMB,DESI Collaboration 2026,wa,w_a,-0.75,0.29,0.29,0.68,w0wacdm,

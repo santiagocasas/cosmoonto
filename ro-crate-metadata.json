@@ -150,6 +150,63 @@
         },
         {
           "@id": "kg/results/q5-crate-provenance.md"
+        },
+        {
+          "@id": "docs/ROADMAP.md"
+        },
+        {
+          "@id": "ingest/constraints.csv"
+        },
+        {
+          "@id": "ingest/parameters.csv"
+        },
+        {
+          "@id": "ingest/build_kg.py"
+        },
+        {
+          "@id": "ingest/adapters/README.md"
+        },
+        {
+          "@id": "viz/graph_view.py"
+        },
+        {
+          "@id": "viz/templates/vis_template.html"
+        },
+        {
+          "@id": "nlq/templates.yaml"
+        },
+        {
+          "@id": "nlq/aliases.yaml"
+        },
+        {
+          "@id": "nlq/backends.py"
+        },
+        {
+          "@id": "nlq/ask.py"
+        },
+        {
+          "@id": "kg/core.ttl"
+        },
+        {
+          "@id": "kg/tensions.ttl"
+        },
+        {
+          "@id": "kg/experiments/planck-2018.ttl"
+        },
+        {
+          "@id": "kg/experiments/desi-dr1.ttl"
+        },
+        {
+          "@id": "kg/experiments/kids-1000.ttl"
+        },
+        {
+          "@id": "kg/experiments/des-y3.ttl"
+        },
+        {
+          "@id": "kg/check.py"
+        },
+        {
+          "@id": "ontology/cosmo-shapes.ttl"
         }
       ],
       "mentions": [
@@ -821,6 +878,203 @@
       "name": "Cosmology JSON-LD context",
       "description": "Optional JSON-LD context documenting the CosmoOnto term mappings used by this crate.",
       "encodingFormat": "application/ld+json"
+    },
+    {
+      "@id": "docs/ROADMAP.md",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "CosmoOnto development roadmap",
+      "description": "Agent/harness-facing specification for four forward capabilities (A–D): low-effort ingestion, interactive visualization, NL→SPARQL querying, and modular KG architecture with validation. STATUS: design-phase scaffold.",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "ingest/constraints.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Constraint ingestion table",
+      "description": "Contributor-editable CSV table: one row per parameter constraint. Run ingest/build_kg.py to generate per-experiment Turtle fragments. STATUS: scaffold (example rows commented out).",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@id": "ingest/parameters.csv",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Parameter registry",
+      "description": "Maps parameter_id slugs to labels, units, and derivation metadata for ingest/build_kg.py.",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@id": "ingest/build_kg.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "KG fragment generator",
+      "description": "Reads ingest/constraints.csv and generates per-experiment Turtle fragments in kg/experiments/. STATUS: scaffold stub (NotImplementedError).",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@id": "ingest/adapters/README.md",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "Sampler chain adapter interface spec",
+      "description": "Documents the interface contract for future adapters that ingest MontePython/Cobaya/topocobaya chain outputs and populate ingest/constraints.csv.",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "viz/graph_view.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "KG relationship visualizer",
+      "description": "Query-driven subgraph visualizer: filters the merged KG by parameter/experiment/tension threshold and emits an interactive vis-network HTML graph or a Graphviz DOT file. STATUS: scaffold stub (NotImplementedError).",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@id": "viz/templates/vis_template.html",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "vis-network HTML template",
+      "description": "HTML template used by viz/graph_view.py to render interactive graphs. Uses vis-network via CDN. Node groups and colour scheme defined here.",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "nlq/templates.yaml",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "NL→SPARQL template library",
+      "description": "Deterministic template library mapping natural-language query intents (constraints_on, tensions_over, degeneracies, …) to parameterised SPARQL templates.",
+      "encodingFormat": "application/yaml"
+    },
+    {
+      "@id": "nlq/aliases.yaml",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "Parameter alias table",
+      "description": "Maps natural-language parameter names and abbreviations to KG URIs for slot resolution in nlq/ask.py.",
+      "encodingFormat": "application/yaml"
+    },
+    {
+      "@id": "nlq/backends.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "NLQ backend interface",
+      "description": "Abstract base class and LLM backend stub for pluggable NL→SPARQL translation. Default backend is the deterministic template matcher in ask.py.",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@id": "nlq/ask.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Natural-language query CLI",
+      "description": "CLI entry point for NL→SPARQL querying. Matches user questions to templates, fills slots via aliases.yaml, executes SPARQL, and prints a Markdown table. STATUS: scaffold stub (NotImplementedError).",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@id": "kg/core.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "KG core: models and parameters",
+      "description": "Shared model instances (flat-lcdm, w0wacdm), parameter individuals, and degeneracy triples. Loaded before experiment fragments. STATUS: scaffold (content to be moved from prototype-kg.ttl during Capability D1).",
+      "encodingFormat": "text/turtle",
+      "additionalType": "cosmo:CosmologicalModel"
+    },
+    {
+      "@id": "kg/tensions.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "KG tensions: hand-maintained tension triples",
+      "description": "TensionMetric instances and inTensionWith/tensionQuantifiedBy links. Hand-maintained (not auto-generated). STATUS: scaffold (content to be moved from prototype-kg.ttl during Capability D1).",
+      "encodingFormat": "text/turtle",
+      "additionalType": "cosmo:TensionMetric"
+    },
+    {
+      "@id": "kg/experiments/planck-2018.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Planck 2018 experiment fragment",
+      "description": "ParameterConstraint instances for Planck 2018 TT+TE+EE+lowE+lensing. STATUS: scaffold (to be populated during D1 or regenerated via ingest/build_kg.py).",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "kg/experiments/desi-dr1.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "DESI DR1 experiment fragment",
+      "description": "ParameterConstraint instances for DESI DR1 BAO. STATUS: scaffold.",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "kg/experiments/kids-1000.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "KiDS-1000 experiment fragment",
+      "description": "ParameterConstraint instances for KiDS-1000 weak-lensing. STATUS: scaffold.",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "kg/experiments/des-y3.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "DES Y3 experiment fragment",
+      "description": "ParameterConstraint instances for DES Year 3 weak-lensing. STATUS: scaffold.",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "kg/check.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "KG validation harness",
+      "description": "Runs 6 consistency checks: parse, hasPart coverage, term consistency, SHACL (optional), query row assertions, ParameterConstraint completeness. Exit 0 = all pass. STATUS: scaffold stub (NotImplementedError).",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@id": "ontology/cosmo-shapes.ttl",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "CosmoOnto SHACL shapes",
+      "description": "SHACL node shapes validating KG instances against CosmoOnto structural requirements. Includes ParameterConstraintShape and InferenceProcessShape. STATUS: scaffold (two shapes implemented; full coverage pending D2).",
+      "encodingFormat": "text/turtle"
     }
   ]
 }

@@ -19,3 +19,18 @@ entries:
     notes:
       - "Routed runnable SPARQL demo as direct experiment N05 because it produced executable artifacts and validated row counts."
       - "Did not stage a new claim; the turn implemented an already selected demonstration strategy and applied the user-confirmed constraints-only modeling decision."
+  - turn: "2026-07-01_001#6"
+    notes:
+      - "Routed primary-demo-value decision as direct N06 because user explicitly selected via Question tool (verbal affirmation closure signal)."
+      - "Git init routed as experiment N06b under same decision branch; it is a concrete artifact action with a verifiable outcome."
+      - "Did not stage observations for the conceptual crate-entity discussion; it was clarification without new research assertion."
+  - turn: "2026-07-01_001#7"
+    notes:
+      - "Routed A/B/C/D capability roadmap as direct decision N07 because user made concrete selections via Question tool on all four axes."
+      - "Plan-only round: no implementation artifacts exist yet for A/B/C/D, so no experiments to log."
+      - "Open sub-decisions recorded in ai_suggestions_pending for future resolution."
+  - turn: "2026-07-01_001#8"
+    notes:
+      - "Scaffold build turn: created all stub files and docs. Routed as extension of N07 (artifact-commitment closure for the roadmap decision)."
+      - "Did not create new N node because this turn is executing the plan from N07, not making a new design decision."
+      - "Updated session open_threads with the five implementation tasks so next agent session has a clear handoff."

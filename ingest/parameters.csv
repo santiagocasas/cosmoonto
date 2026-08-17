@@ -1,0 +1,18 @@
+parameter_id,parameter_label,parameter_unit,is_derived,derived_from_ids,notes
+# ---------------------------------------------------------------------------
+# CosmoOnto parameter registry
+# Maps parameter_id slugs to ontology metadata.
+# build_kg.py auto-creates cosmo:CosmologicalParameter or
+# cosmo:DerivedCosmologicalParameter instances from this table.
+#
+# is_derived    : true / false
+# derived_from_ids : comma-separated parameter_id list (only if is_derived=true)
+# ---------------------------------------------------------------------------
+h0,H_0,km/s/Mpc,false,,Hubble constant
+omega-m,Omega_m,,false,,Matter density parameter
+omega-b,Omega_b,,false,,Baryon density parameter
+sigma8,sigma_8,,false,,Matter power spectrum amplitude
+ns,n_s,,false,,Scalar spectral index
+s8,S_8,,true,"sigma8,omega-m",S8 = sigma8 * sqrt(omega-m / 0.3)
+w0,w_0,,false,,Dark energy equation of state today
+wa,w_a,,false,,Dark energy equation of state derivative

@@ -324,6 +324,20 @@ We argue that the cosmological tension problem has a semantic dimension that has
 
 A formal ontology makes these differences explicit as graph structure: two constraints linked by `inTensionWith` can be queried to reveal that they arise from different `InferenceProcess` instances with different `CosmologicalModel` and `PriorSpecification` nodes. This does not resolve the tension, but it frames it precisely — a prerequisite for any systematic investigation of whether it is driven by model assumptions, prior choices, or genuine new physics.
 
+### 7.4 Tooling roadmap: towards a living community knowledge graph
+
+The prototype KG and demo RO-Crate establish the data model, but realising the vision of a community-maintained, living knowledge graph requires four tooling layers. We describe each briefly; full specifications are in the companion `docs/ROADMAP.md`.
+
+**A — Low-effort constraint ingestion.** A contributor should be able to add a new experiment's published constraints by editing a single CSV table and running one script. The `ingest/build_kg.py` tool reads a flat table (`experiment_id`, `parameter_id`, `central`, `unc_plus`, `unc_minus`, `confidence_level`, `model_id`) and writes a per-experiment Turtle fragment following exactly the same triple patterns as the existing prototype. No Turtle or JSON-LD knowledge is required. This path extends naturally to dark-energy parameters (w₀, w_a) and to additional experiments (Rubin Observatory, Simons Observatory, CMB-S4). A future adapter interface is documented for ingesting actual sampler chain outputs from MontePython or Cobaya, using the same table as the intermediary format.
+
+**B — Query-driven relationship visualisation.** A dedicated visualisation tool (`viz/graph_view.py`) runs a SPARQL subgraph query filtered by parameter, experiment, or tension threshold, and emits a focused interactive HTML graph (vis-network) for browser viewing or talk slides — and optionally a vector DOT/SVG for paper figures. The graph is not a dump of the full KG; it is a scientific question translated into a subgraph. Examples: "all experiments and constraints on w₀–w_a", "all constraints on S₈ with tensions above 2σ", "full provenance chain of the KiDS-1000 posterior".
+
+**C — Natural-language query interface.** Most cosmologists do not know SPARQL. A lightweight template-based tool (`nlq/ask.py`) maps natural-language questions ("which experiments constrain w₀?", "tensions over 2 sigma") to parameterised SPARQL templates, executes them against the merged KG, and returns a Markdown result table. The tool is deterministic and offline. A documented interface allows an LLM-backed translator to be substituted as a backend later, turning `constraints.yaml` into a natural-language schema prompt and the user's question into executable SPARQL.
+
+**D — Modular architecture and validation.** As the KG grows, the monolithic `prototype-kg.ttl` is replaced by a modular structure: a shared `kg/core.ttl` (model and parameter definitions), a hand-maintained `kg/tensions.ttl`, and one `kg/experiments/<id>.ttl` fragment per experiment. A validation harness (`kg/check.py`) enforces consistency automatically: JSON and Turtle parse checks, `hasPart`↔`@graph`↔on-disk consistency, term-declaration checks against the ontology, optional SHACL validation against `ontology/cosmo-shapes.ttl`, and query row-count assertions. This means a contributor adding a file that breaks the schema gets an immediate, actionable error rather than a silent inconsistency.
+
+Together, these four layers operationalise the Gene Ontology analogy drawn in Section 3.3: a curated core maintained by domain experts, a scripted ingestion pathway that keeps the contribution barrier low, a query interface that is accessible to non-semantic-web users, and a validation harness that keeps the graph consistent as it grows.
+
 ---
 
 ## 8. Conclusion

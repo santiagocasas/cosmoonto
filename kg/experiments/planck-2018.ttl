@@ -1,0 +1,39 @@
+# CosmoOnto KG — Planck 2018 TT+TE+EE+lowE+lensing constraints
+#
+# STATUS: SCAFFOLD
+# This file should be populated during Capability D1 implementation by moving
+# the Planck 2018 triples from prototype-kg.ttl, OR regenerated from
+# ingest/constraints.csv via ingest/build_kg.py.
+#
+# Reference: Planck Collaboration (2020), A&A 641 A6
+# See docs/ROADMAP.md (Capability D1, Capability A).
+
+@base <../../> .
+@prefix cosmo: <ontology/cosmo-onto.ttl#> .
+@prefix ex:    <https://example.org/cosmo-onto/kg/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# TODO: Move/regenerate from prototype-kg.ttl:
+#
+# ex:planck-2018 a cosmo:Survey ;
+#   rdfs:label "Planck 2018 TT+TE+EE+lowE+lensing" .
+#
+# ex:planck-2018-analysis a cosmo:InferenceProcess ;
+#   rdfs:label "Planck 2018 baseline cosmological inference" ;
+#   cosmo:assumesModel ex:flat-lcdm ;
+#   prov:wasAssociatedWith ex:planck-2018 .
+#
+# ex:planck-h0 a cosmo:ParameterConstraint ;
+#   rdfs:label "Planck 2018 H0 constraint" ;
+#   cosmo:quantifies ex:h0 ;
+#   cosmo:centralValue 67.36 ;
+#   cosmo:uncertaintyPlus 0.54 ; cosmo:uncertaintyMinus 0.54 ;
+#   cosmo:confidenceLevel 0.68 ;
+#   cosmo:producedBy ex:planck-2018 ;
+#   prov:wasGeneratedBy ex:planck-2018-analysis .
+#
+# [+ omega-m, sigma8, s8, ns, omega-b constraints — see prototype-kg.ttl lines 65-124]
+# ---------------------------------------------------------------------------

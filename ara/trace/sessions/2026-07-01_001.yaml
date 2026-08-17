@@ -2,9 +2,9 @@ session:
   id: "2026-07-01_001"
   date: "2026-07-01"
   started: "2026-07-01T12:59"
-  last_turn: "2026-07-01T17:11"
-  turn_count: 5
-  summary: "Implemented CosmoOnto v0.2 alignment, fixed validation warning, packaged a NovaCrate-ready zip, added demo-visible value previews, and made the SPARQL demo executable with saved results."
+  last_turn: "2026-07-01T20:00"
+  turn_count: 8
+  summary: "Implemented CosmoOnto v0.2 alignment; made SPARQL demo executable; initialized git repo (ara/ committed by user override); defined A/B/C/D forward-capability roadmap; created scaffold structure and design documents."
 
 events_logged:
   - turn: 1
@@ -85,7 +85,61 @@ ai_actions:
       - "kg/README.md"
       - "ro-crate-metadata.json"
 
+  - turn: 6
+    type: decision
+    id: "N06"
+    routing: direct
+    provenance: user
+    summary: "User confirmed: primary demo value = KG/SPARQL queries + provenance traceability; NovaCrate viz is secondary. Constraints-only modeling confirmed."
+  - turn: 7
+    type: experiment
+    id: "N06b"
+    routing: direct
+    provenance: ai-executed
+    summary: "Initialized git repo, created .gitignore, made initial commit of 37 files. User overrode global ara/ rule: ara/ is committed. No remote configured; user must push."
+  - turn: 8
+    type: decision
+    id: "N07"
+    routing: direct
+    provenance: user
+    summary: "Approved A/B/C/D roadmap. Plan-only this round. Scaffold directories and stub files created. docs/ROADMAP.md, draft §7.4, and ara trace updated."
+
 claims_touched: []
+
+ai_actions:
+  - turn: 6
+    action: "Answered conceptual questions about crate entity types and demo value; no file changes."
+    provenance: ai-executed
+    files_changed: []
+  - turn: 7
+    action: "git init, created .gitignore, made initial commit of 37 files including ara/."
+    provenance: ai-executed
+    files_changed:
+      - ".gitignore"
+  - turn: 8
+    action: "Created scaffold files for A/B/C/D: docs/ROADMAP.md, ingest/ stubs, viz/ stub, nlq/ stubs, kg/experiments/ stubs, kg/check.py stub, ontology/cosmo-shapes.ttl stub, draft §7.4, ara trace N06+N07."
+    provenance: ai-executed
+    files_changed:
+      - "docs/ROADMAP.md"
+      - "draft/cosmo-onto-paper-draft.md"
+      - "ingest/constraints.csv"
+      - "ingest/parameters.csv"
+      - "ingest/build_kg.py"
+      - "ingest/adapters/README.md"
+      - "viz/graph_view.py"
+      - "nlq/templates.yaml"
+      - "nlq/aliases.yaml"
+      - "nlq/backends.py"
+      - "nlq/ask.py"
+      - "kg/core.ttl"
+      - "kg/tensions.ttl"
+      - "kg/experiments/planck-2018.ttl"
+      - "kg/experiments/desi-dr1.ttl"
+      - "kg/experiments/kids-1000.ttl"
+      - "kg/experiments/des-y3.ttl"
+      - "kg/check.py"
+      - "ontology/cosmo-shapes.ttl"
+      - "ro-crate-metadata.json"
 
 key_context:
   - turn: 1
@@ -98,7 +152,23 @@ key_context:
     excerpt: "User asked why parameter pages did not show actual numbers or CLASS config content in NovaCrate."
   - turn: 5
     excerpt: "User requested Markdown query results, per-query files, and applying the pending constraints-only cleanup: 'GO!'"
+  - turn: 6
+    excerpt: "User: 'I think importantly for the paper, for further use and for a possible demo/talk is that: A) existing constraints can be added without much effort B) certain relationships can be visualized C) creating queries in an easy way D) Make the KG traversable and maintainable over time.'"
+  - turn: 7
+    excerpt: "User on ara/: 'I think including ara/ is good!! to keep track of all the research ideas' — overriding global gitignore rule."
+  - turn: 8
+    excerpt: "User: 'write documents specifying all these plans, write the ara, the draft addition and all that. Make a scaffold of all the things needed and document it into files. Do not write much code now, just leave the skeleton.'"
 
-open_threads: []
+open_threads:
+  - "Implement capability D1: modular KG split (kg/core.ttl, kg/tensions.ttl, kg/experiments/)."
+  - "Implement capability D2: kg/check.py validation harness."
+  - "Implement capability A: ingest/build_kg.py reading constraints.csv → experiment TTL fragments."
+  - "Implement capability C: nlq/ask.py + templates.yaml matching + execution."
+  - "Implement capability B: viz/graph_view.py → vis-network HTML + optional DOT."
+  - "Sync ro-crate-metadata.json hasPart/@graph for all new scaffold files."
+  - "Resolve open sub-decisions in ROADMAP.md before implementation."
 
-ai_suggestions_pending: []
+ai_suggestions_pending:
+  - "Consider w0/wa as cosmo:EquationOfStateParameter subclass vs. plain instances — resolve at D1 build time."
+  - "Decide vis-network delivery: CDN vs. vendored JS."
+  - "Decide prototype-kg.ttl after split: auto-generated vs. retired."

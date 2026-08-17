@@ -1,0 +1,40 @@
+# CosmoOnto KG — shared core
+# Defines the cosmological model instances, parameter individuals, and
+# parameter degeneracy triples shared across all experiment fragments.
+#
+# STATUS: SCAFFOLD
+# This file should be populated during Capability D1 implementation by moving
+# the relevant triples out of prototype-kg.ttl.
+# See docs/ROADMAP.md (Capability D, D1 modular split).
+#
+# LOAD ORDER: load this file first, then kg/tensions.ttl, then kg/experiments/*.ttl
+
+@base <../> .
+@prefix cosmo: <ontology/cosmo-onto.ttl#> .
+@prefix ex:    <https://example.org/cosmo-onto/kg/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# TODO: Move from prototype-kg.ttl during D1 implementation:
+#
+#   ex:flat-lcdm  a cosmo:CosmologicalModel ;  rdfs:label "Flat Lambda-CDM" ;
+#                 cosmo:hasParameter ex:h0, ex:omega-m, ex:omega-b, ex:ns, ex:sigma8, ex:s8 .
+#
+#   ex:h0         a cosmo:CosmologicalParameter ;  rdfs:label "H0" .
+#   ex:omega-m    a cosmo:CosmologicalParameter ;  rdfs:label "Omega_m" ;
+#                 cosmo:degenerateWith ex:sigma8 .
+#   ex:omega-b    a cosmo:CosmologicalParameter ;  rdfs:label "Omega_b" .
+#   ex:ns         a cosmo:CosmologicalParameter ;  rdfs:label "n_s" .
+#   ex:sigma8     a cosmo:CosmologicalParameter ;  rdfs:label "sigma_8" ;
+#                 cosmo:degenerateWith ex:omega-m .
+#   ex:s8         a cosmo:DerivedCosmologicalParameter ; rdfs:label "S_8" ;
+#                 cosmo:derivedFrom ex:sigma8, ex:omega-m .
+#
+# Dark-energy parameters (add when w0/wa experiment data is ingested):
+#   ex:w0wacdm    a cosmo:CosmologicalModel ;  rdfs:label "w0waCDM" ;
+#                 cosmo:hasParameter ex:w0, ex:wa .
+#   ex:w0         a cosmo:CosmologicalParameter ;  rdfs:label "w_0" .
+#   ex:wa         a cosmo:CosmologicalParameter ;  rdfs:label "w_a" ;
+#                 cosmo:degenerateWith ex:w0 .
+# ---------------------------------------------------------------------------

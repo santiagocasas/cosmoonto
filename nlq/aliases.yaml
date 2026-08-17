@@ -1,0 +1,50 @@
+# CosmoOnto parameter name alias table
+# Maps natural-language parameter names (and common abbreviations) to KG URIs.
+# Used by nlq/ask.py when filling {param} slots in SPARQL templates.
+#
+# Format: alias → full KG URI (or ex: prefix form resolved by ask.py)
+#
+# ask.py resolution order:
+#   1. Try exact match (lowercase stripped)
+#   2. Try prefix match on alias list
+#   3. Raise an informative error listing available parameter aliases
+
+parameters:
+  # Hubble constant
+  - aliases: [h0, hubble, "hubble constant", "h_0", "H0", "H_0"]
+    uri: "https://example.org/cosmo-onto/kg/h0"
+    label: "H_0"
+
+  # Matter density
+  - aliases: [omega_m, omegam, "omega-m", "matter density", "omega m"]
+    uri: "https://example.org/cosmo-onto/kg/omega-m"
+    label: "Omega_m"
+
+  # Baryon density
+  - aliases: [omega_b, omegab, "omega-b", "baryon density"]
+    uri: "https://example.org/cosmo-onto/kg/omega-b"
+    label: "Omega_b"
+
+  # Matter power spectrum amplitude
+  - aliases: [sigma8, "sigma_8", "sigma 8", "sigma8", s8_base]
+    uri: "https://example.org/cosmo-onto/kg/sigma8"
+    label: "sigma_8"
+
+  # Spectral index
+  - aliases: [ns, "n_s", "spectral index", "scalar index"]
+    uri: "https://example.org/cosmo-onto/kg/ns"
+    label: "n_s"
+
+  # S8 combined parameter
+  - aliases: [s8, "s_8", "S8", "S_8"]
+    uri: "https://example.org/cosmo-onto/kg/s8"
+    label: "S_8"
+
+  # Dark energy equation of state (w0waCDM)
+  - aliases: [w0, "w_0", "w0", "equation of state today"]
+    uri: "https://example.org/cosmo-onto/kg/w0"
+    label: "w_0"
+
+  - aliases: [wa, "w_a", "wa", "dark energy derivative"]
+    uri: "https://example.org/cosmo-onto/kg/wa"
+    label: "w_a"

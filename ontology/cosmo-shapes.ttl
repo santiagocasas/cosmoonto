@@ -1,0 +1,108 @@
+# CosmoOnto SHACL Node Shapes
+# Validates instances in the prototype KG and experiment fragments against the
+# structural requirements of the CosmoOnto v0.2 ontology.
+#
+# STATUS: SCAFFOLD — two example shapes provided; full shape coverage to be
+# implemented during Capability D2.
+#
+# Validation: python -m pyshacl -s ontology/cosmo-shapes.ttl kg/prototype-kg.ttl
+# (requires: pip install pyshacl)
+#
+# See docs/ROADMAP.md (Capability D2) for the implementation spec.
+
+@prefix cosmo: <cosmo-onto.ttl#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ---------------------------------------------------------------------------
+# ParameterConstraintShape
+# Every cosmo:ParameterConstraint must have the six required properties.
+# ---------------------------------------------------------------------------
+
+cosmo:ParameterConstraintShape a sh:NodeShape ;
+  sh:targetClass cosmo:ParameterConstraint ;
+  rdfs:label "ParameterConstraint shape" ;
+  rdfs:comment "Validates required properties on every ParameterConstraint instance." ;
+
+  sh:property [
+    sh:path cosmo:quantifies ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cosmo:CosmologicalParameter ;
+    sh:message "A ParameterConstraint must quantify exactly one CosmologicalParameter." ;
+  ] ;
+
+  sh:property [
+    sh:path cosmo:centralValue ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "A ParameterConstraint must have exactly one centralValue (xsd:decimal)." ;
+  ] ;
+
+  sh:property [
+    sh:path cosmo:uncertaintyPlus ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "A ParameterConstraint must have exactly one uncertaintyPlus (xsd:decimal)." ;
+  ] ;
+
+  sh:property [
+    sh:path cosmo:uncertaintyMinus ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "A ParameterConstraint must have exactly one uncertaintyMinus (xsd:decimal)." ;
+  ] ;
+
+  sh:property [
+    sh:path cosmo:confidenceLevel ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+    sh:message "A ParameterConstraint must have a confidenceLevel in [0,1]." ;
+  ] ;
+
+  sh:property [
+    sh:path prov:wasGeneratedBy ;
+    sh:minCount 1 ;
+    sh:class cosmo:InferenceProcess ;
+    sh:message "A ParameterConstraint must have at least one prov:wasGeneratedBy link to an InferenceProcess." ;
+  ] .
+
+# ---------------------------------------------------------------------------
+# InferenceProcessShape
+# Every cosmo:InferenceProcess must assume a model and be associated with a survey.
+# ---------------------------------------------------------------------------
+
+cosmo:InferenceProcessShape a sh:NodeShape ;
+  sh:targetClass cosmo:InferenceProcess ;
+  rdfs:label "InferenceProcess shape" ;
+  rdfs:comment "Validates required properties on every InferenceProcess instance." ;
+
+  sh:property [
+    sh:path cosmo:assumesModel ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cosmo:CosmologicalModel ;
+    sh:message "An InferenceProcess must assume exactly one CosmologicalModel." ;
+  ] ;
+
+  sh:property [
+    sh:path prov:wasAssociatedWith ;
+    sh:minCount 1 ;
+    sh:message "An InferenceProcess must be associated with at least one agent (survey or collaboration)." ;
+  ] .
+
+# ---------------------------------------------------------------------------
+# TODO (Capability D2 implementation): add shapes for:
+#   cosmo:TensionMetricShape   — tensionSigma required, prov:wasDerivedFrom ≥ 2 constraints
+#   cosmo:SurveyDataProductShape — measures ≥ 1 Observable, constrains ≥ 1 Parameter
+#   cosmo:CosmologicalModelShape — hasParameter ≥ 1
+#   cosmo:PosteriorSampleShape  — prov:wasGeneratedBy InferenceProcess
+# ---------------------------------------------------------------------------

@@ -1,0 +1,197 @@
+# CosmoOnto NL→SPARQL template library
+# Each entry defines one intent: a named query pattern with slots that can be
+# filled from a natural-language question.
+#
+# Fields:
+#   intent      : unique slug identifier
+#   description : what this template answers (shown in --list-intents output)
+#   keywords    : trigger words/phrases matched by ask.py (longest match first)
+#   slots       : parameters with types and defaults
+#   target      : which graph to query ("prototype-kg.ttl" or "ro-crate-metadata.json")
+#   sparql      : SPARQL template string; {slot_name} placeholders are filled at runtime
+#
+# Slot types:
+#   param   : a parameter slug, resolved via aliases.yaml to a KG URI
+#   float   : a numeric threshold
+#   iri     : a full IRI or ex: slug
+#
+# See docs/ROADMAP.md (Capability C) and nlq/ask.py for the matching algorithm.
+
+intents:
+
+  - intent: constraints_on
+    description: "List all published constraints on a given cosmological parameter."
+    keywords:
+      - "constraints on {param}"
+      - "what constrains {param}"
+      - "published values of {param}"
+      - "{param} constraints"
+    slots:
+      - name: param
+        type: param
+        required: true
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX prov:  <http://www.w3.org/ns/prov#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?experiment ?value ?uplus ?uminus ?cl
+      WHERE {{
+        ?c  cosmo:quantifies       {param} ;
+            cosmo:centralValue     ?value ;
+            cosmo:uncertaintyPlus  ?uplus ;
+            cosmo:uncertaintyMinus ?uminus ;
+            cosmo:confidenceLevel  ?cl ;
+            prov:wasGeneratedBy    ?run .
+        ?run prov:wasAssociatedWith ?experiment .
+        OPTIONAL {{ ?experiment rdfs:label ?explabel }}
+        BIND(COALESCE(?explabel, STR(?experiment)) AS ?experiment)
+      }}
+      ORDER BY ?value
+
+  - intent: experiments_constraining
+    description: "List which experiments constrain a given parameter (one row per experiment)."
+    keywords:
+      - "which experiments constrain {param}"
+      - "experiments constraining {param}"
+      - "who measures {param}"
+    slots:
+      - name: param
+        type: param
+        required: true
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX prov:  <http://www.w3.org/ns/prov#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?experiment
+      WHERE {{
+        ?c cosmo:quantifies    {param} ;
+           prov:wasGeneratedBy ?run .
+        ?run prov:wasAssociatedWith ?survey .
+        OPTIONAL {{ ?survey rdfs:label ?label }}
+        BIND(COALESCE(?label, STR(?survey)) AS ?experiment)
+      }}
+
+  - intent: tensions_over
+    description: "List constraint pairs in statistical tension above a sigma threshold."
+    keywords:
+      - "tensions over {sigma} sigma"
+      - "tensions above {sigma} sigma"
+      - "what is in tension"
+      - "significant tensions"
+      - "tension analysis"
+    slots:
+      - name: sigma
+        type: float
+        default: 2.0
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?c1label ?c2label ?param ?tension
+      WHERE {{
+        ?c1 cosmo:inTensionWith       ?c2 ;
+            cosmo:tensionQuantifiedBy ?tm ;
+            cosmo:quantifies          ?param .
+        ?tm cosmo:tensionSigma        ?tension .
+        FILTER(?tension > {sigma})
+        OPTIONAL {{ ?c1 rdfs:label ?c1label }}
+        OPTIONAL {{ ?c2 rdfs:label ?c2label }}
+      }}
+      ORDER BY DESC(?tension)
+
+  - intent: provenance_of
+    description: "Show the full provenance chain from a named constraint to its inference run and survey."
+    keywords:
+      - "where does {constraint} come from"
+      - "provenance of {constraint}"
+      - "how was {constraint} produced"
+    slots:
+      - name: constraint
+        type: iri
+        required: true
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX prov:  <http://www.w3.org/ns/prov#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?constraint ?parameter ?run ?survey ?model
+      WHERE {{
+        BIND({constraint} AS ?c)
+        ?c  cosmo:quantifies       ?parameter ;
+            prov:wasGeneratedBy    ?run .
+        ?run cosmo:assumesModel    ?model ;
+             prov:wasAssociatedWith ?survey .
+        OPTIONAL {{ ?c rdfs:label ?constraint }}
+      }}
+
+  - intent: degeneracies
+    description: "List all degenerate parameter pairs encoded in the KG."
+    keywords:
+      - "which parameters are degenerate"
+      - "parameter degeneracies"
+      - "degenerate parameters"
+      - "degeneracies"
+    slots: []
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?p1label ?p2label
+      WHERE {{
+        ?p1 cosmo:degenerateWith ?p2 .
+        FILTER(STR(?p1) < STR(?p2))
+        OPTIONAL {{ ?p1 rdfs:label ?p1label }}
+        OPTIONAL {{ ?p2 rdfs:label ?p2label }}
+      }}
+
+  - intent: experiments_constraining_w0wa
+    description: "List experiments that constrain the dark energy equation of state (w0, wa)."
+    keywords:
+      - "dark energy constraints"
+      - "w0 wa constraints"
+      - "equation of state"
+      - "dark energy experiments"
+    slots: []
+    target: prototype-kg.ttl
+    sparql: |
+      PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+      PREFIX prov:  <http://www.w3.org/ns/prov#>
+      PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+      PREFIX ex:    <https://example.org/cosmo-onto/kg/>
+      SELECT DISTINCT ?experiment ?param ?value ?uplus ?uminus
+      WHERE {{
+        VALUES ?p {{ ex:w0 ex:wa }}
+        ?c cosmo:quantifies     ?p ;
+           cosmo:centralValue   ?value ;
+           cosmo:uncertaintyPlus  ?uplus ;
+           cosmo:uncertaintyMinus ?uminus ;
+           prov:wasGeneratedBy  ?run .
+        ?run prov:wasAssociatedWith ?survey .
+        OPTIONAL {{ ?survey rdfs:label ?experiment }}
+        OPTIONAL {{ ?p rdfs:label ?param }}
+      }}
+      ORDER BY ?param ?value
+
+  - intent: crate_constraints
+    description: "List ParameterConstraint nodes in the RO-Crate itself (demo constraints)."
+    keywords:
+      - "crate constraints"
+      - "demo constraints"
+      - "constraints in the crate"
+    slots: []
+    target: ro-crate-metadata.json
+    sparql: |
+      PREFIX cosmo: <ontology/cosmo-onto.ttl#>
+      PREFIX prov:  <http://www.w3.org/ns/prov#>
+      PREFIX schema: <http://schema.org/>
+      SELECT ?constraint ?parameter ?value ?uplus ?uminus ?run
+      WHERE {{
+        ?constraint cosmo:quantifies          ?parameter ;
+                    cosmo:centralValue        ?value ;
+                    cosmo:uncertaintyPlus     ?uplus ;
+                    cosmo:uncertaintyMinus    ?uminus ;
+                    prov:wasGeneratedBy       ?run .
+      }}
+      ORDER BY ?parameter

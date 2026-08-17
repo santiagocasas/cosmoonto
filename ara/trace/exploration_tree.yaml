@@ -66,4 +66,45 @@ tree:
                       - "Validation passed: JSON syntax, RDF parsing, SPARQL parsing, query execution, and hasPart/@graph coverage."
                     result: "SPARQL demonstration is now executable from the repo and has committed per-query result tables."
                     status: resolved
-                    children: []
+                    children:
+                      - id: N06
+                        type: decision
+                        title: "Identify primary demo value: KG queries + provenance"
+                        provenance: user
+                        timestamp: "2026-07-01T18:00"
+                        choice: >
+                          User decided the primary purpose of the demo is both (1) KG/SPARQL query
+                          demonstration and (2) provenance traceability. NovaCrate graph visualization
+                          is secondary. Numeric posterior values belong only on ParameterConstraint
+                          nodes, not on parameter concept nodes (constraints-only modeling decision).
+                        alternatives:
+                          - "Emphasise NovaCrate graph visualization as primary demo"
+                          - "Keep numbers on both parameter nodes and constraint nodes"
+                        evidence:
+                          - "User answered Question tool: primary purpose = both KG/query AND provenance."
+                          - "User answered Question tool: numbers = Constraints only."
+                        status: resolved
+                        children:
+                          - id: N07
+                            type: decision
+                            title: "A/B/C/D capability roadmap: plan all four"
+                            provenance: user
+                            timestamp: "2026-07-01T19:00"
+                            choice: >
+                              Four forward capabilities defined and locked via user Question tool answers:
+                              A) Low-effort constraint ingestion: CSV/YAML tables → per-experiment TTL (build_kg.py).
+                              B) Interactive HTML relationship visualization (vis-network) with optional DOT output.
+                              C) NL→SPARQL template library (deterministic, offline) with documented LLM hook for later.
+                              D) Modular per-experiment KG files + validation harness (kg/check.py + SHACL shapes).
+                              This turn is plan-only: scaffold files created, no implementation yet.
+                              Build order documented in docs/ROADMAP.md: D1→D2→A→C→B→crate-sync→validation.
+                            alternatives:
+                              - "Plan all 4 and build a foundation slice now"
+                              - "Plan all 4 and build one end-to-end"
+                            evidence:
+                              - "User answered Question tool: all four A/B/C/D defined and scoped."
+                              - "Scaffold directories and stub files created: ingest/, viz/, nlq/, kg/experiments/, kg/check.py, ontology/cosmo-shapes.ttl."
+                              - "docs/ROADMAP.md written as agent/harness-facing spec."
+                              - "draft/cosmo-onto-paper-draft.md §7.4 added describing A/B/C/D as tooling roadmap."
+                            status: resolved
+                            children: []

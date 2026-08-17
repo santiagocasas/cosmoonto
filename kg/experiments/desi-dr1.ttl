@@ -1,0 +1,16 @@
+# CosmoOnto KG — DESI DR1 BAO constraints
+#
+# STATUS: SCAFFOLD
+# Reference: DESI Collaboration (2024), arXiv:2404.03002
+# See docs/ROADMAP.md (Capability D1, Capability A).
+
+@base <../../> .
+@prefix cosmo: <ontology/cosmo-onto.ttl#> .
+@prefix ex:    <https://example.org/cosmo-onto/kg/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# TODO: Move/regenerate from prototype-kg.ttl lines 126-144.
+# ---------------------------------------------------------------------------

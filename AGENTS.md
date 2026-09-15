@@ -22,3 +22,10 @@
 - Syntax-check JSON files after metadata edits: `python -m json.tool ro-crate-metadata.json >/tmp/opencode/ro-crate-metadata.validated.json`.
 - Also check touched JSON-LD or JSON result files with `python -m json.tool <path> >/tmp/opencode/<name>.validated.json`.
 - No repo-local RO-Crate validator, RDF validator, test runner, formatter, or typechecker is configured.
+
+## AI Assistance Record
+- `provenance.ttl` is a lightweight, machine-readable disclosure of substantial AI assistance, not a record of all scientific provenance or a second project-management system.
+- Treat direct user decisions, corrections, approval, and scientific direction as authoritative. After a substantive session, record one concise human-direction entity and one linked AI-assistance activity in `provenance.ttl`.
+- Record the direction, a faithful summary of the AI work, and substantial files generated or edited. Do not log routine reads, searches, formatting, minor edits, or every tool call.
+- Never invent token counts, costs, user approval, source verification, or scientific validation. The author remains responsible for scientific claims, source checks, and publication decisions.
+- Keep `scripts/provlog.py`, `scripts/build_dashboard.py`, and `assets/aiprov-schema.ttl` available for the record and optional dashboard. Generate `dashboard.html` only on request or at milestones such as a weekly review, draft circulation, or submission.

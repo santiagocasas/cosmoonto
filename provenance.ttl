@@ -1,0 +1,36 @@
+@prefix agent: <https://github.com/santiagocasas/cosmoonto/prov/agent/> .
+@prefix aiprov: <https://w3id.org/aiprov/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# This graph discloses substantial AI assistance. It is not intended to model
+# the scientific provenance of the cosmology results themselves.
+
+agent:santiago-casas a aiprov:HumanAgent ;
+    foaf:name "Santiago Casas" ;
+    aiprov:affiliation "Deutsches Zentrum fuer Luft- und Raumfahrt e. V. (DLR)"^^xsd:string ;
+    aiprov:orcid "https://orcid.org/0000-0002-4751-5138"^^xsd:anyURI .
+
+agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
+    aiprov:model "openai/gpt-5.6-terra"^^xsd:string ;
+    aiprov:provider "OpenAI"^^xsd:string .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/ai-assistance-scope-2026-09-11>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author directed that aiprov remain a lightweight disclosure of AI assistance and author input, retaining an optional dashboard without making it a second review workflow."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/ai-assistance-scope-2026-09-11>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Apply the author's lightweight AI-assistance policy: remove the separate ARA research log, remove stale aiprov setup records, and retain the optional provenance dashboard tooling."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/ai-assistance-scope-2026-09-11> ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-11"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/agents-md>
+    a aiprov:Artefact ;
+    aiprov:filePath "AGENTS.md" ;
+    prov:wasAttributedTo agent:openai-gpt-5-6-terra ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ai-assistance-scope-2026-09-11> .

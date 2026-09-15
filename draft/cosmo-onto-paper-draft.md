@@ -263,6 +263,8 @@ WHERE {
 }
 ```
 
+*This query demonstrates the value of OWL-RL reasoning. The `cosmo:degenerateWith` property is declared as `owl:SymmetricProperty` and has a property chain axiom. Before OWL-RL closure, only explicitly asserted degeneracies are visible. After closure, the reasoner materialises the symmetric inverse and transitive inferences, ensuring the query returns the complete set of degenerate pairs. In the prototype KG, this demonstrates how the ontology makes implicit relationships explicit.*
+
 **Query 3: Which constraints are in tension at >2σ?**
 
 ```sparql
@@ -293,6 +295,29 @@ WHERE {
 ```
 
 Query 3 is the core demonstration: the S₈ tension between the Planck and KiDS-1000 constraints is surfaced automatically from the graph structure, with no natural-language parsing required. Query 4 illustrates the PROV-O compatibility: the same query works using generic `prov:used` and `prov:wasGeneratedBy` without any cosmology-specific predicates.
+
+**Query 5: Transitive tension inference via OWL-RL reasoning**
+
+A key ontology-specific capability is demonstrated with OWL-RL closure. The `cosmo:inTensionWith` property is declared as both `owl:SymmetricProperty` and `owl:TransitiveProperty`, with a property chain axiom deriving it from `cosmo:comparesConstraint`. This means tension relations propagate logically through the graph.
+
+```sparql
+SELECT DISTINCT ?constraintA ?labelA ?constraintB ?labelB
+WHERE {
+  ?constraintA cosmo:inTensionWith ?constraintB .
+  FILTER(STR(?constraintA) < STR(?constraintB))
+  OPTIONAL { ?constraintA rdfs:label ?labelA . }
+  OPTIONAL { ?constraintB rdfs:label ?labelB . }
+}
+```
+
+Before OWL-RL reasoning, the prototype KG contains two explicit `inTensionWith` assertions:
+- Planck S₈ ↔ KiDS S₈
+- Planck S₈ ↔ DES Y3 S₈
+
+After OWL-RL closure, a third inferred relationship appears:
+- DES Y3 S₈ ↔ KiDS S₈
+
+This transitive inference is logically entailed by the ontology axioms: if DES Y3 is in tension with Planck, and Planck is in tension with KiDS, then DES Y3 is in tension with KiDS. The query result grows from 2 to 3 rows, demonstrating that the ontology makes implicit relationships explicit. This is the key evidence that CosmoOnto is more than a typed schema — it is an ontology that enables deductive reasoning over cosmological results.
 
 ---
 

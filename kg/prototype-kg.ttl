@@ -1,5 +1,5 @@
 @base <../> .
-@prefix cosmo: <ontology/cosmo-onto.ttl#> .
+@prefix cosmo: <https://w3id.org/cosmo-onto#> .
 @prefix ex: <https://example.org/cosmo-onto/kg/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUERY_DIR = ROOT / "kg" / "queries"
 RESULT_DIR = ROOT / "kg" / "results"
 KG_ONTOLOGY_URI = (ROOT / "ontology" / "cosmo-onto.ttl").resolve().as_uri() + "#"
-CRATE_ONTOLOGY_URI = "ontology/cosmo-onto.ttl#"
+CRATE_ONTOLOGY_URI = "https://w3id.org/cosmo-onto#"
 
 QUERY_TARGETS = [
     ("q1-s8-constraints.sparql", "prototype-kg.ttl"),

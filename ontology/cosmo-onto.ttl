@@ -1,14 +1,28 @@
-@prefix cosmo: <cosmo-onto.ttl#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cosmo:   <https://w3id.org/cosmo-onto#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 cosmo: a owl:Ontology ;
-  owl:versionInfo "CosmoOnto v0.2" ;
-  rdfs:label "CosmoOnto" ;
-  rdfs:comment "A minimal OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate." .
+  dcterms:creator    <https://orcid.org/0000-0002-4751-5138> ;
+  dcterms:created    "2026-04-28"^^xsd:date ;
+  dcterms:license    <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:modified   "2026-09-11"^^xsd:date ;
+  dcterms:title      "CosmoOnto" ;
+  owl:versionInfo    "0.3" ;
+  owl:versionIRI     <https://w3id.org/cosmo-onto/0.3> ;
+  rdfs:comment       "An OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate." ;
+  rdfs:label         "CosmoOnto" ;
+  vann:preferredNamespacePrefix "cosmo" ;
+  vann:preferredNamespaceUri   "https://w3id.org/cosmo-onto#" .
+
+# ===========================================================================
+# Classes
+# ===========================================================================
 
 cosmo:Survey a owl:Class ;
   rdfs:subClassOf prov:Organization ;
@@ -42,33 +56,33 @@ cosmo:CosmologicalParameter a owl:Class ;
 cosmo:DerivedCosmologicalParameter a owl:Class ;
   rdfs:subClassOf cosmo:CosmologicalParameter ;
   rdfs:label "Derived cosmological parameter" ;
-  rdfs:comment "A cosmological parameter derived from one or more base parameters." .
+  rdfs:comment "A cosmological parameter derived from one or more base parameters, e.g. S8 = sigma8 * sqrt(Omega_m / 0.3)." .
 
 cosmo:TheoryCode a owl:Class ;
   rdfs:subClassOf prov:SoftwareAgent ;
   rdfs:label "Theory code" ;
-  rdfs:comment "Software used to compute cosmological theory predictions." .
+  rdfs:comment "Software used to compute cosmological theory predictions, e.g. CAMB or CLASS." .
 
 cosmo:BoltzmannCode a owl:Class ;
   rdfs:subClassOf cosmo:TheoryCode ;
   rdfs:label "Boltzmann code" ;
   skos:altLabel "Einstein-Boltzmann solver" ;
-  rdfs:comment "A theory code that solves the cosmological Boltzmann equations." .
+  rdfs:comment "A theory code that solves the cosmological Boltzmann and Einstein equations." .
 
 cosmo:Sampler a owl:Class ;
   rdfs:subClassOf prov:SoftwareAgent ;
   rdfs:label "Sampler" ;
-  rdfs:comment "Software used to sample or explore a posterior distribution." .
+  rdfs:comment "Software used to sample or explore a posterior distribution, e.g. MultiNest, emcee, or polystat." .
 
 cosmo:TheoryConfiguration a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Theory configuration" ;
-  rdfs:comment "Configuration for a cosmological theory code." .
+  rdfs:comment "Configuration for a cosmological theory code, including parameter grids and accuracy settings." .
 
 cosmo:SamplerConfiguration a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Sampler configuration" ;
-  rdfs:comment "Configuration for a sampler used in an inference process." .
+  rdfs:comment "Configuration for a sampler used in an inference process, e.g. number of live points or burn-in." .
 
 cosmo:PriorSpecification a owl:Class ;
   rdfs:subClassOf prov:Entity ;
@@ -80,25 +94,58 @@ cosmo:InferenceProcess a owl:Class ;
   rdfs:label "Inference process" ;
   rdfs:comment "A computational or statistical process that estimates cosmological parameters from data." .
 
+cosmo:ForecastProcess a owl:Class ;
+  rdfs:subClassOf cosmo:InferenceProcess ;
+  rdfs:label "Forecast process" ;
+  rdfs:comment "A posterior inference run using Fisher-matrix or Monte Carlo forecast methods rather than real data." .
+
 cosmo:PosteriorSample a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Posterior sample" ;
-  rdfs:comment "A set of samples from a posterior distribution." .
+  rdfs:comment "A set of samples from a posterior distribution, typically stored as an HDF5 chain file." .
 
 cosmo:PosteriorSummary a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Posterior summary" ;
-  rdfs:comment "A data product summarising posterior constraints." .
+  rdfs:comment "A data product summarising posterior constraints, e.g. marginalised means and confidence intervals." .
+
+cosmo:FisherMatrix a owl:Class ;
+  rdfs:subClassOf cosmo:PosteriorSummary ;
+  rdfs:label "Fisher matrix" ;
+  rdfs:comment "A Fisher information matrix summarising expected constraints from a forecast." .
 
 cosmo:ParameterConstraint a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Parameter constraint" ;
-  rdfs:comment "A numerical constraint on a cosmological parameter." .
+  rdfs:comment "A numerical constraint on a cosmological parameter, expressed as a central value with confidence limits." .
 
 cosmo:TensionMetric a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Tension metric" ;
-  rdfs:comment "A numerical metric quantifying tension between constraints or experiments." .
+  rdfs:comment "A numerical metric quantifying statistical tension between two constraints or experiments." .
+
+cosmo:TensionEstimation a owl:Class ;
+  rdfs:subClassOf prov:Activity ;
+  rdfs:label "Tension estimation" ;
+  rdfs:comment "A computation that estimates the tension between two constraints using a specified method." .
+
+cosmo:TensionMethod a owl:Class ;
+  rdfs:label "Tension method" ;
+  rdfs:comment "A named method for computing tension between constraints, e.g. a Gaussian parameter-difference test." .
+
+cosmo:DataRelease a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Data release" ;
+  rdfs:comment "A published data release from a survey collaboration, identified by version or DOI." .
+
+cosmo:ParameterCorrelation a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Parameter correlation" ;
+  rdfs:comment "A reified representation of the correlation between two parameters, with a correlation coefficient." .
+
+# ===========================================================================
+# Object properties
+# ===========================================================================
 
 cosmo:measures a owl:ObjectProperty ;
   rdfs:domain cosmo:SurveyDataProduct ;
@@ -164,15 +211,16 @@ cosmo:usesSampler a owl:ObjectProperty ;
   rdfs:comment "Relates an inference process to the sampler used to explore posterior distributions." .
 
 cosmo:constrains a owl:ObjectProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range cosmo:CosmologicalParameter ;
   rdfs:label "constrains" ;
-  rdfs:comment "Relates a data product, posterior summary, or constraint to a cosmological parameter it constrains." .
+  rdfs:comment "Relates a parameter constraint to the cosmological parameter it constrains." .
 
 cosmo:quantifies a owl:ObjectProperty ;
   rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range cosmo:CosmologicalParameter ;
   rdfs:label "quantifies" ;
-  rdfs:comment "Relates a parameter constraint to the parameter it quantifies." .
+  rdfs:comment "Relates a parameter constraint to the cosmological parameter it quantifies (alias for constrains)." .
 
 cosmo:summarisedBy a owl:ObjectProperty ;
   rdfs:subPropertyOf prov:wasDerivedFrom ;
@@ -184,40 +232,97 @@ cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
   rdfs:comment "Relates constraints or experiments whose reported values are in statistical tension." .
 
 cosmo:tensionQuantifiedBy a owl:ObjectProperty ;
+  rdfs:domain cosmo:inTensionWith ;
   rdfs:range cosmo:TensionMetric ;
   rdfs:label "tension quantified by" ;
   rdfs:comment "Relates a tension relation to the metric that quantifies it." .
 
+cosmo:usesTensionMethod a owl:ObjectProperty ;
+  rdfs:domain cosmo:TensionMetric ;
+  rdfs:range cosmo:TensionMethod ;
+  rdfs:label "uses tension method" ;
+  rdfs:comment "Relates a tension metric to the method used to compute it." .
+
+cosmo:comparesConstraint a owl:ObjectProperty ;
+  rdfs:domain cosmo:TensionMetric ;
+  rdfs:range cosmo:ParameterConstraint ;
+  rdfs:label "compares constraint" ;
+  rdfs:comment "Relates a tension metric to one of the parameter constraints it compares." .
+
+cosmo:correlates a owl:ObjectProperty ;
+  rdfs:domain cosmo:ParameterCorrelation ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "correlates" ;
+  rdfs:comment "Relates a parameter correlation to one of the two parameters it connects." .
+
+cosmo:correlationCoefficient a owl:DatatypeProperty ;
+  rdfs:domain cosmo:ParameterCorrelation ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "correlation coefficient" ;
+  rdfs:comment "The Pearson correlation coefficient between two parameters (range -1 to 1)." .
+
+# ===========================================================================
+# Datatype properties
+# ===========================================================================
+
 cosmo:centralValue a owl:DatatypeProperty ;
   rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range xsd:decimal ;
-  rdfs:label "central value" .
+  rdfs:label "central value" ;
+  rdfs:comment "The central value of a parameter constraint, e.g. the marginalised mean or median." .
 
 cosmo:uncertaintyPlus a owl:DatatypeProperty ;
   rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range xsd:decimal ;
-  rdfs:label "upper uncertainty" .
+  rdfs:label "upper uncertainty" ;
+  rdfs:comment "The upper symmetric or onesided uncertainty on a parameter constraint." .
 
 cosmo:uncertaintyMinus a owl:DatatypeProperty ;
   rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range xsd:decimal ;
-  rdfs:label "lower uncertainty" .
+  rdfs:label "lower uncertainty" ;
+  rdfs:comment "The lower symmetric uncertainty on a parameter constraint (equal to uncertaintyPlus for symmetric errors)." .
 
 cosmo:confidenceLevel a owl:DatatypeProperty ;
   rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range xsd:decimal ;
-  rdfs:label "confidence level" .
+  rdfs:label "confidence level" ;
+  rdfs:comment "The confidence level of the constraint interval, e.g. 0.68 for 68%." .
 
 cosmo:tensionSigma a owl:DatatypeProperty ;
   rdfs:domain cosmo:TensionMetric ;
   rdfs:range xsd:decimal ;
-  rdfs:label "tension sigma" .
+  rdfs:label "tension sigma" ;
+  rdfs:comment "The estimated tension in units of Gaussian standard deviations." .
 
 cosmo:parameterUnit a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
-  rdfs:label "parameter unit" .
+  rdfs:label "parameter unit" ;
+  rdfs:comment "The physical unit of a cosmological parameter, e.g. km/s/Mpc for H0." .
 
 cosmo:fiducialValue a owl:DatatypeProperty ;
   rdfs:domain cosmo:CosmologicalParameter ;
   rdfs:range xsd:decimal ;
-  rdfs:label "fiducial value" .
+  rdfs:label "fiducial value" ;
+  rdfs:comment "A fiducial or reference value for a cosmological parameter used in forecast or likelihood calculations." .
+
+# ===========================================================================
+# Inference-bearing axioms
+# ===========================================================================
+
+cosmo:derivedFrom a owl:TransitiveProperty .
+
+cosmo:degenerateWith owl:propertyChainAxiom ( cosmo:degenerateWith cosmo:degenerateWith ) .
+
+cosmo:comparesConstraint owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
+
+cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:subPropertyOf cosmo:comparesConstraint .
+
+cosmo:gaussian-1d-difference a cosmo:TensionMethod ;
+  rdfs:label "Gaussian 1D difference" ;
+  rdfs:comment "A 1-dimensional Gaussian parameter-difference test: the difference in central values divided by the combined uncertainty." .
+
+cosmo:gaussian-nd-parameter-difference a cosmo:TensionMethod ;
+  rdfs:label "Gaussian N-dimensional parameter difference" ;
+  rdfs:comment "A multi-dimensional Gaussian parameter-difference test using the full covariance matrix to compute the Mahalanobis distance." .

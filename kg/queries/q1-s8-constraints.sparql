@@ -1,4 +1,4 @@
-PREFIX cosmo: <../../ontology/cosmo-onto.ttl#>
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
 PREFIX ex: <https://example.org/cosmo-onto/kg/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

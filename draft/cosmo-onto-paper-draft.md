@@ -238,7 +238,7 @@ We demonstrate four queries of increasing sophistication. All are executable aga
 **Query 1: Which experiments constrain S₈?**
 
 ```sparql
-PREFIX cosmo: <cosmo-onto.ttl#>
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
 PREFIX prov:  <http://www.w3.org/ns/prov#>
 
 SELECT ?experiment ?value ?uplus ?uminus

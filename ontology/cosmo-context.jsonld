@@ -1,6 +1,6 @@
 {
   "@context": {
-    "cosmo": "ontology/cosmo-onto.ttl#",
+    "cosmo": "https://w3id.org/cosmo-onto#",
     "prov": "http://www.w3.org/ns/prov#",
     "measures": {
       "@id": "cosmo:measures",
@@ -54,9 +54,29 @@
       "@id": "cosmo:summarisedBy",
       "@type": "@id"
     },
+    "inTensionWith": {
+      "@id": "cosmo:inTensionWith",
+      "@type": "@id"
+    },
+    "tensionQuantifiedBy": {
+      "@id": "cosmo:tensionQuantifiedBy",
+      "@type": "@id"
+    },
+    "usesTensionMethod": {
+      "@id": "cosmo:usesTensionMethod",
+      "@type": "@id"
+    },
+    "comparesConstraint": {
+      "@id": "cosmo:comparesConstraint",
+      "@type": "@id"
+    },
     "centralValue": "cosmo:centralValue",
     "uncertaintyPlus": "cosmo:uncertaintyPlus",
     "uncertaintyMinus": "cosmo:uncertaintyMinus",
-    "confidenceLevel": "cosmo:confidenceLevel"
+    "confidenceLevel": "cosmo:confidenceLevel",
+    "tensionSigma": "cosmo:tensionSigma",
+    "parameterUnit": "cosmo:parameterUnit",
+    "fiducialValue": "cosmo:fiducialValue",
+    "correlationCoefficient": "cosmo:correlationCoefficient"
   }
 }

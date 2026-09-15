@@ -1,0 +1,11 @@
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?constraintA ?labelA ?constraintB ?labelB
+WHERE {
+  ?constraintA cosmo:inTensionWith ?constraintB .
+  FILTER(STR(?constraintA) < STR(?constraintB))
+  OPTIONAL { ?constraintA rdfs:label ?labelA . }
+  OPTIONAL { ?constraintB rdfs:label ?labelB . }
+}
+ORDER BY ?labelA ?labelB

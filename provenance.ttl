@@ -34,3 +34,104 @@ agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
     aiprov:filePath "AGENTS.md" ;
     prov:wasAttributedTo agent:openai-gpt-5-6-terra ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ai-assistance-scope-2026-09-11> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/ontology-v03>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author approved upgrading CosmoOnto to v0.3 with resolvable w3id IRI, reasoning axioms, and tension ontology extensions."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Upgrade ontology/cosmo-onto.ttl to v0.3 with w3id IRI, metadata, rdfs:comment, reasoning axioms (property chain, transitive derivedFrom), TensionEstimation/TensionMethod classes, and sync context files."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/ontology-v03> ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-15"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/ontology-ttl-v03>
+    a aiprov:Artefact ;
+    aiprov:filePath "ontology/cosmo-onto.ttl" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/context-jsonld>
+    a aiprov:Artefact ;
+    aiprov:filePath "ontology/cosmo-context.jsonld" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/ro-crate-metadata>
+    a aiprov:Artefact ;
+    aiprov:filePath "ro-crate-metadata.json" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-updates>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/prototype-kg.ttl" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/pyproject-toml>
+    a aiprov:Artefact ;
+    aiprov:filePath "pyproject.toml" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/makefile>
+    a aiprov:Artefact ;
+    aiprov:filePath "Makefile" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/pylode-docs>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/pylode/cosmo-onto.html" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/ontology-graph>
+    a aiprov:Artefact ;
+    aiprov:filePath "scripts/make_ontology_graph.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/ontology-v03-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/fetch-chains-2026-09-15>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Create scripts/fetch_chains.sh and kg/tensions/extract_constraints.py skeleton for WP2 chain ingestion."@en ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-15"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/fetch-chains-script>
+    a aiprov:Artefact ;
+    aiprov:filePath "scripts/fetch_chains.sh" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/fetch-chains-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/extract-constraints>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/tensions/extract_constraints.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/fetch-chains-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/compute-tensions-2026-09-15>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Create kg/tensions/compute_tensions.py for Gaussian 1D tension computation and TensionMetric materialisation."@en ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-15"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/compute-tensions>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/tensions/compute_tensions.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/compute-tensions-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/reasoning-demo>
+    a aiprov:HumanContribution ;
+    rdfs:label "Author requested clean OWL-RL reasoning demonstration after messy run_queries.py implementation."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/reasoning-demo-2026-09-15>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Create kg/demo_reasoning.py with clean OWL-RL reasoning demo and q7-in-tension-transitive.sparql showing transitive inTensionWith inference."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/reasoning-demo> ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-15"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/demo-reasoning>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/demo_reasoning.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/reasoning-demo-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/q7-query>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/queries/q7-in-tension-transitive.sparql" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/reasoning-demo-2026-09-15> .

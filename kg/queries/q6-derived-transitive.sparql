@@ -1,0 +1,12 @@
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?derived ?derivedLabel ?ancestor ?ancestorLabel
+WHERE {
+  ?derived cosmo:derivedFrom ?ancestor .
+  FILTER(?derived != ?ancestor)
+  OPTIONAL { ?derived rdfs:label ?derivedLabel . }
+  OPTIONAL { ?ancestor rdfs:label ?ancestorLabel . }
+}
+ORDER BY ?derivedLabel ?ancestorLabel

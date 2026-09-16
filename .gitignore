@@ -1,3 +1,5 @@
 .sisyphus/
 *.zip
 *.Zone.Identifier
+data/chains/
+__pycache__/

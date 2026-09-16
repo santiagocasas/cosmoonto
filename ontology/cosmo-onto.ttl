@@ -316,8 +316,10 @@ cosmo:degenerateWith owl:propertyChainAxiom ( cosmo:degenerateWith cosmo:degener
 
 cosmo:comparesConstraint owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
 
-cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
+cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
   rdfs:subPropertyOf cosmo:comparesConstraint .
+
+cosmo:inTensionWith owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
 
 cosmo:gaussian-1d-difference a cosmo:TensionMethod ;
   rdfs:label "Gaussian 1D difference" ;

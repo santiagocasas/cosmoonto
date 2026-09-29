@@ -170,6 +170,12 @@
         },
         {
           "@id": "kg/results/q5-crate-provenance.md"
+        },
+        {
+          "@id": "docs/GLOSSARY.md"
+        },
+        {
+          "@id": "docs/CONCEPTS.md"
         }
       ],
       "mentions": [
@@ -818,6 +824,26 @@
       "encodingFormat": "text/markdown"
     },
     {
+      "@id": "docs/GLOSSARY.md",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "CosmoOnto glossary",
+      "description": "Two-way glossary. Part A defines semantic-web and FAIR terminology for cosmologists; Part B defines cosmology terminology for data stewards and ontology engineers. Each entry links the definition to where the concept occurs in this crate.",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "docs/CONCEPTS.md",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "CosmoOnto concepts and rationale",
+      "description": "The purpose and design rationale of the ontology, stated for cosmologists and for FAIR-data practitioners, with an assessment of what OWL reasoning does and does not contribute to tension detection.",
+      "encodingFormat": "text/markdown"
+    },
+    {
       "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International"
@@ -828,7 +854,7 @@
         "File",
         "DigitalDocument"
       ],
-      "name": "CosmoOnto v0.2 ontology",
+      "name": "CosmoOnto v0.3 ontology",
       "description": "OWL 2 Turtle ontology for describing cosmological inference research objects.",
       "encodingFormat": "text/turtle"
     },

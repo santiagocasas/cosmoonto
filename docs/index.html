@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CosmoOnto — An Ontology of Cosmological Inference</title>
+<meta name="description" content="CosmoOnto: an OWL 2 ontology and prototype knowledge graph for the provenance of cosmological parameter inference.">
+<style>
+  :root {
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --rule: #d8d8d8;
+    --link: #0b5cad;
+    --bg: #fdfdfc;
+    --code-bg: #f4f4f2;
+    --warn-bg: #fff8e6;
+    --warn-rule: #d9a520;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 5rem;
+  }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -0.02em; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.75rem 0 .75rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tagline { font-size: 1.05rem; color: var(--muted); margin: 0 0 1.25rem; }
+  .meta { font-size: .85rem; color: var(--muted); margin-bottom: 2rem; }
+  .meta span + span::before { content: " · "; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .86em;
+    background: var(--code-bg);
+    padding: .1em .35em;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: .9rem 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+  pre code { background: none; padding: 0; }
+  .cards { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .cards li {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: .8rem 1rem;
+    background: #fff;
+  }
+  .cards a { font-weight: 600; }
+  .cards p { margin: .3rem 0 0; font-size: .9rem; color: var(--muted); }
+  .note {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn-rule);
+    padding: .8rem 1rem;
+    margin: 1.25rem 0;
+    font-size: .92rem;
+  }
+  .note strong { display: block; margin-bottom: .2rem; }
+  figure { margin: 1.5rem 0; }
+  figure img { max-width: 100%; border: 1px solid var(--rule); border-radius: 4px; }
+  figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 1rem 0; }
+  th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: .85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<h1>CosmoOnto</h1>
+<p class="tagline">An OWL 2 ontology and prototype knowledge graph for the
+provenance of cosmological parameter inference.</p>
+<p class="meta">
+  <span>Version 0.3</span>
+  <span>CC BY 4.0</span>
+  <span><a href="https://orcid.org/0000-0002-4751-5138">Santiago Casas</a>, DLR</span>
+  <span>Namespace <code>https://w3id.org/cosmo-onto#</code></span>
+</p>
+
+<p>A cosmological parameter constraint is never just a number. <em>S</em><sub>8</sub>
+= 0.759 <sup>+0.024</sup><sub>−0.021</sub> means something only alongside the
+survey, the data release, the likelihood, the scale cuts, the priors, the
+sampler, the Boltzmann code and the assumed model. Today that context lives in
+prose, legible to a careful reader and invisible to software.</p>
+
+<p>CosmoOnto makes it machine-readable: typed relations instead of prose,
+aligned to <a href="https://www.w3.org/TR/prov-o/">PROV-O</a> so that generic
+provenance tooling works on cosmology graphs, and packaged as an
+<a href="https://www.researchobject.org/ro-crate/">RO-Crate</a> so the whole
+thing is one citable research object.</p>
+
+<div class="note">
+  <strong>Work in progress — version 0.3, September 2026</strong>
+  The vocabulary is complete and documented. The chain-to-graph pipeline is a
+  scaffold, the payload files are placeholders, and four ontology axioms are
+  known to be unsound — one of them derives a tension between two surveys that
+  actually agree. Everything known to be wrong is listed with reproduction
+  commands in the <a href="RUNBOOK.md">runbook</a>. Nothing here should be cited
+  as a physical result yet.
+</div>
+
+<h2>Documentation</h2>
+<ul class="cards">
+  <li>
+    <a href="pylode/cosmo-onto.html">Ontology reference</a>
+    <p>Generated class-by-class, property-by-property reference for all 24
+    classes, 20 object properties and 7 datatype properties. Start here if you
+    want the formal vocabulary.</p>
+  </li>
+  <li>
+    <a href="GLOSSARY.md">Glossary</a>
+    <p>Two-way. Part A defines semantic-web vocabulary for cosmologists — IRI,
+    triple, <code>rdfs:domain</code>, property chain, deductive closure,
+    open-world assumption. Part B defines cosmology vocabulary for ontology
+    engineers — ΛCDM, <em>S</em><sub>8</sub>, marginalisation, Nσ tension. Every
+    entry points at where the thing appears in the repository.</p>
+  </li>
+  <li>
+    <a href="CONCEPTS.md">Concepts</a>
+    <p>What the ontology is for, argued twice: once for cosmologists, once for
+    FAIR-data practitioners. Includes an honest account of what OWL reasoning
+    does and does not buy you, and why tension must be computed rather than
+    derived.</p>
+  </li>
+  <li>
+    <a href="ARCHITECTURE.md">Architecture</a>
+    <p>Repository map, the three-namespace scheme, the data-flow diagram, and a
+    table classifying every artefact as real, scaffold or placeholder.</p>
+  </li>
+  <li>
+    <a href="RUNBOOK.md">Runbook</a>
+    <p>Every command with its real output, plus the known-issues register: 14
+    entries, each with a reproduction recipe, a root cause and a proposed
+    fix.</p>
+  </li>
+</ul>
+
+<h2>Try it</h2>
+
+<p>The reasoning demonstration is the one thing that runs end to end:</p>
+
+<pre><code>git clone https://github.com/santiagocasas/cosmoonto
+cd cosmoonto
+uv sync --extra dev
+.venv/bin/python kg/demo_reasoning.py</code></pre>
+
+<p>It loads the ontology and the prototype knowledge graph, runs three SPARQL
+queries, applies the OWL-RL deductive closure and reruns them:</p>
+
+<table>
+  <thead><tr><th>Query</th><th>Before reasoning</th><th>After</th></tr></thead>
+  <tbody>
+    <tr><td><code>q2-degenerate-parameters</code></td><td>1</td><td>1</td></tr>
+    <tr><td><code>q7-in-tension-transitive</code></td><td>2</td><td>3</td></tr>
+    <tr><td><code>q3-tensions-over-2sigma</code></td><td>2</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<p>454 asserted triples become 1217 after closure. The single row that q7 gains
+is, as it happens, physically false — which is the subject of
+<a href="CONCEPTS.md">Concepts</a> §4 and arguably the most useful thing this
+prototype has turned up so far.</p>
+
+<h2>The vocabulary at a glance</h2>
+
+<figure>
+  <img src="cosmo-onto-hierarchy.png" alt="CosmoOnto class hierarchy, showing CosmoOnto classes as specialisations of PROV-O classes">
+  <figcaption>Class hierarchy. Most CosmoOnto classes are declared as
+  specialisations of PROV-O classes, which is where the interoperability comes
+  from: <code>InferenceProcess</code> is a <code>prov:Activity</code>,
+  <code>Survey</code> is a <code>prov:Organization</code>,
+  <code>ParameterConstraint</code> is a <code>prov:Entity</code>. Regenerate
+  with <code>make graph</code>.</figcaption>
+</figure>
+
+<h2>Repository contents</h2>
+<ul class="cards">
+  <li>
+    <a href="https://github.com/santiagocasas/cosmoonto/blob/main/ontology/cosmo-onto.ttl">ontology/cosmo-onto.ttl</a>
+    <p>The ontology itself, in Turtle.</p>
+  </li>
+  <li>
+    <a href="https://github.com/santiagocasas/cosmoonto/blob/main/kg/prototype-kg.ttl">kg/prototype-kg.ttl</a>
+    <p>Prototype knowledge graph: 14 parameter constraints with real published
+    values from Planck 2018, KiDS-1000, DES Y3 and DESI DR1.</p>
+  </li>
+  <li>
+    <a href="https://github.com/santiagocasas/cosmoonto/tree/main/kg/queries">kg/queries/</a>
+    <p>Seven SPARQL queries, one per competency question, with committed results
+    in <code>kg/results/</code>.</p>
+  </li>
+  <li>
+    <a href="https://github.com/santiagocasas/cosmoonto/blob/main/ro-crate-metadata.json">ro-crate-metadata.json</a>
+    <p>RO-Crate 1.2 packaging metadata. Readable by <code>ro-crate-py</code>,
+    <code>rocrate-validator</code>, Describo, NovaCrate or any RDF tool.</p>
+  </li>
+</ul>
+
+<h2>Citing</h2>
+<p>A DOI will be minted via Zenodo at the <code>v0.3.0</code> tag. Until then
+cite the repository URL and the commit hash. When quoting the ontology
+specifically, use the version IRI
+<code>https://w3id.org/cosmo-onto/0.3</code>.</p>
+
+<div class="note">
+  <strong>Namespace resolution</strong>
+  The <code>https://w3id.org/cosmo-onto#</code> PURL is not registered yet, so
+  the namespace IRI does not currently resolve. Until it does, this page and the
+  <a href="pylode/cosmo-onto.html">ontology reference</a> are the canonical
+  documentation.
+</div>
+
+<footer>
+  CosmoOnto v0.3 ·
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+  <a href="https://orcid.org/0000-0002-4751-5138">Santiago Casas</a>,
+  Deutsches Zentrum für Luft- und Raumfahrt ·
+  <a href="https://github.com/santiagocasas/cosmoonto">source</a>
+</footer>
+
+</body>
+</html>

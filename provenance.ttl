@@ -135,3 +135,45 @@ agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "kg/queries/q7-in-tension-transitive.sparql" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/reasoning-demo-2026-09-15> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/orientation-docs>
+    a aiprov:HumanContribution ;
+    rdfs:label "Author raised the concern that the project may outgrow their own understanding, and that cosmology colleagues would understand the semantic-web terminology even less. Directed a re-analysis of PLAN.md and the repository structure, and the creation of vocabulary, glossary and how-to-run documentation as groundwork for drafting the paper. On review of the audit findings, chose to document defects as known issues rather than fix them in this pass, to register only the glossary and concepts documents as RO-Crate parts, and to include a docs landing page."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Audit the repository against PLAN.md by executing each documented command, then write four orientation documents and a landing page. Verified by running: make help, make docs, make graph, kg/demo_reasoning.py, kg/run_queries.py, both tension-pipeline scripts, and json.tool on the crate and context. Recorded measured outputs rather than expected ones. Identified fourteen defects, including four unsound ontology axioms whose OWL-RL closure derives a tension between DES Y3 and KiDS-1000 that contradicts the published agreement between those surveys, a broken query runner that returns zero rows and overwrites committed results, and a constraint extractor that emits Planck central values under any requested survey label alongside that survey's genuine DOI. Defects documented with reproduction commands and proposed fixes; no source, ontology or knowledge-graph file was modified. Also registered the glossary and concepts documents in the RO-Crate and corrected the ontology entity name from v0.2 to v0.3."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/orientation-docs> ;
+    prov:wasAssociatedWith agent:openai-gpt-5-6-terra ;
+    prov:endedAtTime "2026-09-16"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-architecture>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/ARCHITECTURE.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-glossary>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/GLOSSARY.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-runbook>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/RUNBOOK.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-concepts>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/CONCEPTS.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-index>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/index.html" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/crate-metadata-docs-registration>
+    a aiprov:Artefact ;
+    aiprov:filePath "ro-crate-metadata.json" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .

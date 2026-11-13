@@ -183,7 +183,7 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     aiprov:provider "Anthropic"^^xsd:string .
 
 <https://github.com/santiagocasas/cosmoonto/prov/entity/h0-compilation-direction-2026-11-13>
-    a prov:Entity ;
+    a aiprov:HumanContribution ;
     rdfs:label "Direction: hand-type a first compilation of H0 and DESI dynamical dark energy constraints with their analysis assumptions, as the basis for the CosmoGold talk demo (18 Dec 2026) and as a resource for the H0 tension work; the AI drafts the template and a cited first pass for the author to check."@en ;
     prov:wasAttributedTo agent:santiago-casas .
 

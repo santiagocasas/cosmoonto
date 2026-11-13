@@ -1,0 +1,339 @@
+# Hand-transcribed compilation of H0 and w0-wa constraints.
+#
+# One entry per ANALYSIS (a dataset combination analysed under one model with
+# one set of priors and codes). Each analysis carries one or more parameter
+# constraints. This mirrors the ontology: InferenceProcess -> ParameterConstraint.
+#
+# Provenance rules
+#   - Every number was read from the cited source on the date in `transcribed`.
+#   - `loc` says where in the source the number sits.
+#   - `to_verify` lists fields filled from general knowledge of the paper and
+#     NOT yet checked against the text. Empty list = everything checked.
+#   - value: null means the row is a placeholder; the number still has to be read.
+#
+# Units: H0 in km/s/Mpc. Errors are 68% unless `cl` says otherwise.
+# First pass: 2026-11-13. Not yet reviewed by a human.
+
+schema_version: 0.1
+transcribed: 2026-11-13
+
+analyses:
+
+  # ------------------------------------------------------------------ CMB
+  - id: planck2018-base
+    label: Planck 2018 TT,TE,EE+lowE+lensing
+    probe_class: cmb
+    route: inverse-distance-ladder      # H0 is model-dependent, inferred
+    source: {arxiv: "1807.06209", doi: "10.1051/0004-6361/201833910", version: v4}
+    datasets: [planck-2018-ttteee, planck-2018-lowE, planck-2018-lensing]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: CosmoMC, likelihood: Plik}
+    constraints:
+      - {parameter: H0, value: 67.4, err_plus: 0.5, err_minus: 0.5, loc: "abstract"}
+    to_verify: [neutrinos, codes, "Table 2 gives more digits than the abstract"]
+
+  - id: act-dr6-pact-lb
+    label: P-ACT + CMB lensing + DESI DR1 BAO
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14452", doi: "10.1088/1475-7516/2025/11/062", version: v2}
+    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr1-bao]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 68.22, err_plus: 0.36, err_minus: 0.36, loc: "abstract"}
+    to_verify: [neutrinos, codes, "exact Planck multipole cut in P-ACT"]
+
+  - id: act-dr6-pact-lb2
+    label: P-ACT + CMB lensing + DESI DR2 BAO
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14452", doi: "10.1088/1475-7516/2025/11/062", version: v2}
+    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr2-bao]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 68.43, err_plus: 0.27, err_minus: 0.27, loc: "abstract; Appendix H"}
+    to_verify: [neutrinos, codes]
+
+  - id: spt3g-d1
+    label: SPT-3G D1 T&E + SPT-3G lensing
+    probe_class: cmb
+    route: inverse-distance-ladder
+    source: {arxiv: "2506.20707", doi: "10.1103/7wt3-9v2y", version: v2}
+    datasets: [spt3g-d1-ttteee, spt3g-lensing]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 66.66, err_plus: 0.60, err_minus: 0.60, loc: "abstract"}
+    to_verify: [neutrinos, codes, "optical-depth prior used for SPT alone"]
+
+  - id: cmb-spa
+    label: SPT-3G D1 + ACT DR6 + Planck (CMB-SPA)
+    probe_class: cmb
+    route: inverse-distance-ladder
+    source: {arxiv: "2506.20707", doi: "10.1103/7wt3-9v2y", version: v2}
+    datasets: [spt3g-d1-ttteee, act-dr6-ttteee, planck-2018-ttteee, cmb-lensing]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 67.19, err_plus: 0.38, err_minus: 0.38, loc: "abstract (published version)"}
+    notes: "arXiv v1 quoted 67.24 +/- 0.35; the published value differs. Keep `version` explicit."
+    to_verify: [neutrinos, codes, datasets]
+
+  # ------------------------------------------------------------------ BAO
+  - id: desi-dr2-bbn
+    label: DESI DR2 BAO + BBN
+    probe_class: bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors:
+      - {on: omega_b, type: gaussian, mean: 0.02218, sigma: 0.00055, origin: BBN, loc: "Eq. 14"}
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya}
+    constraints:
+      - {parameter: H0, value: 68.51, err_plus: 0.58, err_minus: 0.58, loc: "Eq. 19; Table V"}
+    to_verify: []
+
+  - id: desi-dr2-bbn-thetastar
+    label: DESI DR2 BAO + BBN + theta*
+    probe_class: bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors:
+      - {on: omega_b, type: gaussian, mean: 0.02218, sigma: 0.00055, origin: BBN, loc: "Eq. 14"}
+      - {on: theta_star, type: gaussian, origin: "CMB acoustic scale (Planck)"}
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya}
+    constraints:
+      - {parameter: H0, value: 68.45, err_plus: 0.47, err_minus: 0.47, loc: "Eq. 20; Table V"}
+    to_verify: ["numerical theta* prior"]
+
+  - id: desi-dr2-cmb-lcdm
+    label: DESI DR2 BAO + CMB (LCDM)
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander, planck-act-dr6-lensing]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
+    constraints:
+      - {parameter: H0, value: 68.17, err_plus: 0.28, err_minus: 0.28, loc: "Eq. 21; Table V"}
+    to_verify: []
+
+  # ------------------------------------------------------- distance ladder
+  - id: sh0es-r22
+    label: SH0ES 2022 Cepheid-SN Ia baseline
+    probe_class: distance-ladder
+    route: direct
+    source: {arxiv: "2112.04510", doi: "10.3847/2041-8213/ac5c5b", version: v3}
+    datasets: [hst-cepheids, pantheon-plus-calibrators]
+    ladder: {anchors: [ngc4258-maser, lmc-deb, mw-gaia-parallax], primary: cepheid, secondary: sn-ia, n_calibrators: 42}
+    model: cosmography
+    external_priors: []
+    statistic: best-fit-with-systematics
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 73.04, err_plus: 1.04, err_minus: 1.04, loc: "abstract (baseline)"}
+    notes: "Variant with high-z SNe Ia: 73.30 +/- 1.04. Variant adding HST TRGB: 72.53 +/- 0.99."
+    to_verify: ["ladder.anchors (MW parallaxes)", codes]
+
+  - id: h0dn-2025
+    label: Local Distance Network consensus (H0DN)
+    probe_class: distance-ladder
+    route: direct
+    source: {arxiv: "2510.23823", doi: "10.1051/0004-6361/202557993", version: v1}
+    datasets: [distance-network]
+    ladder: {anchors: [], primary: [cepheid, trgb, jagb, mira, maser], secondary: [sn-ia, sn-ii, sbf, tully-fisher]}
+    depends_on: [sh0es-r22, cchp-2025-trgb, mcp-2020]   # shares upstream data, not independent
+    model: cosmography
+    external_priors: []
+    statistic: covariance-weighted-network
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 73.50, err_plus: 0.81, err_minus: 0.81, loc: "abstract (baseline)"}
+    to_verify: ["ladder (full list of indicators and anchors)", depends_on]
+
+  - id: cchp-2025-trgb
+    label: CCHP TRGB, HST+JWST
+    probe_class: distance-ladder
+    route: direct
+    source: {arxiv: "2408.06153", version: v3}
+    datasets: [hst-trgb, jwst-trgb, sn-ia-calibrators]
+    ladder: {anchors: [ngc4258-maser], primary: trgb, secondary: sn-ia, n_calibrators: 24}
+    model: cosmography
+    external_priors: []
+    statistic: best-fit
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 70.39, err_stat: 1.22, err_sys: 1.33, err_other: 0.70, err_other_label: sigma_SN, loc: "abstract"}
+    to_verify: ["ladder.anchors", "SN Ia sample used in the Hubble flow"]
+
+  - id: cchp-2025-jwst-trgb
+    label: CCHP TRGB, JWST only
+    probe_class: distance-ladder
+    route: direct
+    source: {arxiv: "2408.06153", version: v3}
+    datasets: [jwst-trgb, sn-ia-calibrators]
+    ladder: {anchors: [ngc4258-maser], primary: trgb, secondary: sn-ia}
+    model: cosmography
+    external_priors: []
+    statistic: best-fit
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 68.81, err_stat: 1.79, err_sys: 1.32, loc: "abstract"}
+    to_verify: ["ladder.anchors"]
+
+  - id: cchp-2025-jwst-jagb
+    label: CCHP JAGB, JWST only
+    probe_class: distance-ladder
+    route: direct
+    source: {arxiv: "2408.06153", version: v3}
+    datasets: [jwst-jagb, sn-ia-calibrators]
+    ladder: {anchors: [ngc4258-maser], primary: jagb, secondary: sn-ia}
+    model: cosmography
+    external_priors: []
+    statistic: best-fit
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 67.80, err_stat: 2.17, err_sys: 1.64, loc: "abstract"}
+    to_verify: ["ladder.anchors"]
+
+  # ------------------------------------------------- one-step / geometric
+  - id: mcp-2020
+    label: Megamaser Cosmology Project
+    probe_class: geometric
+    route: direct
+    source: {arxiv: "2001.09213", doi: "10.3847/2041-8213/ab75f0", version: v2}
+    datasets: [mcp-masers]
+    ladder: {anchors: [], primary: maser, n_objects: 6}
+    model: cosmography
+    external_priors:
+      - {on: peculiar_velocity_sigma, type: fixed, value_kms: 250}
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 73.9, err_plus: 3.0, err_minus: 3.0, loc: "abstract"}
+    notes: "Range over peculiar-velocity treatments: 71.8 to 76.9."
+    to_verify: ["n_objects"]
+
+  - id: tdcosmo-2025
+    label: TDCOSMO 2025 + Pantheon+ Omega_m
+    probe_class: strong-lensing
+    route: direct
+    source: {arxiv: "2506.03023", doi: "10.1051/0004-6361/202555801", version: v4}
+    datasets: [tdcosmo-2025-lenses, pantheon-plus]
+    model: flat-LCDM
+    external_priors:
+      - {on: Omega_m, type: external-dataset, origin: pantheon-plus}
+    statistic: posterior-median
+    blinded: true
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 71.6, err_plus: 3.9, err_minus: 3.3, loc: "abstract (published version)"}
+    notes: "8 time-delay lenses. arXiv v2 quoted 72.1; value changed between versions."
+    to_verify: [statistic, codes]
+
+  - id: gwtc4-sirens
+    label: GWTC-4.0 dark sirens + GW170817
+    probe_class: standard-sirens
+    route: direct
+    source: {arxiv: "2509.04348", doi: "10.3847/2041-8213/ae69dd", version: v1}
+    datasets: [gwtc-4.0, glade-plus, gw170817]
+    model: flat-LCDM
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: null, loc: "abstract"}
+    notes: "141 dark sirens (FAR < 0.25/yr) + bright siren GW170817. PLACEHOLDER: value not yet read."
+    to_verify: [value, "H0 prior range", "population model"]
+
+  # ------------------------------------------------------- dynamical DE
+  - id: desi-dr2-cmb-w0wa
+    label: DESI DR2 BAO + CMB (w0waCDM)
+    probe_class: cmb+bao
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander, planck-act-dr6-lensing]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
+    constraints:
+      - {parameter: w0, value: -0.42, err_plus: 0.21, err_minus: 0.21, loc: "Table V"}
+      - {parameter: wa, value: -1.75, err_plus: 0.58, err_minus: 0.58, loc: "Table V"}
+    preference_over_lcdm_sigma: 3.1
+    to_verify: ["w0, wa prior ranges (paper refers to Table 2 of its ref. 38)"]
+
+  - id: desi-dr2-cmb-pantheonplus-w0wa
+    label: DESI DR2 BAO + CMB + Pantheon+ (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander, planck-act-dr6-lensing, pantheon-plus]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
+    constraints:
+      - {parameter: w0, value: -0.838, err_plus: 0.055, err_minus: 0.055, loc: "Table V"}
+      - {parameter: wa, value: -0.62, err_plus: 0.22, err_minus: 0.19, loc: "Table V"}
+    preference_over_lcdm_sigma: 2.8
+    to_verify: [preference_over_lcdm_sigma, "w0, wa prior ranges"]
+
+  - id: desi-dr2-cmb-union3-w0wa
+    label: DESI DR2 BAO + CMB + Union3 (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander, planck-act-dr6-lensing, union3]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
+    constraints:
+      - {parameter: w0, value: -0.667, err_plus: 0.088, err_minus: 0.088, loc: "Table V"}
+      - {parameter: wa, value: -1.09, err_plus: 0.31, err_minus: 0.27, loc: "Table V"}
+    preference_over_lcdm_sigma: 3.8
+    to_verify: [preference_over_lcdm_sigma, "w0, wa prior ranges"]
+
+  - id: desi-dr2-cmb-desy5-w0wa
+    label: DESI DR2 BAO + CMB + DES-SN5YR (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2503.14738", doi: "10.1103/tr6y-kpc6", version: v3}
+    datasets: [desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander, planck-act-dr6-lensing, des-sn5yr]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
+    constraints:
+      - {parameter: w0, value: -0.752, err_plus: 0.057, err_minus: 0.057, loc: "Table V"}
+      - {parameter: wa, value: -0.86, err_plus: 0.23, err_minus: 0.20, loc: "Table V"}
+    preference_over_lcdm_sigma: 4.2
+    to_verify: [preference_over_lcdm_sigma, "w0, wa prior ranges", "later DES-SN5YR recalibration not included"]

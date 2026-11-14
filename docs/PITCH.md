@@ -94,14 +94,30 @@ precedent for machine-readable results.
   non-Gaussianity. They illustrate the query, they are not results.
 - Some listeners will still file the work under infrastructure. That is
   acceptable if they remember the number.
-- Keep OWL, RDF and the word "ontology" off the slides until the method slide.
-  Structural realism belongs in the paper, not in this talk.
+- Keep OWL, RDF and SPARQL syntax off the slides. The word "ontology" is in
+  the title, so it is explained at the start, through the question "is H0
+  really H0?" (see `docs/TALK.md`). Structural realism gets one sentence in
+  the talk; the full argument belongs in the paper.
 
 ## Recommendation
 
 Build the talk around number 1, use number 2 as a supporting slide, and
 mention number 3 as outlook. Both 1 and 2 need more rows and checked fields,
 not new code.
+
+## Two further requirements for the talk (added 14 Nov)
+
+1. A short, pedagogical introduction to ontology in both senses. The opening
+   question is whether the H0 of the distance ladder and the H0 of a model fit
+   are the same quantity. The philosophical reading asks what the symbol
+   refers to; the computational reading asks how to write the definitions so
+   that software can tell them apart.
+2. A case that there is room for a community effort, as in other fields:
+   Gene Ontology, the CF conventions behind climate model intercomparison,
+   PDG and HEPData, and IVOA within astronomy. The request to the audience
+   should be small and specific.
+
+Slide order and timings are in `docs/TALK.md`.
 
 ## Questions to expect
 

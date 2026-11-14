@@ -257,3 +257,20 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "docs/PITCH.md" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/pitch-notes-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/talk-outline-direction-2026-11-14>
+    a aiprov:HumanContribution ;
+    rdfs:label "Direction: the talk needs a pedagogical introduction to ontology (the computational sense, with hints at the philosophical one) and must make clear that there is room for a community effort, as in other fields. Author approved the opening question 'is H0 really H0?' and asked for a slide-by-slide outline."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/talk-outline-2026-11-14>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Drafted a twelve-slide outline with timings and readiness tags for the CosmoGold talk and revised the pitch notes to match the author's two requirements. Precedents from other fields and their dates are from general knowledge and are flagged for checking."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/talk-outline-direction-2026-11-14> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-14"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-TALK-md>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/TALK.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/talk-outline-2026-11-14> .

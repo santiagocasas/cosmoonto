@@ -203,3 +203,45 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "kg/constraints/quicklook.py" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/h0-compilation-2026-11-13> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-build-direction-2026-11-14>
+    a aiprov:HumanContribution ;
+    rdfs:label "Direction: extend the compilation with dynamical dark energy (w0-wa) results, convert it to a knowledge graph to see what it looks like, and write a prioritised reading list for the CosmoGold talk. Author noted prior familiarity with the Local Distance Network result."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added nine analyses to the compilation (29 in total), with values read from arXiv abstracts or, for DESI DR1, a results table; one arXiv identifier was taken from a conference slide and is flagged. Wrote a converter from the YAML to Turtle using existing ontology terms, which also computes a 1D Gaussian tension metric for every pair of constraints on the same parameter and asserts no inTensionWith triple; a script that draws the analysis-to-data-product structure from the Turtle; one SPARQL query; and a reading list in which identifiers recalled without checking are marked. Three helper predicates in the example namespace (needsVerification, sharesData, sameModel) are not yet ontology terms. No row has been checked by the author."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/kg-build-direction-2026-11-14> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-14"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-constraints-build-graph-py>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/build_graph.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-constraints-draw-graph-py>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/draw_graph.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-constraints-h0-w0wa-ttl>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/h0_w0wa.ttl" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/kg-constraints-queries-h0-tensions-no-shared-data-rq>
+    a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/queries/h0-tensions-no-shared-data.rq" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-kg-h0-w0wa-png>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/kg-h0-w0wa.png" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-READING-md>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/READING.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .

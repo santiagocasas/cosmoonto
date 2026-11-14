@@ -337,3 +337,149 @@ analyses:
       - {parameter: wa, value: -0.86, err_plus: 0.23, err_minus: 0.20, loc: "Table V"}
     preference_over_lcdm_sigma: 4.2
     to_verify: [preference_over_lcdm_sigma, "w0, wa prior ranges", "later DES-SN5YR recalibration not included"]
+
+  # --- second pass, 2026-11-14 ---------------------------------------------
+
+  - id: desi-dr1-cmb-union3-w0wa
+    label: DESI DR1 BAO + CMB + Union3 (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2404.03002", doi: "10.1088/1475-7516/2025/02/021", version: v3}
+    datasets: [desi-dr1-bao, planck-2018-ttteee, planck-act-dr6-lensing, union3]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: w0, value: -0.65, err_plus: 0.10, err_minus: 0.10, loc: "Table 3"}
+      - {parameter: wa, value: -1.27, err_plus: 0.40, err_minus: 0.34, loc: "Table 3"}
+    preference_over_lcdm_sigma: 3.5
+    supersedes_note: "Superseded by desi-dr2-cmb-union3-w0wa"
+    to_verify: [neutrinos, codes, "which Planck likelihood (DR1 analysis)"]
+
+  - id: desi-dr1-cmb-desy5-w0wa
+    label: DESI DR1 BAO + CMB + DES-SN5YR (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2404.03002", doi: "10.1088/1475-7516/2025/02/021", version: v3}
+    datasets: [desi-dr1-bao, planck-2018-ttteee, planck-act-dr6-lensing, des-sn5yr]
+    model: flat-w0waCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: w0, value: -0.727, err_plus: 0.067, err_minus: 0.067, loc: "Table 3"}
+      - {parameter: wa, value: -1.05, err_plus: 0.31, err_minus: 0.27, loc: "Table 3"}
+    preference_over_lcdm_sigma: 3.9
+    supersedes_note: "Superseded by desi-dr2-cmb-desy5-w0wa"
+    to_verify: [neutrinos, codes, "which Planck likelihood (DR1 analysis)"]
+
+  - id: desi-dr1-bbn-thetastar
+    label: DESI DR1 BAO + BBN + theta*
+    probe_class: bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2404.03002", doi: "10.1088/1475-7516/2025/02/021", version: v3}
+    datasets: [desi-dr1-bao]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: fixed, value_eV: 0.06}
+    external_priors:
+      - {on: omega_b, type: gaussian, origin: BBN}
+      - {on: theta_star, type: gaussian, origin: "CMB acoustic scale"}
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 68.52, err_plus: 0.62, err_minus: 0.62, loc: "abstract"}
+    to_verify: ["numerical BBN and theta* priors (differ from DR2)", codes]
+
+  - id: des-dovekie-cmb-desi-dr2-w0wa
+    label: DES-Dovekie SN + CMB (Planck, ACT, SPT) + DESI DR2 (w0waCDM)
+    probe_class: cmb+bao+sn
+    source: {arxiv: "2511.07517", version: v2}
+    datasets: [des-dovekie, planck-2018-ttteee, act-dr6-ttteee, spt3g-d1-ttteee, desi-dr2-bao]
+    model: flat-w0waCDM
+    external_priors: []
+    statistic: posterior
+    codes: {sampler: Nautilus}
+    constraints:
+      - {parameter: w0, value: -0.803, err_plus: 0.054, err_minus: 0.054, loc: "abstract"}
+      - {parameter: wa, value: -0.72, err_plus: 0.21, err_minus: 0.21, loc: "abstract"}
+    preference_over_lcdm_sigma: 3.2
+    notes: "Recalibration of DES-SN5YR. Same SN events, new calibration and SALT3 model; significance 4.2 -> 3.2 sigma. Also changes CMB and BAO data and the sampler relative to DES-SN5YR."
+    recalibrates: des-sn5yr
+    to_verify: [neutrinos, "exact CMB likelihood combination"]
+
+  - id: des-all-w0wa
+    label: DES only, SN + BAO + 3x2pt (w0waCDM)
+    probe_class: sn+bao+3x2pt
+    source: {arxiv: "2605.27221", version: v1}
+    datasets: [des-dovekie, des-y6-bao, des-y6-3x2pt]
+    model: flat-w0waCDM
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: w0, value: -0.84, err_plus: 0.10, err_minus: 0.10, loc: "abstract"}
+      - {parameter: wa, value: -0.44, err_plus: 0.60, err_minus: 0.55, loc: "abstract"}
+    preference_over_lcdm_sigma: 2.2
+    to_verify: ["arXiv id (taken from a DES talk slide, not from arXiv itself)", "SN sample is Dovekie", neutrinos, codes]
+
+  - id: des-all-desi-dr2-w0wa
+    label: DES SN + BAO + 3x2pt + DESI DR2, no CMB (w0waCDM)
+    probe_class: sn+bao+3x2pt
+    source: {arxiv: "2605.27221", version: v1}
+    datasets: [des-dovekie, des-y6-bao, des-y6-3x2pt, desi-dr2-bao]
+    model: flat-w0waCDM
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: w0, value: -0.84, err_plus: 0.06, err_minus: 0.07, loc: "abstract"}
+      - {parameter: wa, value: -0.53, err_plus: 0.33, err_minus: 0.28, loc: "abstract"}
+    preference_over_lcdm_sigma: 2.3
+    to_verify: ["arXiv id", "DES BAO overlap with DESI handled how", neutrinos, codes]
+
+  - id: des-all-desi-dr2-cmb-w0wa
+    label: DES SN + BAO + 3x2pt + DESI DR2 + CMB (w0waCDM)
+    probe_class: cmb+sn+bao+3x2pt
+    source: {arxiv: "2605.27221", version: v1}
+    datasets: [des-dovekie, des-y6-bao, des-y6-3x2pt, desi-dr2-bao, cmb-primary]
+    model: flat-w0waCDM
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: w0, value: -0.82, err_plus: 0.05, err_minus: 0.05, loc: "abstract"}
+      - {parameter: wa, value: -0.63, err_plus: 0.21, err_minus: 0.18, loc: "abstract"}
+    preference_over_lcdm_sigma: 3.0
+    notes: "Excluding SN from this combination gives 2.6 sigma."
+    to_verify: ["arXiv id", "which CMB datasets", neutrinos, codes]
+
+  - id: des-y6-all-cmb-lcdm
+    label: DES Y6 3x2pt + low-z (DESI DR2, DES SN, SPT clusters) + CMB
+    probe_class: cmb+sn+bao+3x2pt
+    route: inverse-distance-ladder
+    source: {arxiv: "2601.14559", doi: "10.1103/nnlj-gyr2", version: v1}
+    datasets: [des-y6-3x2pt, desi-dr2-bao, des-dovekie, spt-clusters, cmb-primary]
+    model: flat-LCDM
+    neutrinos: {sum_mnu: varied}
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2, loc: "abstract (quoted as h = 0.683 +0.003 -0.002)"}
+    to_verify: [neutrinos, "which CMB datasets", "SN sample"]
+
+  - id: act-dr6-ede
+    label: P-ACT + CMB lensing + DESI DR1 BAO (early dark energy)
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: {arxiv: "2503.14454", doi: "10.1088/1475-7516/2025/11/063", version: v2}
+    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr1-bao]
+    model: EDE
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5, loc: "abstract"}
+    notes: "Same data as act-dr6-pact-lb, different model. Posterior is prior-volume sensitive in EDE."
+    to_verify: ["dataset combination for the EDE fit", "EDE priors", codes]

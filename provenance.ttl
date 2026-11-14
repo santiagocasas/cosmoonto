@@ -274,3 +274,15 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "docs/TALK.md" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/talk-outline-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/talk-draft-pdf-2026-11-14>
+    a aiprov:AuthoringPass ;
+    rdfs:label "At the author's request, rendered the talk outline as a 13-page PDF draft to give an impression of the talk; the author stated he will make the final slides differently. Includes a whisker plot of H0 generated from the unreviewed compilation, with and without CMB information. Slide 8 carries a placeholder, not a measured value."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/talk-outline-direction-2026-11-14> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-14"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-talk-draft>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/talk-draft/" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/talk-draft-pdf-2026-11-14> .

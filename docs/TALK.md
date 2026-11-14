@@ -36,7 +36,7 @@ compilation being extended and checked, **[to build]** not started.
 - Three statements, one line each:
   1. An agreed list of kinds of things and of relations between them.
   2. Every statement is a triple. Show a real one from the graph:
-     *DESI DR2 BAO + BBN* — *assumes* — *flat LCDM*.
+     *DESI DR2 BAO + BBN* -> *assumes* -> *flat LCDM*.
   3. Not a database schema: a schema belongs to one database, an ontology is
      shared by groups that never coordinated.
 - One sentence for the design decision: if LCDM is replaced, H0 as a model

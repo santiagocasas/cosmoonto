@@ -245,3 +245,15 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "docs/READING.md" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/kg-build-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/pitch-notes-2026-11-14>
+    a aiprov:AuthoringPass ;
+    rdfs:label "At the author's request, wrote up the argument discussed in conversation for presenting the work to cosmologists: the graph as an instrument, three candidate quantities (analysis-choice floor, effective number of independent measurements, tension as a function of assumptions), the PDG precedent, and what not to claim. The argument and its ordering were proposed by the AI and accepted by the author; the figures quoted are from the unreviewed compilation."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/kg-build-direction-2026-11-14> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-14"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-PITCH-md>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/PITCH.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/pitch-notes-2026-11-14> .

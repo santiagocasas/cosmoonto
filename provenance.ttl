@@ -286,3 +286,25 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "docs/talk-draft/" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/talk-draft-pdf-2026-11-14> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/rocrate-direction-2026-11-16>
+    a aiprov:HumanContribution ;
+    rdfs:label "Direction: write detailed instructions for getting the RO-Crate working and check whether NovaCrate can actually be run on it."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/rocrate-check-2026-11-16>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Built NovaCrate v1.14.2 from source in a sandbox and imported the crate as a zip: import, entity editor and graph view worked. NovaCrate's validation and rocrate-validator could not be evaluated because the sandbox had no access to schema.org and w3id.org. Wrote an offline consistency check and usage instructions, and registered eight files added in earlier sessions as crate entities with hasPart entries. Payload files remain placeholders."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/rocrate-direction-2026-11-16> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-16"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-RO-CRATE-md>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/RO-CRATE.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/rocrate-check-2026-11-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/scripts-check-crate-py>
+    a aiprov:Artefact ;
+    aiprov:filePath "scripts/check_crate.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/rocrate-check-2026-11-16> .

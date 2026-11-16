@@ -120,8 +120,12 @@ compilation being extended and checked, **[to build]** not started.
 - AI agents that propose or check analyses need exactly this layer; one
   sentence, with CLAPP as the link to existing work.
 - The worked example promised in the abstract: the joint weak-lensing and
-  21cm intensity-mapping run packaged as an RO-Crate. One figure, or a
-  backup slide if time is short.
+  21cm intensity-mapping run packaged as an RO-Crate. Show it as a
+  30-second recording of the walk from the S8 constraint to the run to the
+  prior file (steps in `docs/RO-CRATE.md`), not as a static figure. Say what
+  it is in their terms: the input file, the chains and the README in one
+  package a machine can read, and the thing a pipeline would export so that
+  the compilation does not have to be typed by hand.
 - Paper: arXiv in January, built from the same compilation.
 
 ## Backup slides

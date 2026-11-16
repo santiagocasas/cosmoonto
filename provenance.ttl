@@ -308,3 +308,20 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "scripts/check_crate.py" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/rocrate-check-2026-11-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/demo-crate-2026-11-16>
+    a aiprov:AuthoringPass ;
+    rdfs:label "At the author's request, wrote a script that derives a slim 19-entity demo crate from the main crate and tested a three-step provenance walk (S8 constraint, inference run, prior file) in a local NovaCrate v1.14.2 build; added the steps and four screenshots to the documentation. The graph view was found to stay crowded even for the slim crate."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/rocrate-direction-2026-11-16> ;
+    prov:wasAssociatedWith agent:anthropic-claude-fable-5-2 ;
+    prov:endedAtTime "2026-11-16"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/scripts-make-demo-crate-py>
+    a aiprov:Artefact ;
+    aiprov:filePath "scripts/make_demo_crate.py" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/demo-crate-2026-11-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/demo-crate>
+    a aiprov:Artefact ;
+    aiprov:filePath "demo-crate/" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/demo-crate-2026-11-16> .

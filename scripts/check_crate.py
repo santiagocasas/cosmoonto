@@ -2,6 +2,7 @@
 
     python scripts/check_crate.py            # human-readable report, exit 1 on errors
     python scripts/check_crate.py --zip crate.zip   # also write an importable zip (tracked files only)
+    python scripts/check_crate.py --crate demo-crate --zip demo.zip   # the slim demo crate
 
 Needs no network. It does not replace `rocrate-validator` or NovaCrate's own
 validation; it checks the things those tools cannot know about this repository:
@@ -46,9 +47,11 @@ def refs(value):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--zip", type=pathlib.Path, help="write a zip of the tracked files for import into NovaCrate")
+    ap.add_argument("--crate", default=".", help="crate directory relative to the repository root (default: the repository itself)")
     args = ap.parse_args()
+    crate = (ROOT / args.crate).resolve()
 
-    meta = json.loads((ROOT / "ro-crate-metadata.json").read_text())
+    meta = json.loads((crate / "ro-crate-metadata.json").read_text())
     graph = meta["@graph"]
     by_id = {e["@id"]: e for e in graph}
     ctx = meta["@context"]
@@ -70,7 +73,7 @@ def main() -> int:
         eid = e["@id"]
         is_file = "File" in types(e)
         if is_file:
-            path = ROOT / eid
+            path = crate / eid
             if eid not in parts:
                 errors.append(f"File entity not in root hasPart: {eid}")
             if not path.exists():
@@ -103,7 +106,8 @@ def main() -> int:
     print(f"{len(set(errors))} errors, {len(warnings)} warnings")
 
     if args.zip:
-        subprocess.run(["git", "-C", str(ROOT), "archive", "--format=zip", "-o", str(args.zip.resolve()), "HEAD"], check=True)
+        tree = "HEAD" if crate == ROOT else f"HEAD:{crate.relative_to(ROOT).as_posix()}"
+        subprocess.run(["git", "-C", str(ROOT), "archive", "--format=zip", "-o", str(args.zip.resolve()), tree], check=True)
         print(f"wrote {args.zip} (tracked files at HEAD; commit first if you changed the crate)")
     return 1 if errors else 0
 

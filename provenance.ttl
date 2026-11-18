@@ -177,3 +177,24 @@ agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "ro-crate-metadata.json" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
+    aiprov:model "anthropic/claude-opus-5-5"^^xsd:string ;
+    aiprov:provider "Anthropic"^^xsd:string .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/extraction-ablation-direction-2026-11-18>
+    a aiprov:HumanContribution ;
+    rdfs:label "Author proposed evaluating the Semantica library for the project and set the scientific aim: demonstrate that constraints extracted from papers without an ontology behind them cannot be meaningfully compared. Accepted a three-pipeline ablation design (free extraction, generic measurement schema, ontology-guided) with a human-curated truth set, and asked for it as a staged agent task committed to the repository."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/extraction-ablation-task-2026-11-18>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Reviewed the Semantica README for fit with CosmoOnto and drafted a staged agent task for an extraction ablation: round-trip check of the ontology and crate, a candidate paper corpus spanning H0, DESI dark energy and S8 (several arXiv IDs marked unverified), a truth-set scaffold left empty for author curation, three extraction pipelines differing only in schema, and metrics for comparability, entity duplication and spurious tensions. Paths and class names were aligned to the repository at commit 412f2fb. No experiment was run and no ontology, crate or knowledge-graph file was modified."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/extraction-ablation-direction-2026-11-18> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-11-18"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-agent-task-extraction-ablation>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/AGENT_TASK_extraction-ablation.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/extraction-ablation-task-2026-11-18> .

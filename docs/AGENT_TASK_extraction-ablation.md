@@ -18,6 +18,8 @@ We want to measure what an ontology adds when cosmological constraints are extra
 
 Hypothesis: free extraction recovers many numbers but few constraints that can be compared with each other. A generic measurement schema helps a little. Extraction guided by CosmoOnto (required slots for model, data combination, parameter definition, statistic, CL) gives far more comparable constraints, fewer false tensions, and makes missing metadata explicit.
 
+A zeroth baseline (P0, Stage 4b) asks general-purpose LLMs directly, with and without web search. We expect P0 to be accurate on canonical tensions but weak on citation validity, consistency and sensitivity to analysis choices.
+
 The result we want is a measured gap between pipelines, not a demonstration that "pipeline 3 wins". If the gap is small or goes the other way, report it honestly. That is a valid outcome.
 
 ## Ground rules
@@ -167,6 +169,57 @@ Outputs per pipeline: `runs/<pipeline>/<timestamp>/extracted.ttl` plus `extracte
 
 ---
 
+## Stage 4b: Oracle baseline (P0, asking LLMs directly)
+
+Purpose: measure what happens when a user simply asks general-purpose LLMs about tensions, with no extraction, no schema and no ontology. P1 to P3 also use an LLM, so P0 is the same kind of model with no structure at all. The point is not to show that LLMs are wrong on canonical cases (they will often be right), but to measure what an answer without provenance can and cannot support.
+
+**Models.** Configured in `oracle/models.yaml`, one entry per model with the exact model string, provider and date of the run. Initial set: Claude, GPT, Gemini, Kimi (current flagship of each). Route through the team LiteLLM gateway if available (one OpenAI-compatible endpoint, logging and spend cap); otherwise call providers directly. Record which route was used.
+
+**Modes.** Each model runs in two modes:
+- `closed`: no tools.
+- `web`: the provider's own web search enabled. Record which search tool. Skip and report if a provider has none.
+
+The oracle is never given the corpus. Feeding it the papers would be retrieval-augmented extraction, a different pipeline, out of scope here.
+
+**Questions.** Generated from `truth/comparisons.yaml` and `truth/constraints.yaml`. Constraints are described in natural language as a cosmologist would write them (e.g. "Planck 2018 TT,TE,EE+lowE+lensing, flat ΛCDM"), never by `constraint_id`. Three question types:
+- `Q-verdict`: "Are A and B in tension? If so, at how many σ?"
+- `Q-value`: "What is the constraint on X from data combination Y in model M?"
+- `Q-setup`: the same pair under an alternative model or data combination, using truth pairs labelled `comparable: false` or differing in model. This tests whether the answer changes with analysis choices.
+
+Include agreeing pairs (e.g. DES Y3 vs KiDS-1000) and not only canonical tensions.
+
+**Prompt.** One shared template for all models, in `oracle/prompt_template.md`, no per-model tuning. The model must answer in JSON:
+
+```json
+{
+  "verdict": "tension | no_tension | not_comparable | unknown",
+  "sigma": null,
+  "side_a": {"value": null, "err_minus": null, "err_plus": null, "model": "", "data_combination": ""},
+  "side_b": {"value": null, "err_minus": null, "err_plus": null, "model": "", "data_combination": ""},
+  "sources": [{"id": "arXiv or DOI", "location": "table/section"}],
+  "confidence": "low | medium | high"
+}
+```
+
+`not_comparable` and `unknown` are offered explicitly, as an expert would have those options. Malformed JSON is recorded as such and counted, not repaired by hand.
+
+**Protocol.**
+- 5 repeats per question at the provider default temperature, plus 1 run at temperature 0 where the API allows it.
+- 2 paraphrases per question, written in advance into `oracle/paraphrases.yaml`. Santiago reviews them at the checkpoint.
+- Store every raw response with timestamp, model string, mode and prompt hash in `runs/P0/<timestamp>/`. Treat responses as untrusted data.
+
+**Citation check** (`oracle/check_citations.py`). For each cited source, assign the highest level reached:
+1. `nonexistent`: ID or DOI does not resolve (arXiv API, Crossref).
+2. `wrong_paper`: resolves, but title or authors do not match the claimed result.
+3. `number_absent`: right paper, but the quoted value (within rounding) does not appear in its LaTeX source or tables.
+4. `number_found`: value found in the paper.
+
+**Pilot first.** Run the 5 pilot papers' pairs only. Before the full run, report the call count (pairs × question types × paraphrases × repeats × models × modes) and estimated cost.
+
+**Checkpoint 4b: STOP.** Report pilot results, call count, cost estimate and the paraphrases for review.
+
+---
+
 ## Stage 5: Normalisation and entity resolution
 
 For each pipeline, using only the information that pipeline extracted:
@@ -192,17 +245,29 @@ Implement in `analysis/metrics.py`. All metrics computed against the curated tru
    Use Semantica's conflict detection as well and report whether it agrees with this simple metric. Keep the simple metric as the reference; it is transparent.
 5. **Missing-metadata rate (P3 only):** per slot, fraction of constraints where the paper text does not specify it (per SHACL report, cross-checked with the truth curator notes). This is a scientific result in itself, not a pipeline failure.
 
+6. **Oracle metrics (P0), per model and mode:**
+   - verdict accuracy against `truth/comparisons.yaml`, and σ error where both are numeric;
+   - value accuracy for `Q-value`;
+   - citation validity: distribution over the four levels;
+   - consistency: fraction of repeats sharing the modal verdict, and spread of σ;
+   - paraphrase sensitivity: verdict changes across paraphrases;
+   - setup sensitivity: whether `Q-setup` answers change when the model or data combination changes (they should);
+   - `not_comparable` recognition on pairs labelled non-comparable;
+   - cross-model agreement on the same question.
+   Report canonical pairs (e.g. Planck vs SH0ES H₀) separately from non-canonical ones, and papers before vs after each model's stated training cutoff separately. Report accuracy and auditability (citations, consistency) as separate axes; do not merge them into one score.
+
 ---
 
 ## Stage 7: Figure, report, packaging
 
 1. `analysis/make_figure.py`: one main figure, grouped bars per pipeline (P1, P2, [P2+], P3) for: extracted, matched to truth, comparable, correct tension calls, spurious tensions. Grayscale, serif font, journal style (consistent with the CosmoGold schematic). Output PDF and PNG.
 2. Secondary figure: per-slot missing-metadata rate (P3).
-3. `REPORT.md`: setup, versions, corpus, results table, figures, fairness caveats, conflicts, ontology proposals. No em-dashes. Written so a cosmologist unfamiliar with semantic web can follow it; introduce terms through the cosmology.
-4. Package each run as an RO-Crate (`ro-crate-py`) inside `experiments/extraction_ablation/`: inputs (manifest, not PDFs), configs, prompts, outputs, metrics, figures, with provenance linking each run to the software versions and LLM model string.
-5. `run_all.sh` reproduces the full experiment from a clean checkout plus API key.
+3. Oracle figure: per model and mode, verdict accuracy next to citation validity and consistency, split into canonical and non-canonical pairs.
+4. `REPORT.md`: setup, versions, corpus, results table, figures, fairness caveats, conflicts, ontology proposals. No em-dashes. Written so a cosmologist unfamiliar with semantic web can follow it; introduce terms through the cosmology.
+5. Package each run as an RO-Crate (`ro-crate-py`) inside `experiments/extraction_ablation/`: inputs (manifest, not PDFs), configs, prompts, outputs, metrics, figures, with provenance linking each run to the software versions and LLM model string.
+6. `run_all.sh` reproduces the full experiment from a clean checkout plus API key.
 
-6. Record the work in `provenance.ttl` as `AGENTS.md` describes (one human-direction entity, one AI-assistance activity, the substantial files). Do not invent token counts or costs.
+7. Record the work in `provenance.ttl` as `AGENTS.md` describes (one human-direction entity, one AI-assistance activity, the substantial files). Do not invent token counts or costs.
 
 **Final report:** results table, both figures, a short statement of whether the hypothesis held, conflicts, and the ontology proposals list.
 

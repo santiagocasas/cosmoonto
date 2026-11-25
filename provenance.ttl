@@ -17,6 +17,10 @@ agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
     aiprov:model "openai/gpt-5.6-terra"^^xsd:string ;
     aiprov:provider "OpenAI"^^xsd:string .
 
+agent:anthropic-claude a aiprov:AIAgent ;
+    aiprov:model "Claude (Anthropic)"^^xsd:string ;
+    aiprov:provider "Anthropic"^^xsd:string .
+
 <https://github.com/santiagocasas/cosmoonto/prov/entity/ai-assistance-scope-2026-09-11>
     a aiprov:HumanContribution ;
     rdfs:label "The author directed that aiprov remain a lightweight disclosure of AI assistance and author input, retaining an optional dashboard without making it a second review workflow."@en ;
@@ -177,3 +181,15 @@ agent:openai-gpt-5-6-terra a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "ro-crate-metadata.json" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/orientation-docs-2026-09-16> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/tension-modelling-fix-direction-2026-11-25>
+    a aiprov:HumanContribution ;
+    rdfs:label "After a status review that listed the unsound tension axioms among the open problems, the author asked to start with the first proposed next step: fixing the tension modelling."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/tension-modelling-fix-2026-11-25>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Removed the transitivity, subproperty and property-chain axioms on inTensionWith and the self-chain on degenerateWith from the ontology; removed hand-asserted inTensionWith and the reverse degenerateWith edge from the prototype KG and from compute_tensions.py; switched tension metrics to comparesConstraint; added a SPARQL rule that materialises inTensionWith from tensionSigma; added query q8 and rewrote the reasoning demo, draft Query 5 and PLAN entry to report only sound entailments. Verified by running kg/demo_reasoning.py and checking that no DES Y3 to KiDS-1000 tension, self-tension or mistyped TensionMetric is entailed. The pyLODE HTML docs were not regenerated, and the 2-sigma threshold is a policy choice that the author should confirm."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/tension-modelling-fix-direction-2026-11-25> ;
+    prov:wasAssociatedWith agent:anthropic-claude ;
+    prov:endedAtTime "2026-11-25"^^xsd:date .

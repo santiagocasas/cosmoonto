@@ -1,0 +1,10 @@
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Every cosmological parameter, including derived ones (rdfs:subClassOf inference).
+SELECT DISTINCT ?parameter ?label
+WHERE {
+  ?parameter a cosmo:CosmologicalParameter .
+  OPTIONAL { ?parameter rdfs:label ?label . }
+}
+ORDER BY ?label

@@ -228,14 +228,16 @@ cosmo:summarisedBy a owl:ObjectProperty ;
   rdfs:comment "Relates a posterior sample or result set to a summary derived from it." .
 
 cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range cosmo:ParameterConstraint ;
   rdfs:label "in tension with" ;
-  rdfs:comment "Relates constraints or experiments whose reported values are in statistical tension." .
+  rdfs:comment "Relates two parameter constraints whose reported values are in statistical tension. Symmetric, not transitive. Materialised from computed TensionMetric values (see kg/rules/in-tension.sparql), not hand-asserted." .
 
 cosmo:tensionQuantifiedBy a owl:ObjectProperty ;
-  rdfs:domain cosmo:inTensionWith ;
+  rdfs:domain cosmo:ParameterConstraint ;
   rdfs:range cosmo:TensionMetric ;
   rdfs:label "tension quantified by" ;
-  rdfs:comment "Relates a tension relation to the metric that quantifies it." .
+  rdfs:comment "Relates a parameter constraint to a tension metric that quantifies its disagreement with another constraint." .
 
 cosmo:usesTensionMethod a owl:ObjectProperty ;
   rdfs:domain cosmo:TensionMetric ;
@@ -312,14 +314,14 @@ cosmo:fiducialValue a owl:DatatypeProperty ;
 
 cosmo:derivedFrom a owl:TransitiveProperty .
 
-cosmo:degenerateWith owl:propertyChainAxiom ( cosmo:degenerateWith cosmo:degenerateWith ) .
-
-cosmo:comparesConstraint owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
-
-cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
-  rdfs:subPropertyOf cosmo:comparesConstraint .
-
-cosmo:inTensionWith owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
+# Deliberately NOT axiomatised (see docs/CONCEPTS.md):
+#  - inTensionWith is symmetric but NOT transitive: Planck-vs-KiDS and Planck-vs-DES
+#    say nothing about KiDS-vs-DES.
+#  - inTensionWith is not derived by a property chain: OWL has no arithmetic, so it
+#    cannot express "tensionSigma > threshold". The edge is materialised from computed
+#    TensionMetric values by kg/rules/in-tension.sparql; OWL-RL then supplies symmetry.
+#  - degenerateWith is symmetric but NOT transitive, and has no self-chain (which
+#    would entail the meaningless A degenerateWith A).
 
 cosmo:gaussian-1d-difference a cosmo:TensionMethod ;
   rdfs:label "Gaussian 1D difference" ;

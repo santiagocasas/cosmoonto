@@ -23,8 +23,7 @@ ex:ns a cosmo:CosmologicalParameter ;
   rdfs:label "n_s" .
 
 ex:sigma8 a cosmo:CosmologicalParameter ;
-  rdfs:label "sigma_8" ;
-  cosmo:degenerateWith ex:omega-m .
+  rdfs:label "sigma_8" .
 
 ex:s8 a cosmo:DerivedCosmologicalParameter ;
   rdfs:label "S_8" ;
@@ -100,8 +99,7 @@ ex:planck-s8 a cosmo:ParameterConstraint ;
   cosmo:uncertaintyMinus 0.013 ;
   cosmo:confidenceLevel 0.68 ;
   cosmo:producedBy ex:planck-2018 ;
-  prov:wasGeneratedBy ex:planck-2018-analysis ;
-  cosmo:inTensionWith ex:kids-s8, ex:des-y3-s8 .
+  prov:wasGeneratedBy ex:planck-2018-analysis .
 
 ex:planck-ns a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 n_s constraint" ;
@@ -151,8 +149,7 @@ ex:kids-s8 a cosmo:ParameterConstraint ;
   cosmo:uncertaintyMinus 0.021 ;
   cosmo:confidenceLevel 0.68 ;
   cosmo:producedBy ex:kids-1000 ;
-  prov:wasGeneratedBy ex:kids-1000-analysis ;
-  cosmo:inTensionWith ex:planck-s8 .
+  prov:wasGeneratedBy ex:kids-1000-analysis .
 
 ex:kids-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "KiDS-1000 Omega_m constraint" ;
@@ -182,8 +179,7 @@ ex:des-y3-s8 a cosmo:ParameterConstraint ;
   cosmo:uncertaintyMinus 0.017 ;
   cosmo:confidenceLevel 0.68 ;
   cosmo:producedBy ex:des-y3 ;
-  prov:wasGeneratedBy ex:des-y3-analysis ;
-  cosmo:inTensionWith ex:planck-s8 .
+  prov:wasGeneratedBy ex:des-y3-analysis .
 
 ex:des-y3-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "DES Y3 Omega_m constraint" ;
@@ -208,12 +204,12 @@ ex:des-y3-sigma8 a cosmo:ParameterConstraint ;
 ex:planck-kids-s8-tension a cosmo:TensionMetric ;
   rdfs:label "Planck 2018 versus KiDS-1000 S_8 tension" ;
   cosmo:tensionSigma 2.5 ;
-  prov:wasDerivedFrom ex:planck-s8, ex:kids-s8 .
+  cosmo:comparesConstraint ex:planck-s8, ex:kids-s8 .
 
 ex:planck-des-y3-s8-tension a cosmo:TensionMetric ;
   rdfs:label "Planck 2018 versus DES Y3 S_8 tension" ;
   cosmo:tensionSigma 2.3 ;
-  prov:wasDerivedFrom ex:planck-s8, ex:des-y3-s8 .
+  cosmo:comparesConstraint ex:planck-s8, ex:des-y3-s8 .
 
 ex:planck-s8 cosmo:tensionQuantifiedBy ex:planck-kids-s8-tension, ex:planck-des-y3-s8-tension .
 ex:kids-s8 cosmo:tensionQuantifiedBy ex:planck-kids-s8-tension .

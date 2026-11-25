@@ -6,7 +6,7 @@ SELECT ?metric ?metricLabel ?sigma ?constraintA ?labelA ?constraintB ?labelB
 WHERE {
   ?metric a cosmo:TensionMetric ;
     cosmo:tensionSigma ?sigma ;
-    prov:wasDerivedFrom ?constraintA, ?constraintB .
+    cosmo:comparesConstraint ?constraintA, ?constraintB .
   FILTER(?sigma > 2 && STR(?constraintA) < STR(?constraintB))
   OPTIONAL { ?metric rdfs:label ?metricLabel . }
   OPTIONAL { ?constraintA rdfs:label ?labelA . }

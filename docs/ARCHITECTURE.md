@@ -250,7 +250,9 @@ is the fastest way to stop fooling yourself.
 | `ontology.dot` | **generated, non-deterministic** | Edge order varies per run → spurious 14-line diffs |
 | `ontology/cosmo-context.jsonld` | **real, inactive** | Documentation; the crate uses its own inline context |
 
-### 5.1 Why the reasoning demo's conclusions are false
+### 5.1 Why the reasoning demo's conclusions were false (FIXED)
+
+> **Status:** fixed. The four axioms below were removed from `ontology/cosmo-onto.ttl`; `inTensionWith` is now symmetric only and is materialised by `kg/rules/in-tension.sparql`; hand-asserted `inTensionWith` was removed from `kg/prototype-kg.ttl` and `compute_tensions.py`. The text below documents the original defect (line numbers refer to the pre-fix file).
 
 `ontology/cosmo-onto.ttl` lines 315–322 declare four axioms that between them
 make the OWL-RL closure produce statements that are wrong about the universe.

@@ -263,7 +263,7 @@ WHERE {
 }
 ```
 
-*This query demonstrates the value of OWL-RL reasoning. The `cosmo:degenerateWith` property is declared as `owl:SymmetricProperty` and has a property chain axiom. Before OWL-RL closure, only explicitly asserted degeneracies are visible. After closure, the reasoner materialises the symmetric inverse and transitive inferences, ensuring the query returns the complete set of degenerate pairs. In the prototype KG, this demonstrates how the ontology makes implicit relationships explicit.*
+*This query demonstrates a modest, sound OWL-RL entailment. The `cosmo:degenerateWith` property is declared `owl:SymmetricProperty`. The prototype KG asserts Ωₘ–σ₈ degeneracy in one direction only; after closure the reverse edge is entailed, so the directed pair list grows from 1 to 2 rows. Degeneracy is deliberately not declared transitive.*
 
 **Query 3: Which constraints are in tension at >2σ?**
 
@@ -296,28 +296,20 @@ WHERE {
 
 Query 3 is the core demonstration: the S₈ tension between the Planck and KiDS-1000 constraints is surfaced automatically from the graph structure, with no natural-language parsing required. Query 4 illustrates the PROV-O compatibility: the same query works using generic `prov:used` and `prov:wasGeneratedBy` without any cosmology-specific predicates.
 
-**Query 5: Transitive tension inference via OWL-RL reasoning**
+**Query 5: What reasoning does and does not do for tension**
 
-A key ontology-specific capability is demonstrated with OWL-RL closure. The `cosmo:inTensionWith` property is declared as both `owl:SymmetricProperty` and `owl:TransitiveProperty`, with a property chain axiom deriving it from `cosmo:comparesConstraint`. This means tension relations propagate logically through the graph.
+Tension is *computed*, not inferred. OWL 2 has no arithmetic, so it cannot express "tensionSigma > 2"; and a property chain over `cosmo:comparesConstraint` would label every compared pair, including 0.1σ agreements, as in tension. The `cosmo:inTensionWith` edge is therefore materialised from the computed `cosmo:tensionSigma` values by a SPARQL rule (`kg/rules/in-tension.sparql`, threshold 2σ, a policy choice), and is never hand-asserted. The ontology's job is to make the computed number findable and attributable. `cosmo:inTensionWith` is declared symmetric but **not** transitive: Planck disagreeing with KiDS and with DES implies nothing about KiDS versus DES (the two lensing results in fact agree).
 
-```sparql
-SELECT DISTINCT ?constraintA ?labelA ?constraintB ?labelB
-WHERE {
-  ?constraintA cosmo:inTensionWith ?constraintB .
-  FILTER(STR(?constraintA) < STR(?constraintB))
-  OPTIONAL { ?constraintA rdfs:label ?labelA . }
-  OPTIONAL { ?constraintB rdfs:label ?labelB . }
-}
-```
+What OWL-RL closure does add is sound and checkable, shown by running the same queries before and after closure (`kg/demo_reasoning.py`):
 
-Before OWL-RL reasoning, the prototype KG contains two explicit `inTensionWith` assertions:
-- Planck S₈ ↔ KiDS S₈
-- Planck S₈ ↔ DES Y3 S₈
+| Query | Pre | Post | Axiom responsible |
+|---|---|---|---|
+| q2 degenerate parameter pairs (directed) | 1 | 2 | `degenerateWith` symmetric |
+| q8 all `CosmologicalParameter`s | 5 | 6 | `DerivedCosmologicalParameter ⊑ CosmologicalParameter` (S₈ appears) |
+| q7 `inTensionWith` edges (directed) | 2 | 4 | `inTensionWith` symmetric |
+| q3 tensions over 2σ | 2 | 2 | none: the numbers are computed |
 
-After OWL-RL closure, a third inferred relationship appears:
-- DES Y3 S₈ ↔ KiDS S₈
-
-This transitive inference is logically entailed by the ontology axioms: if DES Y3 is in tension with Planck, and Planck is in tension with KiDS, then DES Y3 is in tension with KiDS. The query result grows from 2 to 3 rows, demonstrating that the ontology makes implicit relationships explicit. This is the key evidence that CosmoOnto is more than a typed schema — it is an ontology that enables deductive reasoning over cosmological results.
+The reasoning is modest. We state it plainly: the ontology makes queries complete and keeps quantitative claims attributable; it does not replace the statistics.
 
 ---
 

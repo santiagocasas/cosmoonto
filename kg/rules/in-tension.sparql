@@ -1,0 +1,14 @@
+# Materialise cosmo:inTensionWith from computed TensionMetric values.
+#
+# OWL 2 cannot compare numbers, so "in tension" (sigma above a threshold) is a
+# rule outside the ontology. The threshold below is a policy choice, not physics.
+# Edges are emitted once per pair; OWL-RL closure supplies the symmetric reverse.
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+
+CONSTRUCT { ?a cosmo:inTensionWith ?b }
+WHERE {
+  ?metric a cosmo:TensionMetric ;
+    cosmo:tensionSigma ?sigma ;
+    cosmo:comparesConstraint ?a, ?b .
+  FILTER(?sigma > 2 && STR(?a) < STR(?b))
+}

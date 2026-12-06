@@ -325,3 +325,23 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "demo-crate/" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/demo-crate-2026-11-16> .
+
+agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
+    rdfs:label "Claude Opus 5.5 (Anthropic)"@en .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/explorer-direction-2026-12-06>
+    a aiprov:HumanContribution ;
+    rdfs:label "Direction: a better plan for the CosmoGold talk on 18 Dec that shows something tangible."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/explorer-2026-12-06>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Built a prototype talk explorer: a SPARQL export of the H0 constraints from the knowledge graph into a self-contained HTML page that filters by model and data product, recomputes 1D Gaussian tensions against a chosen reference, greys out rows sharing data with it, and counts independent groups. Added probe class, route and to-verify notes to the graph. Numbers are the unreviewed first-pass compilation; no source verification was done."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/explorer-direction-2026-12-06> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-06"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/docs-explorer>
+    a aiprov:Artefact ;
+    aiprov:filePath "docs/explorer/" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/explorer-2026-12-06> .

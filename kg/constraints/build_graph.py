@@ -76,6 +76,11 @@ def build(path: pathlib.Path) -> Graph:
         if "doi" in src:
             g.add((run, DCT.identifier, URIRef(f"https://doi.org/{src['doi']}")))
         g.add((run, EX.needsVerification, Literal(bool(a["to_verify"]))))
+        for note in a.get("to_verify") or []:
+            g.add((run, EX.toVerify, Literal(str(note))))
+        g.add((run, EX.probeClass, Literal(a["probe_class"])))
+        if a.get("route"):
+            g.add((run, EX.route, Literal(a["route"])))
 
         model = EX[f"model/{slug(a['model'])}"]
         g.add((model, RDF.type, COSMO.CosmologicalModel))

@@ -13,6 +13,11 @@
         <https://example.org/cosmo-onto/kg/data/gw170817>,
         <https://example.org/cosmo-onto/kg/data/gwtc-4-0> ;
     ex:needsVerification true ;
+    ex:probeClass "standard-sirens" ;
+    ex:route "direct" ;
+    ex:toVerify "H0 prior range",
+        "population model",
+        "value" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--act-dr6-ede-h0> a cosmo:TensionMetric ;
@@ -1969,6 +1974,11 @@
         <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "EDE priors",
+        "codes",
+        "dataset combination for the EDE fit" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/ede> .
 
 <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb> a cosmo:InferenceProcess ;
@@ -1981,6 +1991,11 @@
         <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "exact Planck multipole cut in P-ACT",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2> a cosmo:InferenceProcess ;
@@ -1993,6 +2008,10 @@
         <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb> a cosmo:InferenceProcess ;
@@ -2001,6 +2020,9 @@
     prov:used <https://example.org/cosmo-onto/kg/data/jwst-jagb>,
         <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
     ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "ladder.anchors" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
 
 <https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb> a cosmo:InferenceProcess ;
@@ -2009,6 +2031,9 @@
     prov:used <https://example.org/cosmo-onto/kg/data/jwst-trgb>,
         <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
     ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "ladder.anchors" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
 
 <https://example.org/cosmo-onto/kg/analysis/cmb-spa> a cosmo:InferenceProcess ;
@@ -2020,6 +2045,11 @@
         <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
         <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "datasets",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm> a cosmo:InferenceProcess ;
@@ -2032,6 +2062,11 @@
         <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
         <https://example.org/cosmo-onto/kg/data/spt-clusters> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+sn+bao+3x2pt" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "SN sample",
+        "neutrinos",
+        "which CMB datasets" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar> a cosmo:InferenceProcess ;
@@ -2040,6 +2075,10 @@
     dcterms:source <https://arxiv.org/abs/2404.03002v3> ;
     prov:used <https://example.org/cosmo-onto/kg/data/desi-dr1-bao> ;
     ex:needsVerification true ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "numerical BBN and theta* priors (differ from DR2)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-0>,
         <https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-1> .
@@ -2050,6 +2089,8 @@
     dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
     prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
     ex:needsVerification false ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-0> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2061,6 +2102,9 @@
     dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
     prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
     ex:needsVerification true ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "numerical theta* prior" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-0>,
         <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-1> ;
@@ -2077,6 +2121,8 @@
         <https://example.org/cosmo-onto/kg/data/planck-commander>,
         <https://example.org/cosmo-onto/kg/data/planck-simall> ;
     ex:needsVerification false ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2091,6 +2137,10 @@
         <https://example.org/cosmo-onto/kg/analysis/mcp-2020>,
         <https://example.org/cosmo-onto/kg/analysis/sh0es-r22> ;
     ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "depends_on",
+        "ladder (full list of indicators and anchors)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
 
 <https://example.org/cosmo-onto/kg/analysis/planck2018-base> a cosmo:InferenceProcess ;
@@ -2101,6 +2151,11 @@
         <https://example.org/cosmo-onto/kg/data/planck-2018-lowe>,
         <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "Table 2 gives more digits than the abstract",
+        "codes",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/plik> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cosmomc> ;
@@ -2113,6 +2168,11 @@
     prov:used <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee>,
         <https://example.org/cosmo-onto/kg/data/spt3g-lensing> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "optical-depth prior used for SPT alone" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025> a cosmo:InferenceProcess ;
@@ -2122,6 +2182,10 @@
     prov:used <https://example.org/cosmo-onto/kg/data/pantheon-plus>,
         <https://example.org/cosmo-onto/kg/data/tdcosmo-2025-lenses> ;
     ex:needsVerification true ;
+    ex:probeClass "strong-lensing" ;
+    ex:route "direct" ;
+    ex:toVerify "codes",
+        "statistic" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
     cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/tdcosmo-2025-0> .
 
@@ -2210,6 +2274,10 @@
         <https://example.org/cosmo-onto/kg/data/jwst-trgb>,
         <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
     ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "SN Ia sample used in the Hubble flow",
+        "ladder.anchors" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
 
 <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa> a cosmo:InferenceProcess ;
@@ -2221,6 +2289,11 @@
         <https://example.org/cosmo-onto/kg/data/des-y6-bao>,
         <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+sn+bao+3x2pt" ;
+    ex:toVerify "arXiv id",
+        "codes",
+        "neutrinos",
+        "which CMB datasets" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa> a cosmo:InferenceProcess ;
@@ -2231,6 +2304,11 @@
         <https://example.org/cosmo-onto/kg/data/des-y6-bao>,
         <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
     ex:needsVerification true ;
+    ex:probeClass "sn+bao+3x2pt" ;
+    ex:toVerify "DES BAO overlap with DESI handled how",
+        "arXiv id",
+        "codes",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/des-all-w0wa> a cosmo:InferenceProcess ;
@@ -2240,6 +2318,11 @@
         <https://example.org/cosmo-onto/kg/data/des-y6-3x2pt>,
         <https://example.org/cosmo-onto/kg/data/des-y6-bao> ;
     ex:needsVerification true ;
+    ex:probeClass "sn+bao+3x2pt" ;
+    ex:toVerify "SN sample is Dovekie",
+        "arXiv id (taken from a DES talk slide, not from arXiv itself)",
+        "codes",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa> a cosmo:InferenceProcess ;
@@ -2251,6 +2334,9 @@
         <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
         <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "exact CMB likelihood combination",
+        "neutrinos" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/nautilus> .
 
@@ -2263,6 +2349,10 @@
         <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
         <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "which Planck likelihood (DR1 analysis)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa> a cosmo:InferenceProcess ;
@@ -2274,6 +2364,10 @@
         <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
         <https://example.org/cosmo-onto/kg/data/union3> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "which Planck likelihood (DR1 analysis)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
 
 <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa> a cosmo:InferenceProcess ;
@@ -2287,6 +2381,10 @@
         <https://example.org/cosmo-onto/kg/data/planck-commander>,
         <https://example.org/cosmo-onto/kg/data/planck-simall> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "later DES-SN5YR recalibration not included",
+        "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2303,6 +2401,9 @@
         <https://example.org/cosmo-onto/kg/data/planck-commander>,
         <https://example.org/cosmo-onto/kg/data/planck-simall> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2319,6 +2420,9 @@
         <https://example.org/cosmo-onto/kg/data/planck-simall>,
         <https://example.org/cosmo-onto/kg/data/union3> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2334,6 +2438,8 @@
         <https://example.org/cosmo-onto/kg/data/planck-commander>,
         <https://example.org/cosmo-onto/kg/data/planck-simall> ;
     ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:toVerify "w0, wa prior ranges (paper refers to Table 2 of its ref. 38)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
     cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
@@ -2345,6 +2451,9 @@
     dcterms:source <https://arxiv.org/abs/2001.09213v2> ;
     prov:used <https://example.org/cosmo-onto/kg/data/mcp-masers> ;
     ex:needsVerification true ;
+    ex:probeClass "geometric" ;
+    ex:route "direct" ;
+    ex:toVerify "n_objects" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> ;
     cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/mcp-2020-0> .
 
@@ -2355,6 +2464,10 @@
     prov:used <https://example.org/cosmo-onto/kg/data/hst-cepheids>,
         <https://example.org/cosmo-onto/kg/data/pantheon-plus-calibrators> ;
     ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "codes",
+        "ladder.anchors (MW parallaxes)" ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
 
 <https://example.org/cosmo-onto/kg/data/cmb-primary> a cosmo:SurveyDataProduct ;

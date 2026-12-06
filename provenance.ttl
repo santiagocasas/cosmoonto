@@ -327,7 +327,8 @@ agent:anthropic-claude-fable-5-2 a aiprov:AIAgent ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/demo-crate-2026-11-16> .
 
 agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
-    rdfs:label "Claude Opus 5.5 (Anthropic)"@en .
+    aiprov:model "anthropic/claude-opus-5-5"^^xsd:string ;
+    aiprov:provider "Anthropic"^^xsd:string .
 
 <https://github.com/santiagocasas/cosmoonto/prov/entity/explorer-direction-2026-12-06>
     a aiprov:HumanContribution ;

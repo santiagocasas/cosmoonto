@@ -131,7 +131,7 @@ def split_divs(raw: str):
     for m in re.finditer(r'<div class="(cols3?)">(.*?)\n</div>\s*\n</div>', raw, flags=re.S):
         chunks.append(("md", raw[pos:m.start()]))
         inner = m.group(2) + "\n</div>"
-        cols = re.findall(r'<div(?: class="box")?>(.*?)</div>', inner, flags=re.S)
+        cols = re.findall(r'<div(?: class="(?:box|small|tiny)")?>(.*?)</div>', inner, flags=re.S)
         boxed = '<div class="box">' in inner
         chunks.append((m.group(1), (cols, boxed)))
         pos = m.end()
@@ -159,6 +159,17 @@ def build_slide(i: int, s: dict, scale: float) -> str:
         h1 = re.search(r"^#\s+(.*)$", raw, flags=re.M)
         h2 = re.search(r"^##\s+(.*)$", raw, flags=re.M)
         rest = re.sub(r"^#{1,2}\s+.*$", "", raw, flags=re.M).strip()
+        text_w = 1080
+        for tag in re.findall(r"<img[^>]*position:\s*absolute[^>]*>", rest):
+            rest = rest.replace(tag, "")
+            st = dict(re.findall(r"([\w-]+):\s*(\d+)px", tag))
+            iw, ih = int(st.get("width", 150)), int(st.get("height", 150))
+            left = W - int(st["right"]) - iw if "right" in st else int(st.get("left", 0))
+            left = max(left, W - iw - 75)  # keep clear of the 1080px-wide title/subtitle blocks
+            itop = H - int(st["bottom"]) - ih if "bottom" in st else int(st.get("top", 0))
+            clean = re.sub(r"position:\s*absolute;?|(top|bottom|left|right):\s*\d+px;?", "", tag)
+            b.text(clean, left, itop, iw + 12, 16, z=20)
+            text_w = min(text_w, left - 100 - 30)
         top = 150
         b.text(f"<b>{h1.group(1)}</b>", 100, top, 1080, 54, color=ACCENT)
         top += 90
@@ -168,7 +179,7 @@ def build_slide(i: int, s: dict, scale: float) -> str:
         b.rect(100, top, 240, 6, ACCENT)
         top += 40
         if rest:
-            b.text(md(rest), 100, top, 1080, int(24 * scale))
+            b.text(md(rest), 100, top, text_w, int(24 * scale))
         title = h1.group(1)
     else:
         h = re.search(r"^##\s+(.*)$", raw, flags=re.M)
@@ -193,6 +204,9 @@ def build_slide(i: int, s: dict, scale: float) -> str:
         # inline image(s): place under the title, text follows
         top = 120
         im = IMG_RE.search(body)
+        cols_at = body.find('<div class="cols')
+        if im and cols_at != -1 and im.start() > cols_at:
+            im = None  # handled per column below
         if im and not bgm:
             src = im.group(2)
             w, h = fit_box(src, content_w, 470)
@@ -218,6 +232,11 @@ def build_slide(i: int, s: dict, scale: float) -> str:
                 gap = 30
                 cw = (content_w - gap * (n - 1)) // n
                 for k, c in enumerate(cols):
+                    cim = IMG_RE.search(c)
+                    if cim:
+                        w, h = fit_box(cim.group(2), cw, 430)
+                        c = c.replace(cim.group(0), f'<img src="{cim.group(2)}" alt="{esc_attr(cim.group(1))}" '
+                                      f'style="width:{w}px;height:{h}px;display:block;margin:0 auto;">')
                     inner = md(c)
                     if boxed:
                         inner = f'<div class="sh-box">{inner}</div>'
@@ -279,6 +298,8 @@ STYLE = f"""
 .reveal .sl-block-content .rule {{ border-left: 5px solid {ACCENT}; padding-left: 22px; }}
 .reveal .sl-block-content .sh-box {{ border: 2px solid #ddd; border-radius: 10px; padding: 12px 18px; }}
 .reveal .sl-block-content .prelim {{ color: #b5470b; font-weight: bold; }}
+.reveal .sl-block-content .small {{ font-size: 0.72em; }}
+.reveal .sl-block-content .tiny {{ font-size: 0.58em; color: {MUTED}; }}
 .reveal .sl-block-content kbd {{ border: 1px solid #aaa; border-radius: 3px; padding: 0 5px; font-size: 0.85em; }}
 """
 
@@ -341,8 +362,9 @@ def main():
         shutil.copytree(a.runtime / "lib", DECK / "lib")
     img_dst = DECK / "img"
     img_dst.mkdir(exist_ok=True)
-    for f in (HERE / "img").glob("*.png"):
-        shutil.copy2(f, img_dst / f.name)
+    for f in (HERE / "img").iterdir():
+        if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg"}:
+            shutil.copy2(f, img_dst / f.name)
     fit = json.loads(a.fit.read_text()) if a.fit and a.fit.exists() else {}
     html_out = build(fit.get("scale", {}))
     # positions measured by layout_pass.py (block id -> top), applied last

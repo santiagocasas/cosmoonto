@@ -38,15 +38,19 @@ footer: "Small agents, traceable science · Münster, 10 Dec 2026"
 # Small agents, traceable science
 ## from everyday workflows to an ontology of cosmology
 
-**Santiago Casas** · RWTH Aachen (ERC RedH0T)
+<img src="img/santiago.jpg" alt="Santiago Casas" style="position:absolute;top:110px;right:85px;width:180px;height:180px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff, 0 0 0 6px var(--accent);">
+
+**Santiago Casas** <a href="https://orcid.org/0000-0002-4751-5138"><img src="img/ORCIDiD_iconvector.png" alt="ORCID" style="height:15px;width:auto;vertical-align:top;background-color:transparent;"></a> · RWTH Aachen (ERC RedH0T)
 
 Münster · CMTC / CDSC · 10 December 2026
+
+<a href="https://www.linkedin.com/in/santiago-casas-castro/" style="text-decoration:none;"><img src="img/linkedin.svg" alt="LinkedIn" style="height:16px;width:auto;vertical-align:-3px;background-color:transparent;"> <span style="font-size:0.62em;color:#0A66C2;">linkedin.com/in/santiago-casas-castro</span></a>
 
 > Who wrote what, and who checked?
 
 <!--
 ~30 s. Title, name, one-line promise. Thank Martin and the CMTC/CDSC hosts.
-Optional: add photo + ORCID from the HiRSE deck (assets/santiago.jpg).
+Photo, ORCID and LinkedIn ported from the HiRSE deck.
 -->
 
 ---
@@ -498,12 +502,37 @@ A claim climbs a verification ladder:
 
 </div>
 
-<div class="tiny">noheton.github.io/f-ai-r</div>
+<div class="tiny">F. Krebs, "Who Did What, and Who Checked? Verifiable AI Provenance as an Executable Skill", arXiv:2607.25637 · github.com/noheton/f-ai2-r · noheton.github.io/f-ai-r. I am a user of this, not an author.</div>
 
 <!--
 ~70 s. The point: the ladder makes "AI checked it" and "a human checked it"
 two different states. CMTC open-science people will like the explicit refusal.
+Credit Florian Krebs explicitly: I use it, I did not write it.
 -->
+
+---
+
+<!-- _class: lead -->
+
+An agent asks to mark its own work **human-confirmed**.
+
+# REFUSED
+
+Not a prompt asking it not to. **A validator that hard-fails.**
+
+<div class="small">
+
+`provlog.py promote --id c1 --to human-confirmed --agent alias-code` → non-zero exit.
+The refusal itself is logged as an audit pass. With `--agent casas --note "reviewed the diff"` it goes through.
+
+</div>
+
+<!--
+~40 s. From HiRSE demo 2, as one slide. The point is the mechanism: a rule
+the prompt cannot talk its way past. "How much of this was AI?" then becomes
+a query on the graph (`report`, `disclosure --format md`), not a memory.
+-->
+
 
 ---
 
@@ -680,22 +709,26 @@ something shown earlier in the talk. Invite them to disagree.
 </div>
 <div>
 
-**Example: PR triage**
-- Collaboration repository (Euclid likelihood library)
-- Bot summarises a pull request, runs tests, lists open questions
-- A human still approves and merges
+**Example: PR triage** on `cloe-org/cloelib`
+(Euclid likelihood library, I co-maintain it)
+- "Why is PR #257 stuck?" in a Matrix room
+- Bot, via `gh`: last CI run 7 May, **`Style (pre-commit)` failed**, so `Tests` and `Build` never ran
+- A lint failure hiding behind a physics PR; a human still fixes, approves, merges
 
 </div>
 </div>
 
 <div class="small">
 
-Runs through the same gateway and budget as everything else.
+Runs through the same gateway and budget as everything else. Bot replies only when mentioned, only to an allow-listed user.
 
 </div>
 
 <!--
-~80 s. HiRSE demo 3 in one slide. Link the Matrix setup instead of showing it.
+~80 s. HiRSE demo 3 in one slide. Snapshot from May 2026 (HiRSE); PR #257 has
+since been merged (Oct 2026), so say "back in May". Link the Matrix setup
+(backup slide) instead of showing it. Fragile parts: rate limits, lost
+sessions, and an allowlist typo looks like silence.
 -->
 
 ---
@@ -735,6 +768,44 @@ None of this is clever. It is the boring part that makes agent output something 
 <!--
 ~60 s. Optional: replace each box with a screenshot (AGENTS.md excerpt, Anytype
 task view, one ARA node).
+-->
+
+---
+
+## Where I draw the line
+
+<div class="cols">
+<div class="box">
+
+**Automate freely**
+- Thin API wrappers, glue scripts
+- Slide and page builds in CI
+- Sharing one skill folder across harnesses
+
+<span class="small">Cheap to check, cheap to redo.</span>
+
+</div>
+<div class="box">
+
+**Automate with guardrails**
+- Model extraction only as a *fallback* after deterministic parsing
+- Human review before anything is published
+- Invariants a prompt cannot talk its way past
+
+<span class="small">Plausible is not the same as correct.</span>
+
+</div>
+</div>
+
+<div class="small">
+
+The line is accountability, not difficulty.
+
+</div>
+
+<!--
+~40 s. From the HiRSE closing. Bridge into part 4: the hard cases are the ones
+where "looks right" and "is right" diverge.
 -->
 
 ---
@@ -864,6 +935,10 @@ Agents are fast at syntax and consistency. Meaning and responsibility stay with 
 
 # Thank you
 
+You do not need a big agent. You need **small ones** that respect provenance and scientific constraints.
+
+<img src="img/santiago.jpg" alt="Santiago Casas" style="position:absolute;bottom:70px;right:95px;width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff, 0 0 0 6px var(--accent);">
+
 **Want to try it?** OpenCode + Blablador or SAIA, an `AGENTS.md`, and one provenance file per project.
 
 **Want to argue about it?** What *is* a parameter in your field? I'm here all afternoon.
@@ -872,6 +947,9 @@ Agents are fast at syntax and consistency. Meaning and responsibility stay with 
 
 aiforscience.eu · noheton.github.io/f-ai-r · github.com/ARA-Labs/Agent-Native-Research-Artifact · opencode.ai
 Ontology paper: arXiv soon · CosmoGold, IAP Paris, 18 Dec
+<img src="img/linkedin.svg" alt="" style="height:13px;width:auto;vertical-align:-2px;background-color:transparent;"> linkedin.com/in/santiago-casas-castro · <img src="img/ORCIDiD_iconvector.png" alt="" style="height:13px;width:auto;vertical-align:-2px;background-color:transparent;"> 0000-0002-4751-5138
+
+These slides were made with AI agents driving OpenCode, under the same rules: this talk is its own demo.
 
 </div>
 
@@ -1139,3 +1217,127 @@ The honest answer: the ontology is the contract; YAML is the input format.
 Saying this up front defuses "so it's just a database schema?".
 
 </div>
+
+---
+
+## Backup: the same pattern on metadata crosswalks
+
+<div class="cols">
+<div class="small">
+
+A **crosswalk** maps DataCite `creator` → Dublin Core `contributor`. They ship as PDF, XSL, prose; `m2s3om_graph` turns them into SSSOM, one TSV row per rule.
+
+- Parsers find **≥ 8 rules** → deterministic wins; the model may only *add* misses
+- Fewer → hand the document to Blablador
+- Every rule carries type, confidence, source snippet
+
+</div>
+<div>
+
+![w:500](img/Mainfindings.png)
+
+</div>
+</div>
+
+**37 crosswalks · 26 SSSOM files · 1,072 rules.** The biggest one needed **zero** model calls.
+
+<div class="tiny">codebase.helmholtz.cloud/santiago.casascastro/MetadataMappingSssOM · Helmholtz Metadata Collaboration (DLR)</div>
+
+<!--
+From HiRSE. The figure shows 51% automated (poster run); a later rerun gave 62%.
+Use if someone asks "where else does deterministic-first, model-as-fallback apply?".
+-->
+
+---
+
+## Backup: the honest state of metadata mappings
+
+<div class="cols">
+<div>
+
+![w:480](img/Metadata-graph.png)
+
+</div>
+<div>
+
+20 metadata standards, 23 crosswalk edges.
+
+<span style="color:#50C878;font-weight:bold;">Green</span>: extracted deterministically.
+<span style="color:#FFB84D;font-weight:bold;">Orange</span>: the model had to guess.
+
+**23 edges. Two are green.**
+That ratio is the honest state of the field.
+
+</div>
+</div>
+
+<!--
+From HiRSE. Parallel to cosmology: most of the "mapping" knowledge lives in
+prose, which is exactly where a plausible-but-wrong answer hides.
+-->
+
+---
+
+## Backup: Hermes in five commands
+
+<div class="cols">
+<div>
+
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup          # model, provider, keys
+hermes chat           # interactive
+hermes gateway setup  # Matrix / Slack / ...
+hermes doctor         # health check
+```
+
+Everything lives under `~/.hermes/`.
+
+</div>
+<div>
+
+```yaml
+# ~/.hermes/config.yaml
+model:
+  default: alias-code
+  provider: blablador
+providers:
+  blablador:
+    key_env: BLABLADOR_API_KEY
+fallback_providers: [alias-huge]
+```
+
+</div>
+</div>
+
+<div class="small">
+
+Matrix: bot account + room, `MATRIX_ALLOWED_USERS=@you:server`, `require_mention: true`. Allowlist the *exact* MXID: failures look like silence. `gh auth login` separately.
+
+</div>
+
+<!--
+From HiRSE demo 3 setup. Warn: a silent fallback to a free model when auth
+expires is itself a failure mode (silent degradation). Pin it or log it.
+-->
+
+---
+
+## Backup: Hermes vs OpenCode
+
+| | OpenCode | Hermes |
+|---|---|---|
+| Shape | a session you open | a daemon that stays up |
+| Surface | terminal, IDE | Matrix, Slack, cron, webhooks |
+| Skills | `SKILL.md` folders | same format + registry, updates, audits |
+| Config | `opencode.json` | `~/.hermes/config.yaml` |
+
+<div class="small">
+
+One skill folder (e.g. `ai-provenance/`) installed once works in Claude Code, OpenCode and Hermes. The rules travel with the repository, not with the tool.
+
+</div>
+
+<!--
+From HiRSE ("one skill, three harnesses" + comparison table).
+-->

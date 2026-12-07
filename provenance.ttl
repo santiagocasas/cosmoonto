@@ -199,3 +199,15 @@ agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
     aiprov:filePath "talks/muenster-2026-12-10/slides.md" ;
     prov:wasAttributedTo agent:anthropic-claude-opus-5-5 ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-draft-2026-12-06> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-rebalance-2026-12-07>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author judged the Münster draft too heavy on ontology and cosmology for that audience."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-rebalance-2026-12-07>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Cut the ontology part to a short closing (rest moved to backup), dropped the H0 opening, added slides on agent isolation, failure modes and an open-science checklist; rebuilt Marp and SlideHouse versions."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-rebalance-2026-12-07> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-07"^^xsd:date .

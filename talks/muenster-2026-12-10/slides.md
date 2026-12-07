@@ -53,7 +53,7 @@ Optional: add photo + ORCID from the HiRSE deck (assets/santiago.jpg).
 
 ## Where I come from
 
-- **Cosmologist**: large-scale structure, neutrinos, dark energy, Bayesian inference
+- **Cosmologist**: Bayesian parameter estimation for the nonlinear growth of structure
   Heidelberg → CEA Paris-Saclay → RWTH Aachen → Portsmouth
 - **Euclid Collaboration**: co-maintain the cosmological likelihood pipeline
 - **DLR / Helmholtz Metadata Collaboration**: ontologist, research data manager
@@ -69,28 +69,6 @@ This talk sits exactly at the overlap: *code I write with agents* and *metadata 
 <!--
 ~40 s. Not a CV: establish both halves of the talk. The DLR stint is why the
 metadata half is credible; cosmology is why the example is real.
--->
-
----
-
-## Is H<sub>0</sub> always H<sub>0</sub>?
-
-![w:1100](img/whisker.png)
-
-<div class="tiny">
-
-18 published analyses, transcribed into a graph. <span class="prelim">Preliminary, unreviewed compilation.</span>
-
-</div>
-
-<!--
-~60 s. Hook only, we come back to it at the end.
-Point: the local distance ladder measures an expansion rate at z≈0. The CMB
-value is a parameter of flat ΛCDM fitted at z≈1100. Same symbol, then we compute
-"a 5σ tension" between them. Right panel: one filter ("no CMB data, no CMB prior")
-and the picture changes. That filter is only possible because the assumptions
-are recorded in a form software can read.
-"Keep this question in your head; I'll come back to it in 30 minutes."
 -->
 
 ---
@@ -120,19 +98,19 @@ and methods. With agents, "methods" now includes "which parts a machine did".
 
 <div class="rule">
 
-**1 · Small agents** — endpoints, harnesses, skills, house rules (≈14 min)
+**1 · Small agents**: endpoints, harnesses, skills, house rules, what goes wrong (≈17 min)
 
-**2 · Traceability** — who wrote this line, how did we get to this number (≈9 min)
+**2 · Traceability**: who wrote this line, how did we get to this number (≈12 min)
 
-**3 · Everyday agents** — bots, to-do lists, memory (≈4 min)
+**3 · Everyday agents**: bots, to-do lists, memory (≈5 min)
 
-**4 · An ontology of cosmology** — why it was hard, why agents make it tractable,
-and why it grounds AI in turn (≈13 min)
+**4 · Beyond code**: from *how the code was made* to *what the result means* (≈5 min)
 
 </div>
 
 <!--
-~20 s. Signpost; theorists can relax in part 1, part 4 is where the physics is.
+~20 s. Signpost. Most of the talk is practical; the last five minutes are
+where I am taking this next.
 -->
 
 ---
@@ -337,7 +315,7 @@ A plain file at the root of the repository. Every harness reads it before touchi
 
 <div class="small">
 
-Excerpt from the real `AGENTS.md` of the ontology repository in part 4.
+Excerpt from the real `AGENTS.md` of one of my research repositories.
 It is a contract with the agent, and a record for the reader.
 
 </div>
@@ -345,6 +323,42 @@ It is a contract with the agent, and a record for the reader.
 <!--
 ~60 s. This is the cheapest, highest-value habit. Point at the last bullet:
 an agent will happily write "validated by the author" unless told not to.
+-->
+
+---
+
+## Keeping an agent in its box
+
+<div class="cols">
+<div>
+
+**What I do**
+- A separate, empty `$HOME` for agent sessions: no stray config, no old keys
+- Short-lived API keys from the environment, never in files
+- Plan mode first; Build only on a git branch
+- No auto-commit, no push: a human reviews the diff
+
+</div>
+<div>
+
+**What this is not**
+- Not a filesystem sandbox: the agent can still read what your user can read
+- Not protection against a malicious skill you installed yourself
+- For that: a container or a separate machine account
+
+</div>
+</div>
+
+<div class="small">
+
+<code>HOME=/tmp/agent-home HERMES_HOME=/tmp/agent-hermes opencode</code>: configuration isolation you can verify in three commands.
+
+</div>
+
+<!--
+~70 s. RDM people will ask about data protection; this is the honest answer:
+isolation of configuration and credentials is cheap; real sandboxing needs a
+container. Say which one you actually use.
 -->
 
 ---
@@ -406,13 +420,36 @@ This is executable code from the internet. Read it first, exactly as you would a
 
 <div class="small">
 
-Recorded fallback ready. The bug was written by an agent and accepted by me; we come back to it in part 4.
+Recorded fallback ready. The bug was written by an agent and accepted by me; it comes back at the end.
 
 </div>
 
 <!--
 ~2 min live (or recorded). If live fails: switch to the recording without comment.
 Do NOT let it fix in Build mode on stage; just show the diagnosis and the plan.
+-->
+
+---
+
+## Failure modes I have actually seen
+
+| What happened | Why | What fixed it |
+|---|---|---|
+| ≈ $136 in four days | one long session re-reading its own context | gateway, budgets, small model by default |
+| "validated by the author" written into a record | the agent filled a field it could not know | an `AGENTS.md` rule: never invent approval |
+| A proof that cites `/tmp/...` | the agent's scratch file, gone the next day | a reviewer skill that checks paths |
+| A stale project manifest | nobody's job to update it | make it a step in the session checklist |
+| A logic axiom that is valid but false | correct syntax, wrong physics | a domain expert reading the diff |
+
+<div class="small">
+
+None of these is exotic. All of them were invisible until someone looked.
+
+</div>
+
+<!--
+~90 s. Every row is from my own repositories (cosmoonto, cosmicjellyfish).
+The last row is the demo bug; it comes back at the end.
 -->
 
 ---
@@ -431,7 +468,7 @@ Do NOT let it fix in Build mode on stage; just show the diagnosis and the plan.
 |---|---|---|
 | A line or a claim | Who wrote this, and who checked it? | **F(AI)²R** |
 | A whole project | How did we get to this number, including the dead ends? | **ARA** |
-| A scientific result | Which assumptions produced this H<sub>0</sub>? | **an ontology** (part 4) |
+| A scientific result | Which assumptions produced this number? | **an ontology** (part 4, briefly) |
 
 <div class="small">
 
@@ -588,7 +625,36 @@ Provenance tools record what the agent chose to record. Treat them as a lab note
 </div>
 
 <!--
-~50 s. Honesty slide. It earns the credibility for part 4.
+~50 s. Honesty slide. It earns the credibility for the checklist that follows.
+-->
+
+---
+
+## An open-science checklist for agent-assisted code
+
+<div class="rule">
+
+**Disclose** which parts were AI-generated, with which model and endpoint, in a machine-readable file next to the code.
+
+**Separate** "the agent did it" from "a human checked it": two states, never merged silently.
+
+**Keep the rules** (`AGENTS.md`, skills) in the repository: they are part of the method.
+
+**Record the dead ends**, not just the final code: they are where the analysis choices hide.
+
+**Name the human** who accepted each tolerance, threshold or approximation, and its scope.
+
+</div>
+
+<div class="small">
+
+Maps onto what CMTC already asks for under the TOP guidelines: transparency of data, code *and* methods.
+
+</div>
+
+<!--
+~80 s. This is the slide for the CMTC open-science people. Each line is
+something shown earlier in the talk. Invite them to disagree.
 -->
 
 ---
@@ -676,8 +742,191 @@ task view, one ARA node).
 <!-- _class: part -->
 <!-- _footer: "" -->
 
-# 4 · An ontology of cosmology
-## making explicit what our results mean
+# 4 · Beyond code
+## from how the code was made to what the result means
+
+---
+
+## The same question, one level up
+
+Provenance tells us *how the code was made*. In my field we also need *what the result assumed*.
+
+| subject | relation | object |
+|---|---|---|
+| DESI DR2 BAO + BBN | *assumes* | flat ΛCDM |
+| DESI DR2 BAO + BBN | *uses prior* | ω<sub>b</sub> from BBN |
+| H<sub>0</sub> = 68.51 ± 0.58 | *was generated by* | DESI DR2 BAO + BBN |
+
+<div class="small">
+
+An **ontology**: an agreed vocabulary of things and relations that software can check.
+Writing one by hand took years of an expert's time; with agents doing the typing it becomes a side project. Someone still has to own the meaning.
+
+</div>
+
+<!--
+~70 s. Keep this light. No OWL, no RDF. One sentence on the word
+"ontology", one example, one claim: agents make it tractable.
+-->
+
+---
+
+## Looked right, physically wrong
+
+```turtle
+cosmo:inTensionWith a owl:SymmetricProperty, owl:TransitiveProperty .
+```
+
+- Agent-written, syntactically valid, passed the reasoner
+- Planck ↔ DES and Planck ↔ KiDS ⇒ the reasoner **infers DES ↔ KiDS**
+- Statistically that does not follow, and in practice DES and KiDS agree
+
+<div class="rule">
+
+Symmetric: fine. Transitive: wrong. Something that *is* transitive: "was derived from".
+
+</div>
+
+<div class="small">
+
+Every validator was green. Only a domain expert could catch it. (This is the bug from the demo.)
+
+</div>
+
+<!--
+~60 s. The most important honest slide. It also answers "why not let the agent
+build the whole ontology?".
+-->
+
+---
+
+## One standard, used twice
+
+<div class="cols">
+<div class="box">
+
+**How the code was made**
+agent `ai-executed` an edit
+human `user` accepted the scope
+→ `prov:wasAttributedTo`, `prov:wasGeneratedBy`
+
+</div>
+<div class="box">
+
+**How the number was made**
+DESI DR2 BAO + BBN *generated* H<sub>0</sub> = 68.51
+using prior ω<sub>b</sub> from BBN
+→ `prov:wasGeneratedBy`, `prov:used`
+
+</div>
+</div>
+
+<div class="small">
+
+Traceable science is the same question at two scales: *where did this come from, and who checked it?*
+
+</div>
+
+<!--
+~45 s. Closing synthesis. Ties the two halves.
+-->
+
+---
+
+## What stays human
+
+<div class="rule">
+
+**Deciding what a concept means**: are these two numbers the same quantity?
+
+**Accepting a tolerance, with its scope**: N94, "for the current scope".
+
+**Signing a claim**: `human-confirmed` is not an agent's to grant.
+
+**Catching the axiom that is valid but false**: transitive tension.
+
+</div>
+
+<div class="small">
+
+Agents are fast at syntax and consistency. Meaning and responsibility stay with us.
+
+</div>
+
+<!--
+~45 s.
+-->
+
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Thank you
+
+**Want to try it?** OpenCode + Blablador or SAIA, an `AGENTS.md`, and one provenance file per project.
+
+**Want to argue about it?** What *is* a parameter in your field? I'm here all afternoon.
+
+<div class="small">
+
+aiforscience.eu · noheton.github.io/f-ai-r · github.com/ARA-Labs/Agent-Native-Research-Artifact · opencode.ai
+Ontology paper: arXiv soon · CosmoGold, IAP Paris, 18 Dec
+
+</div>
+
+<!--
+Invitation. For CDSC: model reduction ≈ emulators; for CMTC nonlinear
+people: nonlinear structure formation. Both are good conversation openers.
+-->
+
+---
+
+<!-- _class: part -->
+<!-- _footer: "" -->
+
+# Backup
+
+---
+
+## Backup: is H<sub>0</sub> always H<sub>0</sub>?
+
+![w:1100](img/whisker.png)
+
+<div class="tiny">
+
+18 published analyses, transcribed into a graph. <span class="prelim">Preliminary, unreviewed compilation.</span>
+
+</div>
+
+<!--
+~60 s. Hook only, we come back to it at the end.
+Point: the local distance ladder measures an expansion rate at z≈0. The CMB
+value is a parameter of flat ΛCDM fitted at z≈1100. Same symbol, then we compute
+"a 5σ tension" between them. Right panel: one filter ("no CMB data, no CMB prior")
+and the picture changes. That filter is only possible because the assumptions
+are recorded in a form software can read.
+"Keep this question in your head; I'll come back to it in 30 minutes."
+-->
+
+---
+
+## Backup: ask the graph a question
+
+![w:1100](img/whisker.png)
+
+<div class="small">
+
+One query, *no CMB data and no CMB-derived prior*: largest pairwise difference 7.1σ → 5.0σ. Only the admitted assumptions changed.
+
+</div>
+
+<!--
+~60 s. One picture only: the same 18 published H0 values, filtered by one
+recorded assumption. The tension is a function of the assumptions you admit;
+once they are recorded, that function is computable.
+Numbers preliminary (1D Gaussian differences, unreviewed rows).
+-->
 
 ---
 
@@ -803,35 +1052,6 @@ The agent does the typing. The ontology carries the meaning. **Someone has to ow
 
 ---
 
-## Looked right, physically wrong
-
-```turtle
-cosmo:inTensionWith a owl:SymmetricProperty, owl:TransitiveProperty .
-```
-
-- Agent-written, syntactically valid, passed the reasoner
-- Planck ↔ DES and Planck ↔ KiDS ⇒ the reasoner **infers DES ↔ KiDS**
-- Statistically that does not follow, and in practice DES and KiDS agree
-
-<div class="rule">
-
-Symmetric: fine. Transitive: wrong. Something that *is* transitive: "was derived from".
-
-</div>
-
-<div class="small">
-
-Every validator was green. Only a cosmologist could catch it. (This is the bug from the demo.)
-
-</div>
-
-<!--
-~60 s. The most important honest slide. It also answers "why not let the agent
-build the whole ontology?".
--->
-
----
-
 ## What exists today
 
 ![bg right:42% contain](img/cosmo-onto-hierarchy.png)
@@ -871,24 +1091,6 @@ build the whole ontology?".
 
 ---
 
-## Ask the graph a question
-
-![w:1100](img/whisker.png)
-
-<div class="small">
-
-One query, *no CMB data and no CMB-derived prior*: largest pairwise difference 7.1σ → 5.0σ. Only the admitted assumptions changed.
-
-</div>
-
-<!--
-~60 s. Back to the opening question. The tension is a function of the
-assumptions you admit; the graph makes that function computable.
-Numbers preliminary (1D Gaussian differences, unreviewed rows).
--->
-
----
-
 ## The ontology grounds AI in turn
 
 - **Asking an LLM** "is there an S<sub>8</sub> tension?" gives a fluent answer with no record of which analyses, priors or models it compared
@@ -910,95 +1112,6 @@ AI makes the ontology tractable; the ontology tells the AI which assumptions sit
 <!--
 ~60 s. Say clearly that the ablation is running / planned, no numbers yet.
 -->
-
----
-
-## One standard, used twice
-
-<div class="cols">
-<div class="box">
-
-**Part 2: how the code was made**
-agent `ai-executed` an edit
-human `user` accepted the scope
-→ `prov:wasAttributedTo`, `prov:wasGeneratedBy`
-
-</div>
-<div class="box">
-
-**Part 4: how the number was made**
-DESI DR2 BAO + BBN *generated* H<sub>0</sub> = 68.51
-using prior ω<sub>b</sub> from BBN
-→ `prov:wasGeneratedBy`, `prov:used`
-
-</div>
-</div>
-
-<div class="small">
-
-Traceable science is the same question at two scales: *where did this come from, and who checked it?*
-
-</div>
-
-<!--
-~45 s. Closing synthesis. Ties the two halves.
--->
-
----
-
-## What stays human
-
-<div class="rule">
-
-**Deciding what a concept means**: is this H<sub>0</sub> the same H<sub>0</sub>?
-
-**Accepting a tolerance, with its scope**: N94, "for the current scope".
-
-**Signing a claim**: `human-confirmed` is not an agent's to grant.
-
-**Catching the axiom that is valid but false**: transitive tension.
-
-</div>
-
-<div class="small">
-
-Agents are fast at syntax and consistency. Meaning and responsibility stay with us.
-
-</div>
-
-<!--
-~45 s.
--->
-
----
-
-<!-- _class: lead -->
-<!-- _paginate: false -->
-
-# Thank you
-
-**Want to try it?** OpenCode + Blablador or SAIA, an `AGENTS.md`, and one provenance file per project.
-
-**Want to argue about it?** What *is* a parameter in your field? I'm here all afternoon.
-
-<div class="small">
-
-aiforscience.eu · noheton.github.io/f-ai-r · github.com/ARA-Labs/Agent-Native-Research-Artifact · opencode.ai
-Ontology paper: arXiv soon · CosmoGold, IAP Paris, 18 Dec
-
-</div>
-
-<!--
-Invitation. For CDSC: model reduction ≈ emulators; for CMTC nonlinear
-people: nonlinear structure formation. Both are good conversation openers.
--->
-
----
-
-<!-- _class: part -->
-<!-- _footer: "" -->
-
-# Backup
 
 ---
 

@@ -1,4 +1,8 @@
-"""Measure the generated SlideHouse deck in Chromium and stack its blocks.
+"""WARNING: retired. The SlideHouse HTML (slides_muenster-2026-12-10/index.html)
+is now the source of truth for this talk. Running this script overwrites it
+and discards every edit made since the import (commit ee7b2b0). See README.md.
+
+Measure the generated SlideHouse deck in Chromium and stack its blocks.
 
 Run after build_slidehouse.py; it rewrites fit.json and rebuilds until every
 slide's body fits above the footer. Needs Playwright with Chromium.

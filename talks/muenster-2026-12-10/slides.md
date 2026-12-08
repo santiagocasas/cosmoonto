@@ -1,4 +1,6 @@
 ---
+# FROZEN: archived Marp version (commit ee7b2b0). The source of truth is now
+# slides_muenster-2026-12-10/index.html (SlideHouse). Edits here are not carried over.
 marp: true
 theme: default
 paginate: true

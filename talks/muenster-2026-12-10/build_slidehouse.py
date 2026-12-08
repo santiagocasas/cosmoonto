@@ -1,4 +1,8 @@
-"""Build a SlideHouse / Slides.com-style deck from the Marp source.
+"""WARNING: retired. The SlideHouse HTML (slides_muenster-2026-12-10/index.html)
+is now the source of truth for this talk. Running this script overwrites it
+and discards every edit made since the import (commit ee7b2b0). See README.md.
+
+Build a SlideHouse / Slides.com-style deck from the Marp source.
 
 Usage:
     python build_slidehouse.py [--runtime PATH_TO/slides_demo] [--fit fit.json]

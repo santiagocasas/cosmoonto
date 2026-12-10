@@ -3,3 +3,5 @@
 *.Zone.Identifier
 data/chains/
 __pycache__/
+
+.slidehouse-backups/

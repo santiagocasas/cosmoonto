@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""W4: ontology and graph consistency report -> swarm/out/W4/report.md
+
+    python swarm/tools/check_ontology.py
+
+1. Parse the ontology and both graphs.
+2. SHACL-validate the compilation graph against kg/shapes/compilation-shapes.ttl (no reasoning).
+3. Apply OWL-RL closure and count what the reasoner adds for cosmo:inTensionWith, including
+   self-tensions and pairs whose own computed tension is below 2 sigma.
+4. Re-run SHACL after closure (catches self-tensions the reasoner creates).
+"""
+from __future__ import annotations
+
+import pathlib, sys
+import owlrl
+from pyshacl import validate
+from rdflib import RDF, Graph, Namespace
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+C = Namespace("https://w3id.org/cosmo-onto#")
+ONTO = ROOT / "ontology/cosmo-onto.ttl"
+SHAPES = ROOT / "kg/shapes/compilation-shapes.ttl"
+GRAPHS = {"compilation (h0_w0wa.ttl)": ROOT / "kg/constraints/h0_w0wa.ttl",
+          "prototype (prototype-kg.ttl)": ROOT / "kg/prototype-kg.ttl"}
+
+
+def tension_stats(g: Graph) -> dict:
+    cons = set(g.subjects(RDF.type, C.ParameterConstraint))
+    edges = set(g.subject_objects(C.inTensionWith))
+    sig = {}
+    for tm in g.subjects(RDF.type, C.TensionMetric):
+        pair = frozenset(g.objects(tm, C.comparesConstraint))
+        for s in g.objects(tm, C.tensionSigma):
+            sig[pair] = float(s)
+    pairs = {frozenset(e) for e in edges if e[0] != e[1]}
+    return {"edges": len(edges), "self": sum(a == b for a, b in edges),
+            "pairs": len(pairs), "below_2sigma": sum(1 for p in pairs if p in sig and sig[p] < 2),
+            "no_metric": sum(1 for p in pairs if p not in sig),
+            "non_constraint_nodes": len({x for e in edges for x in e} - cons)}
+
+
+def main() -> int:
+    out = ROOT / "swarm/out/W4"
+    out.mkdir(parents=True, exist_ok=True)
+    onto = Graph().parse(ONTO)
+    L = ["# W4: ontology and graph checks", "", f"Ontology: {len(onto)} triples.", ""]
+    axioms = [f"- `{p.n3(onto.namespace_manager)}` {o.n3(onto.namespace_manager)}"
+              for p, o in onto.predicate_objects(C.inTensionWith)]
+    L += ["## Axioms on `cosmo:inTensionWith`", "", *axioms, ""]
+    for name, path in GRAPHS.items():
+        g = Graph().parse(path)
+        conforms, _, txt = validate(g, shacl_graph=Graph().parse(SHAPES), ont_graph=onto, inference="none")
+        n_viol = txt.count("Constraint Violation")
+        pre = tension_stats(g + onto)
+        closed = g + onto
+        owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(closed)
+        post = tension_stats(closed)
+        conf2, _, txt2 = validate(closed, shacl_graph=Graph().parse(SHAPES), inference="none")
+        L += [f"## {name}", "",
+              f"- Triples: {len(g)}; after OWL-RL with ontology: {len(closed)}",
+              f"- SHACL before reasoning: {'conforms' if conforms else f'{n_viol} violations'}",
+              f"- SHACL after reasoning: {'conforms' if conf2 else str(txt2.count('Constraint Violation')) + ' violations'}",
+              "", "| `inTensionWith` | before | after OWL-RL |", "|---|---|---|"]
+        for k in pre:
+            L.append(f"| {k.replace('_', ' ')} | {pre[k]} | {post[k]} |")
+        L.append("")
+        if not conforms:
+            (out / f"shacl-{path.stem}.txt").write_text(txt)
+            L.append(f"Full SHACL report: `shacl-{path.stem}.txt`\n")
+    L += ["## Reading", "",
+          "Self-tensions and tension edges between pairs whose own metric is below 2 sigma are not",
+          "physics; they come from declaring `inTensionWith` transitive and deriving it through the",
+          "`comparesConstraint` chain. Tension is not transitive (A vs B and B vs C at 3 sigma says",
+          "nothing about A vs C). Fixing this is an open modelling decision, see the swarm README.", ""]
+    (out / "report.md").write_text("\n".join(L))
+    print("\n".join(L))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

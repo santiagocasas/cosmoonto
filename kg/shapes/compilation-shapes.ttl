@@ -1,0 +1,40 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix cosmo: <https://w3id.org/cosmo-onto#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/cosmo-onto/shapes/> .
+
+# Contract for the H0 / w0-wa compilation graph (kg/constraints/h0_w0wa.ttl).
+# Each shape is one thing a downstream query relies on.
+
+ex:AnalysisShape a sh:NodeShape ;
+  sh:targetClass cosmo:InferenceProcess ;
+  sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+                sh:message "Every analysis cites its source paper." ] ;
+  sh:property [ sh:path cosmo:assumesModel ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "Every analysis assumes exactly one model." ] ;
+  sh:property [ sh:path prov:used ; sh:minCount 1 ;
+                sh:message "Every analysis uses at least one data product." ] .
+
+ex:ConstraintShape a sh:NodeShape ;
+  sh:targetClass cosmo:ParameterConstraint ;
+  sh:property [ sh:path cosmo:constrains ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cosmo:CosmologicalParameter ] ;
+  sh:property [ sh:path cosmo:centralValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ] ;
+  sh:property [ sh:path cosmo:uncertaintyPlus ; sh:minCount 1 ; sh:datatype xsd:double ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path cosmo:uncertaintyMinus ; sh:minCount 1 ; sh:datatype xsd:double ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:class cosmo:InferenceProcess ;
+                sh:message "Every number is attributed to an analysis." ] .
+
+ex:TensionMetricShape a sh:NodeShape ;
+  sh:targetClass cosmo:TensionMetric ;
+  sh:property [ sh:path cosmo:comparesConstraint ; sh:minCount 2 ; sh:maxCount 2 ; sh:class cosmo:ParameterConstraint ;
+                sh:message "A tension metric compares exactly two constraints." ] ;
+  sh:property [ sh:path cosmo:tensionSigma ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path cosmo:usesTensionMethod ; sh:minCount 1 ] .
+
+ex:NoSelfTension a sh:NodeShape ;
+  sh:targetSubjectsOf cosmo:inTensionWith ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "A constraint cannot be in tension with itself." ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/cosmo-onto#inTensionWith> $this . }""" ] .

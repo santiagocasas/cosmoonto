@@ -1,0 +1,453 @@
+Validation Report
+Conforms: False
+Results (68):
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:des-y3-omega-m
+	Value Node: Literal("0.339", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:des-y3-s8
+	Value Node: Literal("0.776", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:des-y3-sigma8
+	Value Node: Literal("0.733", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:desi-h0
+	Value Node: Literal("68.52", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:desi-omega-m
+	Value Node: Literal("0.295", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:kids-omega-m
+	Value Node: Literal("0.27", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:kids-s8
+	Value Node: Literal("0.759", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:kids-sigma8
+	Value Node: Literal("0.76", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-h0
+	Value Node: Literal("67.36", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-ns
+	Value Node: Literal("0.9649", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-omega-b
+	Value Node: Literal("0.0493", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-omega-m
+	Value Node: Literal("0.3153", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-s8
+	Value Node: Literal("0.832", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
+	Focus Node: ex:planck-sigma8
+	Value Node: Literal("0.8111", datatype=xsd:decimal)
+	Result Path: cosmo:centralValue
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:des-y3-omega-m
+	Value Node: Literal("0.031", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:des-y3-s8
+	Value Node: Literal("0.017", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:des-y3-sigma8
+	Value Node: Literal("0.049", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:desi-h0
+	Value Node: Literal("0.62", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:desi-omega-m
+	Value Node: Literal("0.015", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:kids-omega-m
+	Value Node: Literal("0.04", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:kids-s8
+	Value Node: Literal("0.021", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:kids-sigma8
+	Value Node: Literal("0.04", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-h0
+	Value Node: Literal("0.54", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-ns
+	Value Node: Literal("0.0042", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-omega-b
+	Value Node: Literal("0.0003", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-omega-m
+	Value Node: Literal("0.0073", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-s8
+	Value Node: Literal("0.013", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyMinus ]
+	Focus Node: ex:planck-sigma8
+	Value Node: Literal("0.0060", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyMinus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:des-y3-omega-m
+	Value Node: Literal("0.032", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:des-y3-s8
+	Value Node: Literal("0.017", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:des-y3-sigma8
+	Value Node: Literal("0.039", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:desi-h0
+	Value Node: Literal("0.62", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:desi-omega-m
+	Value Node: Literal("0.015", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:kids-omega-m
+	Value Node: Literal("0.04", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:kids-s8
+	Value Node: Literal("0.024", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:kids-sigma8
+	Value Node: Literal("0.04", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-h0
+	Value Node: Literal("0.54", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-ns
+	Value Node: Literal("0.0042", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-omega-b
+	Value Node: Literal("0.0003", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-omega-m
+	Value Node: Literal("0.0073", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-s8
+	Value Node: Literal("0.013", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:double ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minExclusive Literal("0", datatype=xsd:integer) ; sh:path cosmo:uncertaintyPlus ]
+	Focus Node: ex:planck-sigma8
+	Value Node: Literal("0.0060", datatype=xsd:decimal)
+	Result Path: cosmo:uncertaintyPlus
+	Message: Value is not Literal with datatype xsd:double
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:des-y3-omega-m
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:des-y3-omega-m->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:des-y3-s8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:des-y3-s8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:des-y3-sigma8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:des-y3-sigma8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:desi-h0
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:desi-h0->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:desi-omega-m
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:desi-omega-m->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:kids-omega-m
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:kids-omega-m->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:kids-s8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:kids-s8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:kids-sigma8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:kids-sigma8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-h0
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-h0->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-ns
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-ns->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-omega-b
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-omega-b->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-omega-m
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-omega-m->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-s8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-s8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:CosmologicalParameter ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:constrains ]
+	Focus Node: ex:planck-sigma8
+	Result Path: cosmo:constrains
+	Message: Less than 1 values on ex:planck-sigma8->cosmo:constrains
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:ParameterConstraint ; sh:maxCount Literal("2", datatype=xsd:integer) ; sh:message Literal("A tension metric compares exactly two constraints.") ; sh:minCount Literal("2", datatype=xsd:integer) ; sh:path cosmo:comparesConstraint ]
+	Focus Node: ex:planck-des-y3-s8-tension
+	Result Path: cosmo:comparesConstraint
+	Message: A tension metric compares exactly two constraints.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class cosmo:ParameterConstraint ; sh:maxCount Literal("2", datatype=xsd:integer) ; sh:message Literal("A tension metric compares exactly two constraints.") ; sh:minCount Literal("2", datatype=xsd:integer) ; sh:path cosmo:comparesConstraint ]
+	Focus Node: ex:planck-kids-s8-tension
+	Result Path: cosmo:comparesConstraint
+	Message: A tension metric compares exactly two constraints.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis cites its source paper.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path dcterms:source ]
+	Focus Node: ex:des-y3-analysis
+	Result Path: dcterms:source
+	Message: Every analysis cites its source paper.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis cites its source paper.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path dcterms:source ]
+	Focus Node: ex:desi-dr1-analysis
+	Result Path: dcterms:source
+	Message: Every analysis cites its source paper.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis cites its source paper.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path dcterms:source ]
+	Focus Node: ex:kids-1000-analysis
+	Result Path: dcterms:source
+	Message: Every analysis cites its source paper.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis cites its source paper.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path dcterms:source ]
+	Focus Node: ex:planck-2018-analysis
+	Result Path: dcterms:source
+	Message: Every analysis cites its source paper.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis uses at least one data product.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path prov:used ]
+	Focus Node: ex:des-y3-analysis
+	Result Path: prov:used
+	Message: Every analysis uses at least one data product.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis uses at least one data product.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path prov:used ]
+	Focus Node: ex:desi-dr1-analysis
+	Result Path: prov:used
+	Message: Every analysis uses at least one data product.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis uses at least one data product.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path prov:used ]
+	Focus Node: ex:kids-1000-analysis
+	Result Path: prov:used
+	Message: Every analysis uses at least one data product.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every analysis uses at least one data product.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path prov:used ]
+	Focus Node: ex:planck-2018-analysis
+	Result Path: prov:used
+	Message: Every analysis uses at least one data product.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:usesTensionMethod ]
+	Focus Node: ex:planck-des-y3-s8-tension
+	Result Path: cosmo:usesTensionMethod
+	Message: Less than 1 values on ex:planck-des-y3-s8-tension->cosmo:usesTensionMethod
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:usesTensionMethod ]
+	Focus Node: ex:planck-kids-s8-tension
+	Result Path: cosmo:usesTensionMethod
+	Message: Less than 1 values on ex:planck-kids-s8-tension->cosmo:usesTensionMethod

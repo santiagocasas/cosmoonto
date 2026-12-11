@@ -3,3 +3,6 @@
 *.Zone.Identifier
 data/chains/
 __pycache__/
+swarm/corpus/
+swarm/jobs/
+swarm/out/*/_logs/

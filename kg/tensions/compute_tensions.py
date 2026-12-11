@@ -108,11 +108,8 @@ def build_tensions_graph(g, constraints):
                 output_g.add((metric_uri, COSMO.comparesConstraint, URIRef(c1["uri"])))
                 output_g.add((metric_uri, COSMO.comparesConstraint, URIRef(c2["uri"])))
                 
-                # Create inTensionWith relation (will be derived via property chain in reasoning)
-                c1_uri = URIRef(c1["uri"])
-                c2_uri = URIRef(c2["uri"])
-                output_g.add((c1_uri, COSMO.inTensionWith, c2_uri))
-                output_g.add((c1_uri, COSMO.tensionQuantifiedBy, metric_uri))
+                # No inTensionWith here: it is derived from the metric by kg/rules/in-tension.rq
+                output_g.add((URIRef(c1["uri"]), COSMO.tensionQuantifiedBy, metric_uri))
     
     return output_g
 
@@ -134,7 +131,8 @@ def main():
     
     print(f"Wrote {output_path}")
     print(f"Tension metrics: {len(list(tensions_g.subjects(RDF.type, COSMO.TensionMetric)))}")
-    print(f"In tension pairs: {len(list(tensions_g.objects(None, COSMO.inTensionWith)))}")
+    n2 = sum(1 for v in tensions_g.objects(None, COSMO.tensionSigma) if float(v) >= 2)
+    print(f"Metrics at >= 2 sigma (become inTensionWith via kg/rules/in-tension.rq): {n2}")
 
 if __name__ == "__main__":
     main()

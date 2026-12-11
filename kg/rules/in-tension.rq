@@ -1,0 +1,21 @@
+# Derive cosmo:inTensionWith from computed tension metrics.
+#
+# Two constraints are in tension when a TensionMetric that compares exactly them reaches the
+# threshold. The threshold is a declared, visible choice (default 2 sigma), not an ontology
+# axiom: OWL has no arithmetic. Change it here or pass --threshold to kg/rules/apply_rules.py.
+# The rule writes both directions, so no reasoner is needed for symmetry.
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?a cosmo:inTensionWith ?b .
+  ?b cosmo:inTensionWith ?a .
+}
+WHERE {
+  VALUES ?threshold { 2.0 }
+  ?tm a cosmo:TensionMetric ;
+      cosmo:comparesConstraint ?a , ?b ;
+      cosmo:tensionSigma ?sigma .
+  FILTER (?a != ?b && STR(?a) < STR(?b))
+  FILTER (xsd:double(?sigma) >= ?threshold)
+}

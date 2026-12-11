@@ -93,14 +93,11 @@ data combination. That is what the human pass is for, and why every claim has `l
 
 ## Open decisions for Santiago
 
-1. **`cosmo:inTensionWith` axioms** (`ontology/cosmo-onto.ttl` lines 230 and 319 to 322). It is declared
-   symmetric, transitive, a sub-property of `comparesConstraint`, and derived by the chain
-   `comparesConstraint o comparesConstraint`. On the prototype KG, OWL-RL turns 2 asserted pairs into
-   3 pairs plus 3 self-tensions, one of them a pair with no metric at all (see `out/W4/report.md`).
-   On the compilation graph the chain never fires, so the talk data is unaffected today.
-   Recommended: drop transitivity and the chain, keep symmetry, and derive tension edges with a
-   declared threshold rule (a SPARQL CONSTRUCT or SHACL rule over `TensionMetric`), which is what
-   `kg/constraints/build_graph.py` already argues. Not changed here until you decide.
+1. ~~`cosmo:inTensionWith` axioms~~ **Decided 11 Dec: threshold rule, no transitivity.** Done in this
+   branch: symmetric only, derived by `kg/rules/in-tension.rq` (2 sigma). `check_ontology.py` now
+   asserts no self-tensions and no edge without a metric. Still open, not decided: the
+   `degenerateWith` property chain (makes every parameter degenerate with itself) and the
+   `rdfs:domain cosmo:inTensionWith` on `tensionQuantifiedBy` (types constraints as a property).
 2. **arXiv access from the cloud session.** arxiv.org and export.arxiv.org are blocked in the cloud
    environment, so the corpus has to be fetched on the laptop (or the hosts allowed).
 3. **Agent recording for the talk** (go/no-go 13 Dec): a run of this harness is a candidate.

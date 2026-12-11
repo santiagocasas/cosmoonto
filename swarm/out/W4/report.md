@@ -1,52 +1,51 @@
 # W4: ontology and graph checks
 
-Ontology: 262 triples.
+Ontology: 252 triples.
 
 ## Axioms on `cosmo:inTensionWith`
 
 - `rdf:type` owl:ObjectProperty
 - `rdf:type` owl:SymmetricProperty
-- `rdf:type` owl:TransitiveProperty
+- `rdfs:domain` cosmo:ParameterConstraint
+- `rdfs:range` cosmo:ParameterConstraint
 - `rdfs:label` "in tension with"
-- `rdfs:comment` "Relates constraints or experiments whose reported values are in statistical tension."
-- `rdfs:subPropertyOf` cosmo:comparesConstraint
-- `owl:propertyChainAxiom` _:n354d4a95335f469d98407e96d03c8bc0b5
+- `rdfs:comment` "Relates two parameter constraints whose computed tension metric reaches a declared threshold. Never asserted by hand: it is derived by the rule in kg/rules/in-tension.rq from cosmo:TensionMetric facts, because the threshold is arithmetic that OWL cannot express. Symmetric but deliberately not transitive: A in tension with B and B in tension with C says nothing about A and C."
 
 ## compilation (h0_w0wa.ttl)
 
-- Triples: 2533; after OWL-RL with ontology: 5395
+- Triples: 2533; after OWL-RL with ontology: 5455
 - SHACL before reasoning: conforms
 - SHACL after reasoning: conforms
 
-| `inTensionWith` | before | after OWL-RL |
-|---|---|---|
-| edges | 0 | 0 |
-| self | 0 | 0 |
-| pairs | 0 | 0 |
-| below 2sigma | 0 | 0 |
-| no metric | 0 | 0 |
-| non constraint nodes | 0 | 0 |
+| `inTensionWith` | before | after OWL-RL | after OWL-RL + 2 sigma rule |
+|---|---|---|---|
+| edges | 0 | 0 | 76 |
+| self | 0 | 0 | 0 |
+| pairs | 0 | 0 | 38 |
+| below 2sigma | 0 | 0 | 0 |
+| no metric | 0 | 0 | 0 |
+| non constraint nodes | 0 | 0 | 0 |
 
 ## prototype (prototype-kg.ttl)
 
-- Triples: 192; after OWL-RL with ontology: 1217
-- SHACL before reasoning: 68 violations
-- SHACL after reasoning: 76 violations
+- Triples: 194; after OWL-RL with ontology: 1190
+- SHACL before reasoning: 64 violations
+- SHACL after reasoning: 60 violations
 
-| `inTensionWith` | before | after OWL-RL |
-|---|---|---|
-| edges | 4 | 9 |
-| self | 0 | 3 |
-| pairs | 2 | 3 |
-| below 2sigma | 0 | 0 |
-| no metric | 2 | 3 |
-| non constraint nodes | 0 | 0 |
+| `inTensionWith` | before | after OWL-RL | after OWL-RL + 2 sigma rule |
+|---|---|---|---|
+| edges | 0 | 0 | 4 |
+| self | 0 | 0 | 0 |
+| pairs | 0 | 0 | 2 |
+| below 2sigma | 0 | 0 | 0 |
+| no metric | 0 | 0 | 0 |
+| non constraint nodes | 0 | 0 | 0 |
 
 Full SHACL report: `shacl-prototype-kg.txt`
 
 ## Reading
 
-Self-tensions and tension edges between pairs whose own metric is below 2 sigma are not
-physics; they come from declaring `inTensionWith` transitive and deriving it through the
-`comparesConstraint` chain. Tension is not transitive (A vs B and B vs C at 3 sigma says
-nothing about A vs C). Fixing this is an open modelling decision, see the swarm README.
+OWL-RL alone must add no `inTensionWith` edge: the property is symmetric only, with no
+transitivity and no property chain (decision of 11 Dec 2026). Every edge comes from the
+declared 2 sigma rule over a computed `TensionMetric`, so 'self', 'below 2sigma' and
+'no metric' must all be 0 in the last column.

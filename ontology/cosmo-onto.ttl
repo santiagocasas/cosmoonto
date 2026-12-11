@@ -228,8 +228,10 @@ cosmo:summarisedBy a owl:ObjectProperty ;
   rdfs:comment "Relates a posterior sample or result set to a summary derived from it." .
 
 cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:domain cosmo:ParameterConstraint ;
+  rdfs:range cosmo:ParameterConstraint ;
   rdfs:label "in tension with" ;
-  rdfs:comment "Relates constraints or experiments whose reported values are in statistical tension." .
+  rdfs:comment "Relates two parameter constraints whose computed tension metric reaches a declared threshold. Never asserted by hand: it is derived by the rule in kg/rules/in-tension.rq from cosmo:TensionMetric facts, because the threshold is arithmetic that OWL cannot express. Symmetric but deliberately not transitive: A in tension with B and B in tension with C says nothing about A and C." .
 
 cosmo:tensionQuantifiedBy a owl:ObjectProperty ;
   rdfs:domain cosmo:inTensionWith ;
@@ -314,12 +316,9 @@ cosmo:derivedFrom a owl:TransitiveProperty .
 
 cosmo:degenerateWith owl:propertyChainAxiom ( cosmo:degenerateWith cosmo:degenerateWith ) .
 
-cosmo:comparesConstraint owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
-
-cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
-  rdfs:subPropertyOf cosmo:comparesConstraint .
-
-cosmo:inTensionWith owl:propertyChainAxiom ( cosmo:comparesConstraint cosmo:comparesConstraint ) .
+# cosmo:inTensionWith carries no transitivity and no property chain (decision of 11 Dec 2026):
+# tension is not transitive, and whether a metric counts as a tension needs a numerical
+# threshold, which lives in kg/rules/in-tension.rq.
 
 cosmo:gaussian-1d-difference a cosmo:TensionMethod ;
   rdfs:label "Gaussian 1D difference" ;

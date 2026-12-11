@@ -3,7 +3,9 @@
 
 This script compares SPARQL query results before and after OWL-RL reasoning,
 showing how ontology axioms (TransitiveProperty, SymmetricProperty, propertyChainAxiom)
-materialise inferred triples that make the KG more useful.
+materialise inferred triples, and how the declared tension rule (kg/rules/in-tension.rq)
+derives cosmo:inTensionWith from computed tension metrics. Tension is not derived by OWL:
+it needs a numerical threshold, which OWL cannot express.
 
 Usage:
     python3 kg/demo_reasoning.py
@@ -25,6 +27,9 @@ from rdflib.namespace import RDF
 
 from owlrl import DeductiveClosure, OWLRL_Semantics
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "rules"))
+from apply_rules import derive_tensions  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 QUERY_DIR = ROOT / "kg" / "queries"
 RESULT_DIR = ROOT / "kg" / "results"
@@ -36,7 +41,7 @@ ONTOLOGY_URI = "https://w3id.org/cosmo-onto#"
 # Focus on queries that demonstrate reasoning effects
 DEMO_QUERIES = [
     ("q2-degenerate-parameters.sparql", "prototype-kg.ttl"),
-    ("q7-in-tension-transitive.sparql", "prototype-kg.ttl"),
+    ("q7-in-tension.sparql", "prototype-kg.ttl"),
     ("q3-tensions-over-2sigma.sparql", "prototype-kg.ttl"),
 ]
 
@@ -121,6 +126,8 @@ def main() -> int:
     print("  Running owlrl.DeductiveClosure with OWLRL_Semantics...")
     DeductiveClosure(OWLRL_Semantics).expand(graph)
     
+    n_tension = derive_tensions(graph, threshold=2.0)
+    print(f"  Applied kg/rules/in-tension.rq (threshold 2 sigma): {n_tension} tension pair(s) derived")
     post_triples = len(graph)
     new_triples = post_triples - initial_triples
     print(f"  Triples after reasoning: {post_triples} (+{new_triples} inferred)")
@@ -198,30 +205,19 @@ def main() -> int:
    Post-reasoning: symmetry adds reverse link, property chain infers indirect
    relationships.
 
-3. cosmo:inTensionWith (owl:SymmetricProperty + owl:TransitiveProperty + propertyChainAxiom)
-   
-   What it does:
-   - Sub-property of comparesConstraint
-   - Symmetric: If A inTensionWith B, infer B inTensionWith A
-   - Transitive: If A inTensionWith B and B inTensionWith C, infer A inTensionWith C
-   - Property chain: (comparesConstraint ∘ comparesConstraint) ⊆ inTensionWith
-   
-   In CosmoOnto:
-   - ex:planck-s8 cosmo:inTensionWith ex:kids-s8
-   - ex:planck-s8 cosmo:inTensionWith ex:des-y3-s8
-   - ex:kids-s8 cosmo:inTensionWith ex:planck-s8 (inferred by symmetry)
-   
-   Query q3-tensions-over-2sigma.sparql shows tension metrics. The reasoning
-   ensures that tension relations are properly closed under symmetry and
-   transitivity, preventing duplicate work and enabling chain queries.
+3. cosmo:inTensionWith (owl:SymmetricProperty, derived by a declared rule)
 
-4. cosmo:comparesConstraint (propertyChainAxiom)
-   
-   What it does: (comparesConstraint ∘ comparesConstraint) ⊆ comparesConstraint
-   This makes comparesConstraint transitive, which then feeds into inTensionWith.
-   
-   Effect: If TensionMetric A comparesConstraint Constraint X and Constraint X
-   is compared with Constraint Y, the reasoner infers the indirect relationship.
+   Not asserted by hand and not derived by OWL. The rule kg/rules/in-tension.rq adds
+   A inTensionWith B (both directions) when a cosmo:TensionMetric compares A and B
+   and its tensionSigma reaches the declared threshold (2 sigma by default).
+
+   Deliberately NOT transitive: Planck vs KiDS and Planck vs DES Y3 says nothing about
+   KiDS vs DES Y3, which in fact agree. An earlier version declared it transitive and
+   derived it through a comparesConstraint property chain; OWL-RL then produced a
+   DES Y3 vs KiDS "tension" and self-tensions (see docs/ARCHITECTURE.md, section 5.1).
+
+   Query q7-in-tension.sparql: 0 rows before (nothing is asserted), 2 rows after
+   (Planck vs KiDS at 2.5 sigma, Planck vs DES Y3 at 2.3 sigma).
 """)
     
     print("=" * 80)

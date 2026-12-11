@@ -5,9 +5,9 @@
 
 1. Parse the ontology and both graphs.
 2. SHACL-validate the compilation graph against kg/shapes/compilation-shapes.ttl (no reasoning).
-3. Apply OWL-RL closure and count what the reasoner adds for cosmo:inTensionWith, including
-   self-tensions and pairs whose own computed tension is below 2 sigma.
-4. Re-run SHACL after closure (catches self-tensions the reasoner creates).
+3. Apply OWL-RL closure, then the declared tension rule (kg/rules/in-tension.rq, 2 sigma), and
+   count cosmo:inTensionWith edges, self-tensions and pairs below 2 sigma or without a metric.
+4. Re-run SHACL after closure and rule (catches self-tensions).
 """
 from __future__ import annotations
 
@@ -15,6 +15,10 @@ import pathlib, sys
 import owlrl
 from pyshacl import validate
 from rdflib import RDF, Graph, Namespace
+
+ROOT_ = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_ / "kg/rules"))
+from apply_rules import derive_tensions  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 C = Namespace("https://w3id.org/cosmo-onto#")
@@ -54,24 +58,26 @@ def main() -> int:
         pre = tension_stats(g + onto)
         closed = g + onto
         owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(closed)
+        owl_only = tension_stats(closed)
+        derive_tensions(closed, 2.0)
         post = tension_stats(closed)
         conf2, _, txt2 = validate(closed, shacl_graph=Graph().parse(SHAPES), inference="none")
         L += [f"## {name}", "",
               f"- Triples: {len(g)}; after OWL-RL with ontology: {len(closed)}",
               f"- SHACL before reasoning: {'conforms' if conforms else f'{n_viol} violations'}",
               f"- SHACL after reasoning: {'conforms' if conf2 else str(txt2.count('Constraint Violation')) + ' violations'}",
-              "", "| `inTensionWith` | before | after OWL-RL |", "|---|---|---|"]
+              "", "| `inTensionWith` | before | after OWL-RL | after OWL-RL + 2 sigma rule |", "|---|---|---|---|"]
         for k in pre:
-            L.append(f"| {k.replace('_', ' ')} | {pre[k]} | {post[k]} |")
+            L.append(f"| {k.replace('_', ' ')} | {pre[k]} | {owl_only[k]} | {post[k]} |")
         L.append("")
         if not conforms:
             (out / f"shacl-{path.stem}.txt").write_text(txt)
             L.append(f"Full SHACL report: `shacl-{path.stem}.txt`\n")
     L += ["## Reading", "",
-          "Self-tensions and tension edges between pairs whose own metric is below 2 sigma are not",
-          "physics; they come from declaring `inTensionWith` transitive and deriving it through the",
-          "`comparesConstraint` chain. Tension is not transitive (A vs B and B vs C at 3 sigma says",
-          "nothing about A vs C). Fixing this is an open modelling decision, see the swarm README.", ""]
+          "OWL-RL alone must add no `inTensionWith` edge: the property is symmetric only, with no",
+          "transitivity and no property chain (decision of 11 Dec 2026). Every edge comes from the",
+          "declared 2 sigma rule over a computed `TensionMetric`, so 'self', 'below 2sigma' and",
+          "'no metric' must all be 0 in the last column.", ""]
     (out / "report.md").write_text("\n".join(L))
     print("\n".join(L))
     return 0

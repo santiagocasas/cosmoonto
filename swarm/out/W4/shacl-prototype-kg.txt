@@ -1,6 +1,6 @@
 Validation Report
 Conforms: False
-Results (68):
+Results (64):
 Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
 	Severity: sh:Violation
 	Source Shape: [ sh:datatype xsd:double ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:centralValue ]
@@ -381,18 +381,6 @@ Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#
 	Message: Less than 1 values on ex:planck-sigma8->cosmo:constrains
 Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
 	Severity: sh:Violation
-	Source Shape: [ sh:class cosmo:ParameterConstraint ; sh:maxCount Literal("2", datatype=xsd:integer) ; sh:message Literal("A tension metric compares exactly two constraints.") ; sh:minCount Literal("2", datatype=xsd:integer) ; sh:path cosmo:comparesConstraint ]
-	Focus Node: ex:planck-des-y3-s8-tension
-	Result Path: cosmo:comparesConstraint
-	Message: A tension metric compares exactly two constraints.
-Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
-	Severity: sh:Violation
-	Source Shape: [ sh:class cosmo:ParameterConstraint ; sh:maxCount Literal("2", datatype=xsd:integer) ; sh:message Literal("A tension metric compares exactly two constraints.") ; sh:minCount Literal("2", datatype=xsd:integer) ; sh:path cosmo:comparesConstraint ]
-	Focus Node: ex:planck-kids-s8-tension
-	Result Path: cosmo:comparesConstraint
-	Message: A tension metric compares exactly two constraints.
-Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
-	Severity: sh:Violation
 	Source Shape: [ sh:message Literal("Every analysis cites its source paper.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path dcterms:source ]
 	Focus Node: ex:des-y3-analysis
 	Result Path: dcterms:source
@@ -439,15 +427,3 @@ Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#
 	Focus Node: ex:planck-2018-analysis
 	Result Path: prov:used
 	Message: Every analysis uses at least one data product.
-Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
-	Severity: sh:Violation
-	Source Shape: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:usesTensionMethod ]
-	Focus Node: ex:planck-des-y3-s8-tension
-	Result Path: cosmo:usesTensionMethod
-	Message: Less than 1 values on ex:planck-des-y3-s8-tension->cosmo:usesTensionMethod
-Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
-	Severity: sh:Violation
-	Source Shape: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path cosmo:usesTensionMethod ]
-	Focus Node: ex:planck-kids-s8-tension
-	Result Path: cosmo:usesTensionMethod
-	Message: Less than 1 values on ex:planck-kids-s8-tension->cosmo:usesTensionMethod

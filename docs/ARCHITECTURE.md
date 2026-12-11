@@ -91,7 +91,7 @@ Line counts are of the tracked files at `86693a6`.
 | `kg/queries/q4-posterior-provenance.sparql` | 17 | Full provenance chain for every constraint. 14 rows. |
 | `kg/queries/q5-crate-provenance.sparql` | 19 | Same idea, but run against the RO-Crate JSON-LD. 3 rows. |
 | `kg/queries/q6-derived-transitive.sparql` | 12 | Transitive `derivedFrom` ancestry. **Not wired into any runner.** |
-| `kg/queries/q7-in-tension-transitive.sparql` | 11 | Tension pairs. Used by the reasoning demo. 2 rows → 3 after reasoning. |
+| `kg/queries/q7-in-tension.sparql` | 11 | Tension pairs. Used by the reasoning demo. 0 rows → 2 after the 2σ rule. |
 | `kg/results/*.md` | 7–22 | Committed query outputs. `*-pre.md` / `*-post.md` are the before/after reasoning snapshots. **`q1`–`q4` plain versions are stale**, see §5. |
 | `kg/README.md` | 39 | Documents q1–q5 only. Stale: says "v0.2", doesn't mention q6, q7, the reasoning demo, or the tension pipeline. |
 
@@ -250,7 +250,13 @@ is the fastest way to stop fooling yourself.
 | `ontology.dot` | **generated, non-deterministic** | Edge order varies per run → spurious 14-line diffs |
 | `ontology/cosmo-context.jsonld` | **real, inactive** | Documentation; the crate uses its own inline context |
 
-### 5.1 Why the reasoning demo's conclusions are false
+### 5.1 Why the reasoning demo's conclusions were false
+
+> **Status, 11 Dec 2026.** Fixed for `inTensionWith`: transitivity, the sub-property link and
+> both property chains on `inTensionWith`/`comparesConstraint` are removed; the relation is
+> symmetric only and is derived by the declared rule `kg/rules/in-tension.rq` (2σ by default).
+> `kg/prototype-kg.ttl` and `compute_tensions.py` no longer assert it. Still open: the
+> `degenerateWith` chain (line 315) and `tensionQuantifiedBy`'s domain.
 
 `ontology/cosmo-onto.ttl` lines 315–322 declare four axioms that between them
 make the OWL-RL closure produce statements that are wrong about the universe.
@@ -367,6 +373,5 @@ Where to look, by question.
   inline context.
 - Edit the ontology → rerun `make docs`.
 - Edit anything JSON → `python -m json.tool` it.
-- `inTensionWith` should never be hand-asserted in source data. It currently is,
-  in both `kg/prototype-kg.ttl` and `compute_tensions.py:114`; `PLAN.md`'s own
-  test specification forbids it.
+- `inTensionWith` is never hand-asserted in source data; it comes only from
+  `kg/rules/in-tension.rq`.

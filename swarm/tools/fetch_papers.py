@@ -38,8 +38,9 @@ def wanted() -> dict[str, dict]:
         if s.get("arxiv"):
             d = out.setdefault(str(s["arxiv"]), {"version": s.get("version"), "used_by": []})
             d["used_by"].append(a["id"])
-    cand = SWARM / "tasks/W2-candidates.yaml"
-    if cand.exists():
+    for cand in (SWARM / "tasks/W2-candidates.yaml", SWARM / "tasks/W2-discovered.yaml"):
+        if not cand.exists():
+            continue
         for c in yaml.safe_load(cand.read_text()) or []:
             out.setdefault(str(c["arxiv"]), {"version": None, "used_by": [], "expect_title": c.get("expect_title")})
     return out

@@ -34,7 +34,7 @@ W3 only for the SN and calibrator topics, W5 after the talk.
 
 | When | What |
 |---|---|
-| Fri 11 Dec evening | Fetch corpus (`tools/fetch_papers.py`), start W1 overnight |
+| Fri 11 Dec evening | Discover candidates (OpenAlex), fetch corpus (arXiv), start W1 overnight |
 | Sat 12 Dec evening | W1 validated; start W2 and W3 |
 | **Sun 13 Dec, checkpoint A** | Santiago reviews W1 in `out/REVIEW.md`; go/no-go on agent recording for the talk |
 | Mon 14 Dec | W2/W3 validated; merge accepted rows; rebuild graph and explorer |
@@ -74,7 +74,8 @@ On the laptop (arXiv is reachable there; the cloud session currently is not):
 
 ```bash
 uv pip install pyyaml rdflib owlrl pyshacl          # or: pip install ...
-python swarm/tools/fetch_papers.py                   # arXiv sources -> swarm/corpus/ (gitignored)
+python swarm/tools/discover_openalex.py              # W2/W3 candidates from OpenAlex: papers citing the compilation
+python swarm/tools/fetch_papers.py                   # arXiv sources -> swarm/corpus/ (gitignored), titles re-checked
 python swarm/tools/make_jobs.py W1                   # one prompt file per item in swarm/jobs/W1/
 MODEL=blablador/<model> PAR=4 swarm/tools/run_local.sh W1   # see the script header for the agent CLI
 python swarm/tools/validate.py W1                    # writes out/W1/_validation.md
@@ -98,6 +99,7 @@ data combination. That is what the human pass is for, and why every claim has `l
    asserts no self-tensions and no edge without a metric. Still open, not decided: the
    `degenerateWith` property chain (makes every parameter degenerate with itself) and the
    `rdfs:domain cosmo:inTensionWith` on `tensionQuantifiedBy` (types constraints as a property).
-2. **arXiv access from the cloud session.** arxiv.org and export.arxiv.org are blocked in the cloud
-   environment, so the corpus has to be fetched on the laptop (or the hosts allowed).
+2. **Network.** arxiv.org, export.arxiv.org and api.openalex.org are blocked in the cloud environment,
+   so discovery and fetching run on the laptop. OpenAlex finds papers (metadata, citations); arXiv
+   gives the LaTeX the validator matches quotes against.
 3. **Agent recording for the talk** (go/no-go 13 Dec): a run of this harness is a candidate.

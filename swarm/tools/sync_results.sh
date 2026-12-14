@@ -18,7 +18,7 @@ git pull -q --rebase origin "$BR" 2>/dev/null || true
 if [ -f swarm/out/REVIEW.md ]; then cp swarm/out/REVIEW.md ../swarm/out/REVIEW.md; [ -f ../swarm/out/W1/_validation.json ] && python ../swarm/tools/review.py >/dev/null; fi
 mkdir -p swarm/out
 rm -rf swarm/out && mkdir -p swarm/out
-(cd ../swarm/out && tar cf - --exclude=_logs --exclude=_usage.jsonl --exclude=_site .) | (cd swarm/out && tar xf -)
+(cd ../swarm/out && tar cf - --exclude=_logs --exclude=_site .) | (cd swarm/out && tar xf -)
 git add -A swarm/out
 if git diff --cached --quiet; then echo "no change"; exit 0; fi
 git commit -qm "swarm results $(date -u +%Y-%m-%dT%H:%MZ)"

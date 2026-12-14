@@ -114,22 +114,28 @@ counts per workstream and only the rows you ticked `[x]` in `out/REVIEW.md`; rep
 and unreviewed values are never published, and the publisher aborts a round if any configured key or
 a key-like string would appear in the page. Ticks survive `review.py` rebuilds.
 
-## Running on freyja (institute workstation)
+## Running on freyja (institute workstation), publishing from the VPS
 
-Everything above works the same on freyja, and nothing needs to reach freyja from outside: it only
-makes outbound connections (arXiv, OpenAlex, the model APIs, and `git push` to GitHub). Suggested split:
+Two separate processes that only talk through git, and only make outbound connections:
 
-| Where | What |
-|---|---|
-| freyja | discovery and corpus fetch, all workstream runs (`run_api.py`, many jobs in parallel), validation, publishing the status page |
-| a model server on freyja (optional) | the `local` backend in `models.yaml` if freyja has a GPU (vLLM or Ollama on 127.0.0.1) |
-| laptop | reviewing `out/REVIEW.md` (pull, tick, push) |
-| VPS | not needed; keep as fallback if freyja cannot push to GitHub |
+| Process | Where | Does | Credentials it holds |
+|---|---|---|---|
+| workers | freyja | discovery, fetch, `run_api.py` against the Blablador API, validation, `sync_results.sh` every 10 min | Blablador key (env), push access to `cosmoonto` |
+| publisher | VPS (or a second tmux pane on freyja) | `publish_status.py --results-branch swarm/results`, every 5 min | read access to `cosmoonto`, deploy key of the Pages repo |
 
-Results travel through git, not through inbound connections: `tools/sync_results.sh` commits
-`swarm/out/` (without logs or replies) to the branch `swarm/results` and pushes it. Tick rows in
-`REVIEW.md` on any machine, push, and the next `sync_results.sh` round on freyja pulls the ticks in.
-Paper sources stay on freyja (`swarm/corpus/` is gitignored).
+`sync_results.sh` commits `swarm/out/` (validated outputs, REVIEW.md, status and token counts;
+never logs or raw replies) to the branch `swarm/results`. The publisher fetches that branch, builds
+the page and pushes it to the Pages repo. Tick rows in `REVIEW.md` on the `swarm/results` branch
+from any machine; the next sync on freyja merges the ticks back. Paper sources stay on freyja.
+
+```bash
+# freyja, pane 1: workers
+python swarm/tools/make_jobs.py W1 && python swarm/tools/run_api.py W1 --par 8
+# freyja, pane 2: results to git
+while true; do swarm/tools/sync_results.sh; sleep 600; done
+# VPS: publisher
+python swarm/tools/publish_status.py --results-branch swarm/results --repo-dir ~/pages-site --subdir swarm --interval 300
+```
 
 ## What the validator guarantees, and what it does not
 

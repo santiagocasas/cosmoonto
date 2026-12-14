@@ -10,3 +10,4 @@ swarm/out/_site/
 swarm/out/_usage.jsonl
 swarm/out/_status.json
 .swarm-results-wt/
+.swarm-publish-wt/

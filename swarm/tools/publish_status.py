@@ -24,7 +24,7 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SWARM = ROOT / "swarm"
-OUT = SWARM / "out"
+OUT = SWARM / "out"  # replaced by --out-dir (e.g. a checkout of the swarm/results branch)
 CFG = yaml.safe_load((SWARM / "models.yaml").read_text())
 WS = {"W1": "Check compilation rows against papers", "W2": "Find same-data pairs",
       "W3": "Systematics catalogue", "W4": "Ontology checks", "W5": "Inference taxonomy"}
@@ -173,9 +173,23 @@ def main() -> int:
     ap.add_argument("--interval", type=int, default=300, help="seconds between rounds")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--out-dir", type=pathlib.Path, help="swarm/out to read (default: this checkout's)")
+    ap.add_argument("--results-branch", help="read outputs from this branch (e.g. swarm/results), fetched each round")
     a = ap.parse_args()
+    global OUT
+    if a.out_dir:
+        OUT = a.out_dir.resolve()
     while True:
-        subprocess.run([sys.executable, str(SWARM / "tools/review.py")], capture_output=True)
+        if a.results_branch:
+            wt = ROOT / ".swarm-publish-wt"
+            subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", a.results_branch], check=False)
+            if not wt.exists():
+                subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "-q", "--detach", str(wt),
+                                f"origin/{a.results_branch}"], check=True)
+            subprocess.run(["git", "-C", str(wt), "checkout", "-q", "--detach", f"origin/{a.results_branch}"], check=True)
+            OUT = wt / "swarm/out"
+        else:
+            subprocess.run([sys.executable, str(SWARM / "tools/review.py")], capture_output=True)
         try:
             print(time.strftime("%H:%M"), round_(a.repo_dir, a.subdir, not a.no_push), flush=True)
         except subprocess.CalledProcessError as err:

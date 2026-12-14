@@ -51,6 +51,32 @@ built a whisker plot by hand from Table 3 of twenty papers.
 
 ---
 
+## Monday, in this room
+
+| What we saw on Monday | What a machine would need to know |
+|---|---|
+| Σm<sub>ν</sub> from DESI DR2 + CMB with CamSpec PR4, Plik PR3 or HiLLiPoP PR4, and "it hinges on τ" | which **likelihood** and which **τ** each bound used |
+| The H<sub>0</sub> tension "appears with the first Planck release, in 2013" | which **data release** each point came from |
+| Planck, ACT and SPT "agree within 1.1σ", then are combined | which results **share data**, so they are not counted twice |
+| DESI vs CMB in r<sub>d</sub>h–Ω<sub>m</sub> (2.0σ, 1.6σ), then w<sub>0</sub>w<sub>a</sub> at 2.8σ, Σm<sub>ν,eff</sub> < 0 | how one discrepancy **propagates** when the model is extended |
+| S<sub>8</sub>: 3 CMB predictions vs 12 low-z results, "2–3σ low" | each row's **scale cuts, priors, method**: today a whisker plot built by hand |
+| A decade of implicit-likelihood inference | inference **without an explicit likelihood** must still be described |
+
+<div class="rule">
+
+Every one of these is a comparison across papers. None of them can be re-checked by a machine today.
+
+</div>
+
+<!--
+~60 s. Point at Monday's speakers by name if appropriate. Each row is a tension
+or a comparison the audience already accepted; the right column is the slot the
+ontology adds. The last row is a promise: CosmoOnto's inference chain must cover
+simulation-based / implicit-likelihood inference, not only Gaussian likelihoods.
+-->
+
+---
+
 ## AI is already reading it
 
 ![bg right:48% contain](img/h0swarm-live-2026-12-10.png)
@@ -155,7 +181,7 @@ at most named once in passing.
 
 ![bg right:40% contain](img/cosmo-onto-hierarchy.png)
 
-- **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood → Boltzmann code → sampler → posterior → constraint → tension*
+- **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood (explicit or learned) → Boltzmann code → sampler → posterior → constraint → tension*
 - Built on **W3C PROV**: an inference *is* a provenance activity, so generic tools understand it
 - **Compilation**: 29 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses, each with data products, model, priors, codes, and the table or equation the number came from
 - **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* from the stored constraints; symmetric, deliberately not transitive

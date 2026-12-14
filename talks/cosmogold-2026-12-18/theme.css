@@ -1,0 +1,137 @@
+.reveal .sl-block .sl-block-content { font-family: Montserrat, Helvetica, sans-serif; line-height: 1.35; }
+.reveal .sl-block[data-block-type="text"] ul, .reveal .sl-block[data-block-type="text"] ol
+  { margin: 0; padding-left: 1.2em; }
+.reveal .sl-block[data-block-type="text"] li { margin-bottom: 0.3em; }
+.reveal .sl-block[data-block-type="text"] p { margin: 0 0 0.45em 0; }
+.reveal .sl-block-content h3 { font-size: 1em; margin: 0 0 0.3em 0; color: #00549F; }
+.reveal .sl-block-content table { border-collapse: collapse; width: 100%; font-size: 0.82em;
+  border-top: 2px solid #1F1F1F; border-bottom: 2px solid #1F1F1F; }
+.reveal .sl-block-content th, .reveal .sl-block-content td { padding: 5px 12px; text-align: left; vertical-align: top; }
+.reveal .sl-block-content thead th { border-bottom: 1px solid #1F1F1F; color: #00549F; font-weight: 700; }
+.reveal .sl-block-content code { font-family: "Courier New", monospace; font-size: 0.88em; background: #f2f4f7; padding: 0 4px; border-radius: 3px; }
+.reveal .sl-block-content pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px 14px;
+  font-size: 0.62em; line-height: 1.35; white-space: pre-wrap; word-break: break-all; overflow: hidden; margin: 0 0 0.5em 0; text-align: left; box-shadow: none; width: auto; }
+.reveal .sl-block-content pre code { background: none; padding: 0; font-size: 1em; }
+.reveal .sl-block-content blockquote { margin: 0 0 0.5em 0; padding: 4px 18px; border-left: 4px solid #ccc;
+  color: #444; font-style: italic; width: auto; background: none; box-shadow: none; }
+.reveal .sl-block-content .rule { border-left: 5px solid #00549F; padding-left: 22px; }
+.reveal .sl-block-content .sh-box { border: 2px solid #ddd; border-radius: 10px; padding: 12px 18px; }
+.reveal .sl-block-content .prelim { color: #b5470b; font-weight: bold; }
+.reveal .sl-block-content .small { font-size: 0.72em; }
+.reveal .sl-block-content .tiny { font-size: 0.58em; color: #666666; }
+.reveal .sl-block-content kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 5px; font-size: 0.85em; }
+/* Editorial theme. This HTML is the authoring source; do not regenerate from Marp. */
+.reveal .slides section.demo-step { background: #f7f3eb; }
+.reveal .slides section.stack { background: transparent; }
+.reveal .demo-step .demo-code {
+  font: 24px/1.55 "Courier New", monospace; white-space: pre-wrap;
+  background: #152322 !important; color: #fff8e9 !important;
+  padding: 24px; border-radius: 8px; margin: 0;
+}
+.reveal .demo-code .earlier { color: #bccbc5; }
+.reveal .demo-code .added {
+  display: block; color: #fff1be; background: #3a4936;
+  border-left: 4px solid #e8bb73; padding-left: 12px;
+}
+.reveal .demo-kicker { color: #93502e; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+.reveal .demo-step h2 { font: 600 38px/1.2 Montserrat, sans-serif; color: #252b29; text-align: left; text-transform: none; }
+.reveal .demo-step .demo-note { font-size: 23px; color: #343e38; }
+.reveal .demo-nav { font-size: 16px; color: #6b6255; }
+.reveal .sl-block-content pre code span { color: #f3ead7 !important; }
+.reveal .sl-block-content pre code .hljs-string { color: #ffe2a8 !important; }
+.reveal .sl-block-content pre code .hljs-attr { color: #b6f0e2 !important; }
+.reveal .sl-block-content pre code .hljs-keyword { color: #e2c7ff !important; }
+.reveal .sl-block-content pre code .hljs-comment { color: #bdc9c1 !important; }
+:root { --accent: #a64e2f; --paper: #f7f3eb; --ink: #252b29; --copper: #a64e2f; }
+.reveal-viewport { background: var(--paper); }
+.reveal .slides section:not(.stack) {
+  background: var(--paper);
+  background-image: radial-gradient(ellipse at 100% 0%, #e8dfcc66, transparent 55%);
+}
+.reveal .sl-block .sl-block-content { color: var(--ink); }
+.reveal .sl-block-content[style*="color: #00549F"] {
+  color: var(--ink) !important;
+  letter-spacing: -0.035em;
+}
+.reveal .sl-block-content[style*="font-size: 40px"] b { font-weight: 600; }
+.reveal .sl-block-content[style*="font-size: 54px"] {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+.reveal .sl-block-content[style*="color: #1F1F1F"] { color: var(--ink) !important; }
+.reveal .sl-block-content[style*="color: #999999"] { color: #77786f !important; letter-spacing: .025em; }
+.reveal .sl-block[data-block-type="shape"][style*="width: 24px"] {
+  width: 5px !important; height: 110px !important; top: 40px !important;
+}
+.reveal rect[fill="#00549F"] { fill: var(--copper); }
+.reveal .sl-block-content a,
+.reveal .sl-block-content h3,
+.reveal .sl-block-content thead th { color: var(--copper); }
+.reveal .sl-block-content li::marker { color: var(--copper); }
+.reveal .sl-block-content .rule { border-color: var(--copper); }
+.reveal .sl-block-content .sh-box {
+  background: #fffdf8; border: 1px solid #dcd5c7;
+  border-top: 3px solid var(--copper); border-radius: 2px;
+  box-shadow: 0 8px 24px #302c2210;
+}
+.reveal .sl-block-content blockquote {
+  border-left: 2px solid var(--copper); color: #625549;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.reveal .sl-block-content table { border-color: #b5a58e; }
+.reveal .sl-block-content thead th { border-color: #b5a58e; background: #eae2d4; }
+.reveal .sl-block-content tbody tr:nth-child(even) { background: #ece6db88; }
+.reveal .sl-block-content code { background: #e9e3d8; color: #633d2c; }
+.reveal .sl-block-content pre {
+  background: #202b2a; border: 1px solid #334440; border-radius: 7px;
+  box-shadow: 0 6px 18px #17201d18;
+}
+.reveal .sl-block-content pre code,
+.reveal .sl-block-content pre code.hljs {
+  background: transparent; color: #f2ede1;
+}
+.reveal .sl-block-content pre .hljs-comment { color: #a8b7a5; }
+.reveal .sl-block-content pre .hljs-string { color: #e6be92; }
+.reveal .sl-block-content pre .hljs-attr,
+.reveal .sl-block-content pre .hljs-keyword { color: #99c8bf; }
+.reveal .sl-block-content img[src*="santiago.jpg"] {
+  border-radius: 18px !important;
+  box-shadow: 0 12px 35px #252b2926 !important;
+}
+.reveal .slides section[data-background-color="#00549F"] {
+  background: #192b29;
+  background-image:
+    radial-gradient(circle at 85% 50%, transparent 0 150px, #c8a47a33 151px 152px, transparent 153px),
+    radial-gradient(circle at 85% 50%, transparent 0 255px, #c8a47a22 256px 257px, transparent 258px),
+    radial-gradient(ellipse at 100% 100%, #46605088, transparent 65%);
+}
+.reveal section[data-background-color="#00549F"]::before {
+  content: "TOWARDS THE ONTOLOGY OF COSMOLOGY";
+  position: absolute; top: 84px; left: 100px;
+  font: 14px Montserrat, sans-serif; letter-spacing: .22em; color: #d3b38b;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content {
+  color: #f7f3eb !important;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content[style*="font-size: 60px"] {
+  font-family: Georgia, "Times New Roman", serif; letter-spacing: -.035em;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content[style*="font-size: 34px"] {
+  color: #d3b38b !important;
+}
+.reveal .progress { height: 3px; color: var(--copper); background: #252b2910; }
+.reveal .controls { color: var(--copper); }
+.reveal .slide-number { background: transparent; color: #887a65; font-size: 13px; }
+.reveal .slide-background { background-color: var(--paper) !important; }
+.reveal .slide-background[style*="rgb(0, 84, 159)"],
+.reveal .slide-background[style*="#00549F"] { background-color: #192b29 !important; }
+.reveal .progress span { background: var(--copper) !important; }
+.reveal .sl-block-content pre code,
+.reveal .sl-block-content pre code.hljs { background: transparent !important; color: #f2ede1 !important; }
+.reveal .sl-block-content pre .hljs-string { color: #e6be92 !important; }
+.reveal .sl-block-content pre .hljs-comment { color: #a8b7a5 !important; }
+.reveal section[data-id="s01"] [data-block-id="s01b4"] { width: 895px !important; }
+.reveal section[data-id="s01"] [data-block-id="s01b4"] .sl-block-content { font-size: 25px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section { transition: none !important; }
+}

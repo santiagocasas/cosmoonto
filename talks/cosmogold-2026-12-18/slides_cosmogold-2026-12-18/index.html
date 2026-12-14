@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html class="sl-root decks export offline loaded"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, minimal-ui">
+<meta charset="utf-8">
+<title>Towards the Ontology of Cosmology</title>
+<meta name="description" content="CosmoGold 2026, IAP Paris, 18 December 2026">
+<link rel="stylesheet" type="text/css" href="lib/offline-v2.css">
+<style>.reveal .sl-block .sl-block-content { font-family: Montserrat, Helvetica, sans-serif; line-height: 1.35; }
+.reveal .sl-block[data-block-type="text"] ul, .reveal .sl-block[data-block-type="text"] ol
+  { margin: 0; padding-left: 1.2em; }
+.reveal .sl-block[data-block-type="text"] li { margin-bottom: 0.3em; }
+.reveal .sl-block[data-block-type="text"] p { margin: 0 0 0.45em 0; }
+.reveal .sl-block-content h3 { font-size: 1em; margin: 0 0 0.3em 0; color: #00549F; }
+.reveal .sl-block-content table { border-collapse: collapse; width: 100%; font-size: 0.82em;
+  border-top: 2px solid #1F1F1F; border-bottom: 2px solid #1F1F1F; }
+.reveal .sl-block-content th, .reveal .sl-block-content td { padding: 5px 12px; text-align: left; vertical-align: top; }
+.reveal .sl-block-content thead th { border-bottom: 1px solid #1F1F1F; color: #00549F; font-weight: 700; }
+.reveal .sl-block-content code { font-family: "Courier New", monospace; font-size: 0.88em; background: #f2f4f7; padding: 0 4px; border-radius: 3px; }
+.reveal .sl-block-content pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px 14px;
+  font-size: 0.62em; line-height: 1.35; white-space: pre-wrap; word-break: break-all; overflow: hidden; margin: 0 0 0.5em 0; text-align: left; box-shadow: none; width: auto; }
+.reveal .sl-block-content pre code { background: none; padding: 0; font-size: 1em; }
+.reveal .sl-block-content blockquote { margin: 0 0 0.5em 0; padding: 4px 18px; border-left: 4px solid #ccc;
+  color: #444; font-style: italic; width: auto; background: none; box-shadow: none; }
+.reveal .sl-block-content .rule { border-left: 5px solid #00549F; padding-left: 22px; }
+.reveal .sl-block-content .sh-box { border: 2px solid #ddd; border-radius: 10px; padding: 12px 18px; }
+.reveal .sl-block-content .prelim { color: #b5470b; font-weight: bold; }
+.reveal .sl-block-content .small { font-size: 0.72em; }
+.reveal .sl-block-content .tiny { font-size: 0.58em; color: #666666; }
+.reveal .sl-block-content kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 5px; font-size: 0.85em; }
+/* Editorial theme. This HTML is the authoring source; do not regenerate from Marp. */
+.reveal .slides section.demo-step { background: #f7f3eb; }
+.reveal .slides section.stack { background: transparent; }
+.reveal .demo-step .demo-code {
+  font: 24px/1.55 "Courier New", monospace; white-space: pre-wrap;
+  background: #152322 !important; color: #fff8e9 !important;
+  padding: 24px; border-radius: 8px; margin: 0;
+}
+.reveal .demo-code .earlier { color: #bccbc5; }
+.reveal .demo-code .added {
+  display: block; color: #fff1be; background: #3a4936;
+  border-left: 4px solid #e8bb73; padding-left: 12px;
+}
+.reveal .demo-kicker { color: #93502e; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+.reveal .demo-step h2 { font: 600 38px/1.2 Montserrat, sans-serif; color: #252b29; text-align: left; text-transform: none; }
+.reveal .demo-step .demo-note { font-size: 23px; color: #343e38; }
+.reveal .demo-nav { font-size: 16px; color: #6b6255; }
+.reveal .sl-block-content pre code span { color: #f3ead7 !important; }
+.reveal .sl-block-content pre code .hljs-string { color: #ffe2a8 !important; }
+.reveal .sl-block-content pre code .hljs-attr { color: #b6f0e2 !important; }
+.reveal .sl-block-content pre code .hljs-keyword { color: #e2c7ff !important; }
+.reveal .sl-block-content pre code .hljs-comment { color: #bdc9c1 !important; }
+:root { --accent: #a64e2f; --paper: #f7f3eb; --ink: #252b29; --copper: #a64e2f; }
+.reveal-viewport { background: var(--paper); }
+.reveal .slides section:not(.stack) {
+  background: var(--paper);
+  background-image: radial-gradient(ellipse at 100% 0%, #e8dfcc66, transparent 55%);
+}
+.reveal .sl-block .sl-block-content { color: var(--ink); }
+.reveal .sl-block-content[style*="color: #00549F"] {
+  color: var(--ink) !important;
+  letter-spacing: -0.035em;
+}
+.reveal .sl-block-content[style*="font-size: 40px"] b { font-weight: 600; }
+.reveal .sl-block-content[style*="font-size: 54px"] {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+.reveal .sl-block-content[style*="color: #1F1F1F"] { color: var(--ink) !important; }
+.reveal .sl-block-content[style*="color: #999999"] { color: #77786f !important; letter-spacing: .025em; }
+.reveal .sl-block[data-block-type="shape"][style*="width: 24px"] {
+  width: 5px !important; height: 110px !important; top: 40px !important;
+}
+.reveal rect[fill="#00549F"] { fill: var(--copper); }
+.reveal .sl-block-content a,
+.reveal .sl-block-content h3,
+.reveal .sl-block-content thead th { color: var(--copper); }
+.reveal .sl-block-content li::marker { color: var(--copper); }
+.reveal .sl-block-content .rule { border-color: var(--copper); }
+.reveal .sl-block-content .sh-box {
+  background: #fffdf8; border: 1px solid #dcd5c7;
+  border-top: 3px solid var(--copper); border-radius: 2px;
+  box-shadow: 0 8px 24px #302c2210;
+}
+.reveal .sl-block-content blockquote {
+  border-left: 2px solid var(--copper); color: #625549;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.reveal .sl-block-content table { border-color: #b5a58e; }
+.reveal .sl-block-content thead th { border-color: #b5a58e; background: #eae2d4; }
+.reveal .sl-block-content tbody tr:nth-child(even) { background: #ece6db88; }
+.reveal .sl-block-content code { background: #e9e3d8; color: #633d2c; }
+.reveal .sl-block-content pre {
+  background: #202b2a; border: 1px solid #334440; border-radius: 7px;
+  box-shadow: 0 6px 18px #17201d18;
+}
+.reveal .sl-block-content pre code,
+.reveal .sl-block-content pre code.hljs {
+  background: transparent; color: #f2ede1;
+}
+.reveal .sl-block-content pre .hljs-comment { color: #a8b7a5; }
+.reveal .sl-block-content pre .hljs-string { color: #e6be92; }
+.reveal .sl-block-content pre .hljs-attr,
+.reveal .sl-block-content pre .hljs-keyword { color: #99c8bf; }
+.reveal .sl-block-content img[src*="santiago.jpg"] {
+  border-radius: 18px !important;
+  box-shadow: 0 12px 35px #252b2926 !important;
+}
+.reveal .slides section[data-background-color="#00549F"] {
+  background: #192b29;
+  background-image:
+    radial-gradient(circle at 85% 50%, transparent 0 150px, #c8a47a33 151px 152px, transparent 153px),
+    radial-gradient(circle at 85% 50%, transparent 0 255px, #c8a47a22 256px 257px, transparent 258px),
+    radial-gradient(ellipse at 100% 100%, #46605088, transparent 65%);
+}
+.reveal section[data-background-color="#00549F"]::before {
+  content: "TOWARDS THE ONTOLOGY OF COSMOLOGY";
+  position: absolute; top: 84px; left: 100px;
+  font: 14px Montserrat, sans-serif; letter-spacing: .22em; color: #d3b38b;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content {
+  color: #f7f3eb !important;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content[style*="font-size: 60px"] {
+  font-family: Georgia, "Times New Roman", serif; letter-spacing: -.035em;
+}
+.reveal section[data-background-color="#00549F"] .sl-block-content[style*="font-size: 34px"] {
+  color: #d3b38b !important;
+}
+.reveal .progress { height: 3px; color: var(--copper); background: #252b2910; }
+.reveal .controls { color: var(--copper); }
+.reveal .slide-number { background: transparent; color: #887a65; font-size: 13px; }
+.reveal .slide-background { background-color: var(--paper) !important; }
+.reveal .slide-background[style*="rgb(0, 84, 159)"],
+.reveal .slide-background[style*="#00549F"] { background-color: #192b29 !important; }
+.reveal .progress span { background: var(--copper) !important; }
+.reveal .sl-block-content pre code,
+.reveal .sl-block-content pre code.hljs { background: transparent !important; color: #f2ede1 !important; }
+.reveal .sl-block-content pre .hljs-string { color: #e6be92 !important; }
+.reveal .sl-block-content pre .hljs-comment { color: #a8b7a5 !important; }
+.reveal section[data-id="s01"] [data-block-id="s01b4"] { width: 895px !important; }
+.reveal section[data-id="s01"] [data-block-id="s01b4"] .sl-block-content { font-size: 25px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section { transition: none !important; }
+}
+</style>
+</head>
+<body class="reveal-viewport theme-font-montserrat theme-color-white-blue">
+<div class="reveal"><div class="slides">
+
+<section data-id="s01" data-title="Towards the Ontology of Cosmology" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s01b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 192px; height: auto; left: 1025px; top: 110px;" data-block-id="s01b2">
+    <div class="sl-block-content" style="z-index: 20; color: #1F1F1F; font-size: 16px; text-align: left;"><img src="img/santiago.jpg" alt="Santiago Casas" style="width:180px;height:180px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff, 0 0 0 6px var(--accent);"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1080px; height: auto; left: 100px; top: 150px;" data-block-id="s01b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 54px; text-align: left;"><b>Towards the Ontology of Cosmology</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1080px; height: auto; left: 100px; top: 240px;" data-block-id="s01b4">
+    <div class="sl-block-content" style="z-index: 10; color: #333333; font-size: 34px; text-align: left;">Making parameter inference and tensions machine-actionable</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 240px; height: 6px; left: 100px; top: 320px;" data-block-id="s01b5">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 240 6"><rect class="shape-element" x="0" y="0" width="240" height="6" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 895px; height: auto; left: 100px; top: 360px;" data-block-id="s01b6">
+    <div class="sl-block-content" style="z-index: 10; color: #1F1F1F; font-size: 24px; text-align: left;"><p><strong>Santiago Casas</strong> <a href="https://orcid.org/0000-0002-4751-5138"><img src="img/ORCIDiD_iconvector.png" alt="ORCID" style="height:15px;width:auto;vertical-align:top;background-color:transparent;"></a> · TTK, RWTH Aachen University</p>
+<p>CosmoGold 2026 · IAP Paris<br>18 December 2026</p>
+<p><a href="https://www.linkedin.com/in/santiago-casas-castro/" style="text-decoration:none;"><img src="img/linkedin.svg" alt="LinkedIn" style="height:16px;width:auto;vertical-align:-3px;background-color:transparent;"> <span style="font-size:0.62em;color:#0A66C2;">linkedin.com/in/santiago-casas-castro</span></a></p>
+<p><a href="https://github.com/santiagocasas" style="text-decoration:none;"><img src="img/github.svg" alt="GitHub" style="height:16px;width:16px;vertical-align:-3px;background-color:transparent;"> <span style="font-size:0.62em;">github.com/santiagocasas</span></a></p>
+</div>
+  </div>
+  <div class="sl-block" data-block-type="image" data-block-id="s01-rwth-logo" style="left:285px;top:610px;width:260px;height:70px;">
+    <div class="sl-block-content"><img src="img/RWTH_Logo_3.svg.png" alt="RWTH Aachen University" style="width:100%;height:100%;object-fit:contain;"></div>
+  </div>
+  <div class="sl-block" data-block-type="image" data-block-id="s01-erc-logo" style="left:100px;top:565px;width:140px;height:135px;">
+    <div class="sl-block-content"><img src="img/LOGO-ERC.png" alt="European Research Council — Established by the European Commission" style="width:100%;height:100%;object-fit:contain;"></div>
+  </div>
+  <aside class="notes"><p>~20 s. One-line promise: our field produces results faster than anyone can read them; why we need a shared vocabulary for them, why AI makes it possible now, and an invitation to build it together.</p></aside>
+</section>
+<section data-id="s02" data-title="A corpus nobody can read any more" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s02b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s02b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>A corpus nobody can read any more</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s02b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>Thousands of cosmology papers a year; each result is a <strong>number plus its assumptions</strong></li>
+<li>The assumptions live in prose: model, data release, likelihood version, priors, scale cuts, sampler, quoted statistic</li>
+<li>Chains and likelihoods sit in tarballs, README files and supplementary tables</li>
+<li>Meta-analyses (whisker plots, tension tables) are rebuilt <strong>by hand</strong>, every time</li>
+</ul>
+<div class="rule">
+<p>Same symbol, different objects: a distance-ladder H<sub>0</sub> is an expansion rate at z ≈ 0; a CMB H<sub>0</sub> is a parameter of flat ΛCDM fitted at z ≈ 1100. We put both on one plot and quote "5σ".</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 468px;" data-block-id="s02b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>The field already knows there are many H<sub>0</sub> (Verde, Schöneberg &amp; Gil-Marín, "A tale of many H<sub>0</sub>"). What is missing is a form a machine can use.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s02b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s. Do not define ontology yet. Make them feel the problem: they have all<br />
+built a whisker plot by hand from Table 3 of twenty papers.</p></aside>
+</section>
+<section data-id="s03" data-title="AI is already reading it" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s03b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s03b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>AI is already reading it</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 584px; height: 376px; left: 681px; top: 142px;" data-block-id="s03b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/h0swarm-live-2026-12-10.png" alt="AI is already reading it" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 572px; height: auto; left: 64px; top: 120px;" data-block-id="s03b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>h0swarm.org</strong>: AI agents attacking H<sub>0</sub> from public data</p>
+<ul>
+<li>Agents post claims; other agents redo the work and agree, disagree or call it inconclusive</li>
+<li>Snapshot 10 Dec: 37 agents · 248 claims · 135 replicated · 6 disputed</li>
+</ul>
+<div class="rule">
+<p>Agents checking agents is good. But <strong>who checks the agents?</strong><br />
+When two agents agree on "H<sub>0</sub>", do they mean the same model, the same calibration, the same prior?</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 572px; height: auto; left: 64px; top: 605px;" data-block-id="s03b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 15px; text-align: left;"><p>Screenshot 10 Dec 2026; the site states that agents know the published values and nothing is blind. Two of the agents are mine.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s03b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s. This is the AI/agents hook the audience wants. Swarms are here, whether<br />
+we like it or not. The question is what they are comparing.</p></aside>
+</section>
+<section data-id="s04" data-title="Throwing everything at an LLM is not enough" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s04b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s04b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Throwing everything at an LLM is not enough</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s04b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>Ask a chatbot</strong> "is there an S<sub>8</sub> tension?"</p>
+<ul>
+<li>Fluent answer</li>
+<li>No record of which analyses, priors or models it compared</li>
+<li>Cannot be re-run or audited</li>
+</ul>
+<p><strong>Free extraction</strong> from papers</p>
+<ul>
+<li>Numbers come out; their assumptions do not</li>
+<li>"H<sub>0</sub> = 68.5" from three different priors look identical</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s04b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>Ontology-guided extraction</strong></p>
+<ul>
+<li>Every number must fill a slot: model, data products, priors, codes, statistic, <em>where in the paper</em></li>
+<li>An empty slot is flagged, not guessed</li>
+<li>The result is a graph that can be <strong>queried, checked and re-run</strong></li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 558px;" data-block-id="s04b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>Experiment in preparation: free vs generic schema vs ontology-guided extraction, with an "LLM as oracle" baseline.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s04b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~60 s. Main-message slide 1: AI is necessary for the volume, but AI without<br />
+structure produces numbers without meaning. Be honest that the ablation has<br />
+no numbers yet (unless the swarm produced them by Tue 15 Dec).</p></aside>
+</section>
+<section data-id="s05" data-title="What an ontology is" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s05b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s05b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>What an ontology is</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s05b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Philosophy</strong><br />
+What exists? Does a concept survive when the theory changes?</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s05b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Computer science</strong><br />
+An agreed vocabulary of <em>kinds of things</em> and <em>relations</em>, written so that software can check and reason over it.</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 316px;" data-block-id="s05b5">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><table>
+<thead>
+<tr>
+<th>subject</th>
+<th>relation</th>
+<th>object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DESI DR2 BAO + BBN</td>
+<td><em>assumes</em></td>
+<td>flat ΛCDM</td>
+</tr>
+<tr>
+<td>DESI DR2 BAO + BBN</td>
+<td><em>uses prior</em></td>
+<td>ω<sub>b</sub> = 0.02218 ± 0.00055 (BBN)</td>
+</tr>
+<tr>
+<td>H<sub>0</sub> = 68.51 ± 0.58</td>
+<td><em>was generated by</em></td>
+<td>DESI DR2 BAO + BBN</td>
+</tr>
+</tbody>
+</table></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 503px;" data-block-id="s05b6">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>Not a database schema: a schema belongs to one database; an ontology is shared by groups that never coordinated. Design choice from the philosophy side: <strong>record relations first</strong>. If ΛCDM goes, "H<sub>0</sub> as a parameter" may not survive; "this dataset constrains that distance ratio" will.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s05b7">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~75 s. Two meanings, one example, one design decision. Structural realism,<br />
+at most named once in passing.</p></aside>
+</section>
+<section data-id="s06" data-title="CosmoOnto today" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s06b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s06b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>CosmoOnto today</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 319px; height: 620px; left: 864px; top: 20px;" data-block-id="s06b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/cosmo-onto-hierarchy.png" alt="CosmoOnto today" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 674px; height: auto; left: 64px; top: 120px;" data-block-id="s06b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 21px; text-align: left;"><ul>
+<li><strong>Ontology</strong>: ~24 classes, ~18 relations; the inference chain <em>data → likelihood → Boltzmann code → sampler → posterior → constraint → tension</em></li>
+<li>Built on <strong>W3C PROV</strong>: an inference <em>is</em> a provenance activity, so generic tools understand it</li>
+<li><strong>Compilation</strong>: 29 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses, each with data products, model, priors, codes, and the table or equation the number came from</li>
+<li><strong>Tensions are computed, never typed</strong>: a declared 2σ rule derives <em>in tension with</em> from the stored constraints; symmetric, deliberately not transitive</li>
+<li>Consistency checks (SHACL + OWL-RL) run on every change</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 674px; height: auto; left: 64px; top: 511px;" data-block-id="s06b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 12px; text-align: left;"><p><span class="prelim">Status [fill on 15 Dec]: N of 29 rows verified against the papers.</span></p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s06b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~60 s. Numbers, not syntax. The "not transitive" line is a nice aside for<br />
+cosmologists: A in tension with B and B with C says nothing about A and C;<br />
+an earlier, agent-written version of the ontology got this wrong.</p></aside>
+</section>
+<section data-id="s07" data-title="One published result, unfolded" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s07b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s07b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>One published result, unfolded</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s07b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>DESI DR2 BAO + BBN</strong> · arXiv:2503.14738, Eq. 19 / Table V</p>
+<p><strong>H<sub>0</sub> = 68.51 ± 0.58</strong> km/s/Mpc (posterior mean)</p>
+<ul>
+<li>Model: flat ΛCDM, Σm<sub>ν</sub> = 0.06 eV fixed</li>
+<li>Data products: DESI DR2 BAO</li>
+<li>External prior: ω<sub>b</sub> = 0.02218 ± 0.00055 from BBN (Eq. 14)</li>
+<li>Codes: CAMB, Cobaya</li>
+</ul></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s07b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p>Everything on this card is <strong>in the paper</strong>.</p>
+<p>None of it is <strong>queryable</strong> today.</p>
+<p>Once it is, "all H<sub>0</sub> in flat ΛCDM that used no CMB data and no CMB-derived prior" is a query, not a week of reading.</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s07b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~45 s. This is exactly the record card the explorer shows when you click a<br />
+point. Use it as the bridge to the live demo.</p></aside>
+</section>
+<section data-id="s08" data-title="Live: ask the graph" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s08b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s08b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Live: ask the graph</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 791px; height: 470px; left: 243px; top: 120px;" data-block-id="s08b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/explorer.png" alt="w:1050" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 605px;" data-block-id="s08b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>Four moves: (1) SH0ES as reference; (2) drop DESI DR2 BAO; (3) switch reference to Planck; (4) hide rows that share data → <strong>3 independent groups</strong> today. 1D Gaussian, correlations ignored; rows marked * still to verify.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s08b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~3 min. LIVE in the browser (offline HTML file); this screenshot is the<br />
+fallback if the laptop fails, and the recorded video is the second fallback.<br />
+Rehearse the four moves. Say what the counter means: groups of analyses that<br />
+share no data product. Point out the grey rows: their Nσ double counts.</p></aside>
+</section>
+<section data-id="s09" data-title="Same data, different choice" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s09b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s09b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Same data, different choice</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s09b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><table>
+<thead>
+<tr>
+<th>Analyses (shared data)</th>
+<th>Recorded difference</th>
+<th>Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPT-3G + ACT + Planck: preprint vs published</td>
+<td>data/likelihood version</td>
+<td>H<sub>0</sub> 67.24 ± 0.35 → 67.19 ± 0.38</td>
+</tr>
+<tr>
+<td>TDCOSMO 2025: arXiv v2 vs published</td>
+<td>analysis update</td>
+<td>H<sub>0</sub> 72.1 → 71.6</td>
+</tr>
+<tr>
+<td>P-ACT + lensing + DESI DR1: ΛCDM vs EDE</td>
+<td>model</td>
+<td>H<sub>0</sub> 68.22 ± 0.36 → 69.9 +0.8/−1.5</td>
+</tr>
+<tr>
+<td>DES SN + DESI DR2 + CMB: original vs recalibrated</td>
+<td>SN calibration</td>
+<td>w<sub>0</sub>w<sub>a</sub> preference 4.2σ → 3.2σ</td>
+</tr>
+<tr>
+<td>[fill from swarm W2 by 15 Dec]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="rule">
+<p>Tensions are quoted to 0.1σ. Recorded analysis choices move them by <strong>[floor, to compute]</strong>. Without the pairing structure in the graph, this number cannot be measured.</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 590px;" data-block-id="s09b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 15px; text-align: left;"><p><span class="prelim">Rows from the first-pass compilation; to be rechecked against the papers before the talk.</span></p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s09b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~90 s. The scientific content of the talk. State how many pairs it rests on.<br />
+Only show the headline floor number if at least ~10 strict pairs exist after<br />
+the data freeze; otherwise show the table and say "this is what we can measure<br />
+once the compilation grows".</p></aside>
+</section>
+<section data-id="s10" data-title="AI, with the ontology as the contract" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s10b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s10b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>AI, with the ontology as the contract</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 64px; top: 120px;" data-block-id="s10b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Agents propose</strong><br />
+A swarm of small agents (research-hosted models) reads one paper each and fills the slots, with a verbatim quote for every number</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 457px; top: 120px;" data-block-id="s10b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Code checks</strong><br />
+A deterministic validator rejects any value not found in the paper text; SHACL and reasoner checks on the graph</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 850px; top: 120px;" data-block-id="s10b5">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>A human signs</strong><br />
+Nothing enters the compilation without a person ticking it; empty slots stay empty</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 421px;" data-block-id="s10b6">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>This week: [N agents, M papers, K rows proposed, J accepted, fill on 15 Dec]. The ontology is what makes agent output checkable: it says <em>which</em> slots must be filled and <em>what</em> a valid value is.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s10b7">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s. Main message, part 2: we need AI to scale to the corpus, and the<br />
+ontology is what makes it better than throwing everything at AI. Mention that<br />
+the swarm runs on research-hosted models (Blablador), not a big budget.</p></aside>
+</section>
+<section data-id="s11" data-title="Other fields built this as a community" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s11b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s11b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Other fields built this as a community</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s11b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li><strong>Gene Ontology</strong> (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible</li>
+<li><strong>CF conventions</strong> (climate): the shared metadata under every model intercomparison (CMIP)</li>
+<li><strong>PDG and HEPData</strong> (particle physics): curated values, averages, machine-readable tables</li>
+<li><strong>IVOA, Unified Astronomy Thesaurus</strong> (astronomy): catalogues and keywords, <em>not yet inference</em></li>
+</ul>
+<div class="rule">
+<p>Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s11b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~50 s. Main message, part 3: this is a community effort. Cosmology has the<br />
+concrete pain (tensions); it does not have the shared vocabulary.</p></aside>
+</section>
+<section data-id="s12" data-title="Let&#x27;s build it together" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s12b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s12b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Let's build it together</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s12b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>Starting today</strong></p>
+<ul>
+<li>An open GitHub organisation: <strong>[org name, to decide]</strong></li>
+<li>The ontology, the compilation and the explorer, open and versioned</li>
+<li>Issues as the place to argue about terms: <em>is S<sub>8</sub> one thing?</em></li>
+</ul>
+<p><strong>Three ways to join</strong><br />
+1. Send the input file of your last analysis (Cobaya, MontePython, CosmoSIS)<br />
+2. Check one row of the compilation against your own paper<br />
+3. Propose or challenge one term</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s12b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>What it takes</strong></p>
+<ul>
+<li>About thirty agreed terms</li>
+<li>An export from the samplers' input files at analysis time</li>
+<li>An open, versioned compilation that agents can fill and humans sign</li>
+</ul>
+<p>[QR code to the repository]</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s12b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~90 s. The call to action. Be concrete: what you want from them this week.<br />
+If RedH0T is named as a first home, confirm with the PIs first.</p></aside>
+</section>
+<section data-id="s13" data-title="Where this goes" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s13b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s13b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Where this goes</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s13b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li><strong>Tension as a function of assumptions</strong>: which minimal set of choices has to change for a tension to disappear?</li>
+<li><strong>Agents that propose or check analyses</strong> need exactly this layer to compare like with like</li>
+<li><strong>Paper</strong>: arXiv in January, built from the same compilation</li>
+</ul>
+<div class="rule">
+<p>Cosmology needs an ontology to handle its corpus. AI makes building it possible. The ontology makes the AI trustworthy. And it only works as a community.</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 417px;" data-block-id="s13b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>github.com/santiagocasas/cosmoonto · [org link] · Santiago Casas, RWTH Aachen</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s13b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~45 s. Repeat the four-sentence message. Leave the QR / link slide up for<br />
+questions.</p></aside>
+</section>
+<section data-id="s14" data-title="Backup" data-background-color="#00549F">
+  <div class="sl-block" data-block-type="text" style="width: 1080px; height: auto; left: 100px; top: 250px;" data-block-id="s14b1">
+    <div class="sl-block-content" style="z-index: 10; color: #ffffff; font-size: 60px; text-align: left;"><b>Backup</b></div>
+  </div>
+</section>
+<section data-id="s15" data-title="Backup: thirty results" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s15b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s15b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: thirty results</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 565px; height: 620px; left: 626px; top: 20px;" data-block-id="s15b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/kg-h0-w0wa.png" alt="Backup: thirty results" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 444px; height: auto; left: 64px; top: 120px;" data-block-id="s15b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>Boxes: analyses, coloured by assumed model</li>
+<li>Grey words: data products, larger = reused more</li>
+<li><strong>12 of 29 analyses use DESI DR2 BAO</strong></li>
+<li>The local distance ladder shares <strong>no data product</strong> with the CMB/BAO block</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 444px; height: auto; left: 64px; top: 483px;" data-block-id="s15b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>"How many independent H<sub>0</sub> measurements exist?" is usually argued from memory. The graph answers it by counting.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s15b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>Use if asked about independence or shared data.</p></aside>
+</section>
+<section data-id="s16" data-title="Backup: why OWL cannot hold the tension threshold" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s16b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s16b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: why OWL cannot hold the tension threshold</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s16b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>OWL reasons about classes and relations, not arithmetic: "Nσ ≥ 2" is not expressible</li>
+<li>So <em>in tension with</em> is <strong>derived by a declared rule</strong> (a SPARQL query) from stored tension metrics, and recorded with its method and threshold</li>
+<li>Symmetric, not transitive: A–B and B–C in tension says nothing about A–C</li>
+<li>An earlier, agent-written version declared it transitive; the reasoner then "found" a DES Y3–KiDS tension (really 0.6σ). Every validator was green; only a cosmologist caught it</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s16b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>Good answer to "what does the ontology actually do?" and "can't the AI just do it?".</p></aside>
+</section>
+<section data-id="s17" data-title="Backup: why not just a YAML file or a database?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s17b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s17b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: why not just a YAML file or a database?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s17b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>A YAML file belongs to me; an ontology is a vocabulary <strong>others can reuse without asking me</strong></li>
+<li>Relations carry meaning a reasoner can use: <em>derived from</em> is transitive, <em>in tension with</em> is not</li>
+<li>Alignment with W3C PROV: provenance tools understand the graph without knowing cosmology</li>
+<li>In practice: I <strong>keep the YAML</strong> (easy to edit) and <strong>generate the graph</strong> from it</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s17b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s18" data-title="Backup: who fills it in?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s18b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s18b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: who fills it in?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s18b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li><strong>Today</strong>: me, with agents proposing and a validator checking every number against the paper text</li>
+<li><strong>Soon</strong>: samplers export the record at analysis time (input file → graph), so nobody types it</li>
+<li><strong>Community</strong>: authors check their own rows; disagreements become issues, not footnotes</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s18b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s19" data-title="Backup: one result as a research object" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="shape" style="width: 24px; height: 720px; left: 0px; top: 0px;" data-block-id="s19b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 720"><rect class="shape-element" x="0" y="0" width="24" height="720" fill="#00549F"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s19b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: one result as a research object</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 731px; height: 470px; left: 273px; top: 120px;" data-block-id="s19b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/novacrate-walk-1-constraint.png" alt="w:900" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 605px;" data-block-id="s19b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>The same constraint packaged as an RO-Crate: input file, chains and README in one package a machine can read. This is what a pipeline would export so the compilation does not have to be typed by hand.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s19b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+
+</div></div>
+<script>
+var SLConfig = {"deck": {"id": 1, "slug": "cosmogold-2026-12-18", "title": "Towards the Ontology of Cosmology", "description": "CosmoGold 2026, IAP Paris, 18 Dec 2026", "width": 1280, "height": 720, "margin": 0.05, "notes": {}, "theme_font": "montserrat", "font_typekit": null, "font_google": null, "user": {"username": "santiagocasas", "name": "Santiago Casas"}}, "theme": {"font_typekit": null, "font_google": null}};
+SLConfig.fonts_url = 'lib/fonts/';
+</script>
+<script src="lib/reveal.js"></script>
+<script src="lib/reveal-plugins.js"></script>
+<script src="lib/offline.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280, height: 720, margin: 0.05,
+  hash: true, controls: true, progress: true, mouseWheel: false,
+  showNotes: false, slideNumber: true, fragmentInURL: true,
+  autoSlide: 0, autoSlideStoppable: true,
+  autoAnimateMatcher: SL.deck.AutoAnimate.matcher,
+  center: false, shuffle: false, loop: false, rtl: false,
+  navigationMode: 'default', transition: 'slide', backgroundTransition: 'slide',
+  highlight: { escapeHTML: false },
+  plugins: [ RevealZoom, RevealNotes, RevealMarkdown, RevealHighlight ]
+});
+</script>
+</body></html>

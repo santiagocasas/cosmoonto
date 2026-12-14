@@ -76,7 +76,18 @@ The eight notes come down to five requirements. Each one is either a gap in Cosm
   - when and by whom it was unblinded,
   - whether anything changed after unblinding.
 - With that, "blind vs not blind" becomes a filter in the explorer. It also gives a way to ask whether tensions differ between blind and unblind analyses.
-- Link to Santiago's TOPO cobaya code: the code could emit this record when it blinds a run, the same way samplers should export their input files. **Open:** I don't know TOPO's interface yet. A pointer to the repo or the docs would let me sketch the mapping.
+- **TOPO** (Casas & Fidler, *Time-Ordered Provable Outputs*, arXiv:2411.00072): a fork of Cobaya with four commands, `keygen / freeze / proof / verify`.
+  - `freeze` signs an **Analysis-Hash**, built from the git commits of the codes plus the hashes of the input files, before the chains run.
+  - `proof` publishes the Merkle roots of the time-ordered chain output, together with the data hash, the seed and the Analysis-Hash.
+  - A verifier can re-run the analysis and stop early.
+- **Mapping to CosmoOnto / PROV-O.** These are proposals, not yet in the ontology:
+  - the frozen analysis is a `prov:Plan`;
+  - `freeze` is a `prov:Activity`. It is associated with the prover (`prov:Agent`, identified by public key) and produces an `AnalysisCommitment` entity carrying the Analysis-Hash and a timestamp or publication pointer;
+  - the `InferenceProcess` that made the chain `prov:used` the commitment and the data. The data is identified by its hash;
+  - `proof` produces a `ProvableOutput` (Merkle roots, seed, signature) that is `prov:wasDerivedFrom` the chain;
+  - `verify` is an Activity by another Agent, with outcome passed or failed and how many roots were checked.
+  - A `BlindingProcedure` would then point to the commitment. "Committed before seeing the result" becomes a checkable fact (a timestamp before the unblinding), not a statement in the paper.
+- **Why it matters for the paper:** TOPO is the cryptographic half and CosmoOnto the semantic half of the same idea. Together they give a result you can trace *and* verify. This fits §5 (analysis practice) and §7 (formalisation; TOPO is closer to "Lean for data" than OWL is, since it proves something about the run).
 - On the slides it is one row of "Monday, in this room" (replacing the S8 whisker row, since S8 already appears on the LLM slide).
 
 **5. What changes in the talk.**
@@ -129,7 +140,7 @@ Proposed concept-paper sections:
 | Hubble World Cup model classes, early/late (5) | paper (backup only) | §3 | backup "taxonomy before ontology" |
 | Occam: number of free parameters as a model property (7) | paper (backup only) | §3 | backup "taxonomy before ontology" |
 | Likelihood-free / simulation-based inference, generalise `Likelihood` (8) | paper (one word in deck) | §4 | CosmoOnto slide says "likelihood (explicit or learned)" |
-| Blinding record, link to TOPO (9) | paper | §5 | not in deck |
+| Blinding record, link to TOPO (9) | paper (maybe one Q&A answer) | §5, §7 | not in deck |
 | Observable-level tension class; tension provenance fields | paper | §2 (plus an ontology appendix) | not in deck |
 
 On note 10: "Lean for data" holds in spirit. The precise claim is that an ontology gives a shared formal vocabulary that results connect to and can be checked against for consistency and classification, the way Mathlib gives a shared library of definitions.

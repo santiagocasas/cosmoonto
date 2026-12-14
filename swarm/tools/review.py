@@ -8,7 +8,7 @@ kg/constraints/h0_w0wa.yaml in a separate commit (to_verify items cleared only f
 """
 from __future__ import annotations
 
-import json, pathlib
+import json, pathlib, re
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -80,6 +80,10 @@ def main():
             for e in doc.get("entries", []):
                 L.append(f"- [ ] **{e.get('choice')}**: {short(e.get('data_product_view'), 200)}")
             L.append("")
+    # keep the human's ticks across rebuilds: a row stays ticked while its text is unchanged
+    prev = (OUT / "REVIEW.md").read_text().splitlines() if (OUT / "REVIEW.md").exists() else []
+    keep = {re.sub(r"\[[xX]\]", "[ ]", l, count=1) for l in prev if re.search(r"(^\| \[[xX]\]|^- \[[xX]\])", l)}
+    L = [l.replace("[ ]", "[x]", 1) if l in keep else l for l in L]
     (OUT / "REVIEW.md").write_text("\n".join(L) + "\n")
     print(f"wrote {(OUT / 'REVIEW.md').relative_to(ROOT)}")
 

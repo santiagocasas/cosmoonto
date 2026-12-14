@@ -85,6 +85,35 @@ python swarm/tools/review.py                         # writes out/REVIEW.md for 
 `run_local.sh` assumes OpenCode (`opencode run --model ...`). Any agent CLI that can read
 files and write one YAML file works; change the one line marked `AGENT_CMD`.
 
+## Running on a VPS with live status on GitHub Pages
+
+The swarm can run without an agent CLI: `tools/run_api.py` sends each job, with verbatim excerpts of
+the paper it needs, straight to a model API and writes the YAML answer. `models.yaml` says which
+backend and model each workstream uses (Blablador, KISSKI SAIA, OpenAI, Anthropic). Keys come only
+from environment variables (`BLABLADOR_API_KEY`, `SAIA_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`);
+override a model for one run with `SWARM_MODEL_W1=saia:<model>`.
+
+```bash
+# once, on the VPS
+git clone git@github.com:santiagocasas/cosmoonto.git && cd cosmoonto && git checkout claude/project-thread-uvr9n5
+python -m venv .venv && . .venv/bin/activate && pip install -r swarm/requirements.txt
+git clone git@github.com:<you>/<pages-repo>.git ~/pages-site      # needs a deploy key with write access
+export BLABLADOR_API_KEY=...  ANTHROPIC_API_KEY=...                 # in ~/.swarm.env, chmod 600, never in git
+python swarm/tools/llm.py models blablador                          # pick model names, edit models.yaml
+python swarm/tools/llm.py ping W1
+
+# each run (inside tmux or screen)
+python swarm/tools/discover_openalex.py && python swarm/tools/fetch_papers.py
+python swarm/tools/make_jobs.py W1 && python swarm/tools/run_api.py W1 --limit 3   # try 3 first
+python swarm/tools/run_api.py W1                                                      # then the rest
+python swarm/tools/publish_status.py --repo-dir ~/pages-site --subdir swarm --interval 300   # second pane
+```
+
+The page appears at `https://<your-domain>/swarm/` about a minute after each push. It shows progress
+counts per workstream and only the rows you ticked `[x]` in `out/REVIEW.md`; replies, logs, quotes
+and unreviewed values are never published, and the publisher aborts a round if any configured key or
+a key-like string would appear in the page. Ticks survive `review.py` rebuilds.
+
 ## What the validator guarantees, and what it does not
 
 It checks that the quote occurs in the paper text (after whitespace normalisation), that the

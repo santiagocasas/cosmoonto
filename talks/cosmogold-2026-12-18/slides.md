@@ -25,54 +25,29 @@ invite you to build it with me."
 
 ---
 
-## A corpus nobody can read any more
-
-- Thousands of cosmology papers a year; each result is a **number plus its assumptions**
-- The assumptions live in prose: model, data release, likelihood version, priors, scale cuts, sampler, quoted statistic
-- Chains and likelihoods sit in tarballs, README files and supplementary tables
-- Meta-analyses (whisker plots, tension tables) are rebuilt **by hand**, every time
-
-<div class="rule">
-
-Same symbol, different objects: a distance-ladder H<sub>0</sub> is an expansion rate at z ≈ 0; a CMB H<sub>0</sub> is a parameter of flat ΛCDM fitted at z ≈ 1100. We put both on one plot and quote "5σ".
-
-</div>
-
-<div class="small">
-
-The field already knows there are many H<sub>0</sub> (Verde, Schöneberg & Gil-Marín, "A tale of many H<sub>0</sub>"). What is missing is a form a machine can use.
-
-</div>
-
-<!--
-~70 s. Do not define ontology yet. Make them feel the problem: they have all
-built a whisker plot by hand from Table 3 of twenty papers.
--->
-
----
-
 ## Monday, in this room
 
-| What we saw on Monday | What a machine would need to know |
+A result is a **number plus its assumptions**, written in prose. From Monday:
+
+| What we heard | What a machine would need to know |
 |---|---|
-| Σm<sub>ν</sub> from DESI DR2 + CMB with CamSpec PR4, Plik PR3 or HiLLiPoP PR4, and "it hinges on τ" | which **likelihood** and which **τ** each bound used |
-| The H<sub>0</sub> tension "appears with the first Planck release, in 2013" | which **data release** each point came from |
-| Planck, ACT and SPT "agree within 1.1σ", then are combined | which results **share data**, so they are not counted twice |
-| DESI vs CMB in r<sub>d</sub>h–Ω<sub>m</sub> (2.0σ, 1.6σ), then w<sub>0</sub>w<sub>a</sub> at 2.8σ, Σm<sub>ν,eff</sub> < 0 | how one discrepancy **propagates** when the model is extended |
-| S<sub>8</sub>: 3 CMB predictions vs 12 low-z results, "2–3σ low" | each row's **scale cuts, priors, method**: today a whisker plot built by hand |
-| A decade of implicit-likelihood inference | inference **without an explicit likelihood** must still be described |
+| H<sub>0</sub>: "a curiosity" until the first Planck release, 2013 | **when, and on what evidence**, a discrepancy became a tension |
+| Σm<sub>ν</sub> vs τ: moves with the CMB likelihood and experiment | which **likelihood** and which **τ**; and *how many such tensions exist?* |
+| "Is the CMB *the CMB*?" TT, polarisation, lensing, foregrounds | a shared **taxonomy of data products**, before any reasoning |
+| CMB vs BAO: the CMB experiments agree, the observables do not | tensions between **observables**, not only between experiments |
 
 <div class="rule">
 
-Every one of these is a comparison across papers. None of them can be re-checked by a machine today.
+Every one of these is a comparison across papers, rebuilt by hand. None can be re-checked by a machine today.
 
 </div>
 
 <!--
-~60 s. Point at Monday's speakers by name if appropriate. Each row is a tension
-or a comparison the audience already accepted; the right column is the slot the
-ontology adds. The last row is a promise: CosmoOnto's inference chain must cover
-simulation-based / implicit-likelihood inference, not only Gaussian likelihoods.
+~80 s. Credit speakers by name: Bouchet (Planck legacy: H0 from P13, tau-mnu),
+Fabbian ("is the CMB the CMB?"), Atkins (SO LAT public chains, masks), Lesgourgues (Hubble world cup: model classes,
+CMB vs BAO, Occam), Galli (SPT: Planck should have blinded), Wandelt (simulation-based, likelihood-free inference). Do not define ontology yet.
+The field already knows there are many H0 (Verde, Schöneberg & Gil-Marín, "A
+tale of many H0"); what is missing is a form a machine can use.
 -->
 
 ---
@@ -373,10 +348,11 @@ concrete pain (tensions); it does not have the shared vocabulary.
 **Starting today**
 - An open GitHub organisation: **[org name, to decide]**
 - The ontology, the compilation and the explorer, open and versioned
-- Issues as the place to argue about terms: *is S<sub>8</sub> one thing?*
+- Issues as the place to argue about terms: *is S<sub>8</sub> one thing? is the CMB?*
+- SO LAT will release chains, masks and constraints: shipped as RO-Crates, they enter the graph with no typing
 
 **Three ways to join**
-1. Send the input file of your last analysis (Cobaya, MontePython, CosmoSIS)
+1. Publish your next chains as an **RO-Crate** (input file, chains, masks, README)
 2. Check one row of the compilation against your own paper
 3. Propose or challenge one term
 
@@ -402,9 +378,12 @@ If RedH0T is named as a first home, confirm with the PIs first.
 
 ## Where this goes
 
+- **Provenance of tensions**: with which release, and by whose threshold, did a discrepancy become a tension?
+- **How many tensions are there?** Counted across the literature, experiment vs experiment and observable vs observable
 - **Tension as a function of assumptions**: which minimal set of choices has to change for a tension to disappear?
-- **Agents that propose or check analyses** need exactly this layer to compare like with like
-- **Paper**: arXiv in January, built from the same compilation
+- **Concept paper** (January): why cosmology needs an ontology, and why we should build it together
+
+*What Mathlib is for Lean, a shared ontology can be for cosmology's results: a common library that every new result connects to and is checked against.*
 
 <div class="rule">
 
@@ -419,7 +398,7 @@ github.com/santiagocasas/cosmoonto · [org link] · Santiago Casas, RWTH Aachen
 </div>
 
 <!--
-~45 s. Repeat the four-sentence message. Leave the QR / link slide up for
+~45 s. The Mathlib line is an analogy, not a claim of proof: OWL checks consistency and classifies; it does not verify that numbers are true. Repeat the four-sentence message. Leave the QR / link slide up for
 questions.
 -->
 
@@ -482,12 +461,43 @@ Good answer to "what does the ontology actually do?" and "can't the AI just do i
 
 ---
 
+## Backup: taxonomy before ontology
+
+<div class="cols">
+<div>
+
+**What is "the CMB"?**
+- Spectra: TT, TE, EE; lensing (QE, MUSE)
+- Experiment and release: Planck PR3/PR4, ACT DR6, SPT-3G D1, SO LAT
+- Likelihood: Plik, CamSpec, HiLLiPoP; low-ℓ: lowE, SRoll2
+- Foreground model, mask, ℓ-range
+
+</div>
+<div>
+
+**What is a model?**
+- Class, as in the Hubble World Cup: early-time, late-time, both
+- Extra free parameters beyond ΛCDM
+- Does it nest ΛCDM?
+- Which data products it was fitted to
+
+</div>
+</div>
+
+<div class="rule">
+
+Agree the words first (taxonomy), then the relations (ontology). Once "number of extra parameters" is a property, Occam's razor is a sort order.
+
+</div>
+
+---
+
 ## Backup: one result as a research object
 
 ![w:900](img/novacrate-walk-1-constraint.png)
 
 <div class="small">
 
-The same constraint packaged as an RO-Crate: input file, chains and README in one package a machine can read. This is what a pipeline would export so the compilation does not have to be typed by hand.
+The same constraint packaged as an RO-Crate: input file, chains and README in one package a machine can read. This is what a pipeline would export so the compilation does not have to be typed by hand. Collaborations that already plan to release chains and masks (SO LAT) are one convention away from this.
 
 </div>

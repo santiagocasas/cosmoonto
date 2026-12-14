@@ -253,6 +253,34 @@ share no data product. Point out the grey rows: their Nσ double counts.
 
 ---
 
+## One comparison, eight answers
+
+![bg right:52% contain](img/spt-desi-consistency.png)
+
+"Is the CMB consistent with DESI BAO in ΛCDM?", asked on Monday with the newest CMB data:
+
+- The answer runs from **2.0σ to 3.7σ** depending on which CMB experiments are combined
+- Swapping the lensing reconstruction (MUSE → QE) moves CMB-SPA **2.8σ → 2.1σ**
+- The prior on τ moves it by **~0.4σ**
+- Pass or fail is set by a **3σ threshold**: itself a choice
+
+<div class="rule">
+
+Each of these is a recorded choice. In the graph they become edges you can follow, not footnotes.
+
+</div>
+
+<div class="tiny">Values as shown in Monday's SPT-3G talk (Camphuis et al., SPT collaboration 2026); to be checked against the paper.</div>
+
+<!--
+~60 s. Credit the SPT/IAP speaker by name. This is the room's own result: the
+same question has eight answers, and the spread (1.7σ) is larger than the
+difference people argue about. Then go to the next slide: this is what the
+compilation measures systematically.
+-->
+
+---
+
 ## Same data, different choice
 
 | Analyses (shared data) | Recorded difference | Shift |

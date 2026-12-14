@@ -17,6 +17,10 @@ backends:
     kind: openai-compatible
     base_url: https://api.openai.com/v1
     key_env: OPENAI_API_KEY
+  local:                      # a model served on freyja itself (vLLM, Ollama, llama.cpp server)
+    kind: openai-compatible
+    base_url: http://127.0.0.1:8000/v1    # Ollama: http://127.0.0.1:11434/v1
+    key_env: LOCAL_API_KEY                # any non-empty value; local servers ignore it
   anthropic:
     kind: anthropic
     key_env: ANTHROPIC_API_KEY  # or leave unset after `ant auth login`

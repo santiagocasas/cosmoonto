@@ -114,6 +114,23 @@ counts per workstream and only the rows you ticked `[x]` in `out/REVIEW.md`; rep
 and unreviewed values are never published, and the publisher aborts a round if any configured key or
 a key-like string would appear in the page. Ticks survive `review.py` rebuilds.
 
+## Running on freyja (institute workstation)
+
+Everything above works the same on freyja, and nothing needs to reach freyja from outside: it only
+makes outbound connections (arXiv, OpenAlex, the model APIs, and `git push` to GitHub). Suggested split:
+
+| Where | What |
+|---|---|
+| freyja | discovery and corpus fetch, all workstream runs (`run_api.py`, many jobs in parallel), validation, publishing the status page |
+| a model server on freyja (optional) | the `local` backend in `models.yaml` if freyja has a GPU (vLLM or Ollama on 127.0.0.1) |
+| laptop | reviewing `out/REVIEW.md` (pull, tick, push) |
+| VPS | not needed; keep as fallback if freyja cannot push to GitHub |
+
+Results travel through git, not through inbound connections: `tools/sync_results.sh` commits
+`swarm/out/` (without logs or replies) to the branch `swarm/results` and pushes it. Tick rows in
+`REVIEW.md` on any machine, push, and the next `sync_results.sh` round on freyja pulls the ticks in.
+Paper sources stay on freyja (`swarm/corpus/` is gitignored).
+
 ## What the validator guarantees, and what it does not
 
 It checks that the quote occurs in the paper text (after whitespace normalisation), that the

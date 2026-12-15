@@ -25,6 +25,38 @@ invite you to build it with me."
 
 ---
 
+<!-- _class: part -->
+
+# Karim
+
+<!--
+Tribute, ~60-90 s in total with the next slide. Santiago's own words; nothing
+here is drafted on purpose.
+-->
+
+---
+
+## [Your title for this slide]
+
+<div class="cols">
+<div>
+
+[Photo of Karim: drop the file into img/ and replace this text]
+
+</div>
+<div>
+
+[Your words: the interview, and his legacy]
+
+</div>
+</div>
+
+<!--
+Placeholder. Speak freely; keep the slide sparse.
+-->
+
+---
+
 ## Monday, in this room
 
 A result is a **number plus its assumptions**, written in prose. From Monday:
@@ -320,26 +352,6 @@ the swarm runs on research-hosted models (Blablador), not a big budget.
 
 ---
 
-## Other fields built this as a community
-
-- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
-- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
-- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
-- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
-
-<div class="rule">
-
-Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.
-
-</div>
-
-<!--
-~50 s. Main message, part 3: this is a community effort. Cosmology has the
-concrete pain (tensions); it does not have the shared vocabulary.
--->
-
----
-
 ## Let's build it together
 
 <div class="cols">
@@ -489,6 +501,26 @@ Good answer to "what does the ontology actually do?" and "can't the AI just do i
 Agree the words first (taxonomy), then the relations (ontology). Once "number of extra parameters" is a property, Occam's razor is a sort order.
 
 </div>
+
+---
+
+## Backup: other fields built this as a community
+
+- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
+- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
+- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
+- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
+
+<div class="rule">
+
+Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.
+
+</div>
+
+<!--
+~50 s. Main message, part 3: this is a community effort. Cosmology has the
+concrete pain (tensions); it does not have the shared vocabulary.
+-->
 
 ---
 

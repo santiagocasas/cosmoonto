@@ -181,14 +181,15 @@ W3C PROV-O has three kinds of things: *entities* (ellipses), *activities* (recta
 
 - **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood (explicit or learned) → Boltzmann code → sampler → posterior → constraint → tension*
 - Built on **W3C PROV**: an inference *is* a provenance activity, so generic tools understand it
-- **Compilation**: 36 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses (8 EDE), 46 constraints, 3,566 triples; each with data products, release, likelihood, ℓ-range, model, priors, codes and the table the number came from
+- **Compilation**: 36 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses (8 EDE), 46 constraints, 3,591 triples; each with data products, release, likelihood, ℓ-range, model, priors, codes and the table the number came from
 - **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* (48 pairs today); symmetric, deliberately not transitive
+- **Values traced to the paper**: for 20 of 36 analyses the number points to the line of the arXiv source it was read from; the build stops if the quoted line does not contain the value
 - **Shared observations are explicit**: two Planck products that reuse the same sky are linked by *overlaps observations with*, even when the likelihood names differ
 - Consistency checks (SHACL + OWL-RL) run on every change; the graph is consistent after reasoning
 
 <div class="tiny">
 
-<span class="prelim">Status: row-by-row checks against the papers in progress.</span>
+<span class="prelim">Status: row-by-row checks against the papers in progress (agent proposals, human review).</span>
 
 </div>
 
@@ -207,6 +208,7 @@ W3C PROV-O has three kinds of things: *entities* (ellipses), *activities* (recta
 - 12 flat-ΛCDM H<sub>0</sub> results, reference DESI DR2 BAO + CMB
 - Every number comes from the graph through one SPARQL query
 - Grey: shares a data product or reuses the same observations as the reference
+- Each row links to the arXiv source line of its value (12 of 12 here)
 - \* = checks still open
 
 <div class="tiny">santiagocasas.github.io/cosmoonto/H0graph/</div>

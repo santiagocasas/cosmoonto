@@ -611,3 +611,18 @@ agent:openai-astra-fast a aiprov:AIAgent ;
         "docs/explorer/export_data.py", "docs/explorer/template.html", "docs/explorer/index.html",
         "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:h0-evidence-2026-12-15> .
+
+<urn:cosmoonto:direction:kg-overview-2026-12-15> a prov:Entity ;
+    rdfs:label "Visualize the current graph in global terms, from above."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:kg-overview-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Wrote a read-only figure script for h0_w0wa.ttl: a class-level summary (one node per class, one line per predicate, sized by counts), the H0 tension pairs collapsed to five probe groups, the same pairs as an analysis-by-analysis matrix, and an interactive HTML page with a threshold slider. Tension pairs use the in-tension.rq rule; the graph and YAML are unchanged."@en ;
+    prov:used <urn:cosmoonto:direction:kg-overview-2026-12-15> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:kg-overview-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/overview_figures.py", "kg/constraints/overview_template.html", "docs/kg-overview.html",
+        "docs/figures/kg-overview-classes.png", "docs/figures/kg-overview-tension-groups.png", "docs/figures/kg-overview-tension-matrix.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:kg-overview-2026-12-15> .

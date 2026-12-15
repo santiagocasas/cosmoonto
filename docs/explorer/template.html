@@ -79,7 +79,8 @@
     <h2>Model</h2><div id="models"></div>
     <h2>Rows</h2>
     <label><input type="checkbox" id="verifiedOnly"> No open checks <span id="checkedCount"></span></label>
-    <p class="legend">Includes checks on data, priors and methods as well as H₀.</p>
+    <p class="legend">Includes checks on data, priors and methods as well as H₀.
+       Values traced to a line of the arXiv source: <span id="tracedCount"></span>.</p>
     <label><input type="checkbox" id="hideShared"> Hide known or possible overlap with the reference</label>
     <h2>Drop a data product</h2>
     <div class="chips" id="datasets"></div>
@@ -166,6 +167,7 @@ function controls() {
   document.getElementById("modelName").textContent = modelLabel(state.model);
   document.getElementById("edeNote").hidden = state.model !== "EDE";
   document.getElementById("checkedCount").textContent = `(${rows.filter(d => d.verified).length}/${rows.length})`;
+  document.getElementById("tracedCount").textContent = `${rows.filter(d => d.sourceLine.length).length}/${rows.length}`;
   const count = {}; rows.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
   const ds = Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
   const box = document.getElementById("datasets");
@@ -254,6 +256,7 @@ function card() {
       <dt>Priors</dt><dd>${list(d.prior)}</dd>
       <dt>Codes</dt><dd>${list(d.code)}</dd>
       ${d.informedBy.length ? `<dt>Builds on</dt><dd>${d.informedBy.map(i => byId[i] ? byId[i].label : i).join(", ")}</dd>` : ""}
+      <dt>Value traced to</dt><dd>${d.sourceLine.length ? d.sourceLine.join("<br>") : "not traced yet"}</dd>
       ${d.note.length ? `<dt>Still to check</dt><dd>${d.note.join("; ")}</dd>` : ""}
     </dl>
     ${d.id === state.ref ? "" : `<button id="mkref">Use as reference</button>`}`;

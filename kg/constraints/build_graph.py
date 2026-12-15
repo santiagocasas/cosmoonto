@@ -12,6 +12,9 @@ Mapping (ontology term <- YAML field)
     cosmo:usesTheoryCode / usesSampler / employsLikelihood <- codes
     prov:wasInformedBy          <- depends_on (shared upstream analysis)
     cosmo:ParameterConstraint   <- one entry of `constraints`, prov:wasGeneratedBy the analysis
+    ex:sourceLine               <- source_lines: cited lines whose quotes contain the
+                                   value and errors (any parameter); metadata checks
+                                   stay in ex:needsVerification / ex:toVerify
     cosmo:TensionMetric         <- computed here for every pair of constraints on the
                                    same parameter under the same model (1D Gaussian)
 
@@ -23,11 +26,18 @@ from __future__ import annotations
 import itertools
 import math
 import pathlib
+import re
+import sys
+from decimal import Decimal
 
 import yaml
 from rdflib import RDF, RDFS, SKOS, XSD, Graph, Literal, Namespace, URIRef
 
 HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1]))
+from swarm.tools.validate import matches_review  # noqa: E402
+
+NUMERIC = ("value", "err_stat", "err_sys", "err_plus", "err_minus")
 COSMO = Namespace("https://w3id.org/cosmo-onto#")
 EX = Namespace("https://example.org/cosmo-onto/kg/")
 PROV = Namespace("http://www.w3.org/ns/prov#")
@@ -56,6 +66,21 @@ def n_sigma(a, b) -> float:
     if va < vb:
         return (vb - va) / math.hypot(ap, bm)
     return (va - vb) / math.hypot(am, bp)
+
+
+def source_lines(a: dict, c: dict) -> list[str]:
+    """The constraint's cited lines, after checking their quotes contain its value, errors and interval."""
+    quotes = c.get("source_lines")
+    if not quotes:
+        return []
+    version = f"{a['source']['arxiv']}{a['source'].get('version', '')}"
+    excerpt = "\n".join(quote for _, _, quote in quotes)
+    row = {"parameter": c["parameter"], **{k: Decimal(str(c[k])) for k in NUMERIC if k in c}}
+    cl = a.get("cl", 68)
+    if not matches_review(row, excerpt) or (cl not in (None, 68) and not re.search(
+            rf"(?<![\d.]){re.escape(str(cl))}\s*\\?%", excerpt)):
+        raise ValueError(f"{a['id']}: source_lines do not match {row} (cl={cl})")
+    return [f"arXiv:{version} {name} line {line}" for name, line, _ in quotes]
 
 
 def build(path: pathlib.Path) -> Graph:
@@ -163,6 +188,8 @@ def build(path: pathlib.Path) -> Graph:
             if a.get("cl", 68) is None:
                 g.add((con, EX.intervalUnconfirmed, Literal(True)))
             g.add((con, DCT.bibliographicCitation, Literal(f"arXiv:{src['arxiv']} {c.get('loc', '')}".strip())))
+            for line in source_lines(a, c):
+                g.add((con, EX.sourceLine, Literal(line)))
             constraints.append((con, c["parameter"], a["model"], (c["value"], (ep, em)), a))
 
     # Tension metrics: same parameter, any pair of models (the model pair is recoverable from the graph).

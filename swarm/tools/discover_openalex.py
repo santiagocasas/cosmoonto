@@ -129,7 +129,8 @@ def main() -> int:
                             else f"search: {a.search}"), **{k: v for k, v in s.items() if k != "title"}})
     pathlib.Path(a.out).write_text("# Written by discover_openalex.py; titles are re-checked against arXiv on fetch.\n"
                                    + yaml.safe_dump(out, sort_keys=False, allow_unicode=True))
-    print(f"{len(out)} candidates -> {pathlib.Path(a.out).relative_to(ROOT)}")
+    dest = pathlib.Path(a.out).resolve()
+    print(f"{len(out)} candidates -> {dest.relative_to(ROOT) if dest.is_relative_to(ROOT) else dest}")
     return 0
 
 

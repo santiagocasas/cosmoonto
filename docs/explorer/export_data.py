@@ -28,7 +28,7 @@ PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
 SELECT ?run ?label ?model ?value ?up ?dn ?cite ?src ?unverified ?probe ?route
-       ?data ?prior ?code ?informedBy ?note ?intervalUnconfirmed
+       ?data ?prior ?code ?informedBy ?note ?sourceLine ?intervalUnconfirmed
 WHERE {
   FILTER (STR(?model) IN ("flat-LCDM", "EDE"))
   ?c a cosmo:ParameterConstraint ;
@@ -45,6 +45,7 @@ WHERE {
   OPTIONAL { ?run (cosmo:usesTheoryCode|cosmo:usesSampler|cosmo:employsLikelihood)/rdfs:label ?code }
   OPTIONAL { ?run prov:wasInformedBy ?informedBy }
   OPTIONAL { ?run ex:toVerify ?note }
+  OPTIONAL { ?c ex:sourceLine ?sourceLine }
 }
 """
 
@@ -93,13 +94,13 @@ def export(g=None) -> list[dict]:
             "cite": str(r.cite), "src": str(r.src), "verified": not r.unverified.toPython(),
             "probe": str(r.probe), "route": str(r.route) if r.route else "",
         })
-        for key in ("data", "prior", "code", "note"):
+        for key in ("data", "prior", "code", "note", "sourceLine"):
             if r[key] is not None:
                 sets[rid][key].add(str(r[key]))
         if r.informedBy is not None:
             sets[rid]["informedBy"].add(str(r.informedBy).rsplit("/", 1)[-1])
     for rid, row in rows.items():
-        for key in ("data", "prior", "code", "note", "informedBy"):
+        for key in ("data", "prior", "code", "note", "sourceLine", "informedBy"):
             row[key] = sorted(sets[rid][key])
     return sorted(rows.values(), key=lambda r: (r["probe"], r["value"]))
 

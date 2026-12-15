@@ -68,6 +68,60 @@ claims:
     note: ""
 ```
 
+## Hybrid W1: DESI pilot, then the compilation
+
+From the repository root with the corpus fetched and `BLABLADOR_API_KEY` set:
+
+```bash
+uv run --no-project --with openai --with pyyaml python swarm/tools/w1.py pilot --clef
+python swarm/tools/w1.py status
+```
+
+Inspect `swarm/out/REVIEW.md` for the DESI DR2 BBN, BBN + θ*, and full CMB
+flat ΛCDM rows. Check the dataset and model block, not just the number.
+Then run these in sequence:
+
+```bash
+uv run --no-project --with openai --with pyyaml python swarm/tools/w1.py batch --clef
+python swarm/tools/w1.py verify
+```
+
+Start with one pending analysis before scaling up:
+
+```bash
+SWARM_MODEL_W1=blablador:alias-large uv run --no-project --with openai --with pyyaml python swarm/tools/w1.py batch --item planck2018-base
+```
+
+W1 defaults to one worker (`--par N`). Direct Blablador extraction streams
+responses, reports progress every 20 seconds and spaces starts by the external
+model limit plus one second of headroom. The gate covers one process, not other
+clients sharing the key or the agent's internal OpenCode requests. A 429 pauses
+all extraction workers for at least 121 seconds (longer if Retry-After requires)
+before one retry. Two consecutive request failures or an authentication or
+configuration error stop new dispatches. Check `_logs/<id>/<attempt>/error-*.txt`
+for HTTP status and available diagnostic IDs. Rerun after resolving the error
+and respecting the cooldown; unfinished requests remain pending.
+
+Direct `alias-large` extraction disables Qwen thinking to reserve the generation
+budget for YAML. A length-limited response stays under `_logs/<id>/<attempt>/`
+as `reply.partial.md` with `usage.json`; it never becomes a review proposal.
+
+`--clef`
+asks the external router once per invocation (set `CLEF_ROUTER` to its
+Python file); failure falls back to `models.yaml`. `SWARM_MODEL_W1=backend:model`
+overrides both. `verify` launches one read-only OpenCode session at a time
+for flagged proposals with the full paper available for search. Override
+`blablador/alias-kimi-k3-1m` with `--verifier provider/model`. Run `verify`
+after just the pilot to test the agent before scaling up.
+
+`--dry-run` previews work offline. Rerun after interruption: matching
+proposals are skipped, failed calls remain pending, and `verify --retry`
+revisits still-flagged verifier results. Do not run competing W1 writers.
+Each attempt has a directory under `swarm/out/W1/_logs/<id>/`. Both stages
+rebuild validation and review. A pass checks evidence and coverage, not
+scientific correctness. Review flags and quotes before ticking; no automatic
+changes are made to the compilation.
+
 ## How to run
 
 On the laptop (arXiv is reachable there; the cloud session currently is not):
@@ -79,6 +133,8 @@ python swarm/tools/fetch_papers.py                   # arXiv sources -> swarm/co
 python swarm/tools/make_jobs.py W1                   # one prompt file per item in swarm/jobs/W1/
 MODEL=blablador/<model> PAR=4 swarm/tools/run_local.sh W1   # see the script header for the agent CLI
 python swarm/tools/validate.py W1                    # writes out/W1/_validation.md
+python swarm/tools/validate.py reviews               # line-numbered out/*-review.yaml against the corpus
+python swarm/tools/validate.py source-lines          # source_lines quotes in kg/constraints/h0_w0wa.yaml against the corpus
 python swarm/tools/review.py                         # writes out/REVIEW.md for the human pass
 ```
 

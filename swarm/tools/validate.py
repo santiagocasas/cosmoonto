@@ -2,6 +2,8 @@
 """Deterministic checks on agent output. Writes swarm/out/<W>/_validation.{md,json}.
 
     python swarm/tools/validate.py W1|W2|W3|W5
+    python swarm/tools/validate.py reviews   # read-only, line-numbered *-review.yaml
+    python swarm/tools/validate.py source-lines  # read-only, source_lines in h0_w0wa.yaml
 
 Per claim status:
   OK                quote found in the paper text and value found in the quote
@@ -16,12 +18,13 @@ A file passes if every claim is OK or NULL_STATED.
 from __future__ import annotations
 
 import json, pathlib, re, sys
+from decimal import Decimal, ROUND_HALF_UP
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SWARM = ROOT / "swarm"
 FIELDS = {"constraints", "neutrinos", "codes", "datasets", "external_priors", "statistic", "model",
-          "route", "probe_class", "label", "source", "cl", "depends_on", "reported_shifts", "choice"}
+          "route", "probe_class", "label", "source", "cl", "depends_on", "reported_shifts", "choice", "ladder"}
 _cache: dict[str, str] = {}
 
 
@@ -57,7 +60,8 @@ def num_variants(v) -> list[str]:
 def check_claim(c: dict) -> str:
     if not isinstance(c, dict) or "field" not in c:
         return "MALFORMED"
-    if c["field"].split(".")[0] not in FIELDS:
+    root = c["field"].split(".")[0]
+    if root not in FIELDS and not re.fullmatch(r"external_priors\[\d+\]", root):
         return "BAD_FIELD"
     if c.get("value") is None:
         return "NULL_STATED" if c.get("note") else "MALFORMED"
@@ -71,11 +75,14 @@ def check_claim(c: dict) -> str:
         return "QUOTE_NOT_FOUND"
     v = c["value"]
     if isinstance(v, list):
-        return "OK" if all(x in q or x in t for x in num_variants(v)) else "VALUE_NOT_IN_QUOTE"
+        return "OK" if v and all(x and x in q for x in num_variants(v)) else "VALUE_NOT_IN_QUOTE"
     if isinstance(v, (int, float)) and not isinstance(v, bool):
-        nums = re.findall(r"-?\d*\.?\d+", q)
-        return "OK" if any(x in nums or x.lstrip("-") in nums for x in num_variants(v)) else "VALUE_NOT_IN_QUOTE"
-    return "OK" if any(x in q for x in num_variants(v)) or len(str(v)) > 40 else "VALUE_NOT_IN_QUOTE"
+        nums = re.findall(r"-?\d*\.?\d+", re.sub(r"-\s+(?=\d)", "-", q))
+        # Error bars are stored as magnitudes, even for the lower bound.
+        if c["field"].endswith(".err_minus"):
+            nums = [x.lstrip("-") for x in nums]
+        return "OK" if any(float(x) == v for x in nums) else "VALUE_NOT_IN_QUOTE"
+    return "OK" if any(x and x in q for x in num_variants(v)) else "VALUE_NOT_IN_QUOTE"
 
 
 def claims_of(doc: dict) -> list[dict]:
@@ -113,7 +120,131 @@ def check_w5(doc: dict) -> list[str]:
     return errs
 
 
+class ReviewLoader(yaml.SafeLoader):
+    """Keep trailing decimal places when interpreting the review's precision."""
+
+
+ReviewLoader.add_constructor("tag:yaml.org,2002:float", lambda loader, node: Decimal(node.value))
+NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
+MEASUREMENT = re.compile(
+    rf"(?<![\d.+-])(?P<value>-?{NUMBER})(?!\d|\.\d)"
+    rf"(?:\s*±\s*(?P<sym>{NUMBER})(?:\s*(?:\(stat\))?\s*±\s*(?P<sys>{NUMBER}))?"
+    rf"|\s*\+\s*(?P<plus>{NUMBER})\s*-\s*(?P<minus>{NUMBER})"
+    rf"|\s*-\s*(?P<lower>{NUMBER})\s*\+\s*(?P<upper>{NUMBER}))?"
+)
+
+
+def matches_review(row, excerpt):
+    """Require the central value and its own errors, not numbers from adjacent fits."""
+    text = norm(excerpt).replace(r"\pm", "±").translate(str.maketrans("^_&", "   "))
+    text = re.sub(r"-\s+(?=\d)", "-", text)
+    for m in MEASUREMENT.finditer(text):
+        # A quoted dimensionless h measurement is in units of H0 / 100.
+        scale = 100 if row.get("parameter") == "H0" and re.search(
+            r"\bh\s*=\s*$", text[:m.start()]) else 1
+        fields = {"value": m["value"], "err_stat": m["sym"], "err_sys": m["sys"],
+                  "err_plus": m["sym"] or m["plus"] or m["upper"],
+                  "err_minus": m["sym"] or m["minus"] or m["lower"]}
+        if all(raw and (Decimal(raw) * scale).quantize(Decimal(row[key]), rounding=ROUND_HALF_UP)
+               == row[key] for key, raw in fields.items() if key in row):
+            return True
+    return False
+
+
+def review_rows(doc):
+    for name, item in doc.get("items", {}).items():
+        if item.get("status", doc.get("status")) == "accepted":
+            yield name, item["proposed"], f'{item["source"]["arxiv"]}/text.txt', item["evidence"]
+    for name, source in doc.get("sources", {}).items():
+        for row in source["rows"]:
+            if row.get("status", source.get("status", doc.get("status"))) != "accepted":
+                continue
+            loc = row.get("loc", source.get("loc", ""))
+            # Some LaTeX tables import data directly from the arXiv source archive.
+            match = re.search(
+                r"swarm/corpus/(\d+\.\d+/(?:text\.txt|src/(?:[\w-]+/)*[\w-]+\.csv))"
+                r" lines? (\d+)(?:[-–](\d+))?", loc)
+            label = f"{name}/{row['datasets']}"
+            if not match:
+                yield label, row, None, loc
+                continue
+            citation, first, last = match.groups()
+            values = {k: source[k] for k in ("credible_percent",) if k in source}
+            yield label, {**values, **row}, citation, range(int(first), int(last or first) + 1)
+
+
+def check_reviews():
+    failed = checked = skipped = 0
+    for path in sorted((SWARM / "out").glob("*-review.yaml")):
+        doc = yaml.load(path.read_text(), Loader=ReviewLoader)
+        for name, row, citation, evidence in review_rows(doc):
+            label = f"{path.name}: {name}"
+            if citation is None:
+                print(f"NO_LINE_REFERENCE {label}: {evidence}")
+                skipped += 1
+                continue
+            source = SWARM / "corpus" / citation
+            if not source.is_file():
+                print(f"NO_CORPUS {label}: {source}")
+                failed += 1
+                continue
+            lines = source.read_text(errors="replace").splitlines()
+            if isinstance(evidence, range):
+                refs = [(i, "") for i in evidence] if evidence.stop <= len(lines) + 1 else []
+            else:
+                refs = evidence
+            bad = [i for i, quote in refs if not 1 <= i <= len(lines) or quote not in lines[i-1]]
+            if not refs or bad:
+                print(f"LINE_MISMATCH {label}: {citation} lines {bad or evidence}")
+                failed += 1
+                continue
+            excerpt = "\n".join(quote or lines[i-1] for i, quote in refs)
+            percent = row.get("credible_percent")
+            if not matches_review(row, excerpt) or (percent is not None and not re.search(
+                    rf"(?<![\d.]){re.escape(str(percent))}\s*\\?%", excerpt)):
+                print(f"VALUE_MISMATCH {label}: {citation} lines {[i for i, _ in refs]} expected {row}")
+                failed += 1
+            else:
+                checked += 1
+    print(f"reviews: {checked} matched, {failed} failed, {skipped} without line references")
+    return int(bool(failed))
+
+
+def check_source_lines(path=ROOT / "kg/constraints/h0_w0wa.yaml"):
+    """Each constraint's source_lines quote must sit on its cited line of the cited corpus version."""
+    failed = checked = 0
+    for a in yaml.safe_load(path.read_text())["analyses"]:
+        arxiv, version = a["source"]["arxiv"], str(a["source"].get("version", "")).lstrip("v")
+        for c in a["constraints"]:
+            name = f"{a['id']}/{c['parameter']}"
+            quotes = c.get("source_lines") or []
+            meta = SWARM / "corpus" / arxiv / "meta.json"
+            if quotes and meta.is_file() and version and \
+                    str(json.loads(meta.read_text()).get("version", "")).lstrip("v") != version:
+                print(f"VERSION_MISMATCH {name}: corpus is not {arxiv}v{version}")
+                failed += 1
+                continue
+            for file, line, quote in quotes:
+                source = SWARM / "corpus" / arxiv / file
+                if not source.is_file():
+                    print(f"NO_CORPUS {name}: {source}")
+                    failed += 1
+                    continue
+                lines = source.read_text(errors="replace").splitlines()
+                if not 1 <= line <= len(lines) or quote not in lines[line - 1]:
+                    print(f"LINE_MISMATCH {name}: {arxiv}/{file} line {line}")
+                    failed += 1
+                else:
+                    checked += 1
+    print(f"source-lines: {checked} quotes found, {failed} failed")
+    return int(bool(failed))
+
+
 def main(w: str) -> int:
+    if w == "reviews":
+        return check_reviews()
+    if w == "source-lines":
+        return check_source_lines()
     d = SWARM / "out" / w
     files = sorted(p for p in d.glob("*.yaml") if not p.name.startswith("_"))
     rep, lines, npass = {}, [f"# {w} validation\n"], 0
@@ -131,9 +262,10 @@ def main(w: str) -> int:
                     "loc": c.get("loc"), "quote": c.get("quote"), "confidence": c.get("confidence"),
                     "agrees_with_yaml": c.get("agrees_with_yaml"), "note": c.get("note")}
                    for c in claims_of(doc or {})]
-            ok = bool(res) and all(r["status"] in ("OK", "NULL_STATED") for r in res)
+            issues = doc.get("issues", []) if w == "W1" and doc else []
+            ok = bool(res) and not issues and all(r["status"] in ("OK", "NULL_STATED") for r in res)
             rep[p.name] = {"pass": ok, "claims": res, "item": (doc or {}).get("item"),
-                           "agent": (doc or {}).get("agent")}
+                            "agent": (doc or {}).get("agent"), "errors": issues}
         npass += rep[p.name]["pass"]
     for name, r in rep.items():
         lines.append(f"## {'PASS' if r['pass'] else 'FAIL'} {name}")

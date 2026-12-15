@@ -79,7 +79,8 @@
     <h2>Model</h2><div id="models"></div>
     <h2>Rows</h2>
     <label><input type="checkbox" id="verifiedOnly"> No open checks <span id="checkedCount"></span></label>
-    <p class="legend">Includes checks on data, priors and methods as well as H₀.</p>
+    <p class="legend">Includes checks on data, priors and methods as well as H₀.
+       Values traced to a line of the arXiv source: <span id="tracedCount"></span>.</p>
     <label><input type="checkbox" id="hideShared"> Hide known or possible overlap with the reference</label>
     <h2>Drop a data product</h2>
     <div class="chips" id="datasets"></div>
@@ -107,7 +108,7 @@ PREFIX rdfs:  &lt;http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: &lt;http://purl.org/dc/terms/>
 
 SELECT ?run ?label ?model ?value ?up ?dn ?cite ?src ?unverified ?probe ?route
-       ?data ?prior ?code ?informedBy ?note ?intervalUnconfirmed
+       ?data ?prior ?code ?informedBy ?note ?sourceLine ?intervalUnconfirmed
 WHERE {
   FILTER (STR(?model) IN ("flat-LCDM", "EDE"))
   ?c a cosmo:ParameterConstraint ;
@@ -124,6 +125,7 @@ WHERE {
   OPTIONAL { ?run (cosmo:usesTheoryCode|cosmo:usesSampler|cosmo:employsLikelihood)/rdfs:label ?code }
   OPTIONAL { ?run prov:wasInformedBy ?informedBy }
   OPTIONAL { ?run ex:toVerify ?note }
+  OPTIONAL { ?c ex:sourceLine ?sourceLine }
 }
 
 # Product details and overlap
@@ -170,6 +172,9 @@ const DATA = [
   "note": [
    "numerical theta* prior"
   ],
+  "sourceLine": [
+   "arXiv:2503.14738v3 text.txt line 827"
+  ],
   "informedBy": []
  },
  {
@@ -196,6 +201,9 @@ const DATA = [
    "Cobaya"
   ],
   "note": [],
+  "sourceLine": [
+   "arXiv:2503.14738v3 text.txt line 747"
+  ],
   "informedBy": []
  },
  {
@@ -223,6 +231,9 @@ const DATA = [
    "codes",
    "numerical BBN and theta* priors (differ from DR2)"
   ],
+  "sourceLine": [
+   "arXiv:2404.03002v3 text.txt line 659"
+  ],
   "informedBy": []
  },
  {
@@ -248,6 +259,9 @@ const DATA = [
    "codes",
    "neutrinos",
    "optical-depth prior used for SPT alone"
+  ],
+  "sourceLine": [
+   "arXiv:2506.20707v2 text.txt line 60"
   ],
   "informedBy": []
  },
@@ -280,6 +294,10 @@ const DATA = [
    "datasets",
    "neutrinos"
   ],
+  "sourceLine": [
+   "arXiv:2506.20707v2 text.txt line 3530",
+   "arXiv:2506.20707v2 text.txt line 62"
+  ],
   "informedBy": []
  },
  {
@@ -311,6 +329,9 @@ const DATA = [
    "codes",
    "neutrinos"
   ],
+  "sourceLine": [
+   "arXiv:1807.06209v4 text.txt line 2396"
+  ],
   "informedBy": []
  },
  {
@@ -340,6 +361,9 @@ const DATA = [
    "codes",
    "neutrinos",
    "statistic"
+  ],
+  "sourceLine": [
+   "arXiv:2503.14454v2 text.txt line 459"
   ],
   "informedBy": []
  },
@@ -380,6 +404,9 @@ const DATA = [
    "central statistic",
    "credible interval probability"
   ],
+  "sourceLine": [
+   "arXiv:2607.13283v1 text.txt line 1736"
+  ],
   "informedBy": []
  },
  {
@@ -412,6 +439,10 @@ const DATA = [
    "neutrinos",
    "statistic"
   ],
+  "sourceLine": [
+   "arXiv:2503.14454v2 text.txt line 460",
+   "arXiv:2503.14454v2 text.txt line 461"
+  ],
   "informedBy": []
  },
  {
@@ -443,6 +474,9 @@ const DATA = [
    "SimAll"
   ],
   "note": [],
+  "sourceLine": [
+   "arXiv:2503.14738v3 text.txt line 749"
+  ],
   "informedBy": []
  },
  {
@@ -476,6 +510,9 @@ const DATA = [
    "exact Planck multipole cut in P-ACT",
    "neutrinos"
   ],
+  "sourceLine": [
+   "arXiv:2503.14452v2 text.txt line 1082"
+  ],
   "informedBy": []
  },
  {
@@ -507,6 +544,9 @@ const DATA = [
   "note": [
    "codes",
    "neutrinos"
+  ],
+  "sourceLine": [
+   "arXiv:2503.14452v2 text.txt line 1086"
   ],
   "informedBy": []
  },
@@ -540,6 +580,9 @@ const DATA = [
   "note": [
    "codes",
    "neutrinos"
+  ],
+  "sourceLine": [
+   "arXiv:2107.10291v2 src/sheets/H0Table_nohalofit.csv line 12"
   ],
   "informedBy": []
  },
@@ -577,6 +620,9 @@ const DATA = [
    "neutrinos",
    "statistic"
   ],
+  "sourceLine": [
+   "arXiv:2503.14454v2 text.txt line 470"
+  ],
   "informedBy": []
  },
  {
@@ -611,6 +657,10 @@ const DATA = [
    "codes",
    "neutrinos",
    "statistic"
+  ],
+  "sourceLine": [
+   "arXiv:2503.14454v2 text.txt line 466",
+   "arXiv:2503.14454v2 text.txt line 467"
   ],
   "informedBy": []
  },
@@ -651,6 +701,9 @@ const DATA = [
   "note": [
    "central statistic",
    "credible interval probability"
+  ],
+  "sourceLine": [
+   "arXiv:2607.13283v1 text.txt line 1707"
   ],
   "informedBy": []
  },
@@ -693,6 +746,9 @@ const DATA = [
    "central statistic",
    "credible interval probability"
   ],
+  "sourceLine": [
+   "arXiv:2607.13283v1 text.txt line 1618"
+  ],
   "informedBy": []
  },
  {
@@ -728,6 +784,9 @@ const DATA = [
    "neutrinos",
    "which CMB datasets"
   ],
+  "sourceLine": [
+   "arXiv:2601.14559v1 text.txt line 336"
+  ],
   "informedBy": []
  },
  {
@@ -753,6 +812,10 @@ const DATA = [
   "note": [
    "H0 prior range",
    "population model"
+  ],
+  "sourceLine": [
+   "arXiv:2509.04348v1 text.txt line 1038",
+   "arXiv:2509.04348v1 text.txt line 2214"
   ],
   "informedBy": []
  },
@@ -780,6 +843,10 @@ const DATA = [
   "note": [
    "codes",
    "statistic"
+  ],
+  "sourceLine": [
+   "arXiv:2506.03023v4 text.txt line 222",
+   "arXiv:2506.03023v4 text.txt line 78"
   ],
   "informedBy": []
  }
@@ -844,6 +911,7 @@ function controls() {
   document.getElementById("modelName").textContent = modelLabel(state.model);
   document.getElementById("edeNote").hidden = state.model !== "EDE";
   document.getElementById("checkedCount").textContent = `(${rows.filter(d => d.verified).length}/${rows.length})`;
+  document.getElementById("tracedCount").textContent = `${rows.filter(d => d.sourceLine.length).length}/${rows.length}`;
   const count = {}; rows.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
   const ds = Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
   const box = document.getElementById("datasets");
@@ -932,6 +1000,7 @@ function card() {
       <dt>Priors</dt><dd>${list(d.prior)}</dd>
       <dt>Codes</dt><dd>${list(d.code)}</dd>
       ${d.informedBy.length ? `<dt>Builds on</dt><dd>${d.informedBy.map(i => byId[i] ? byId[i].label : i).join(", ")}</dd>` : ""}
+      <dt>Value traced to</dt><dd>${d.sourceLine.length ? d.sourceLine.join("<br>") : "not traced yet"}</dd>
       ${d.note.length ? `<dt>Still to check</dt><dd>${d.note.join("; ")}</dd>` : ""}
     </dl>
     ${d.id === state.ref ? "" : `<button id="mkref">Use as reference</button>`}`;

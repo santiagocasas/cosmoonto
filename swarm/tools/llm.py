@@ -29,12 +29,44 @@ def route(workstream: str) -> tuple[dict, dict]:
     return ws, CFG["backends"][ws["backend"]]
 
 
-def _openai_client(be: dict):
+def _openai_client(be: dict, *, retries=3, timeout=600):
     from openai import OpenAI
     key = os.environ.get(be["key_env"])
     if not key:
         sys.exit(f"set {be['key_env']} (backend {be['base_url']})")
-    return OpenAI(base_url=be["base_url"], api_key=key, timeout=600, max_retries=3)
+    return OpenAI(base_url=be["base_url"], api_key=key, timeout=timeout, max_retries=retries)
+
+
+def stream_w1(system, user, progress):
+    """One Blablador attempt. W1 coordinates retries across all its workers."""
+    ws, be = route("W1")
+    parts, finish, usage = [], None, None
+    model = ws["model"]
+    options = {}
+    if model == "alias-large":
+        # Qwen counts thinking against the same budget as the YAML response.
+        options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+    with _openai_client(be, retries=0, timeout=120) as client:
+        with client.chat.completions.create(
+            model=model, max_tokens=16000, temperature=0, stream=True,
+            stream_options={"include_usage": True},
+            **options,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        ) as stream:
+            for chunk in stream:
+                model = chunk.model or model
+                usage = chunk.usage or usage
+                if chunk.choices:
+                    choice = chunk.choices[0]
+                    finish = choice.finish_reason or finish
+                    content = choice.delta.content or ""
+                    parts.append(content)
+                    progress(content)
+    text = "".join(parts)
+    info = {"input": getattr(usage, "prompt_tokens", None),
+            "output": getattr(usage, "completion_tokens", None), "stop": finish, "model": model}
+    _log("W1", dict(ws, model=model), info["input"], info["output"])
+    return text, info
 
 
 def _log(workstream, ws, inp, out):
@@ -71,7 +103,8 @@ def complete(workstream: str, system: str, user: str, max_tokens: int = 16000) -
         text = r.choices[0].message.content or ""
         u = {"input": getattr(r.usage, "prompt_tokens", None), "output": getattr(r.usage, "completion_tokens", None),
              "stop": r.choices[0].finish_reason}
-    _log(workstream, ws, u["input"], u["output"])
+    u["model"] = getattr(msg if be["kind"] == "anthropic" else r, "model", None) or ws["model"]
+    _log(workstream, dict(ws, model=u["model"]), u["input"], u["output"])
     return text, u
 
 

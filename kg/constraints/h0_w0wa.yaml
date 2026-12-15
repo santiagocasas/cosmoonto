@@ -7,6 +7,11 @@
 # Provenance rules
 #   - Every number was read from the cited source on the date in `transcribed`.
 #   - `loc` says where in the source the number sits.
+#   - `source_lines` (optional, per constraint): [file, line, verbatim quote] from
+#     swarm/corpus/<arxiv><version>/<file> (gitignored). The build checks that the
+#     quotes contain the value and errors at the stated precision; `validate.py
+#     source-lines` checks each quote is on its line. This traces the number only;
+#     it does not close any `to_verify` item.
 #   - `to_verify` lists fields filled from general knowledge of the paper and
 #     NOT yet checked against the text. Empty list = everything checked.
 #   - value: null means the row is a placeholder; the number still has to be read.
@@ -71,7 +76,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: CosmoMC, likelihood: Plik}
     constraints:
-      - {parameter: H0, value: 67.36, err_plus: 0.54, err_minus: 0.54, loc: "Table 2, TT,TE,EE+lowE+lensing"}
+      - {parameter: H0, value: 67.36, err_plus: 0.54, err_minus: 0.54, loc: "Table 2, TT,TE,EE+lowE+lensing",
+         source_lines: [[text.txt, 2396, 'H_0=(67.36 \pm 0.54)\Hunit}{\shortall\dataplus\lensing}']]}
     to_verify: [neutrinos, codes]
 
   - id: act-dr6-pact-lb
@@ -86,7 +92,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.22, err_plus: 0.36, err_minus: 0.36, loc: "abstract"}
+      - {parameter: H0, value: 68.22, err_plus: 0.36, err_minus: 0.36, loc: "abstract",
+         source_lines: [[text.txt, 1082, 'H_0=68.22\pm0.36~{\rm km/s/Mpc} \ (\pactlb)']]}
     to_verify: [neutrinos, codes, "exact Planck multipole cut in P-ACT"]
 
   - id: act-dr6-pact-lb2
@@ -101,7 +108,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.43, err_plus: 0.27, err_minus: 0.27, loc: "abstract; Appendix H"}
+      - {parameter: H0, value: 68.43, err_plus: 0.27, err_minus: 0.27, loc: "abstract; Appendix H",
+         source_lines: [[text.txt, 1086, 'H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)']]}
     to_verify: [neutrinos, codes]
 
   - id: spt3g-d1
@@ -116,7 +124,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 66.66, err_plus: 0.60, err_minus: 0.60, loc: "abstract"}
+      - {parameter: H0, value: 66.66, err_plus: 0.60, err_minus: 0.60, loc: "abstract",
+         source_lines: [[text.txt, 60, 'We report a Hubble constant of $H_0=66.66\pm0.60\,\kmsmpc$ from SPT-3G alone']]}
     to_verify: [neutrinos, codes, "optical-depth prior used for SPT alone"]
 
   - id: cmb-spa
@@ -131,7 +140,10 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 67.19, err_plus: 0.38, err_minus: 0.38, loc: "abstract (published version)"}
+      # source_lines: \replace{old}{new} prints its second argument.
+      - {parameter: H0, value: 67.19, err_plus: 0.38, err_minus: 0.38, loc: "abstract (published version)",
+         source_lines: [[text.txt, 62, 'with $H_0=\replace{67.24\pm0.35}{67.19\pm0.38}\,\kmsmpc$'],
+                        [text.txt, 3530, '\newcommand{\replace}[2]{{}{\RR{#2}}}']]}
     notes: "arXiv v1 quoted 67.24 +/- 0.35; the published value differs. Keep `version` explicit."
     to_verify: [neutrinos, codes, datasets]
 
@@ -149,7 +161,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya}
     constraints:
-      - {parameter: H0, value: 68.51, err_plus: 0.58, err_minus: 0.58, loc: "Eq. 19; Table V"}
+      - {parameter: H0, value: 68.51, err_plus: 0.58, err_minus: 0.58, loc: "Eq. 19; Table V",
+         source_lines: [[text.txt, 747, 'DESI+BBN & $0.2977\pm 0.0086$ & $68.51\pm 0.58$']]}
     to_verify: []
 
   - id: desi-dr2-bbn-thetastar
@@ -166,7 +179,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya}
     constraints:
-      - {parameter: H0, value: 68.45, err_plus: 0.47, err_minus: 0.47, loc: "Eq. 20; Table V"}
+      - {parameter: H0, value: 68.45, err_plus: 0.47, err_minus: 0.47, loc: "Eq. 20; Table V",
+         source_lines: [[text.txt, 827, '{H_0 = (68.45\pm 0.47)\;\kmsMpc}{DESI+BBN+$\theta_\ast$}']]}
     to_verify: ["numerical theta* prior"]
 
   - id: desi-dr2-cmb-lcdm
@@ -181,7 +195,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
     constraints:
-      - {parameter: H0, value: 68.17, err_plus: 0.28, err_minus: 0.28, loc: "Eq. 21; Table V"}
+      - {parameter: H0, value: 68.17, err_plus: 0.28, err_minus: 0.28, loc: "Eq. 21; Table V",
+         source_lines: [[text.txt, 749, 'DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$']]}
     to_verify: []
 
   # ------------------------------------------------------- distance ladder
@@ -293,7 +308,9 @@ analyses:
     blinded: true
     codes: {}
     constraints:
-      - {parameter: H0, value: 71.6, err_plus: 3.9, err_minus: 3.3, loc: "abstract (published version)"}
+      - {parameter: H0, value: 71.6, err_plus: 3.9, err_minus: 3.3, loc: "abstract (published version)",
+         source_lines: [[text.txt, 78, '\newcommand{\hnotflcdmonea}{71.6^{+3.9}_{-3.3}}'],
+                        [text.txt, 222, '$H_0=\hnotflcdmonea$ \ksmpc.']]}
     notes: "8 time-delay lenses. arXiv v2 quoted 72.1; value changed between versions."
     to_verify: [statistic, codes]
 
@@ -309,7 +326,9 @@ analyses:
     cl: 68.3
     codes: {}
     constraints:
-      - {parameter: H0, value: 76.6, err_plus: 13.0, err_minus: 9.5, loc: "abstract, FullPop-4.0 + GW170817, median and 68.3% credible interval"}
+      - {parameter: H0, value: 76.6, err_plus: 13.0, err_minus: 9.5, loc: "abstract, FullPop-4.0 + GW170817, median and 68.3% credible interval",
+         source_lines: [[text.txt, 2214, '\newcommand{\HzeroCatFullpopCombinedsixty}{\ensuremath{76.6}_{-9.5}^{+13.0}}'],
+                        [text.txt, 1038, 'This value is reported as a median with 68.3\% (90\%) symmetric credible interval']]}
     notes: "141 dark sirens (FAR < 0.25/yr) + bright siren GW170817. GLADE+ catalog, FullPop-4.0."
     to_verify: ["H0 prior range", "population model"]
 
@@ -428,7 +447,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.52, err_plus: 0.62, err_minus: 0.62, loc: "abstract"}
+      - {parameter: H0, value: 68.52, err_plus: 0.62, err_minus: 0.62, loc: "abstract",
+         source_lines: [[text.txt, 659, 'DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$']]}
     to_verify: ["numerical BBN and theta* priors (differ from DR2)", codes]
 
   - id: des-dovekie-cmb-desi-dr2-w0wa
@@ -506,7 +526,8 @@ analyses:
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2, loc: "abstract (quoted as h = 0.683 +0.003 -0.002)"}
+      - {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2, loc: "abstract (quoted as h = 0.683 +0.003 -0.002)",
+         source_lines: [[text.txt, 336, '$h = 0.683^{+0.003}_{-0.002}$']]}
     to_verify: [neutrinos, "which CMB datasets", "SN sample"]
 
   # Axion-like EDE, n=3. Approved additions 2026-12-15: swarm/out/EDE-review.yaml.
@@ -524,7 +545,9 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.51, err_plus: 0.55, err_minus: 0.55, loc: "Table 2, EDE (Test A)"}
+      # source_lines: Table 2 is imported from this sheet of the arXiv source.
+      - {parameter: H0, value: 68.51, err_plus: 0.55, err_minus: 0.55, loc: "Table 2, EDE (Test A)",
+         source_lines: [[src/sheets/H0Table_nohalofit.csv, 12, '\edetable,3,68.51 \pm 0.55']]}
     notes: "Posterior standard deviation; non-Gaussian posterior. SH0ES used for comparison only."
     to_verify: [neutrinos, codes]
 
@@ -541,7 +564,8 @@ analyses:
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 67.5, err_plus: 0.9, err_minus: 1.7, loc: "Early dark energy, ACT (68%)"}
+      - {parameter: H0, value: 67.5, err_plus: 0.9, err_minus: 1.7, loc: "Early dark energy, ACT (68%)",
+         source_lines: [[text.txt, 459, 'H_0 &=& 67.5^{+0.9}_{-1.7} \quad (68\%, \act)']]}
     to_verify: [neutrinos, codes, statistic]
 
   - id: act-dr6-ede-pact
@@ -556,7 +580,9 @@ analyses:
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 69.3, err_plus: 0.9, err_minus: 1.5, loc: "Early dark energy, P-ACT (68%)"}
+      - {parameter: H0, value: 69.3, err_plus: 0.9, err_minus: 1.5, loc: "Early dark energy, P-ACT (68%)",
+         source_lines: [[text.txt, 460, 'H_0 &=& 69.3^{+0.9}_{-1.5}'],
+                        [text.txt, 461, '(68\%, \pact) \label{eq.ede_h0_pact}']]}
     to_verify: [neutrinos, codes, statistic]
 
   - id: act-dr6-ede-pact-lb-boss
@@ -571,7 +597,8 @@ analyses:
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 69.2, err_plus: 0.7, err_minus: 1.3, loc: "Early dark energy, P-ACT-LB_BOSS (68%)"}
+      - {parameter: H0, value: 69.2, err_plus: 0.7, err_minus: 1.3, loc: "Early dark energy, P-ACT-LB_BOSS (68%)",
+         source_lines: [[text.txt, 470, '$H_0=69.2^{+0.7}_{-1.3}$~km/s/Mpc (68\%, \pactlbb)']]}
     to_verify: [neutrinos, codes, statistic]
 
   - id: act-dr6-ede
@@ -586,7 +613,9 @@ analyses:
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5, loc: "abstract"}
+      - {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5, loc: "abstract",
+         source_lines: [[text.txt, 466, 'H_0 &=& 69.9^{+0.8}_{-1.5}'],
+                        [text.txt, 467, '(68\%, \pactlb) \label{eq.ede_h0_pactlb}']]}
     notes: "Same data as act-dr6-pact-lb, different model. Posterior is prior-volume sensitive in EDE."
     to_verify: [neutrinos, codes, statistic]
 
@@ -606,7 +635,9 @@ analyses:
     cl: null
     codes: {boltzmann: AxiCLASS}
     constraints:
-      - {parameter: H0, value: 69.0, err_plus: 1.1, err_minus: 1.1, loc: "Table 16, EDE"}
+      # source_lines: Table 16 (CMB only); the paper does not state the interval probability.
+      - {parameter: H0, value: 69.0, err_plus: 1.1, err_minus: 1.1, loc: "Table 16, EDE",
+         source_lines: [[text.txt, 1736, '\ede & $69.0 \pm 1.1$']]}
     to_verify: [central statistic, credible interval probability]
 
   - id: world-cup-ii-ede-bao
@@ -623,7 +654,9 @@ analyses:
     cl: null
     codes: {boltzmann: AxiCLASS}
     constraints:
-      - {parameter: H0, value: 69.95, err_plus: 0.92, err_minus: 0.92, loc: "Table 15, EDE"}
+      # source_lines: Table 15 (CMB+BAO).
+      - {parameter: H0, value: 69.95, err_plus: 0.92, err_minus: 0.92, loc: "Table 15, EDE",
+         source_lines: [[text.txt, 1707, '\ede & $69.95 \pm 0.92$']]}
     to_verify: [central statistic, credible interval probability]
 
   - id: world-cup-ii-ede-sn
@@ -640,5 +673,7 @@ analyses:
     cl: null
     codes: {boltzmann: AxiCLASS}
     constraints:
-      - {parameter: H0, value: 69.76, err_plus: 0.87, err_minus: 0.87, loc: "Table 12, EDE (uncalibrated Pantheon+)"}
+      # source_lines: Table 12 (CMB+BAO+SN).
+      - {parameter: H0, value: 69.76, err_plus: 0.87, err_minus: 0.87, loc: "Table 12, EDE (uncalibrated Pantheon+)",
+         source_lines: [[text.txt, 1618, '\ede & $69.76 \pm 0.87$']]}
     to_verify: [central statistic, credible interval probability]

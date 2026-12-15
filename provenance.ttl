@@ -564,3 +564,50 @@ agent:openai-astra-fast a aiprov:AIAgent ;
         "kg/constraints/queries/h0-tensions-no-shared-data.rq", "docs/explorer/export_data.py",
         "docs/explorer/template.html", "docs/explorer/index.html", "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:cmb-graph-2026-12-15> .
+
+<urn:cosmoonto:direction:product-validation-2026-12-15> a prov:Entity ;
+    rdfs:label "Validate product metadata, overlap and line-cited numerical reviews, then check graph and explorer reproducibility without changing accepted values."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:product-validation-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Added SHACL constraints, read-only review checks and pytest fixtures. Rebuilt the graph and explorer and compared the triples and derived 2-sigma pairs against the committed graph."@en ;
+    prov:used <urn:cosmoonto:direction:product-validation-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:product-validation-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "kg/shapes/compilation-shapes.ttl", "swarm/tools/validate.py",
+        "tests/test_product_shapes.py", "tests/test_review_validation.py",
+        "kg/constraints/h0_w0wa.ttl", "docs/explorer/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:product-validation-2026-12-15> .
+
+<urn:cosmoonto:direction:ede-lines-2026-12-15> a prov:Entity ;
+    rdfs:label "Fetch both EDE papers and add line citations for the four table-only entries without changing accepted numbers."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:ede-lines-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Located the World Cup II LaTeX rows and the Olympics source CSV row, added citations and extended review validation and tests to cover imported CSV tables."@en ;
+    prov:used <urn:cosmoonto:direction:ede-lines-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:ede-lines-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/out/EDE-review.yaml", "swarm/tools/validate.py", "tests/test_review_validation.py" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:ede-lines-2026-12-15> .
+
+<urn:cosmoonto:direction:h0-evidence-2026-12-15> a prov:Entity ;
+    rdfs:label "Trace every displayed H0 value to a line of its arXiv source without auto-marking metadata verified or changing accepted values; then keep it parameter-agnostic: quotes live per constraint in h0_w0wa.yaml, one open-checks filter, traced count in the legend, no separate H0 verification checkbox."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:h0-evidence-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Collected line quotes for the 20 displayed H0 constraints as optional source_lines on each constraint, made the graph build check value and errors against the quotes for any parameter and emit ex:sourceLine, added a read-only corpus check (validate.py source-lines), a SHACL datatype rule and tests, and showed traced lines on explorer cards with a count in the legend. Tracing checks transcription only; metadata review remains with the author."@en ;
+    prov:used <urn:cosmoonto:direction:h0-evidence-2026-12-15> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:h0-evidence-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/h0_w0wa.yaml", "kg/constraints/build_graph.py", "kg/constraints/h0_w0wa.ttl",
+        "kg/shapes/compilation-shapes.ttl", "swarm/tools/validate.py", "swarm/README.md", "tests/test_source_lines.py",
+        "docs/explorer/export_data.py", "docs/explorer/template.html", "docs/explorer/index.html",
+        "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:h0-evidence-2026-12-15> .

@@ -21,6 +21,11 @@ def load(w):
 
 
 def get_path(a: dict, field: str):
+    prior = re.fullmatch(r"external_priors\[(\d+)\]\.(\w+)", field)
+    if prior:
+        priors = a.get("external_priors") or []
+        index = int(prior[1])
+        return priors[index].get(prior[2]) if index < len(priors) else None
     parts = field.split(".")
     if parts[0] == "constraints" and len(parts) == 3:
         for c in a.get("constraints", []):
@@ -34,7 +39,7 @@ def get_path(a: dict, field: str):
 
 
 def short(s, n=90):
-    s = " ".join(str(s or "").split())
+    s = " ".join(str(s if s is not None else "").split()).replace("|", "&#124;")
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
@@ -48,13 +53,13 @@ def main():
         for name, r in sorted(w1.items()):
             item = r.get("item") or name[:-5]
             a = comp.get(item, {})
-            L += [f"### {item} {'(all checks pass)' if r['pass'] else ''}", "",
+            L += [f"### {item}", "", *[f"- {s}" for s in r.get("errors", [])], r.get("error", ""),
                   "| ok? | field | in yaml | agent | status | where | quote |", "|---|---|---|---|---|---|---|"]
             for c in r.get("claims", []):
                 cur = get_path(a, c["field"] or "")
                 flag = "" if c.get("agrees_with_yaml") is not False else " **differs**"
                 L.append(f"| [ ] | {c['field']} | {short(cur, 40)} | {short(c['value'], 40)}{flag} | {c['status']} "
-                         f"| {short(c['loc'], 40)} | `{short(c['quote'], 80)}` |")
+                         f"| {short(c['loc'], 100)} | `{short(c['quote'], 300)}` {short(c.get('note'), 240)} |")
             L.append("")
     w2 = load("W2")
     if w2:
@@ -82,8 +87,16 @@ def main():
             L.append("")
     # keep the human's ticks across rebuilds: a row stays ticked while its text is unchanged
     prev = (OUT / "REVIEW.md").read_text().splitlines() if (OUT / "REVIEW.md").exists() else []
-    keep = {re.sub(r"\[[xX]\]", "[ ]", l, count=1) for l in prev if re.search(r"(^\| \[[xX]\]|^- \[[xX]\])", l)}
-    L = [l.replace("[ ]", "[x]", 1) if l in keep else l for l in L]
+    def scoped(lines):
+        heading = ""
+        for line in lines:
+            if line.startswith("##"):
+                heading = line
+            yield heading, line
+
+    keep = {(h, re.sub(r"\[[xX]\]", "[ ]", l, count=1)) for h, l in scoped(prev)
+            if re.search(r"(^\| \[[xX]\]|^- \[[xX]\])", l)}
+    L = [l.replace("[ ]", "[x]", 1) if (h, l) in keep else l for h, l in scoped(L)]
     (OUT / "REVIEW.md").write_text("\n".join(L) + "\n")
     print(f"wrote {(OUT / 'REVIEW.md').relative_to(ROOT)}")
 

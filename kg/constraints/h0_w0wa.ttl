@@ -11,6 +11,7 @@
     dcterms:bibliographicCitation "arXiv:2607.13283 Table 15, EDE" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao> ;
     ex:intervalUnconfirmed true ;
+    ex:sourceLine "arXiv:2607.13283v1 text.txt line 1707" ;
     cosmo:centralValue 6.995e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 9.2e-01 ;
@@ -21,6 +22,7 @@
     dcterms:bibliographicCitation "arXiv:2607.13283 Table 16, EDE" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb> ;
     ex:intervalUnconfirmed true ;
+    ex:sourceLine "arXiv:2607.13283v1 text.txt line 1736" ;
     cosmo:centralValue 6.9e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 1.1e+00 ;
@@ -31,6 +33,7 @@
     dcterms:bibliographicCitation "arXiv:2607.13283 Table 12, EDE (uncalibrated Pantheon+)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn> ;
     ex:intervalUnconfirmed true ;
+    ex:sourceLine "arXiv:2607.13283v1 text.txt line 1618" ;
     cosmo:centralValue 6.976e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 8.7e-01 ;
@@ -3868,6 +3871,7 @@
     rdfs:label "H0 from ACT DR6 + Planck low-ℓ EE (Sroll2)" ;
     dcterms:bibliographicCitation "arXiv:2503.14454 Early dark energy, ACT (68%)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-act> ;
+    ex:sourceLine "arXiv:2503.14454v2 text.txt line 459" ;
     cosmo:centralValue 6.75e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 1.7e+00 ;
@@ -3877,6 +3881,8 @@
     rdfs:label "H0 from P-ACT + lensing + DESI DR1 BAO" ;
     dcterms:bibliographicCitation "arXiv:2503.14454 abstract" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-ede> ;
+    ex:sourceLine "arXiv:2503.14454v2 text.txt line 466",
+        "arXiv:2503.14454v2 text.txt line 467" ;
     cosmo:centralValue 6.99e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 1.5e+00 ;
@@ -3886,6 +3892,8 @@
     rdfs:label "H0 from P-ACT (Planck + ACT DR6)" ;
     dcterms:bibliographicCitation "arXiv:2503.14454 Early dark energy, P-ACT (68%)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact> ;
+    ex:sourceLine "arXiv:2503.14454v2 text.txt line 460",
+        "arXiv:2503.14454v2 text.txt line 461" ;
     cosmo:centralValue 6.93e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 1.5e+00 ;
@@ -3895,6 +3903,7 @@
     rdfs:label "H0 from P-ACT + lensing + BOSS/eBOSS BAO" ;
     dcterms:bibliographicCitation "arXiv:2503.14454 Early dark energy, P-ACT-LB_BOSS (68%)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss> ;
+    ex:sourceLine "arXiv:2503.14454v2 text.txt line 470" ;
     cosmo:centralValue 6.92e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 1.3e+00 ;
@@ -3904,6 +3913,7 @@
     rdfs:label "H0 from P-ACT + CMB lensing + DESI DR1 BAO" ;
     dcterms:bibliographicCitation "arXiv:2503.14452 abstract" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb> ;
+    ex:sourceLine "arXiv:2503.14452v2 text.txt line 1082" ;
     cosmo:centralValue 6.822e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 3.6e-01 ;
@@ -3913,6 +3923,7 @@
     rdfs:label "H0 from P-ACT + CMB lensing + DESI DR2 BAO" ;
     dcterms:bibliographicCitation "arXiv:2503.14452 abstract; Appendix H" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2> ;
+    ex:sourceLine "arXiv:2503.14452v2 text.txt line 1086" ;
     cosmo:centralValue 6.843e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 2.7e-01 ;
@@ -3949,6 +3960,8 @@
     rdfs:label "H0 from SPT-3G D1 + ACT DR6 + Planck (CMB-SPA)" ;
     dcterms:bibliographicCitation "arXiv:2506.20707 abstract (published version)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/cmb-spa> ;
+    ex:sourceLine "arXiv:2506.20707v2 text.txt line 3530",
+        "arXiv:2506.20707v2 text.txt line 62" ;
     cosmo:centralValue 6.719e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 3.8e-01 ;
@@ -3958,6 +3971,7 @@
     rdfs:label "H0 from DES Y6 3x2pt + low-z (DESI DR2, DES SN, SPT clusters) + CMB" ;
     dcterms:bibliographicCitation "arXiv:2601.14559 abstract (quoted as h = 0.683 +0.003 -0.002)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm> ;
+    ex:sourceLine "arXiv:2601.14559v1 text.txt line 336" ;
     cosmo:centralValue 6.83e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 2e-01 ;
@@ -3967,6 +3981,7 @@
     rdfs:label "H0 from DESI DR1 BAO + BBN + theta*" ;
     dcterms:bibliographicCitation "arXiv:2404.03002 abstract" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar> ;
+    ex:sourceLine "arXiv:2404.03002v3 text.txt line 659" ;
     cosmo:centralValue 6.852e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 6.2e-01 ;
@@ -3976,6 +3991,7 @@
     rdfs:label "H0 from DESI DR2 BAO + BBN" ;
     dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 19; Table V" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn> ;
+    ex:sourceLine "arXiv:2503.14738v3 text.txt line 747" ;
     cosmo:centralValue 6.851e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 5.8e-01 ;
@@ -3985,6 +4001,7 @@
     rdfs:label "H0 from DESI DR2 BAO + BBN + theta*" ;
     dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 20; Table V" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn-thetastar> ;
+    ex:sourceLine "arXiv:2503.14738v3 text.txt line 827" ;
     cosmo:centralValue 6.845e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 4.7e-01 ;
@@ -3994,6 +4011,7 @@
     rdfs:label "H0 from DESI DR2 BAO + CMB (LCDM)" ;
     dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 21; Table V" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm> ;
+    ex:sourceLine "arXiv:2503.14738v3 text.txt line 749" ;
     cosmo:centralValue 6.817e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 2.8e-01 ;
@@ -4003,6 +4021,8 @@
     rdfs:label "H0 from GWTC-4.0 dark sirens + GW170817" ;
     dcterms:bibliographicCitation "arXiv:2509.04348 abstract, FullPop-4.0 + GW170817, median and 68.3% credible interval" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens> ;
+    ex:sourceLine "arXiv:2509.04348v1 text.txt line 1038",
+        "arXiv:2509.04348v1 text.txt line 2214" ;
     cosmo:centralValue 7.66e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 9.5e+00 ;
@@ -4030,6 +4050,7 @@
     rdfs:label "H0 from Olympics · Planck 2018 + lensing + BAO" ;
     dcterms:bibliographicCitation "arXiv:2107.10291 Table 2, EDE (Test A)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/olympics-ede> ;
+    ex:sourceLine "arXiv:2107.10291v2 src/sheets/H0Table_nohalofit.csv line 12" ;
     cosmo:centralValue 6.851e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 5.5e-01 ;
@@ -4039,6 +4060,7 @@
     rdfs:label "H0 from Planck 2018 TT,TE,EE+lowE+lensing" ;
     dcterms:bibliographicCitation "arXiv:1807.06209 Table 2, TT,TE,EE+lowE+lensing" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/planck2018-base> ;
+    ex:sourceLine "arXiv:1807.06209v4 text.txt line 2396" ;
     cosmo:centralValue 6.736e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 5.4e-01 ;
@@ -4057,6 +4079,7 @@
     rdfs:label "H0 from SPT-3G D1 T&E + SPT-3G lensing" ;
     dcterms:bibliographicCitation "arXiv:2506.20707 abstract" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/spt3g-d1> ;
+    ex:sourceLine "arXiv:2506.20707v2 text.txt line 60" ;
     cosmo:centralValue 6.666e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 6e-01 ;
@@ -4066,6 +4089,8 @@
     rdfs:label "H0 from TDCOSMO 2025 + Pantheon+ Omega_m" ;
     dcterms:bibliographicCitation "arXiv:2506.03023 abstract (published version)" ;
     prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025> ;
+    ex:sourceLine "arXiv:2506.03023v4 text.txt line 222",
+        "arXiv:2506.03023v4 text.txt line 78" ;
     cosmo:centralValue 7.16e+01 ;
     cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
     cosmo:uncertaintyMinus 3.3e+00 ;

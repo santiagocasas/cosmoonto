@@ -57,6 +57,31 @@ Placeholder. Speak freely; keep the slide sparse.
 
 ---
 
+## How much did DESI DR2 move H<sub>0</sub>?
+
+| DESI BAO + CMB, flat ΛCDM | DR1 | DR2 | ΔH<sub>0</sub> |
+|---|---|---|---|
+| Published baselines | 67.97 ± 0.38 (Plik) | 68.17 ± 0.28 (CamSpec) | **+0.20** |
+| CamSpec in both | 67.73 ± 0.36 (CamSpec, appendix) | 68.17 ± 0.28 (CamSpec) | **+0.44** |
+
+<div class="rule">
+
+Neither comparison isolates the BAO release: the Planck + ACT lensing likelihood code also changed between the papers. I want to ask the literature for the closest matching analysis, appendix runs included, and get back a list of what still differs.
+
+</div>
+
+<div class="tiny">DESI Collaboration, arXiv:2404.03002 (summary table, CMB appendix) and 2503.14738v3 (Table V, CMB likelihood footnote). Differences of published means, not significances.</div>
+
+<!--
+~45 s. Open with the question, not the answer. 68.17 − 67.97 = +0.20; ask "what
+else changed between releases?" DR1 used Plik, DR2 CamSpec; the DR1 appendix
+CamSpec run gives 67.73, so +0.44. Even that spans a lensing code update.
+Optional, if honest: the Planck likelihood is among the most reused objects in
+any such graph (link to Karim's work).
+-->
+
+---
+
 ## Monday, in this room
 
 A result is a **number plus its assumptions**, written in prose. From Monday:
@@ -219,13 +244,14 @@ Verde is on both the "tale of many H0" paper and H0DN.
 
 - **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood (explicit or learned) → Boltzmann code → sampler → posterior → constraint → tension*
 - Built on **W3C PROV**: an inference *is* a provenance activity, so generic tools understand it
-- **Compilation**: 29 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses, each with data products, model, priors, codes, and the table or equation the number came from
-- **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* from the stored constraints; symmetric, deliberately not transitive
-- Consistency checks (SHACL + OWL-RL) run on every change
+- **Compilation**: 36 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses (8 EDE), 46 constraints, 3,566 triples; each with data products, release, likelihood, ℓ-range, model, priors, codes and the table the number came from
+- **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* (48 pairs today); symmetric, deliberately not transitive
+- **Shared observations are explicit**: two Planck products that reuse the same sky are linked by *overlaps observations with*, even when the likelihood names differ
+- Consistency checks (SHACL + OWL-RL) run on every change; the graph is consistent after reasoning
 
 <div class="tiny">
 
-<span class="prelim">Status [fill on 15 Dec]: N of 29 rows verified against the papers.</span>
+<span class="prelim">Status: row-by-row checks against the papers in progress.</span>
 
 </div>
 
@@ -288,6 +314,7 @@ compilation measures systematically.
 
 | Analyses (shared data) | Recorded difference | Shift |
 |---|---|---|
+| DESI DR1 BAO + CMB: Plik → CamSpec | high-ℓ likelihood (and Planck processing) | H<sub>0</sub> 67.97 → 67.73 (−0.24) |
 | SPT-3G + ACT + Planck: preprint vs published | data/likelihood version | H<sub>0</sub> 67.24 ± 0.35 → 67.19 ± 0.38 |
 | TDCOSMO 2025: arXiv v2 vs published | analysis update | H<sub>0</sub> 72.1 → 71.6 |
 | P-ACT + lensing + DESI DR1: ΛCDM vs EDE | model | H<sub>0</sub> 68.22 ± 0.36 → 69.9 +0.8/−1.5 |
@@ -372,7 +399,9 @@ the swarm runs on research-hosted models (Blablador), not a big budget.
 - An export from the samplers' input files at analysis time
 - An open, versioned compilation that agents can fill and humans sign
 
-[QR code to the repository]
+<img src="img/explorer-qr.png" style="width:170px;height:170px;display:block;margin:10px 0;">
+
+santiagocasas.github.io/cosmoonto/H0graph/
 
 </div>
 </div>
@@ -401,7 +430,7 @@ Cosmology needs an ontology to handle its corpus. AI makes building it possible.
 
 <div class="small">
 
-github.com/santiagocasas/cosmoonto · [org link] · Santiago Casas, RWTH Aachen
+santiagocasas.github.io/cosmoonto/H0graph/ · [org link] · Santiago Casas, RWTH Aachen
 
 </div>
 
@@ -418,13 +447,13 @@ questions.
 
 ---
 
-## Backup: thirty results
+## Backup: many results, joined
 
 ![bg right:58% contain](img/kg-h0-w0wa.png)
 
 - Boxes: analyses, coloured by assumed model
 - Grey words: data products, larger = reused more
-- **12 of 29 analyses use DESI DR2 BAO**
+- **14 of 36 analyses use DESI DR2 BAO**
 - The local distance ladder shares **no data product** with the CMB/BAO block
 
 <div class="small">

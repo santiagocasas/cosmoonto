@@ -1,0 +1,22 @@
+# H0 tensions between analyses that share no data product, strongest first.
+# Change the FILTER to ask a different question, for example
+#   FILTER NOT EXISTS { ?ra prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> }
+# to drop every analysis that uses DESI DR2 BAO.
+PREFIX cosmo: <https://w3id.org/cosmo-onto#>
+PREFIX ex:    <https://example.org/cosmo-onto/kg/>
+PREFIX prov:  <http://www.w3.org/ns/prov#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sigma ?analysisA ?modelA ?analysisB ?modelB
+WHERE {
+  ?t a cosmo:TensionMetric ;
+     cosmo:tensionSigma ?sigma ;
+     ex:sharesData false ;
+     cosmo:comparesConstraint ?a, ?b .
+  ?a cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ; prov:wasGeneratedBy ?ra .
+  ?b cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ; prov:wasGeneratedBy ?rb .
+  ?ra rdfs:label ?analysisA ; cosmo:assumesModel/rdfs:label ?modelA .
+  ?rb rdfs:label ?analysisB ; cosmo:assumesModel/rdfs:label ?modelB .
+  FILTER (STR(?a) < STR(?b) && ?sigma >= 3)
+}
+ORDER BY DESC(?sigma)

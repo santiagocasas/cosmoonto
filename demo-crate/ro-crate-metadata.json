@@ -1,0 +1,504 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.2/context",
+    {
+      "cosmo": "https://w3id.org/cosmo-onto#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "measures": {
+        "@id": "cosmo:measures",
+        "@type": "@id"
+      },
+      "producedBy": {
+        "@id": "cosmo:producedBy",
+        "@type": "@id"
+      },
+      "constrains": {
+        "@id": "cosmo:constrains",
+        "@type": "@id"
+      },
+      "quantifies": {
+        "@id": "cosmo:quantifies",
+        "@type": "@id"
+      },
+      "assumesModel": {
+        "@id": "cosmo:assumesModel",
+        "@type": "@id"
+      },
+      "employsLikelihood": {
+        "@id": "cosmo:employsLikelihood",
+        "@type": "@id"
+      },
+      "usesPrior": {
+        "@id": "cosmo:usesPrior",
+        "@type": "@id"
+      },
+      "usesTheoryCode": {
+        "@id": "cosmo:usesTheoryCode",
+        "@type": "@id"
+      },
+      "usesSampler": {
+        "@id": "cosmo:usesSampler",
+        "@type": "@id"
+      },
+      "hasParameter": {
+        "@id": "cosmo:hasParameter",
+        "@type": "@id"
+      },
+      "derivedFrom": {
+        "@id": "cosmo:derivedFrom",
+        "@type": "@id"
+      },
+      "degenerateWith": {
+        "@id": "cosmo:degenerateWith",
+        "@type": "@id"
+      },
+      "summarisedBy": {
+        "@id": "cosmo:summarisedBy",
+        "@type": "@id"
+      },
+      "inTensionWith": {
+        "@id": "cosmo:inTensionWith",
+        "@type": "@id"
+      },
+      "tensionQuantifiedBy": {
+        "@id": "cosmo:tensionQuantifiedBy",
+        "@type": "@id"
+      },
+      "usesTensionMethod": {
+        "@id": "cosmo:usesTensionMethod",
+        "@type": "@id"
+      },
+      "comparesConstraint": {
+        "@id": "cosmo:comparesConstraint",
+        "@type": "@id"
+      },
+      "centralValue": "cosmo:centralValue",
+      "uncertaintyPlus": "cosmo:uncertaintyPlus",
+      "uncertaintyMinus": "cosmo:uncertaintyMinus",
+      "confidenceLevel": "cosmo:confidenceLevel",
+      "tensionSigma": "cosmo:tensionSigma",
+      "parameterUnit": "cosmo:parameterUnit",
+      "fiducialValue": "cosmo:fiducialValue",
+      "correlationCoefficient": "cosmo:correlationCoefficient"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      },
+      "name": "RO-Crate metadata descriptor",
+      "description": "Metadata descriptor for a CosmoOnto v0.2 cosmological inference RO-Crate demo."
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Slim demo crate: one joint weak-lensing and 21cm inference run",
+      "description": "A cut-down view of the CosmoOnto demo crate with a single inference run, its inputs, its outputs and one resulting constraint. Payload files are placeholders.",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "datePublished": "2026-04-28",
+      "hasPart": [
+        {
+          "@id": "data/euclid_wl_summary.fits"
+        },
+        {
+          "@id": "data/skao_21cm_summary.fits"
+        },
+        {
+          "@id": "config/class_config.ini"
+        },
+        {
+          "@id": "config/priors.yaml"
+        },
+        {
+          "@id": "config/sampler_config.yaml"
+        },
+        {
+          "@id": "results/chains.hdf5"
+        },
+        {
+          "@id": "results/posterior_summary.json"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "#joint-lss-inference-run"
+        },
+        {
+          "@id": "#constraint-s8-demo"
+        }
+      ]
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "@id": "#joint-lss-inference-run",
+      "@type": "CreateAction",
+      "name": "Joint cosmological inference run",
+      "description": "A demo inference process combining weak-lensing and 21cm summary statistics under a flat Lambda-CDM model.",
+      "object": [
+        {
+          "@id": "data/euclid_wl_summary.fits"
+        },
+        {
+          "@id": "data/skao_21cm_summary.fits"
+        },
+        {
+          "@id": "config/class_config.ini"
+        },
+        {
+          "@id": "config/priors.yaml"
+        },
+        {
+          "@id": "config/sampler_config.yaml"
+        }
+      ],
+      "result": [
+        {
+          "@id": "results/chains.hdf5"
+        },
+        {
+          "@id": "results/posterior_summary.json"
+        },
+        {
+          "@id": "#constraint-s8-demo"
+        }
+      ],
+      "assumesModel": {
+        "@id": "#lcdm-model"
+      },
+      "employsLikelihood": {
+        "@id": "#joint-gaussian-likelihood"
+      },
+      "usesPrior": {
+        "@id": "config/priors.yaml"
+      },
+      "usesTheoryCode": {
+        "@id": "#class-code"
+      },
+      "usesSampler": {
+        "@id": "#demo-mcmc-sampler"
+      },
+      "additionalType": [
+        {
+          "@id": "cosmo:InferenceProcess"
+        }
+      ]
+    },
+    {
+      "@id": "#constraint-s8-demo",
+      "@type": "DefinedTerm",
+      "name": "Demo posterior constraint on S_8",
+      "description": "Numerical posterior constraint from the demo run: S_8 = 0.831 +/- 0.015 at 68% confidence.",
+      "quantifies": {
+        "@id": "#s8"
+      },
+      "centralValue": 0.831,
+      "uncertaintyPlus": 0.015,
+      "uncertaintyMinus": 0.015,
+      "confidenceLevel": 0.68,
+      "prov:wasGeneratedBy": {
+        "@id": "#joint-lss-inference-run"
+      },
+      "derivedFrom": {
+        "@id": "results/posterior_summary.json"
+      },
+      "additionalType": {
+        "@id": "cosmo:ParameterConstraint"
+      }
+    },
+    {
+      "@id": "#s8",
+      "@type": "DefinedTerm",
+      "name": "S_8",
+      "description": "Derived parameter combining sigma_8 and Omega_m, commonly used in weak-lensing analyses. The numerical posterior value is represented by #constraint-s8-demo.",
+      "derivedFrom": [
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#omega-m"
+        }
+      ],
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#omega-m"
+        }
+      ],
+      "additionalType": {
+        "@id": "cosmo:DerivedCosmologicalParameter"
+      }
+    },
+    {
+      "@id": "#sigma8",
+      "@type": "DefinedTerm",
+      "name": "sigma_8",
+      "alternateName": "sigma8",
+      "description": "Amplitude of matter fluctuations on 8 h^-1 Mpc scales. The numerical posterior value is represented by #constraint-sigma8-demo.",
+      "degenerateWith": {
+        "@id": "#omega-m"
+      },
+      "additionalType": {
+        "@id": "cosmo:CosmologicalParameter"
+      }
+    },
+    {
+      "@id": "#omega-m",
+      "@type": "DefinedTerm",
+      "name": "Omega_m",
+      "alternateName": "Omega_matter",
+      "description": "Present-day total matter density parameter. The numerical posterior value is represented by #constraint-omega-m-demo.",
+      "degenerateWith": {
+        "@id": "#sigma8"
+      },
+      "additionalType": {
+        "@id": "cosmo:CosmologicalParameter"
+      }
+    },
+    {
+      "@id": "#lcdm-model",
+      "@type": "DefinedTerm",
+      "name": "Flat Lambda-CDM",
+      "description": "A spatially flat Lambda-CDM cosmological model.",
+      "hasParameter": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#s8"
+        }
+      ],
+      "additionalType": {
+        "@id": "cosmo:CosmologicalModel"
+      }
+    },
+    {
+      "@id": "#joint-gaussian-likelihood",
+      "@type": "DefinedTerm",
+      "name": "Joint Gaussian likelihood",
+      "description": "Likelihood combining Euclid-like weak-lensing and SKAO-like 21cm summary statistics.",
+      "additionalType": {
+        "@id": "cosmo:Likelihood"
+      }
+    },
+    {
+      "@id": "#class-code",
+      "@type": "SoftwareApplication",
+      "name": "CLASS",
+      "applicationCategory": "Cosmological Boltzmann solver",
+      "softwareVersion": "dummy-version",
+      "additionalType": [
+        {
+          "@id": "cosmo:BoltzmannCode"
+        }
+      ]
+    },
+    {
+      "@id": "#demo-mcmc-sampler",
+      "@type": "SoftwareApplication",
+      "name": "Demo MCMC sampler",
+      "applicationCategory": "Posterior sampler",
+      "softwareVersion": "dummy-version",
+      "additionalType": [
+        {
+          "@id": "cosmo:Sampler"
+        }
+      ]
+    },
+    {
+      "@id": "data/euclid_wl_summary.fits",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Euclid-like weak-lensing summary statistic",
+      "description": "Dummy placeholder file representing a weak-lensing two-point summary statistic.",
+      "encodingFormat": "application/fits",
+      "contentSize": "128 bytes",
+      "constrains": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#s8"
+        }
+      ],
+      "additionalType": [
+        {
+          "@id": "cosmo:SurveyDataProduct"
+        }
+      ]
+    },
+    {
+      "@id": "data/skao_21cm_summary.fits",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "SKAO-like 21cm intensity-mapping summary statistic",
+      "description": "Dummy placeholder file representing a 21cm intensity-mapping power spectrum.",
+      "encodingFormat": "application/fits",
+      "contentSize": "128 bytes",
+      "constrains": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        }
+      ],
+      "additionalType": [
+        {
+          "@id": "cosmo:SurveyDataProduct"
+        }
+      ]
+    },
+    {
+      "@id": "config/class_config.ini",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "CLASS configuration",
+      "description": "Dummy CLASS configuration used by the inference run. Key values: Omega_b=0.049, Omega_cdm=0.261, h=0.674, n_s=0.965, sigma8=0.811.",
+      "encodingFormat": "text/plain",
+      "text": "# Dummy CLASS configuration\noutput = mPk\nOmega_b = 0.049\nOmega_cdm = 0.261\nh = 0.674\nn_s = 0.965\nsigma8 = 0.811",
+      "about": {
+        "@id": "#lcdm-model"
+      },
+      "additionalType": [
+        {
+          "@id": "cosmo:TheoryConfiguration"
+        }
+      ]
+    },
+    {
+      "@id": "config/priors.yaml",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "Prior specification",
+      "description": "Dummy prior specification for sampled cosmological parameters. Uniform priors: Omega_m in [0.1, 0.5], sigma8 in [0.6, 1.0].",
+      "encodingFormat": "application/x-yaml",
+      "text": "Omega_m:\n  distribution: uniform\n  min: 0.1\n  max: 0.5\nsigma8:\n  distribution: uniform\n  min: 0.6\n  max: 1.0",
+      "about": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        }
+      ],
+      "additionalType": [
+        {
+          "@id": "cosmo:PriorSpecification"
+        }
+      ]
+    },
+    {
+      "@id": "config/sampler_config.yaml",
+      "@type": [
+        "File",
+        "DigitalDocument"
+      ],
+      "name": "Sampler configuration",
+      "description": "Dummy sampler configuration used by the inference run. Demo MCMC settings: 32 walkers, 1000 steps, 200 burn-in, target acceptance 0.25.",
+      "encodingFormat": "application/x-yaml",
+      "text": "sampler: demo-mcmc\nwalkers: 32\nsteps: 1000\nburn_in: 200\ntarget_acceptance: 0.25",
+      "about": {
+        "@id": "#demo-mcmc-sampler"
+      },
+      "additionalType": [
+        {
+          "@id": "cosmo:SamplerConfiguration"
+        }
+      ]
+    },
+    {
+      "@id": "results/chains.hdf5",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "MCMC posterior samples",
+      "description": "Dummy posterior sample file.",
+      "encodingFormat": "application/x-hdf5",
+      "contentSize": "256 bytes",
+      "prov:wasGeneratedBy": {
+        "@id": "#joint-lss-inference-run"
+      },
+      "summarisedBy": {
+        "@id": "results/posterior_summary.json"
+      },
+      "additionalType": [
+        {
+          "@id": "cosmo:PosteriorSample"
+        }
+      ]
+    },
+    {
+      "@id": "results/posterior_summary.json",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "Posterior summary for cosmological parameters",
+      "description": "Dummy posterior summary containing means and standard deviations: Omega_m = 0.315 +/- 0.012, sigma8 = 0.811 +/- 0.018, S8 = 0.831 +/- 0.015.",
+      "encodingFormat": "application/json",
+      "text": "{\n  \"Omega_m\": {\n    \"mean\": 0.315,\n    \"std\": 0.012\n  },\n  \"sigma8\": {\n    \"mean\": 0.811,\n    \"std\": 0.018\n  },\n  \"S8\": {\n    \"mean\": 0.831,\n    \"std\": 0.015\n  }\n}",
+      "prov:wasGeneratedBy": {
+        "@id": "#joint-lss-inference-run"
+      },
+      "derivedFrom": {
+        "@id": "results/chains.hdf5"
+      },
+      "about": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#s8"
+        }
+      ],
+      "constrains": [
+        {
+          "@id": "#omega-m"
+        },
+        {
+          "@id": "#sigma8"
+        },
+        {
+          "@id": "#s8"
+        }
+      ],
+      "additionalType": [
+        {
+          "@id": "cosmo:PosteriorSummary"
+        }
+      ]
+    }
+  ]
+}

@@ -176,6 +176,30 @@
         },
         {
           "@id": "docs/CONCEPTS.md"
+        },
+        {
+          "@id": "kg/constraints/h0_w0wa.yaml"
+        },
+        {
+          "@id": "kg/constraints/h0_w0wa.ttl"
+        },
+        {
+          "@id": "kg/constraints/build_graph.py"
+        },
+        {
+          "@id": "kg/constraints/quicklook.py"
+        },
+        {
+          "@id": "kg/constraints/draw_graph.py"
+        },
+        {
+          "@id": "kg/constraints/queries/h0-tensions-no-shared-data.rq"
+        },
+        {
+          "@id": "docs/kg-h0-w0wa.png"
+        },
+        {
+          "@id": "scripts/check_crate.py"
         }
       ],
       "mentions": [
@@ -867,6 +891,96 @@
       "name": "Cosmology JSON-LD context",
       "description": "Optional JSON-LD context documenting the CosmoOnto term mappings used by this crate.",
       "encodingFormat": "application/ld+json"
+    },
+    {
+      "@id": "kg/constraints/h0_w0wa.yaml",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "H0 and w0-wa constraint compilation (hand-transcribed)",
+      "description": "First-pass compilation of 29 published analyses with data products, model, external priors, quoted statistic, codes and source. Not yet reviewed; unverified fields are listed per row.",
+      "encodingFormat": "application/yaml",
+      "about": [
+        {
+          "@id": "#h0"
+        }
+      ]
+    },
+    {
+      "@id": "kg/constraints/h0_w0wa.ttl",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "H0 and w0-wa constraints knowledge graph",
+      "description": "Turtle graph generated from the compilation by build_graph.py, including pairwise 1D Gaussian tension metrics.",
+      "encodingFormat": "text/turtle",
+      "about": [
+        {
+          "@id": "#h0"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "kg/constraints/h0_w0wa.yaml"
+      }
+    },
+    {
+      "@id": "kg/constraints/build_graph.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Compilation to knowledge-graph converter",
+      "encodingFormat": "text/x-python"
+    },
+    {
+      "@id": "kg/constraints/quicklook.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Compilation validator and pairwise tension quick look",
+      "encodingFormat": "text/x-python"
+    },
+    {
+      "@id": "kg/constraints/draw_graph.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Analysis and data-product graph drawing script",
+      "encodingFormat": "text/x-python"
+    },
+    {
+      "@id": "kg/constraints/queries/h0-tensions-no-shared-data.rq",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "SPARQL query: H0 tensions between analyses sharing no data",
+      "encodingFormat": "application/sparql-query"
+    },
+    {
+      "@id": "docs/kg-h0-w0wa.png",
+      "@type": [
+        "File",
+        "ImageObject"
+      ],
+      "name": "Figure: which analyses share which data",
+      "encodingFormat": "image/png",
+      "isBasedOn": {
+        "@id": "kg/constraints/h0_w0wa.ttl"
+      }
+    },
+    {
+      "@id": "scripts/check_crate.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Offline crate consistency check",
+      "encodingFormat": "text/x-python"
     }
   ]
 }

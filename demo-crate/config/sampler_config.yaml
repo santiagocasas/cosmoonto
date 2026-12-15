@@ -1,0 +1,5 @@
+sampler: demo-mcmc
+walkers: 32
+steps: 1000
+burn_in: 200
+target_acceptance: 0.25

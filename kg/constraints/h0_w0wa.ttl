@@ -1,0 +1,2907 @@
+@prefix cosmo: <https://w3id.org/cosmo-onto#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cosmo-onto/kg/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens> a cosmo:InferenceProcess ;
+    rdfs:label "GWTC-4.0 dark sirens + GW170817" ;
+    dcterms:identifier <https://doi.org/10.3847/2041-8213/ae69dd> ;
+    dcterms:source <https://arxiv.org/abs/2509.04348v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/glade-plus>,
+        <https://example.org/cosmo-onto/kg/data/gw170817>,
+        <https://example.org/cosmo-onto/kg/data/gwtc-4-0> ;
+    ex:needsVerification true ;
+    ex:probeClass "standard-sirens" ;
+    ex:route "direct" ;
+    ex:toVerify "H0 prior range",
+        "population model",
+        "value" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0> ;
+    cosmo:tensionSigma 1.09e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--act-dr6-pact-lb2-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0> ;
+    cosmo:tensionSigma 4.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0> ;
+    cosmo:tensionSigma 1.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0> ;
+    cosmo:tensionSigma 2.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> ;
+    cosmo:tensionSigma 1.1e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--cmb-spa-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 1.97e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 4.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--desi-dr2-bbn-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 4.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 3.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 5.96e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.88e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.38e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--spt3g-d1-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.23e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1.02e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0> ;
+    cosmo:tensionSigma 9.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0> ;
+    cosmo:tensionSigma 2.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0> ;
+    cosmo:tensionSigma 1.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> ;
+    cosmo:tensionSigma 1e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--cmb-spa-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 2.66e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 3.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--desi-dr2-bbn-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 4e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 6.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 5.94e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.82e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.29e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--spt3g-d1-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.69e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/act-dr6-pact-lb2--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 9.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-jagb--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0> ;
+    cosmo:tensionSigma 6.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-jagb--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-jagb--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 2.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-jagb--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.51e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-jagb--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 8.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0> ;
+    cosmo:tensionSigma 4.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0> ;
+    cosmo:tensionSigma 2.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 2.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.36e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-jwst-trgb--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> ;
+    cosmo:tensionSigma 2.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> ;
+    cosmo:tensionSigma 7.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> ;
+    cosmo:tensionSigma 5.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.07e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 9.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 9.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cchp-2025-trgb--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 3.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 1.75e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 2.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 7.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> ;
+    cosmo:tensionSigma 1.62e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 2.58e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 1.83e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--desi-dr2-bbn-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 1.9e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 2.08e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 2.08e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 7.05e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 2.22e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 5.28e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/cmb-spa--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1.33e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-desi-dr2-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0> ;
+    cosmo:tensionSigma 2.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-desi-dr2-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa> ;
+    cosmo:tensionSigma 2.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0> ;
+    cosmo:tensionSigma 1.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa> ;
+    cosmo:tensionSigma 3.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0> ;
+    cosmo:tensionSigma 0e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-all-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa> ;
+    cosmo:tensionSigma 1.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0> ;
+    cosmo:tensionSigma 2.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa> ;
+    cosmo:tensionSigma 3.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0> ;
+    cosmo:tensionSigma 4.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa> ;
+    cosmo:tensionSigma 5.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0> ;
+    cosmo:tensionSigma 3.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-dovekie-cmb-desi-dr2-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa> ;
+    cosmo:tensionSigma 4.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/des-y6-all-cmb-lcdm--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.05e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-bbn-thetastar--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 8.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-bbn-thetastar--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 3.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 1.11e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 1.17e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 1.26e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 1.24e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 9.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 9.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 8.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-desy5-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 8.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.52e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.46e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.63e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.52e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.34e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.22e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.35e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.22e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--desi-dr1-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 6.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr1-cmb-union3-w0wa--desi-dr1-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 4.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 8.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 2.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 9.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 3.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> ;
+    cosmo:tensionSigma 1e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 8e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 5.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 5.01e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.76e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 3.8e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 9.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 9.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 2.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 1.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 9.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 2.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> ;
+    cosmo:tensionSigma 9e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 5.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 5.39e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.79e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.02e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-bbn-thetastar--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 9.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 7.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 1.06e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 9.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 7.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 6.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 4.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--desi-dr1-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 2.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--desi-dr1-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 5.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--desi-dr1-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> ;
+    cosmo:tensionSigma 8.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-desy5-w0wa--desi-dr1-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> ;
+    cosmo:tensionSigma 9.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.13e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 2.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 1.14e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 3.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> ;
+    cosmo:tensionSigma 5.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 6.22e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.9e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.52e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-lcdm--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1.04e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 2.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 4e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 2e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 2.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 2e-02 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 4.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 3.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr1-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 1.28e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr1-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 1.18e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr1-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 1.65e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr1-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 1.47e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr2-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> ;
+    cosmo:tensionSigma 1.09e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr2-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> ;
+    cosmo:tensionSigma 8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr2-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.65e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-pantheonplus-w0wa--desi-dr2-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.29e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.51e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.28e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.62e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.34e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.3e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1.03e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.32e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 9.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr1-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 5.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr1-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr1-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr1-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 3.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr2-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> ;
+    cosmo:tensionSigma 8.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-union3-w0wa--desi-dr2-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> ;
+    cosmo:tensionSigma 6.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-desi-dr2-cmb-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.85e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-desi-dr2-cmb-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.84e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.92e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.89e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.81e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-all-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.64e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.77e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.67e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr1-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.39e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr1-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.09e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr1-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 9.9e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr1-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 7.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-desy5-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.53e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-desy5-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.45e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-pantheonplus-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.93e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-pantheonplus-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.85e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-union3-w0wa-w0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> ;
+    cosmo:tensionSigma 1.08e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/desi-dr2-cmb-w0wa--desi-dr2-cmb-union3-w0wa-wa> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa>,
+        <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> ;
+    cosmo:tensionSigma 1.03e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 3.16e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 2.01e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 1.98e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 1.48e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 6.02e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> ;
+    cosmo:tensionSigma 4.88e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/h0dn-2025--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 4.8e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/mcp-2020--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.29e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/mcp-2020--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.86e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/mcp-2020--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> ;
+    cosmo:tensionSigma 1.76e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/mcp-2020--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 4.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.58e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--act-dr6-pact-lb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.33e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--act-dr6-pact-lb2-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.81e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.4e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 6.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.5e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--cmb-spa-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 3.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.67e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.41e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--desi-dr2-bbn-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.45e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.53e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 1.34e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 6.41e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> ;
+    cosmo:tensionSigma 2.14e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.89e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--spt3g-d1-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 9.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/planck2018-base--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1.26e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 2.39e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 1.8e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 1.72e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 1.21e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 4.38e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 3.73e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 3.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> ;
+    cosmo:tensionSigma 2.7e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/sh0es-r22--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 3.6e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.01e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--cchp-2025-jwst-jagb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 4.1e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--cchp-2025-jwst-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 9.3e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--cchp-2025-trgb-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 1.84e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--cmb-spa-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData true ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 7.5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.59e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.16e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--desi-dr2-bbn-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.22e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--desi-dr2-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.35e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--desi-dr2-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.28e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--h0dn-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 6.79e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--mcp-2020-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 2.37e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--sh0es-r22-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> ;
+    cosmo:tensionSigma 5.31e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/spt3g-d1--tdcosmo-2025-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1.47e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/tdcosmo-2025--act-dr6-ede-h0> a cosmo:TensionMetric ;
+    ex:sameModel false ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 5e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/tdcosmo-2025--des-y6-all-cmb-lcdm-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 1e+00 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/tension/tdcosmo-2025--desi-dr1-bbn-thetastar-h0> a cosmo:TensionMetric ;
+    ex:sameModel true ;
+    ex:sharesData false ;
+    cosmo:comparesConstraint <https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0>,
+        <https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> ;
+    cosmo:tensionSigma 9.2e-01 ;
+    cosmo:usesTensionMethod <https://example.org/cosmo-onto/kg/method/gaussian-1d> .
+
+<https://example.org/cosmo-onto/kg/analysis/act-dr6-ede> a cosmo:InferenceProcess ;
+    rdfs:label "P-ACT + CMB lensing + DESI DR1 BAO (early dark energy)" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/11/063> ;
+    dcterms:source <https://arxiv.org/abs/2503.14454v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/act-dr6-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr1-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
+        <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "EDE priors",
+        "codes",
+        "dataset combination for the EDE fit" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/ede> .
+
+<https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb> a cosmo:InferenceProcess ;
+    rdfs:label "P-ACT + CMB lensing + DESI DR1 BAO" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/11/062> ;
+    dcterms:source <https://arxiv.org/abs/2503.14452v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/act-dr6-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr1-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
+        <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "exact Planck multipole cut in P-ACT",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2> a cosmo:InferenceProcess ;
+    rdfs:label "P-ACT + CMB lensing + DESI DR2 BAO" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/11/062> ;
+    dcterms:source <https://arxiv.org/abs/2503.14452v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/act-dr6-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-large-scale>,
+        <https://example.org/cosmo-onto/kg/data/planck-lensing> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb> a cosmo:InferenceProcess ;
+    rdfs:label "CCHP JAGB, JWST only" ;
+    dcterms:source <https://arxiv.org/abs/2408.06153v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/jwst-jagb>,
+        <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
+    ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "ladder.anchors" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
+
+<https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb> a cosmo:InferenceProcess ;
+    rdfs:label "CCHP TRGB, JWST only" ;
+    dcterms:source <https://arxiv.org/abs/2408.06153v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/jwst-trgb>,
+        <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
+    ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "ladder.anchors" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
+
+<https://example.org/cosmo-onto/kg/analysis/cmb-spa> a cosmo:InferenceProcess ;
+    rdfs:label "SPT-3G D1 + ACT DR6 + Planck (CMB-SPA)" ;
+    dcterms:identifier <https://doi.org/10.1103/7wt3-9v2y> ;
+    dcterms:source <https://arxiv.org/abs/2506.20707v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/act-dr6-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/cmb-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "datasets",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm> a cosmo:InferenceProcess ;
+    rdfs:label "DES Y6 3x2pt + low-z (DESI DR2, DES SN, SPT clusters) + CMB" ;
+    dcterms:identifier <https://doi.org/10.1103/nnlj-gyr2> ;
+    dcterms:source <https://arxiv.org/abs/2601.14559v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/cmb-primary>,
+        <https://example.org/cosmo-onto/kg/data/des-dovekie>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-3x2pt>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/spt-clusters> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+sn+bao+3x2pt" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "SN sample",
+        "neutrinos",
+        "which CMB datasets" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR1 BAO + BBN + theta*" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/02/021> ;
+    dcterms:source <https://arxiv.org/abs/2404.03002v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr1-bao> ;
+    ex:needsVerification true ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "numerical BBN and theta* priors (differ from DR2)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-0>,
+        <https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-1> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + BBN" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
+    ex:needsVerification false ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-0> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn-thetastar> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + BBN + theta*" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
+    ex:needsVerification true ;
+    ex:probeClass "bao" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "numerical theta* prior" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-0>,
+        <https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-1> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + CMB (LCDM)" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-commander>,
+        <https://example.org/cosmo-onto/kg/data/planck-simall> ;
+    ex:needsVerification false ;
+    ex:probeClass "cmb+bao" ;
+    ex:route "inverse-distance-ladder" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/h0dn-2025> a cosmo:InferenceProcess ;
+    rdfs:label "Local Distance Network consensus (H0DN)" ;
+    dcterms:identifier <https://doi.org/10.1051/0004-6361/202557993> ;
+    dcterms:source <https://arxiv.org/abs/2510.23823v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/distance-network> ;
+    prov:wasInformedBy <https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb>,
+        <https://example.org/cosmo-onto/kg/analysis/mcp-2020>,
+        <https://example.org/cosmo-onto/kg/analysis/sh0es-r22> ;
+    ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "depends_on",
+        "ladder (full list of indicators and anchors)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
+
+<https://example.org/cosmo-onto/kg/analysis/planck2018-base> a cosmo:InferenceProcess ;
+    rdfs:label "Planck 2018 TT,TE,EE+lowE+lensing" ;
+    dcterms:identifier <https://doi.org/10.1051/0004-6361/201833910> ;
+    dcterms:source <https://arxiv.org/abs/1807.06209v4> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/planck-2018-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-lowe>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "Table 2 gives more digits than the abstract",
+        "codes",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/plik> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cosmomc> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/spt3g-d1> a cosmo:InferenceProcess ;
+    rdfs:label "SPT-3G D1 T&E + SPT-3G lensing" ;
+    dcterms:identifier <https://doi.org/10.1103/7wt3-9v2y> ;
+    dcterms:source <https://arxiv.org/abs/2506.20707v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/spt3g-lensing> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb" ;
+    ex:route "inverse-distance-ladder" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "optical-depth prior used for SPT alone" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025> a cosmo:InferenceProcess ;
+    rdfs:label "TDCOSMO 2025 + Pantheon+ Omega_m" ;
+    dcterms:identifier <https://doi.org/10.1051/0004-6361/202555801> ;
+    dcterms:source <https://arxiv.org/abs/2506.03023v4> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/pantheon-plus>,
+        <https://example.org/cosmo-onto/kg/data/tdcosmo-2025-lenses> ;
+    ex:needsVerification true ;
+    ex:probeClass "strong-lensing" ;
+    ex:route "direct" ;
+    ex:toVerify "codes",
+        "statistic" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-lcdm> ;
+    cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/tdcosmo-2025-0> .
+
+<https://example.org/cosmo-onto/kg/code/cosmomc> a cosmo:Sampler ;
+    rdfs:label "CosmoMC" .
+
+<https://example.org/cosmo-onto/kg/code/nautilus> a cosmo:Sampler ;
+    rdfs:label "Nautilus" .
+
+<https://example.org/cosmo-onto/kg/code/plik> a cosmo:Likelihood ;
+    rdfs:label "Plik" .
+
+<https://example.org/cosmo-onto/kg/data/cmb-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "cmb-lensing" .
+
+<https://example.org/cosmo-onto/kg/data/distance-network> a cosmo:SurveyDataProduct ;
+    rdfs:label "distance-network" .
+
+<https://example.org/cosmo-onto/kg/data/glade-plus> a cosmo:SurveyDataProduct ;
+    rdfs:label "glade-plus" .
+
+<https://example.org/cosmo-onto/kg/data/gw170817> a cosmo:SurveyDataProduct ;
+    rdfs:label "gw170817" .
+
+<https://example.org/cosmo-onto/kg/data/gwtc-4-0> a cosmo:SurveyDataProduct ;
+    rdfs:label "gwtc-4.0" .
+
+<https://example.org/cosmo-onto/kg/data/hst-cepheids> a cosmo:SurveyDataProduct ;
+    rdfs:label "hst-cepheids" .
+
+<https://example.org/cosmo-onto/kg/data/hst-trgb> a cosmo:SurveyDataProduct ;
+    rdfs:label "hst-trgb" .
+
+<https://example.org/cosmo-onto/kg/data/jwst-jagb> a cosmo:SurveyDataProduct ;
+    rdfs:label "jwst-jagb" .
+
+<https://example.org/cosmo-onto/kg/data/mcp-masers> a cosmo:SurveyDataProduct ;
+    rdfs:label "mcp-masers" .
+
+<https://example.org/cosmo-onto/kg/data/pantheon-plus-calibrators> a cosmo:SurveyDataProduct ;
+    rdfs:label "pantheon-plus-calibrators" .
+
+<https://example.org/cosmo-onto/kg/data/planck-2018-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-2018-lensing" .
+
+<https://example.org/cosmo-onto/kg/data/planck-2018-lowe> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-2018-lowE" .
+
+<https://example.org/cosmo-onto/kg/data/spt-clusters> a cosmo:SurveyDataProduct ;
+    rdfs:label "spt-clusters" .
+
+<https://example.org/cosmo-onto/kg/data/spt3g-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "spt3g-lensing" .
+
+<https://example.org/cosmo-onto/kg/data/tdcosmo-2025-lenses> a cosmo:SurveyDataProduct ;
+    rdfs:label "tdcosmo-2025-lenses" .
+
+<https://example.org/cosmo-onto/kg/model/ede> a cosmo:CosmologicalModel ;
+    rdfs:label "EDE" .
+
+<https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-0> a cosmo:PriorSpecification ;
+    rdfs:label "True=omega_b, type=gaussian, origin=BBN" .
+
+<https://example.org/cosmo-onto/kg/prior/desi-dr1-bbn-thetastar-1> a cosmo:PriorSpecification ;
+    rdfs:label "True=theta_star, type=gaussian, origin=CMB acoustic scale" .
+
+<https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-0> a cosmo:PriorSpecification ;
+    rdfs:label "True=omega_b, type=gaussian, mean=0.02218, sigma=0.00055, origin=BBN, loc=Eq. 14" .
+
+<https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-0> a cosmo:PriorSpecification ;
+    rdfs:label "True=omega_b, type=gaussian, mean=0.02218, sigma=0.00055, origin=BBN, loc=Eq. 14" .
+
+<https://example.org/cosmo-onto/kg/prior/desi-dr2-bbn-thetastar-1> a cosmo:PriorSpecification ;
+    rdfs:label "True=theta_star, type=gaussian, origin=CMB acoustic scale (Planck)" .
+
+<https://example.org/cosmo-onto/kg/prior/mcp-2020-0> a cosmo:PriorSpecification ;
+    rdfs:label "True=peculiar_velocity_sigma, type=fixed, value_kms=250" .
+
+<https://example.org/cosmo-onto/kg/prior/tdcosmo-2025-0> a cosmo:PriorSpecification ;
+    rdfs:label "True=Omega_m, type=external-dataset, origin=pantheon-plus" .
+
+<https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb> a cosmo:InferenceProcess ;
+    rdfs:label "CCHP TRGB, HST+JWST" ;
+    dcterms:source <https://arxiv.org/abs/2408.06153v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/hst-trgb>,
+        <https://example.org/cosmo-onto/kg/data/jwst-trgb>,
+        <https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> ;
+    ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "SN Ia sample used in the Hubble flow",
+        "ladder.anchors" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
+
+<https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DES SN + BAO + 3x2pt + DESI DR2 + CMB (w0waCDM)" ;
+    dcterms:source <https://arxiv.org/abs/2605.27221v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/cmb-primary>,
+        <https://example.org/cosmo-onto/kg/data/des-dovekie>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-3x2pt>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-bao>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+sn+bao+3x2pt" ;
+    ex:toVerify "arXiv id",
+        "codes",
+        "neutrinos",
+        "which CMB datasets" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DES SN + BAO + 3x2pt + DESI DR2, no CMB (w0waCDM)" ;
+    dcterms:source <https://arxiv.org/abs/2605.27221v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/des-dovekie>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-3x2pt>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-bao>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> ;
+    ex:needsVerification true ;
+    ex:probeClass "sn+bao+3x2pt" ;
+    ex:toVerify "DES BAO overlap with DESI handled how",
+        "arXiv id",
+        "codes",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/des-all-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DES only, SN + BAO + 3x2pt (w0waCDM)" ;
+    dcterms:source <https://arxiv.org/abs/2605.27221v1> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/des-dovekie>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-3x2pt>,
+        <https://example.org/cosmo-onto/kg/data/des-y6-bao> ;
+    ex:needsVerification true ;
+    ex:probeClass "sn+bao+3x2pt" ;
+    ex:toVerify "SN sample is Dovekie",
+        "arXiv id (taken from a DES talk slide, not from arXiv itself)",
+        "codes",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DES-Dovekie SN + CMB (Planck, ACT, SPT) + DESI DR2 (w0waCDM)" ;
+    dcterms:source <https://arxiv.org/abs/2511.07517v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/act-dr6-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/des-dovekie>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "exact CMB likelihood combination",
+        "neutrinos" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/nautilus> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR1 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/02/021> ;
+    dcterms:source <https://arxiv.org/abs/2404.03002v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/des-sn5yr>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr1-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "which Planck likelihood (DR1 analysis)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR1 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1088/1475-7516/2025/02/021> ;
+    dcterms:source <https://arxiv.org/abs/2404.03002v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr1-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-2018-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/union3> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "codes",
+        "neutrinos",
+        "which Planck likelihood (DR1 analysis)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/des-sn5yr>,
+        <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-commander>,
+        <https://example.org/cosmo-onto/kg/data/planck-simall> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "later DES-SN5YR recalibration not included",
+        "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + CMB + Pantheon+ (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/pantheon-plus>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-commander>,
+        <https://example.org/cosmo-onto/kg/data/planck-simall> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-commander>,
+        <https://example.org/cosmo-onto/kg/data/planck-simall>,
+        <https://example.org/cosmo-onto/kg/data/union3> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao+sn" ;
+    ex:toVerify "preference_over_lcdm_sigma",
+        "w0, wa prior ranges" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa> a cosmo:InferenceProcess ;
+    rdfs:label "DESI DR2 BAO + CMB (w0waCDM)" ;
+    dcterms:identifier <https://doi.org/10.1103/tr6y-kpc6> ;
+    dcterms:source <https://arxiv.org/abs/2503.14738v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao>,
+        <https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing>,
+        <https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee>,
+        <https://example.org/cosmo-onto/kg/data/planck-commander>,
+        <https://example.org/cosmo-onto/kg/data/planck-simall> ;
+    ex:needsVerification true ;
+    ex:probeClass "cmb+bao" ;
+    ex:toVerify "w0, wa prior ranges (paper refers to Table 2 of its ref. 38)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/flat-w0wacdm> ;
+    cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/code/camspec> ;
+    cosmo:usesSampler <https://example.org/cosmo-onto/kg/code/cobaya> ;
+    cosmo:usesTheoryCode <https://example.org/cosmo-onto/kg/code/camb> .
+
+<https://example.org/cosmo-onto/kg/analysis/mcp-2020> a cosmo:InferenceProcess ;
+    rdfs:label "Megamaser Cosmology Project" ;
+    dcterms:identifier <https://doi.org/10.3847/2041-8213/ab75f0> ;
+    dcterms:source <https://arxiv.org/abs/2001.09213v2> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/mcp-masers> ;
+    ex:needsVerification true ;
+    ex:probeClass "geometric" ;
+    ex:route "direct" ;
+    ex:toVerify "n_objects" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> ;
+    cosmo:usesPrior <https://example.org/cosmo-onto/kg/prior/mcp-2020-0> .
+
+<https://example.org/cosmo-onto/kg/analysis/sh0es-r22> a cosmo:InferenceProcess ;
+    rdfs:label "SH0ES 2022 Cepheid-SN Ia baseline" ;
+    dcterms:identifier <https://doi.org/10.3847/2041-8213/ac5c5b> ;
+    dcterms:source <https://arxiv.org/abs/2112.04510v3> ;
+    prov:used <https://example.org/cosmo-onto/kg/data/hst-cepheids>,
+        <https://example.org/cosmo-onto/kg/data/pantheon-plus-calibrators> ;
+    ex:needsVerification true ;
+    ex:probeClass "distance-ladder" ;
+    ex:route "direct" ;
+    ex:toVerify "codes",
+        "ladder.anchors (MW parallaxes)" ;
+    cosmo:assumesModel <https://example.org/cosmo-onto/kg/model/cosmography> .
+
+<https://example.org/cosmo-onto/kg/data/cmb-primary> a cosmo:SurveyDataProduct ;
+    rdfs:label "cmb-primary" .
+
+<https://example.org/cosmo-onto/kg/data/des-sn5yr> a cosmo:SurveyDataProduct ;
+    rdfs:label "des-sn5yr" .
+
+<https://example.org/cosmo-onto/kg/data/jwst-trgb> a cosmo:SurveyDataProduct ;
+    rdfs:label "jwst-trgb" .
+
+<https://example.org/cosmo-onto/kg/data/pantheon-plus> a cosmo:SurveyDataProduct ;
+    rdfs:label "pantheon-plus" .
+
+<https://example.org/cosmo-onto/kg/data/union3> a cosmo:SurveyDataProduct ;
+    rdfs:label "union3" .
+
+<https://example.org/cosmo-onto/kg/data/act-dr6-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "act-dr6-lensing" .
+
+<https://example.org/cosmo-onto/kg/data/des-y6-bao> a cosmo:SurveyDataProduct ;
+    rdfs:label "des-y6-bao" .
+
+<https://example.org/cosmo-onto/kg/data/planck-large-scale> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-large-scale" .
+
+<https://example.org/cosmo-onto/kg/data/planck-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-lensing" .
+
+<https://example.org/cosmo-onto/kg/data/sn-ia-calibrators> a cosmo:SurveyDataProduct ;
+    rdfs:label "sn-ia-calibrators" .
+
+<https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee> a cosmo:SurveyDataProduct ;
+    rdfs:label "spt3g-d1-ttteee" .
+
+<https://example.org/cosmo-onto/kg/data/des-y6-3x2pt> a cosmo:SurveyDataProduct ;
+    rdfs:label "des-y6-3x2pt" .
+
+<https://example.org/cosmo-onto/kg/code/camspec> a cosmo:Likelihood ;
+    rdfs:label "CamSpec" .
+
+<https://example.org/cosmo-onto/kg/data/act-dr6-ttteee> a cosmo:SurveyDataProduct ;
+    rdfs:label "act-dr6-ttteee" .
+
+<https://example.org/cosmo-onto/kg/data/des-dovekie> a cosmo:SurveyDataProduct ;
+    rdfs:label "des-dovekie" .
+
+<https://example.org/cosmo-onto/kg/data/desi-dr1-bao> a cosmo:SurveyDataProduct ;
+    rdfs:label "desi-dr1-bao" .
+
+<https://example.org/cosmo-onto/kg/data/planck-2018-ttteee> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-2018-ttteee" .
+
+<https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-camspec-ttteee" .
+
+<https://example.org/cosmo-onto/kg/data/planck-commander> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-commander" .
+
+<https://example.org/cosmo-onto/kg/data/planck-simall> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-simall" .
+
+<https://example.org/cosmo-onto/kg/model/cosmography> a cosmo:CosmologicalModel ;
+    rdfs:label "cosmography" .
+
+<https://example.org/cosmo-onto/kg/code/cobaya> a cosmo:Sampler ;
+    rdfs:label "Cobaya" .
+
+<https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing> a cosmo:SurveyDataProduct ;
+    rdfs:label "planck-act-dr6-lensing" .
+
+<https://example.org/cosmo-onto/kg/code/camb> a cosmo:BoltzmannCode ;
+    rdfs:label "CAMB" .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DES SN + BAO + 3x2pt + DESI DR2 + CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa> ;
+    cosmo:centralValue -8.2e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 5e-02 ;
+    cosmo:uncertaintyPlus 5e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-cmb-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DES SN + BAO + 3x2pt + DESI DR2 + CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa> ;
+    cosmo:centralValue -6.3e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 1.8e-01 ;
+    cosmo:uncertaintyPlus 2.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DES SN + BAO + 3x2pt + DESI DR2, no CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa> ;
+    cosmo:centralValue -8.4e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 7e-02 ;
+    cosmo:uncertaintyPlus 6e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-desi-dr2-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DES SN + BAO + 3x2pt + DESI DR2, no CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa> ;
+    cosmo:centralValue -5.3e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 2.8e-01 ;
+    cosmo:uncertaintyPlus 3.3e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DES only, SN + BAO + 3x2pt (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-w0wa> ;
+    cosmo:centralValue -8.4e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 1e-01 ;
+    cosmo:uncertaintyPlus 1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-all-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DES only, SN + BAO + 3x2pt (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2605.27221 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-all-w0wa> ;
+    cosmo:centralValue -4.4e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 5.5e-01 ;
+    cosmo:uncertaintyPlus 6e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DES-Dovekie SN + CMB (Planck, ACT, SPT) + DESI DR2 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2511.07517 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa> ;
+    cosmo:centralValue -8.03e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 5.4e-02 ;
+    cosmo:uncertaintyPlus 5.4e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-dovekie-cmb-desi-dr2-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DES-Dovekie SN + CMB (Planck, ACT, SPT) + DESI DR2 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2511.07517 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa> ;
+    cosmo:centralValue -7.2e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 2.1e-01 ;
+    cosmo:uncertaintyPlus 2.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR1 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2404.03002 Table 3" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa> ;
+    cosmo:centralValue -7.27e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 6.7e-02 ;
+    cosmo:uncertaintyPlus 6.7e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-desy5-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR1 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2404.03002 Table 3" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa> ;
+    cosmo:centralValue -1.05e+00 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 2.7e-01 ;
+    cosmo:uncertaintyPlus 3.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR1 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2404.03002 Table 3" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa> ;
+    cosmo:centralValue -6.5e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 1e-01 ;
+    cosmo:uncertaintyPlus 1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr1-cmb-union3-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR1 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2404.03002 Table 3" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa> ;
+    cosmo:centralValue -1.27e+00 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 3.4e-01 ;
+    cosmo:uncertaintyPlus 4e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR2 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa> ;
+    cosmo:centralValue -7.52e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 5.7e-02 ;
+    cosmo:uncertaintyPlus 5.7e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-desy5-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR2 BAO + CMB + DES-SN5YR (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa> ;
+    cosmo:centralValue -8.6e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 2e-01 ;
+    cosmo:uncertaintyPlus 2.3e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR2 BAO + CMB + Pantheon+ (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa> ;
+    cosmo:centralValue -8.38e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 5.5e-02 ;
+    cosmo:uncertaintyPlus 5.5e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-pantheonplus-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR2 BAO + CMB + Pantheon+ (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa> ;
+    cosmo:centralValue -6.2e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 1.9e-01 ;
+    cosmo:uncertaintyPlus 2.2e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR2 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa> ;
+    cosmo:centralValue -6.67e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 8.8e-02 ;
+    cosmo:uncertaintyPlus 8.8e-02 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-union3-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR2 BAO + CMB + Union3 (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa> ;
+    cosmo:centralValue -1.09e+00 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 2.7e-01 ;
+    cosmo:uncertaintyPlus 3.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-w0> a cosmo:ParameterConstraint ;
+    rdfs:label "w0 from DESI DR2 BAO + CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa> ;
+    cosmo:centralValue -4.2e-01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/w0> ;
+    cosmo:uncertaintyMinus 2.1e-01 ;
+    cosmo:uncertaintyPlus 2.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-w0wa-wa> a cosmo:ParameterConstraint ;
+    rdfs:label "wa from DESI DR2 BAO + CMB (w0waCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa> ;
+    cosmo:centralValue -1.75e+00 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/wa> ;
+    cosmo:uncertaintyMinus 5.8e-01 ;
+    cosmo:uncertaintyPlus 5.8e-01 .
+
+<https://example.org/cosmo-onto/kg/model/flat-w0wacdm> a cosmo:CosmologicalModel ;
+    rdfs:label "flat-w0waCDM" .
+
+<https://example.org/cosmo-onto/kg/parameter/w0> a cosmo:CosmologicalParameter ;
+    rdfs:label "w0" .
+
+<https://example.org/cosmo-onto/kg/parameter/wa> a cosmo:CosmologicalParameter ;
+    rdfs:label "wa" .
+
+<https://example.org/cosmo-onto/kg/data/desi-dr2-bao> a cosmo:SurveyDataProduct ;
+    rdfs:label "desi-dr2-bao" .
+
+<https://example.org/cosmo-onto/kg/model/flat-lcdm> a cosmo:CosmologicalModel ;
+    rdfs:label "flat-LCDM" .
+
+<https://example.org/cosmo-onto/kg/constraint/act-dr6-ede-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from P-ACT + CMB lensing + DESI DR1 BAO (early dark energy)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14454 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-ede> ;
+    cosmo:centralValue 6.99e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 1.5e+00 ;
+    cosmo:uncertaintyPlus 8e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from P-ACT + CMB lensing + DESI DR1 BAO" ;
+    dcterms:bibliographicCitation "arXiv:2503.14452 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb> ;
+    cosmo:centralValue 6.822e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 3.6e-01 ;
+    cosmo:uncertaintyPlus 3.6e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/act-dr6-pact-lb2-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from P-ACT + CMB lensing + DESI DR2 BAO" ;
+    dcterms:bibliographicCitation "arXiv:2503.14452 abstract; Appendix H" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2> ;
+    cosmo:centralValue 6.843e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 2.7e-01 ;
+    cosmo:uncertaintyPlus 2.7e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-jagb-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from CCHP JAGB, JWST only" ;
+    dcterms:bibliographicCitation "arXiv:2408.06153 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb> ;
+    cosmo:centralValue 6.78e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 2.72e+00 ;
+    cosmo:uncertaintyPlus 2.72e+00 .
+
+<https://example.org/cosmo-onto/kg/constraint/cchp-2025-jwst-trgb-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from CCHP TRGB, JWST only" ;
+    dcterms:bibliographicCitation "arXiv:2408.06153 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb> ;
+    cosmo:centralValue 6.881e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 2.2241e+00 ;
+    cosmo:uncertaintyPlus 2.2241e+00 .
+
+<https://example.org/cosmo-onto/kg/constraint/cchp-2025-trgb-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from CCHP TRGB, HST+JWST" ;
+    dcterms:bibliographicCitation "arXiv:2408.06153 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb> ;
+    cosmo:centralValue 7.039e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 1.9358e+00 ;
+    cosmo:uncertaintyPlus 1.9358e+00 .
+
+<https://example.org/cosmo-onto/kg/constraint/cmb-spa-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from SPT-3G D1 + ACT DR6 + Planck (CMB-SPA)" ;
+    dcterms:bibliographicCitation "arXiv:2506.20707 abstract (published version)" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/cmb-spa> ;
+    cosmo:centralValue 6.719e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 3.8e-01 ;
+    cosmo:uncertaintyPlus 3.8e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/des-y6-all-cmb-lcdm-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from DES Y6 3x2pt + low-z (DESI DR2, DES SN, SPT clusters) + CMB" ;
+    dcterms:bibliographicCitation "arXiv:2601.14559 abstract (quoted as h = 0.683 +0.003 -0.002)" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm> ;
+    cosmo:centralValue 6.83e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 2e-01 ;
+    cosmo:uncertaintyPlus 3e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr1-bbn-thetastar-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from DESI DR1 BAO + BBN + theta*" ;
+    dcterms:bibliographicCitation "arXiv:2404.03002 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar> ;
+    cosmo:centralValue 6.852e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 6.2e-01 ;
+    cosmo:uncertaintyPlus 6.2e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from DESI DR2 BAO + BBN" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 19; Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn> ;
+    cosmo:centralValue 6.851e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 5.8e-01 ;
+    cosmo:uncertaintyPlus 5.8e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-bbn-thetastar-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from DESI DR2 BAO + BBN + theta*" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 20; Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn-thetastar> ;
+    cosmo:centralValue 6.845e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 4.7e-01 ;
+    cosmo:uncertaintyPlus 4.7e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/desi-dr2-cmb-lcdm-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from DESI DR2 BAO + CMB (LCDM)" ;
+    dcterms:bibliographicCitation "arXiv:2503.14738 Eq. 21; Table V" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm> ;
+    cosmo:centralValue 6.817e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 2.8e-01 ;
+    cosmo:uncertaintyPlus 2.8e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/h0dn-2025-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from Local Distance Network consensus (H0DN)" ;
+    dcterms:bibliographicCitation "arXiv:2510.23823 abstract (baseline)" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/h0dn-2025> ;
+    cosmo:centralValue 7.35e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 8.1e-01 ;
+    cosmo:uncertaintyPlus 8.1e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/mcp-2020-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from Megamaser Cosmology Project" ;
+    dcterms:bibliographicCitation "arXiv:2001.09213 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/mcp-2020> ;
+    cosmo:centralValue 7.39e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 3e+00 ;
+    cosmo:uncertaintyPlus 3e+00 .
+
+<https://example.org/cosmo-onto/kg/constraint/planck2018-base-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from Planck 2018 TT,TE,EE+lowE+lensing" ;
+    dcterms:bibliographicCitation "arXiv:1807.06209 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/planck2018-base> ;
+    cosmo:centralValue 6.74e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 5e-01 ;
+    cosmo:uncertaintyPlus 5e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/sh0es-r22-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from SH0ES 2022 Cepheid-SN Ia baseline" ;
+    dcterms:bibliographicCitation "arXiv:2112.04510 abstract (baseline)" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/sh0es-r22> ;
+    cosmo:centralValue 7.304e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 1.04e+00 ;
+    cosmo:uncertaintyPlus 1.04e+00 .
+
+<https://example.org/cosmo-onto/kg/constraint/spt3g-d1-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from SPT-3G D1 T&E + SPT-3G lensing" ;
+    dcterms:bibliographicCitation "arXiv:2506.20707 abstract" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/spt3g-d1> ;
+    cosmo:centralValue 6.666e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 6e-01 ;
+    cosmo:uncertaintyPlus 6e-01 .
+
+<https://example.org/cosmo-onto/kg/constraint/tdcosmo-2025-h0> a cosmo:ParameterConstraint ;
+    rdfs:label "H0 from TDCOSMO 2025 + Pantheon+ Omega_m" ;
+    dcterms:bibliographicCitation "arXiv:2506.03023 abstract (published version)" ;
+    prov:wasGeneratedBy <https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025> ;
+    cosmo:centralValue 7.16e+01 ;
+    cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ;
+    cosmo:uncertaintyMinus 3.3e+00 ;
+    cosmo:uncertaintyPlus 3.9e+00 .
+
+<https://example.org/cosmo-onto/kg/parameter/h0> a cosmo:CosmologicalParameter ;
+    rdfs:label "H0" .
+
+<https://example.org/cosmo-onto/kg/method/gaussian-1d> a cosmo:TensionMethod ;
+    rdfs:label "1D Gaussian difference, facing errors, no shared-data correction" .
+

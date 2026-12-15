@@ -184,6 +184,26 @@ at most named once in passing.
 
 ---
 
+## Other fields built this as a community
+
+- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
+- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
+- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
+- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
+
+<div class="rule">
+
+Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.
+
+</div>
+
+<!--
+~50 s. Main message, part 3: this is a community effort. Cosmology has the
+concrete pain (tensions); it does not have the shared vocabulary.
+-->
+
+---
+
 ## CosmoOnto today
 
 ![bg right:40% contain](img/cosmo-onto-hierarchy.png)
@@ -204,39 +224,6 @@ at most named once in passing.
 ~60 s. Numbers, not syntax. The "not transitive" line is a nice aside for
 cosmologists: A in tension with B and B with C says nothing about A and C;
 an earlier, agent-written version of the ontology got this wrong.
--->
-
----
-
-## One published result, unfolded
-
-<div class="cols">
-<div class="box">
-
-**DESI DR2 BAO + BBN** · arXiv:2503.14738, Eq. 19 / Table V
-
-**H<sub>0</sub> = 68.51 ± 0.58** km/s/Mpc (posterior mean)
-
-- Model: flat ΛCDM, Σm<sub>ν</sub> = 0.06 eV fixed
-- Data products: DESI DR2 BAO
-- External prior: ω<sub>b</sub> = 0.02218 ± 0.00055 from BBN (Eq. 14)
-- Codes: CAMB, Cobaya
-
-</div>
-<div>
-
-Everything on this card is **in the paper**.
-
-None of it is **queryable** today.
-
-Once it is, "all H<sub>0</sub> in flat ΛCDM that used no CMB data and no CMB-derived prior" is a query, not a week of reading.
-
-</div>
-</div>
-
-<!--
-~45 s. This is exactly the record card the explorer shows when you click a
-point. Use it as the bridge to the live demo.
 -->
 
 ---
@@ -504,22 +491,35 @@ Agree the words first (taxonomy), then the relations (ontology). Once "number of
 
 ---
 
-## Backup: other fields built this as a community
+## Backup: one published result, unfolded
 
-- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
-- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
-- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
-- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
+<div class="cols">
+<div class="box">
 
-<div class="rule">
+**DESI DR2 BAO + BBN** · arXiv:2503.14738, Eq. 19 / Table V
 
-Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.
+**H<sub>0</sub> = 68.51 ± 0.58** km/s/Mpc (posterior mean)
 
+- Model: flat ΛCDM, Σm<sub>ν</sub> = 0.06 eV fixed
+- Data products: DESI DR2 BAO
+- External prior: ω<sub>b</sub> = 0.02218 ± 0.00055 from BBN (Eq. 14)
+- Codes: CAMB, Cobaya
+
+</div>
+<div>
+
+Everything on this card is **in the paper**.
+
+None of it is **queryable** today.
+
+Once it is, "all H<sub>0</sub> in flat ΛCDM that used no CMB data and no CMB-derived prior" is a query, not a week of reading.
+
+</div>
 </div>
 
 <!--
-~50 s. Main message, part 3: this is a community effort. Cosmology has the
-concrete pain (tensions); it does not have the shared vocabulary.
+~45 s. This is exactly the record card the explorer shows when you click a
+point. Use it as the bridge to the live demo.
 -->
 
 ---

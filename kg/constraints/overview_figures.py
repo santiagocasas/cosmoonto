@@ -1,6 +1,10 @@
 """Bird's-eye figures of the H0 / w0-wa knowledge graph.
 
-    python kg/constraints/overview_figures.py
+    python kg/constraints/overview_figures.py                 # everything
+    python kg/constraints/overview_figures.py --only matrix   # just the tension matrix
+    python kg/constraints/overview_figures.py --ttl other.ttl --out /tmp/figs --threshold 3
+
+Needs rdflib and matplotlib. --only html also needs overview_template.html beside this script.
 
 Reads h0_w0wa.ttl (the graph, not the YAML) and writes, without touching it:
 
@@ -28,7 +32,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Arc, FancyArrowPatch, Ellipse  # noqa: E402
-from rdflib import RDF, RDFS, Graph, Literal, Namespace, URIRef  # noqa: E402
+from rdflib import RDF, RDFS, Graph, Literal, Namespace  # noqa: E402
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -57,6 +61,7 @@ plt.rcParams.update(
     {
         "font.family": ["Inter", "DejaVu Sans", "sans-serif"],
         "svg.fonttype": "none",
+        "svg.hashsalt": "cosmoonto",  # stable element ids, so reruns give clean diffs
         "text.color": INK,
     }
 )
@@ -202,7 +207,7 @@ def draw_classes(g: Graph, outbase: pathlib.Path, threshold: float) -> dict:
         ax.text(tx, ty, text, ha=ha, va=va, fontsize=size, color=color, linespacing=1.2, zorder=3)
 
     # edges first
-    for (cs, p, co), n in sorted(merged.items(), key=lambda kv: -kv[1]):
+    for (cs, p, co), n in sorted(merged.items(), key=lambda kv: (-kv[1], kv[0])):
         if n == 0 or cs not in POS or co not in POS:
             continue
         lab = PRED_LABEL.get(p, p.split(":")[-1])
@@ -268,7 +273,8 @@ def draw_classes(g: Graph, outbase: pathlib.Path, threshold: float) -> dict:
             f"which used data products. Not drawn: links to {counts['Paper']} papers and DOIs (dcterms:source).\n{share:.0%} of all triples describe the {counts['TensionMetric']} pairwise tension metrics.",
             fontsize=12, color=MUTED, va="bottom", linespacing=1.4)
     for ext in ("png", "svg"):
-        fig.savefig(outbase.with_suffix(f".{ext}"), facecolor=PAPER, dpi=200 if ext == "png" else None)
+        fig.savefig(outbase.with_suffix(f".{ext}"), facecolor=PAPER, dpi=200 if ext == "png" else None,
+                    metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
 
     return {
@@ -279,7 +285,7 @@ def draw_classes(g: Graph, outbase: pathlib.Path, threshold: float) -> dict:
         ],
         "edges": [
             {"s": cs, "p": PRED_LABEL.get(p, p), "o": co, "n": n}
-            for (cs, p, co), n in merged.items() if n and cs in POS and co in POS
+            for (cs, p, co), n in sorted(merged.items()) if n and cs in POS and co in POS
         ],
         "tension_pairs": n_tension,
         "triples": total,
@@ -367,7 +373,8 @@ def new_fig():
 
 def save(fig, outbase: pathlib.Path):
     for ext in ("png", "svg"):
-        fig.savefig(outbase.with_suffix(f".{ext}"), facecolor=PAPER, dpi=200 if ext == "png" else None)
+        fig.savefig(outbase.with_suffix(f".{ext}"), facecolor=PAPER, dpi=200 if ext == "png" else None,
+                    metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
 
 
@@ -541,22 +548,40 @@ def interactive_data(g: Graph) -> dict:
     }
 
 
+FIGURES = ("classes", "groups", "matrix", "html")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--threshold", type=float, default=2.0, help="sigma threshold for inTensionWith (default 2)")
-    ap.add_argument("--ttl", type=pathlib.Path, default=HERE / "h0_w0wa.ttl")
+    ap.add_argument("--ttl", type=pathlib.Path, default=HERE / "h0_w0wa.ttl", help="input graph (default h0_w0wa.ttl)")
+    ap.add_argument("--only", choices=FIGURES, nargs="+", default=list(FIGURES),
+                    help="make only these outputs, e.g. --only matrix (default: all)")
+    ap.add_argument("--out", type=pathlib.Path, default=ROOT / "docs" / "figures",
+                    help="folder for the PNG/SVG figures (default docs/figures)")
     args = ap.parse_args()
     g = Graph().parse(args.ttl)
-    figdir = ROOT / "docs" / "figures"
+    figdir = args.out
     figdir.mkdir(parents=True, exist_ok=True)
-    classes = draw_classes(g, figdir / "kg-overview-classes", args.threshold)
-    draw_groups(g, figdir / "kg-overview-tension-groups", args.threshold)
-    draw_matrix(g, figdir / "kg-overview-tension-matrix", args.threshold)
-    tensions = interactive_data(g)
-    template = (HERE / "overview_template.html").read_text()
-    data = json.dumps({"classes": classes, "tensions": tensions, "threshold": args.threshold}, ensure_ascii=False)
-    (ROOT / "docs" / "kg-overview.html").write_text(template.replace("/*__DATA__*/null", data))
-    print(f"wrote {figdir}/kg-overview-*.png|svg and docs/kg-overview.html")
+    wrote = []
+    if "classes" in args.only or "html" in args.only:
+        classes = draw_classes(g, figdir / "kg-overview-classes", args.threshold)
+        wrote.append("kg-overview-classes")
+    if "groups" in args.only:
+        draw_groups(g, figdir / "kg-overview-tension-groups", args.threshold)
+        wrote.append("kg-overview-tension-groups")
+    if "matrix" in args.only:
+        draw_matrix(g, figdir / "kg-overview-tension-matrix", args.threshold)
+        wrote.append("kg-overview-tension-matrix")
+    for name in wrote:
+        print(f"wrote {figdir / name}.png and .svg")
+    if "html" in args.only:
+        template = (HERE / "overview_template.html").read_text()
+        data = json.dumps({"classes": classes, "tensions": interactive_data(g), "threshold": args.threshold},
+                          ensure_ascii=False, sort_keys=True)
+        html = (ROOT / "docs" if args.out == ROOT / "docs" / "figures" else figdir) / "kg-overview.html"
+        html.write_text(template.replace("/*__DATA__*/null", data))
+        print(f"wrote {html}")
 
 
 if __name__ == "__main__":

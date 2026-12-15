@@ -12,14 +12,18 @@ compilation being extended and checked, **[to build]** not started.
 
 ## Part 1. One question, two meanings (3 min)
 
-### 1. Is H0 really H0?  (45 s)  [ready]
-- Two numbers side by side: a local distance-ladder value and a CMB value.
-- Say: one is a measured expansion rate at low redshift, the other is a
-  parameter of a model fitted at z = 1100. We give them one symbol and then
-  compute a tension between them.
-- Same question in one line for Omega_m (with or without neutrinos) and for
-  S8. Do not dwell.
-- This is the slide that carries the title. No definition of anything yet.
+### 1. How much did DESI DR2 move H₀? (45 s) [ready]
+- [Opening slide](desi-release-comparison.svg). Start with the two baseline
+  results: 68.17 − 67.97 = +0.20. Ask: “What else changed between releases?”
+- DR1 used Plik; DR2 used CamSpec. The DR1 appendix gives 67.73 for CamSpec,
+  so matching the high-ℓ likelihood family gives 68.17 − 67.73 = +0.44.
+  Even that comparison spans a Planck+ACT lensing code update.
+- “I want to ask the literature for the closest matching analysis, including
+  appendix runs, and get back a list of what still differs.” These are
+  differences of published means, not significances or isolated BAO effects.
+- Sources: [DR1](https://arxiv.org/abs/2404.03002), flat ΛCDM summary table
+  and appendix `eq:LCDM_DESI+CamSpec_results`; [DR2](https://arxiv.org/abs/2503.14738v3),
+  Table V and the CMB likelihood footnote.
 
 ### 2. Two meanings of "ontology"  (60 s)  [ready]
 - Left, the philosopher's question: what does the symbol refer to, and does
@@ -54,7 +58,21 @@ compilation being extended and checked, **[to build]** not started.
 - Say: everything on this card is in the paper. None of it is in a form you
   can query.
 
-### 5. Thirty results, joined  (60 s)  [needs rows]
+**Backup only:** [DESI DR2 H₀ comparison](desi-h0.svg) illustrates how
+to encode the provenance of a compressed CMB prior.
+
+Speaker notes: the BBN calibration is Ω_b h² = 0.02218 ± 0.00055.
+The Gaussian prior is **100** θ* = 1.04110 ± 0.00053 (width inflated by
+about 75% relative to Planck). The third row replaces BBN with the full
+CMB combination, including lensing. Use the table and main equation's
+68.51; the conclusion gives 68.50. [Paper](https://arxiv.org/abs/2503.14738v3).
+
+### 5. Many results, joined  (60 s)  [needs rows]
+- **36 analyses · 46 parameter constraints · 3,566 RDF triples**
+  (15 December 2026 snapshot of `kg/constraints/h0_w0wa.ttl`, including computed comparisons).
+- Say: “One of those statements links two different Planck products because
+  they reuse observations. That lets us ask which results still overlap
+  even when the likelihood names differ.”
 - Figure: `docs/kg-h0-w0wa.png`, regenerated from the checked compilation.
 - Two things to point at: one data product feeding a large share of the
   analyses, and the local distance ladder sitting apart from the rest.
@@ -70,6 +88,9 @@ compilation being extended and checked, **[to build]** not started.
 ## Part 3. What you can measure with it (4 min)
 
 ### 7. Same data, different choices  (90 s)  [needs rows]
+- Return to the opening slide. At fixed DR1 BAO the change from Plik
+  (PR3) to CamSpec (PR4) shifts the mean by −0.24. The Planck data
+  processing also changes, so exclude it from strict fixed-input pairs.
 - A table of pairs that share data and differ in one recorded choice, with
   the shift in the result. Pairs available now are listed in `docs/PITCH.md`.
 - This is the central slide of the talk.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">How much did DESI DR2 move H₀?</title>
+  <rect width="1600" height="900" fill="#fafaf7"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#142d40">
+    <text x="80" y="85" font-size="27" fill="#007269">DESI BAO + CMB   /   FLAT ΛCDM   /   H₀ IN km s⁻¹ Mpc⁻¹</text>
+    <text x="76" y="180" font-size="66" font-weight="bold">How much did DESI DR2 move H₀?</text>
+    <g font-size="29" fill="#456074">
+      <text x="80" y="295">Comparison</text><text x="540" y="295">DR1</text>
+      <text x="960" y="295">DR2</text><text x="1360" y="295">ΔH₀</text>
+    </g>
+    <path d="M80 320H1520 M80 477H1520 M80 635H1520" stroke="#bacacc" stroke-width="2"/>
+    <g font-size="37">
+      <text x="80" y="402">Published baselines</text>
+      <text x="540" y="390">67.97 ± 0.38</text><text x="960" y="390">68.17 ± 0.28</text>
+      <text x="1360" y="402" font-weight="bold">+0.20</text>
+      <text x="80" y="560">CamSpec in both</text>
+      <text x="540" y="548">67.73 ± 0.36</text><text x="960" y="548">68.17 ± 0.28</text>
+      <text x="1360" y="560" fill="#007269" font-weight="bold">+0.44</text>
+    </g>
+    <g font-size="28">
+      <text x="540" y="438">Plik</text><text x="960" y="438">CamSpec</text>
+      <text x="540" y="596" fill="#007269">CamSpec · appendix</text><text x="960" y="596">CamSpec</text>
+    </g>
+    <text x="80" y="720" font-size="36" font-weight="bold">Neither comparison isolates the BAO release.</text>
+    <text x="80" y="773" font-size="31">The Planck + ACT lensing likelihood code also changed between papers.</text>
+    <text x="80" y="852" font-size="24">DESI Collaboration · arXiv:2404.03002 (summary table and CMB appendix) · 2503.14738v3 (Table V and CMB footnote)</text>
+  </g>
+</svg>

@@ -6,7 +6,9 @@ Mapping (ontology term <- YAML field)
     cosmo:InferenceProcess      <- one analysis
     prov:used                   <- datasets (cosmo:SurveyDataProduct)
     cosmo:assumesModel          <- model
-    cosmo:usesPrior             <- external_priors (cosmo:PriorSpecification)
+    cosmo:usesPrior             <- external_priors and model_priors
+    cosmo:fromRelease / productLikelihood / multipoleSelection <- products
+    cosmo:overlapsObservationsWith <- observation_overlap (distinct products)
     cosmo:usesTheoryCode / usesSampler / employsLikelihood <- codes
     prov:wasInformedBy          <- depends_on (shared upstream analysis)
     cosmo:ParameterConstraint   <- one entry of `constraints`, prov:wasGeneratedBy the analysis
@@ -23,7 +25,7 @@ import math
 import pathlib
 
 import yaml
-from rdflib import RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
+from rdflib import RDF, RDFS, SKOS, XSD, Graph, Literal, Namespace, URIRef
 
 HERE = pathlib.Path(__file__).parent
 COSMO = Namespace("https://w3id.org/cosmo-onto#")
@@ -66,6 +68,38 @@ def build(path: pathlib.Path) -> Graph:
     g.add((method, RDF.type, COSMO.TensionMethod))
     g.add((method, RDFS.label, Literal("1D Gaussian difference, facing errors, no shared-data correction")))
 
+    products = data.get("products", {})
+    used = {d for a in data["analyses"] for d in a["datasets"]}
+    for name in used:
+        ds = EX[f"data/{slug(name)}"]
+        g.add((ds, RDF.type, COSMO.SurveyDataProduct))
+        g.add((ds, RDFS.label, Literal(name)))
+        meta = products.get(name, {})
+        if "label" in meta:
+            g.add((ds, SKOS.prefLabel, Literal(meta["label"])))
+        if "source" in meta:
+            g.add((ds, DCT.source, URIRef(f"https://arxiv.org/abs/{meta['source']}")))
+        if "release" in meta:
+            release = EX[f"release/{slug(meta['release'])}"]
+            g.add((release, RDF.type, COSMO.DataRelease))
+            g.add((release, RDFS.label, Literal(meta["release"])))
+            g.add((ds, COSMO.fromRelease, release))
+        if "multipoles" in meta:
+            g.add((ds, COSMO.multipoleSelection, Literal(meta["multipoles"])))
+        if "likelihood" in meta:
+            likelihood = EX[f"code/{slug(meta['likelihood'])}"]
+            g.add((likelihood, RDF.type, COSMO.Likelihood))
+            g.add((likelihood, RDFS.label, Literal(meta["likelihood"])))
+            g.add((ds, COSMO.productLikelihood, likelihood))
+
+    for group in data.get("observation_overlap", []):
+        if set(group) - used or len(set(group)) != len(group):
+            raise ValueError(f"Unknown or duplicate product in overlap group: {group}")
+        # Materialize both directions for clients without an OWL reasoner.
+        for left, right in itertools.permutations(group, 2):
+            g.add((EX[f"data/{slug(left)}"], COSMO.overlapsObservationsWith,
+                   EX[f"data/{slug(right)}"]))
+
     constraints = []  # (uri, parameter, model, (value, errors), analysis dict)
     for a in data["analyses"]:
         run = EX[f"analysis/{a['id']}"]
@@ -89,11 +123,12 @@ def build(path: pathlib.Path) -> Graph:
 
         for d in a["datasets"]:
             ds = EX[f"data/{slug(d)}"]
-            g.add((ds, RDF.type, COSMO.SurveyDataProduct))
-            g.add((ds, RDFS.label, Literal(d)))
             g.add((run, PROV.used, ds))
+            for likelihood in g.objects(ds, COSMO.productLikelihood):
+                g.add((run, COSMO.employsLikelihood, likelihood))
 
-        for i, pr in enumerate(a.get("external_priors", [])):
+        priors = a.get("external_priors", []) + a.get("model_priors", [])
+        for i, pr in enumerate(priors):
             prior = EX[f"prior/{a['id']}-{i}"]
             g.add((prior, RDF.type, COSMO.PriorSpecification))
             desc = ", ".join(f"{k}={v}" for k, v in pr.items())
@@ -125,12 +160,15 @@ def build(path: pathlib.Path) -> Graph:
             g.add((con, COSMO.uncertaintyPlus, Literal(round(ep, 4), datatype=XSD.double)))
             g.add((con, COSMO.uncertaintyMinus, Literal(round(em, 4), datatype=XSD.double)))
             g.add((con, PROV.wasGeneratedBy, run))
+            if a.get("cl", 68) is None:
+                g.add((con, EX.intervalUnconfirmed, Literal(True)))
             g.add((con, DCT.bibliographicCitation, Literal(f"arXiv:{src['arxiv']} {c.get('loc', '')}".strip())))
             constraints.append((con, c["parameter"], a["model"], (c["value"], (ep, em)), a))
 
     # Tension metrics: same parameter, any pair of models (the model pair is recoverable from the graph).
     for (ua, pa, ma, va, aa), (ub, pb, mb, vb, ab) in itertools.combinations(constraints, 2):
-        if pa != pb:
+        # An explicitly unknown interval cannot serve as a Gaussian sigma.
+        if pa != pb or aa.get("cl", 68) is None or ab.get("cl", 68) is None:
             continue
         tm = EX[f"tension/{aa['id']}--{ab['id']}-{slug(pa)}"]
         g.add((tm, RDF.type, COSMO.TensionMetric))

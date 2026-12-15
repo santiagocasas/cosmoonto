@@ -11,7 +11,7 @@ cosmo: a owl:Ontology ;
   dcterms:creator    <https://orcid.org/0000-0002-4751-5138> ;
   dcterms:created    "2026-04-28"^^xsd:date ;
   dcterms:license    <https://creativecommons.org/licenses/by/4.0/> ;
-  dcterms:modified   "2026-09-11"^^xsd:date ;
+  dcterms:modified   "2026-12-15"^^xsd:date ;
   dcterms:title      "CosmoOnto" ;
   owl:versionInfo    "0.3" ;
   owl:versionIRI     <https://w3id.org/cosmo-onto/0.3> ;
@@ -146,6 +146,30 @@ cosmo:ParameterCorrelation a owl:Class ;
 # ===========================================================================
 # Object properties
 # ===========================================================================
+
+cosmo:fromRelease a owl:ObjectProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range cosmo:DataRelease ;
+  rdfs:label "from release" ;
+  rdfs:comment "Identifies a survey release contributing to the selected product." .
+
+cosmo:productLikelihood a owl:ObjectProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range cosmo:Likelihood ;
+  rdfs:label "product likelihood" ;
+  rdfs:comment "Likelihood associated with this specific data selection, not with the entire release." .
+
+cosmo:multipoleSelection a owl:DatatypeProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range xsd:string ;
+  rdfs:label "multipole selection" ;
+  rdfs:comment "Reported angular multipole cuts for the selected spectra." .
+
+cosmo:overlapsObservationsWith a owl:ObjectProperty, owl:SymmetricProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range cosmo:SurveyDataProduct ;
+  rdfs:label "overlaps observations with" ;
+  rdfs:comment "Distinct products reuse at least some observations. Not transitive; implies neither product identity nor a known covariance. Missing links do not establish independence." .
 
 cosmo:measures a owl:ObjectProperty ;
   rdfs:domain cosmo:SurveyDataProduct ;

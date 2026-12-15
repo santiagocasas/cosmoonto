@@ -39,33 +39,64 @@
   details { margin-top:14px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
   pre { font-size:11.5px; background:#f3f3f1; padding:10px; overflow:auto; white-space:pre; }
   .legend { font-size:12px; color:var(--muted); margin-top:6px; }
-  @media (max-width: 1000px) { main { grid-template-columns:1fr; } aside.left, aside.right { border:0; } }
+  main { max-width:1600px; margin:auto; }
+  main > * { min-width:0; overflow-wrap:anywhere; }
+  button, .chip, summary { min-height:44px; margin:0; }
+  .chip { text-align:left; color:var(--ink); }
+  label { display:flex; align-items:center; gap:8px; min-height:44px; }
+  input { width:20px; height:20px; flex:none; }
+  .row:focus rect.hit { fill:#dce9fa; }
+  .stats { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:10px; }
+  .stat span { display:block; line-height:1.3; }
+  #plot { display:block; margin-top:10px; }
+  #reset { float:right; margin-left:8px; }
+  dialog { width:min(440px,94vw); max-height:85vh; border:0; border-radius:14px; padding:20px; }
+  dialog::backdrop { background:#10254488; }
+  #close { float:right; margin-left:8px; }
+  #mkref { background:#155caf; color:white; }
+  #filterPanel > summary { color:#155caf; font-weight:600; font-size:16px; }
+  #filterPanel { margin:0; }
+  @media (max-width: 1160px) {
+    main { grid-template-columns:100%; max-width:820px; }
+    aside.left, aside.right { border:0; }
+    header, aside, section { padding:12px; }
+    aside.left { padding-bottom:0; }
+    #filterPanel > summary { padding:10px; background:var(--tint); border-radius:6px; }
+    h1 { font-size:19px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Ask the graph: which H0 values can be compared, and how much do they disagree?</h1>
-  <p>Every point is a published analysis stored with its data products, model, priors and codes (CosmoOnto knowledge graph).
-     Change an assumption on the left and the tensions are recomputed. <span class="warn">Preliminary: first-pass compilation, rows marked "to check" are not yet verified against the papers.</span></p>
+  <button id="reset">Reset</button>
+  <h1>CosmoOnto · Compare H₀ measurements</h1>
+  <p>Tap a row to inspect its data and priors or make it the reference. Try excluding a data product.
+     <span class="warn">Preliminary: * means checks remain, including metadata.</span></p>
 </header>
 <main>
   <aside class="left">
+    <details id="filterPanel" open><summary>Filter analyses</summary>
     <h2>Model</h2><div id="models"></div>
     <h2>Rows</h2>
-    <label><input type="checkbox" id="verifiedOnly"> verified rows only</label>
-    <label><input type="checkbox" id="hideShared"> hide rows that share data with the reference</label>
+    <label><input type="checkbox" id="verifiedOnly"> No open checks <span id="checkedCount"></span></label>
+    <p class="legend">Includes checks on data, priors and methods as well as H₀.</p>
+    <label><input type="checkbox" id="hideShared"> Hide known or possible overlap with the reference</label>
     <h2>Drop a data product</h2>
     <div class="chips" id="datasets"></div>
-    <p class="legend">Click a data product to remove every analysis that used it.</p>
+    <p class="legend">Tap to exclude all analyses using that product. Tap again to restore.</p>
+    <button id="showPlot">Show results</button></details>
   </aside>
   <section>
     <div class="stats">
       <div class="stat"><b id="sN">–</b><span>analyses shown</span></div>
-      <div class="stat"><b id="sG">–</b><span>independent groups<br>(no shared data)</span></div>
-      <div class="stat"><b id="sMax">–</b><span>largest tension with the<br>reference, independent rows</span></div>
+      <div class="stat"><b id="sG">–</b><span>groups linked by data or provenance</span></div>
+      <div class="stat"><b id="sMax">–</b><span>largest offset from reference without known direct overlap</span></div>
     </div>
-    <div class="legend">Reference: <b id="refName"></b>. Grey points share data with the reference, so their N<sub>σ</sub> double counts. 1D Gaussian, facing errors, correlations ignored.</div>
-    <svg id="plot" width="100%" viewBox="0 0 760 600" role="img" aria-label="Whisker plot of H0 constraints"></svg>
+    <div class="legend"><b id="modelName"></b> · Reference: <b id="refName"></b>. Grey † = shared product or direct provenance link. Grey ‡ = different products reuse observations. Orange = direct route. Offsets use facing 1D Gaussian errors and ignore correlations.</div>
+    <p class="legend"><b>What does CMB include?</b> Each paper combines different data. Planck 2018 (PR3) and NPIPE (PR4) reprocess much of the same sky. Plik and CamSpec are likelihoods. “Cut” means a restricted multipole range. Select a row for its recorded inputs.</p>
+    <p id="edeNote" class="legend" hidden>World Cup II whiskers show the published errors. Their credible level is unconfirmed, so offsets involving these rows are omitted.</p>
+    <p id="empty" hidden>No matches. Clear filters or use Reset to return to flat ΛCDM.</p>
+    <svg id="plot" width="100%" viewBox="0 0 760 600" role="group" aria-label="Hubble constant constraints"></svg>
   </section>
   <aside class="right">
     <div class="card" id="card"><p class="legend">Click a row to see what the graph knows about it.</p></div>
@@ -76,8 +107,9 @@ PREFIX rdfs:  &lt;http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: &lt;http://purl.org/dc/terms/>
 
 SELECT ?run ?label ?model ?value ?up ?dn ?cite ?src ?unverified ?probe ?route
-       ?data ?prior ?code ?informedBy ?note
+       ?data ?prior ?code ?informedBy ?note ?intervalUnconfirmed
 WHERE {
+  FILTER (STR(?model) IN ("flat-LCDM", "EDE"))
   ?c a cosmo:ParameterConstraint ;
      cosmo:constrains &lt;https://example.org/cosmo-onto/kg/parameter/h0> ;
      cosmo:centralValue ?value ; cosmo:uncertaintyPlus ?up ; cosmo:uncertaintyMinus ?dn ;
@@ -86,14 +118,29 @@ WHERE {
   ?run rdfs:label ?label ; cosmo:assumesModel/rdfs:label ?model ;
        dcterms:source ?src ; ex:needsVerification ?unverified ; ex:probeClass ?probe .
   OPTIONAL { ?run ex:route ?route }
-  OPTIONAL { ?run prov:used/rdfs:label ?data }
+  OPTIONAL { ?c ex:intervalUnconfirmed ?intervalUnconfirmed }
+  OPTIONAL { ?run prov:used ?product . ?product a cosmo:SurveyDataProduct ; rdfs:label ?data }
   OPTIONAL { ?run cosmo:usesPrior/rdfs:label ?prior }
   OPTIONAL { ?run (cosmo:usesTheoryCode|cosmo:usesSampler|cosmo:employsLikelihood)/rdfs:label ?code }
   OPTIONAL { ?run prov:wasInformedBy ?informedBy }
   OPTIONAL { ?run ex:toVerify ?note }
+}
+
+# Product details and overlap
+PREFIX cosmo: &lt;https://w3id.org/cosmo-onto#>
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#>
+SELECT ?id ?title ?release ?cuts ?likelihood ?other WHERE {
+  ?p a cosmo:SurveyDataProduct ; rdfs:label ?id .
+  OPTIONAL { ?p skos:prefLabel ?title }
+  OPTIONAL { ?p cosmo:fromRelease/rdfs:label ?release }
+  OPTIONAL { ?p cosmo:multipoleSelection ?cuts }
+  OPTIONAL { ?p cosmo:productLikelihood/rdfs:label ?likelihood }
+  OPTIONAL { ?p cosmo:overlapsObservationsWith/rdfs:label ?other }
 }</pre><pre id="filters"></pre></details>
   </aside>
 </main>
+<dialog id="info" aria-label="Analysis details"><button id="close">Close</button></dialog>
 <script>
 const DATA = [
  {
@@ -103,6 +150,7 @@ const DATA = [
   "value": 68.45,
   "up": 0.47,
   "dn": 0.47,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14738 Eq. 20; Table V",
   "src": "https://arxiv.org/abs/2503.14738v3",
   "verified": false,
@@ -131,6 +179,7 @@ const DATA = [
   "value": 68.51,
   "up": 0.58,
   "dn": 0.58,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14738 Eq. 19; Table V",
   "src": "https://arxiv.org/abs/2503.14738v3",
   "verified": true,
@@ -156,6 +205,7 @@ const DATA = [
   "value": 68.52,
   "up": 0.62,
   "dn": 0.62,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2404.03002 abstract",
   "src": "https://arxiv.org/abs/2404.03002v3",
   "verified": false,
@@ -182,6 +232,7 @@ const DATA = [
   "value": 66.66,
   "up": 0.6,
   "dn": 0.6,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2506.20707 abstract",
   "src": "https://arxiv.org/abs/2506.20707v2",
   "verified": false,
@@ -207,6 +258,7 @@ const DATA = [
   "value": 67.19,
   "up": 0.38,
   "dn": 0.38,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2506.20707 abstract (published version)",
   "src": "https://arxiv.org/abs/2506.20707v2",
   "verified": false,
@@ -214,12 +266,15 @@ const DATA = [
   "route": "inverse-distance-ladder",
   "data": [
    "act-dr6-ttteee",
-   "cmb-lensing",
-   "planck-2018-ttteee",
-   "spt3g-d1-ttteee"
+   "planck-act-dr6-lensing",
+   "planck-large-scale",
+   "spt3g-d1-ttteee",
+   "spt3g-lensing"
   ],
   "prior": [],
-  "code": [],
+  "code": [
+   "Plik lite"
+  ],
   "note": [
    "codes",
    "datasets",
@@ -231,10 +286,11 @@ const DATA = [
   "id": "planck2018-base",
   "label": "Planck 2018 TT,TE,EE+lowE+lensing",
   "model": "flat-LCDM",
-  "value": 67.4,
-  "up": 0.5,
-  "dn": 0.5,
-  "cite": "arXiv:1807.06209 abstract",
+  "value": 67.36,
+  "up": 0.54,
+  "dn": 0.54,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:1807.06209 Table 2, TT,TE,EE+lowE+lensing",
   "src": "https://arxiv.org/abs/1807.06209v4",
   "verified": false,
   "probe": "cmb",
@@ -248,12 +304,113 @@ const DATA = [
   "code": [
    "CAMB",
    "CosmoMC",
-   "Plik"
+   "Plik",
+   "SimAll"
   ],
   "note": [
-   "Table 2 gives more digits than the abstract",
    "codes",
    "neutrinos"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "act-dr6-ede-act",
+  "label": "ACT DR6 + Planck low-\u2113 EE (Sroll2)",
+  "model": "EDE",
+  "value": 67.5,
+  "up": 0.9,
+  "dn": 1.7,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:2503.14454 Early dark energy, ACT (68%)",
+  "src": "https://arxiv.org/abs/2503.14454v2",
+  "verified": false,
+  "probe": "cmb",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-ttteee",
+   "planck-sroll2"
+  ],
+  "prior": [
+   "f_EDE=[0.001, 0.5], log10_zc=[3, 4.3], theta_i=[0.1, 3.1]"
+  ],
+  "code": [
+   "SRoll2"
+  ],
+  "note": [
+   "codes",
+   "neutrinos",
+   "statistic"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "world-cup-ii-ede-cmb",
+  "label": "World Cup II \u00b7 CMB",
+  "model": "EDE",
+  "value": 69.0,
+  "up": 1.1,
+  "dn": 1.1,
+  "intervalUnconfirmed": true,
+  "cite": "arXiv:2607.13283 Table 16, EDE",
+  "src": "https://arxiv.org/abs/2607.13283v1",
+  "verified": false,
+  "probe": "cmb",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-lensing",
+   "act-dr6-ttteee",
+   "planck-camspec-cut-ttteee",
+   "planck-commander",
+   "planck-lensing",
+   "planck-sroll2",
+   "spt3g-d1-ttteee",
+   "spt3g-lensing"
+  ],
+  "prior": [
+   "H0=[60, 80], sum_mnu_meV=[0, 30000]",
+   "f_EDE=[0.0001, 0.3], log10_zc=[3, 4], theta_i=[0.01, 3.1]"
+  ],
+  "code": [
+   "AxiCLASS",
+   "CamSpec",
+   "Commander",
+   "SRoll2"
+  ],
+  "note": [
+   "central statistic",
+   "credible interval probability"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "act-dr6-ede-pact",
+  "label": "P-ACT (Planck + ACT DR6)",
+  "model": "EDE",
+  "value": 69.3,
+  "up": 0.9,
+  "dn": 1.5,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:2503.14454 Early dark energy, P-ACT (68%)",
+  "src": "https://arxiv.org/abs/2503.14454v2",
+  "verified": false,
+  "probe": "cmb",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-ttteee",
+   "planck-large-scale",
+   "planck-sroll2"
+  ],
+  "prior": [
+   "f_EDE=[0.001, 0.5], log10_zc=[3, 4.3], theta_i=[0.1, 3.1]"
+  ],
+  "code": [
+   "Plik lite",
+   "SRoll2"
+  ],
+  "note": [
+   "codes",
+   "neutrinos",
+   "statistic"
   ],
   "informedBy": []
  },
@@ -264,6 +421,7 @@ const DATA = [
   "value": 68.17,
   "up": 0.28,
   "dn": 0.28,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14738 Eq. 21; Table V",
   "src": "https://arxiv.org/abs/2503.14738v3",
   "verified": true,
@@ -280,7 +438,9 @@ const DATA = [
   "code": [
    "CAMB",
    "CamSpec",
-   "Cobaya"
+   "Cobaya",
+   "Commander",
+   "SimAll"
   ],
   "note": [],
   "informedBy": []
@@ -292,6 +452,7 @@ const DATA = [
   "value": 68.22,
   "up": 0.36,
   "dn": 0.36,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14452 abstract",
   "src": "https://arxiv.org/abs/2503.14452v2",
   "verified": false,
@@ -302,10 +463,14 @@ const DATA = [
    "act-dr6-ttteee",
    "desi-dr1-bao",
    "planck-large-scale",
-   "planck-lensing"
+   "planck-lensing",
+   "planck-sroll2"
   ],
   "prior": [],
-  "code": [],
+  "code": [
+   "Plik lite",
+   "SRoll2"
+  ],
   "note": [
    "codes",
    "exact Planck multipole cut in P-ACT",
@@ -320,6 +485,7 @@ const DATA = [
   "value": 68.43,
   "up": 0.27,
   "dn": 0.27,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14452 abstract; Appendix H",
   "src": "https://arxiv.org/abs/2503.14452v2",
   "verified": false,
@@ -330,10 +496,14 @@ const DATA = [
    "act-dr6-ttteee",
    "desi-dr2-bao",
    "planck-large-scale",
-   "planck-lensing"
+   "planck-lensing",
+   "planck-sroll2"
   ],
   "prior": [],
-  "code": [],
+  "code": [
+   "Plik lite",
+   "SRoll2"
+  ],
   "note": [
    "codes",
    "neutrinos"
@@ -341,12 +511,82 @@ const DATA = [
   "informedBy": []
  },
  {
+  "id": "olympics-ede",
+  "label": "Olympics \u00b7 Planck 2018 + lensing + BAO",
+  "model": "EDE",
+  "value": 68.51,
+  "up": 0.55,
+  "dn": 0.55,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:2107.10291 Table 2, EDE (Test A)",
+  "src": "https://arxiv.org/abs/2107.10291v2",
+  "verified": false,
+  "probe": "cmb+bao",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "6dfgs-bao",
+   "boss-dr12-bao",
+   "planck-2018-lensing",
+   "planck-2018-lowE",
+   "planck-2018-ttteee",
+   "sdss-dr7-mgs-bao"
+  ],
+  "prior": [
+   "f_EDE=[0, 0.3], log10_zc=[3, 4.5], theta_i=[0, 3]"
+  ],
+  "code": [
+   "SimAll"
+  ],
+  "note": [
+   "codes",
+   "neutrinos"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "act-dr6-ede-pact-lb-boss",
+  "label": "P-ACT + lensing + BOSS/eBOSS BAO",
+  "model": "EDE",
+  "value": 69.2,
+  "up": 0.7,
+  "dn": 1.3,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:2503.14454 Early dark energy, P-ACT-LB_BOSS (68%)",
+  "src": "https://arxiv.org/abs/2503.14454v2",
+  "verified": false,
+  "probe": "cmb+bao",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-lensing",
+   "act-dr6-ttteee",
+   "boss-dr12-bao",
+   "eboss-dr16-lrg-bao",
+   "planck-large-scale",
+   "planck-lensing",
+   "planck-sroll2"
+  ],
+  "prior": [
+   "f_EDE=[0.001, 0.5], log10_zc=[3, 4.3], theta_i=[0.1, 3.1]"
+  ],
+  "code": [
+   "Plik lite",
+   "SRoll2"
+  ],
+  "note": [
+   "codes",
+   "neutrinos",
+   "statistic"
+  ],
+  "informedBy": []
+ },
+ {
   "id": "act-dr6-ede",
-  "label": "P-ACT + CMB lensing + DESI DR1 BAO (early dark energy)",
+  "label": "P-ACT + lensing + DESI DR1 BAO",
   "model": "EDE",
   "value": 69.9,
   "up": 0.8,
   "dn": 1.5,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2503.14454 abstract",
   "src": "https://arxiv.org/abs/2503.14454v2",
   "verified": false,
@@ -357,14 +597,101 @@ const DATA = [
    "act-dr6-ttteee",
    "desi-dr1-bao",
    "planck-large-scale",
-   "planck-lensing"
+   "planck-lensing",
+   "planck-sroll2"
   ],
-  "prior": [],
-  "code": [],
+  "prior": [
+   "f_EDE=[0.001, 0.5], log10_zc=[3, 4.3], theta_i=[0.1, 3.1]"
+  ],
+  "code": [
+   "Plik lite",
+   "SRoll2"
+  ],
   "note": [
-   "EDE priors",
    "codes",
-   "dataset combination for the EDE fit"
+   "neutrinos",
+   "statistic"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "world-cup-ii-ede-bao",
+  "label": "World Cup II \u00b7 CMB + DESI DR2",
+  "model": "EDE",
+  "value": 69.95,
+  "up": 0.92,
+  "dn": 0.92,
+  "intervalUnconfirmed": true,
+  "cite": "arXiv:2607.13283 Table 15, EDE",
+  "src": "https://arxiv.org/abs/2607.13283v1",
+  "verified": false,
+  "probe": "cmb+bao",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-lensing",
+   "act-dr6-ttteee",
+   "desi-dr2-bao",
+   "planck-camspec-cut-ttteee",
+   "planck-commander",
+   "planck-lensing",
+   "planck-sroll2",
+   "spt3g-d1-ttteee",
+   "spt3g-lensing"
+  ],
+  "prior": [
+   "H0=[60, 80], sum_mnu_meV=[0, 30000]",
+   "f_EDE=[0.0001, 0.3], log10_zc=[3, 4], theta_i=[0.01, 3.1]"
+  ],
+  "code": [
+   "AxiCLASS",
+   "CamSpec",
+   "Commander",
+   "SRoll2"
+  ],
+  "note": [
+   "central statistic",
+   "credible interval probability"
+  ],
+  "informedBy": []
+ },
+ {
+  "id": "world-cup-ii-ede-sn",
+  "label": "World Cup II \u00b7 CMB + DESI DR2 + Pantheon+",
+  "model": "EDE",
+  "value": 69.76,
+  "up": 0.87,
+  "dn": 0.87,
+  "intervalUnconfirmed": true,
+  "cite": "arXiv:2607.13283 Table 12, EDE (uncalibrated Pantheon+)",
+  "src": "https://arxiv.org/abs/2607.13283v1",
+  "verified": false,
+  "probe": "cmb+bao+sn",
+  "route": "inverse-distance-ladder",
+  "data": [
+   "act-dr6-lensing",
+   "act-dr6-ttteee",
+   "desi-dr2-bao",
+   "pantheon-plus",
+   "planck-camspec-cut-ttteee",
+   "planck-commander",
+   "planck-lensing",
+   "planck-sroll2",
+   "spt3g-d1-ttteee",
+   "spt3g-lensing"
+  ],
+  "prior": [
+   "H0=[60, 80], sum_mnu_meV=[0, 30000]",
+   "f_EDE=[0.0001, 0.3], log10_zc=[3, 4], theta_i=[0.01, 3.1]"
+  ],
+  "code": [
+   "AxiCLASS",
+   "CamSpec",
+   "Commander",
+   "SRoll2"
+  ],
+  "note": [
+   "central statistic",
+   "credible interval probability"
   ],
   "informedBy": []
  },
@@ -375,20 +702,27 @@ const DATA = [
   "value": 68.3,
   "up": 0.3,
   "dn": 0.2,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2601.14559 abstract (quoted as h = 0.683 +0.003 -0.002)",
   "src": "https://arxiv.org/abs/2601.14559v1",
   "verified": false,
   "probe": "cmb+sn+bao+3x2pt",
   "route": "inverse-distance-ladder",
   "data": [
-   "cmb-primary",
+   "act-dr6-ttteee",
    "des-dovekie",
    "des-y6-3x2pt",
    "desi-dr2-bao",
-   "spt-clusters"
+   "planck-large-scale",
+   "planck-simall",
+   "spt-clusters",
+   "spt3g-d1-ttteee"
   ],
   "prior": [],
-  "code": [],
+  "code": [
+   "Plik lite",
+   "SimAll"
+  ],
   "note": [
    "SN sample",
    "neutrinos",
@@ -397,148 +731,28 @@ const DATA = [
   "informedBy": []
  },
  {
-  "id": "cchp-2025-jwst-jagb",
-  "label": "CCHP JAGB, JWST only",
-  "model": "cosmography",
-  "value": 67.8,
-  "up": 2.72,
-  "dn": 2.72,
-  "cite": "arXiv:2408.06153 abstract",
-  "src": "https://arxiv.org/abs/2408.06153v3",
+  "id": "gwtc4-sirens",
+  "label": "GWTC-4.0 dark sirens + GW170817",
+  "model": "flat-LCDM",
+  "value": 76.6,
+  "up": 13.0,
+  "dn": 9.5,
+  "intervalUnconfirmed": false,
+  "cite": "arXiv:2509.04348 abstract, FullPop-4.0 + GW170817, median and 68.3% credible interval",
+  "src": "https://arxiv.org/abs/2509.04348v1",
   "verified": false,
-  "probe": "distance-ladder",
+  "probe": "standard-sirens",
   "route": "direct",
   "data": [
-   "jwst-jagb",
-   "sn-ia-calibrators"
+   "glade-plus",
+   "gw170817",
+   "gwtc-4.0"
   ],
   "prior": [],
   "code": [],
   "note": [
-   "ladder.anchors"
-  ],
-  "informedBy": []
- },
- {
-  "id": "cchp-2025-jwst-trgb",
-  "label": "CCHP TRGB, JWST only",
-  "model": "cosmography",
-  "value": 68.81,
-  "up": 2.2241,
-  "dn": 2.2241,
-  "cite": "arXiv:2408.06153 abstract",
-  "src": "https://arxiv.org/abs/2408.06153v3",
-  "verified": false,
-  "probe": "distance-ladder",
-  "route": "direct",
-  "data": [
-   "jwst-trgb",
-   "sn-ia-calibrators"
-  ],
-  "prior": [],
-  "code": [],
-  "note": [
-   "ladder.anchors"
-  ],
-  "informedBy": []
- },
- {
-  "id": "cchp-2025-trgb",
-  "label": "CCHP TRGB, HST+JWST",
-  "model": "cosmography",
-  "value": 70.39,
-  "up": 1.9358,
-  "dn": 1.9358,
-  "cite": "arXiv:2408.06153 abstract",
-  "src": "https://arxiv.org/abs/2408.06153v3",
-  "verified": false,
-  "probe": "distance-ladder",
-  "route": "direct",
-  "data": [
-   "hst-trgb",
-   "jwst-trgb",
-   "sn-ia-calibrators"
-  ],
-  "prior": [],
-  "code": [],
-  "note": [
-   "SN Ia sample used in the Hubble flow",
-   "ladder.anchors"
-  ],
-  "informedBy": []
- },
- {
-  "id": "sh0es-r22",
-  "label": "SH0ES 2022 Cepheid-SN Ia baseline",
-  "model": "cosmography",
-  "value": 73.04,
-  "up": 1.04,
-  "dn": 1.04,
-  "cite": "arXiv:2112.04510 abstract (baseline)",
-  "src": "https://arxiv.org/abs/2112.04510v3",
-  "verified": false,
-  "probe": "distance-ladder",
-  "route": "direct",
-  "data": [
-   "hst-cepheids",
-   "pantheon-plus-calibrators"
-  ],
-  "prior": [],
-  "code": [],
-  "note": [
-   "codes",
-   "ladder.anchors (MW parallaxes)"
-  ],
-  "informedBy": []
- },
- {
-  "id": "h0dn-2025",
-  "label": "Local Distance Network consensus (H0DN)",
-  "model": "cosmography",
-  "value": 73.5,
-  "up": 0.81,
-  "dn": 0.81,
-  "cite": "arXiv:2510.23823 abstract (baseline)",
-  "src": "https://arxiv.org/abs/2510.23823v1",
-  "verified": false,
-  "probe": "distance-ladder",
-  "route": "direct",
-  "data": [
-   "distance-network"
-  ],
-  "prior": [],
-  "code": [],
-  "note": [
-   "depends_on",
-   "ladder (full list of indicators and anchors)"
-  ],
-  "informedBy": [
-   "cchp-2025-trgb",
-   "mcp-2020",
-   "sh0es-r22"
-  ]
- },
- {
-  "id": "mcp-2020",
-  "label": "Megamaser Cosmology Project",
-  "model": "cosmography",
-  "value": 73.9,
-  "up": 3.0,
-  "dn": 3.0,
-  "cite": "arXiv:2001.09213 abstract",
-  "src": "https://arxiv.org/abs/2001.09213v2",
-  "verified": false,
-  "probe": "geometric",
-  "route": "direct",
-  "data": [
-   "mcp-masers"
-  ],
-  "prior": [
-   "True=peculiar_velocity_sigma, type=fixed, value_kms=250"
-  ],
-  "code": [],
-  "note": [
-   "n_objects"
+   "H0 prior range",
+   "population model"
   ],
   "informedBy": []
  },
@@ -549,6 +763,7 @@ const DATA = [
   "value": 71.6,
   "up": 3.9,
   "dn": 3.3,
+  "intervalUnconfirmed": false,
   "cite": "arXiv:2506.03023 abstract (published version)",
   "src": "https://arxiv.org/abs/2506.03023v4",
   "verified": false,
@@ -569,14 +784,33 @@ const DATA = [
   "informedBy": []
  }
 ];
-const state = { ref: DATA.some(d => d.id === "sh0es-r22") ? "sh0es-r22" : DATA[0].id, sel: null,
-                models: new Set(DATA.map(d => d.model)), dropped: new Set(), verifiedOnly: false, hideShared: false };
+const modelLabel = m => m === "flat-LCDM" ? "Flat ΛCDM" : "Axion-like EDE (n = 3)";
+const initialState = (model = "flat-LCDM") => {
+  const rows = DATA.filter(d => d.model === model);
+  const ref = rows.find(d => d.id === (model === "EDE" ? "act-dr6-ede" : "desi-dr2-cmb-lcdm")) || rows[0];
+  return {model, ref: ref.id, sel: null, dropped: new Set(), verifiedOnly: false, hideShared: false};
+};
+const state = initialState();
 const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+
+const products = {"6dfgs-bao": {}, "act-dr6-lensing": {"overlaps": ["planck-act-dr6-lensing"]}, "act-dr6-ttteee": {"title": "ACT DR6 TT/TE/EE"}, "boss-dr12-bao": {}, "des-dovekie": {}, "des-y6-3x2pt": {}, "desi-dr1-bao": {}, "desi-dr2-bao": {}, "eboss-dr16-lrg-bao": {}, "glade-plus": {}, "gw170817": {}, "gwtc-4.0": {}, "pantheon-plus": {}, "planck-2018-lensing": {}, "planck-2018-lowE": {"likelihood": "SimAll", "overlaps": ["planck-simall", "planck-sroll2"], "release": "Planck 2018 PR3", "title": "Planck 2018 low-\u2113 EE"}, "planck-2018-ttteee": {"overlaps": ["planck-camspec-cut-ttteee", "planck-camspec-ttteee", "planck-large-scale"], "release": "Planck 2018 PR3", "title": "Planck 2018 PR3"}, "planck-act-dr6-lensing": {"overlaps": ["act-dr6-lensing", "planck-lensing"], "title": "Planck + ACT DR6 lensing"}, "planck-camspec-cut-ttteee": {"cuts": "v12.7: TT/TE 30 < \u2113 < 1000; EE 30 < \u2113 < 600", "likelihood": "CamSpec", "overlaps": ["planck-2018-ttteee", "planck-camspec-ttteee", "planck-large-scale"], "release": "Planck NPIPE PR4", "title": "Planck PR4 CamSpec (cut)"}, "planck-camspec-ttteee": {"cuts": "TT/TE/EE \u2113 \u2265 30", "likelihood": "CamSpec", "overlaps": ["planck-2018-ttteee", "planck-camspec-cut-ttteee", "planck-large-scale"], "release": "Planck NPIPE PR4", "title": "Planck PR4 CamSpec"}, "planck-commander": {"likelihood": "Commander", "title": "Planck low-\u2113 TT \u00b7 Commander"}, "planck-large-scale": {"cuts": "TT \u2113 < 1000; TE/EE \u2113 < 600", "likelihood": "Plik lite", "overlaps": ["planck-2018-ttteee", "planck-camspec-cut-ttteee", "planck-camspec-ttteee"], "release": "Planck 2018 PR3", "title": "Planck PR3 Plik lite (cut)"}, "planck-lensing": {"overlaps": ["planck-act-dr6-lensing"]}, "planck-simall": {"likelihood": "SimAll", "overlaps": ["planck-2018-lowE", "planck-sroll2"], "title": "Planck low-\u2113 EE \u00b7 SimAll"}, "planck-sroll2": {"likelihood": "SRoll2", "overlaps": ["planck-2018-lowE", "planck-simall"], "title": "Planck low-\u2113 EE \u00b7 SRoll2"}, "sdss-dr7-mgs-bao": {}, "spt-clusters": {}, "spt3g-d1-ttteee": {"title": "SPT-3G D1 TT/TE/EE"}, "spt3g-lensing": {}, "tdcosmo-2025-lenses": {}};
+const productName = x => products[x].title || x;
+const spectra = d => d.data.find(x => products[x].release && x !== "planck-2018-lowE");
+const overlaps = (a, b) => a.data.some(x => products[x].overlaps?.some(y => b.data.includes(y)));
+function cmbSummary(d) {
+  const parts = [];
+  if (spectra(d)) parts.push(productName(spectra(d)) + (d.code.includes("Plik") ? " Plik" : ""));
+  else if (d.data.includes("planck-sroll2")) parts.push("Planck low-ℓ EE only");
+  if (d.data.includes("act-dr6-ttteee")) parts.push("ACT");
+  if (d.data.includes("spt3g-d1-ttteee")) parts.push("SPT");
+  if (d.data.some(x => x.endsWith("-lensing"))) parts.push("lensing");
+  return parts.join(" + ");
+}
 
 function sharesData(a, b) {
   if (a.id === b.id) return true;
   if (a.data.some(x => b.data.includes(x))) return true;
-  return a.informedBy.includes(b.id) || b.informedBy.includes(a.id);
+  return a.informedBy.includes(b.id) || b.informedBy.includes(a.id) || overlaps(a, b);
 }
 function nSigma(a, b) {
   return a.value < b.value ? (b.value - a.value) / Math.hypot(a.up, b.dn)
@@ -593,24 +827,30 @@ function groups(rows) {               // connected components over "shares data"
   return n;
 }
 function visible() {
-  return DATA.filter(d => state.models.has(d.model) && !d.data.some(x => state.dropped.has(x))
+  return DATA.filter(d => d.model === state.model && !d.data.some(x => state.dropped.has(x))
     && (!state.verifiedOnly || d.verified)
     && (!state.hideShared || d.id === state.ref || !sharesData(d, byId[state.ref])));
 }
 
 function controls() {
-  const models = [...new Set(DATA.map(d => d.model))].sort();
+  const models = [...new Set(DATA.map(d => d.model))];
   document.getElementById("models").innerHTML = models.map(m =>
-    `<label><input type="checkbox" data-model="${m}" ${state.models.has(m) ? "checked" : ""}> ${m}</label>`).join("");
+    `<label><input type="radio" name="model" data-model="${m}" ${state.model === m ? "checked" : ""}> ${modelLabel(m)}</label>`).join("");
   document.querySelectorAll("[data-model]").forEach(el => el.onchange = () => {
-    el.checked ? state.models.add(el.dataset.model) : state.models.delete(el.dataset.model); render(); });
-  const count = {}; DATA.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
+    resetView(el.dataset.model);
+    document.querySelector("[data-model]:checked").focus({preventScroll:true});
+  });
+  const rows = DATA.filter(d => d.model === state.model);
+  document.getElementById("modelName").textContent = modelLabel(state.model);
+  document.getElementById("edeNote").hidden = state.model !== "EDE";
+  document.getElementById("checkedCount").textContent = `(${rows.filter(d => d.verified).length}/${rows.length})`;
+  const count = {}; rows.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
   const ds = Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
   const box = document.getElementById("datasets");
-  box.innerHTML = ds.map(x => `<span class="chip" data-ds="${x}" title="used by ${count[x]} analyses">${x} · ${count[x]}</span>`).join("");
+  box.innerHTML = ds.map(x => `<button class="chip" data-ds="${x}" aria-pressed="false">${productName(x)} · ${count[x]}</button>`).join("");
   box.querySelectorAll(".chip").forEach(el => el.onclick = () => {
     const x = el.dataset.ds; state.dropped.has(x) ? state.dropped.delete(x) : state.dropped.add(x);
-    el.classList.toggle("off"); render(); });
+    el.setAttribute("aria-pressed", el.classList.toggle("off")); render(); });
   document.getElementById("verifiedOnly").onchange = e => { state.verifiedOnly = e.target.checked; render(); };
   document.getElementById("hideShared").onchange = e => { state.hideShared = e.target.checked; render(); };
 }
@@ -619,42 +859,60 @@ function render() {
   const rows = visible();
   const ref = byId[state.ref];
   const svg = document.getElementById("plot");
-  const W = 760, left = 300, right = 80, top = 30, rowH = Math.min(30, 540 / Math.max(rows.length, 1));
+  const W = Math.max(280, svg.clientWidth), narrow = W < 720;
+  const left = narrow ? 14 : 335, right = 55, top = 34, rowH = narrow ? 76 : 48;
+  document.getElementById("empty").hidden = !!rows.length;
   const H = top + rows.length * rowH + 58;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const lo = 64, hi = 78, x = v => left + (v - lo) / (hi - lo) * (W - left - right);
+  const lo = 2 * Math.floor(Math.min(64, ...rows.map(d => d.value - d.dn)) / 2);
+  const hi = 2 * Math.ceil(Math.max(78, ...rows.map(d => d.value + d.up)) / 2);
+  const step = 2 * Math.ceil((hi - lo) * 28 / (2 * (W - left - right)));
+  const x = v => left + (v - lo) / (hi - lo) * (W - left - right);
   let s = "";
-  for (let t = lo; t <= hi; t += 2)
+  for (let t = lo; t <= hi; t += step)
     s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 48}" stroke="#eee"/>
           <text x="${x(t)}" y="${H - 30}" font-size="12" text-anchor="middle" fill="#666">${t}</text>`;
   s += `<text x="${(left + W - right) / 2}" y="${top - 14}" font-size="12" text-anchor="middle" fill="#666">H0 [km/s/Mpc]</text>`;
-  s += `<text x="${W - 6}" y="${top - 14}" font-size="12" text-anchor="end" fill="#666">Nσ to ref.</text>`;
+  s += `<text x="${W - 6}" y="${top - 14}" font-size="12" text-anchor="end" fill="#666">Δ / σ</text>`;
   if (rows.includes(ref)) s += `<rect x="${x(ref.value - ref.dn)}" y="${top - 8}" width="${x(ref.value + ref.up) - x(ref.value - ref.dn)}" height="${H - 48 - top + 8}" fill="${'#2a78d6'}" opacity=".08"/>`;
   let maxIndep = null;
   rows.forEach((d, i) => {
-    const y = top + i * rowH + rowH / 2;
+    const start = top + i * rowH, y = start + (narrow ? 56 : rowH / 2);
+    const summary = cmbSummary(d);
+    const marker = overlaps(d, ref) ? "‡" : "†";
     const isRef = d.id === state.ref, shared = !isRef && sharesData(d, ref);
     const col = isRef ? "var(--blue)" : shared ? "var(--grey)" : d.route === "direct" ? "var(--orange)" : "#222";
-    const ns = isRef ? null : nSigma(d, ref);
-    if (!isRef && !shared && (maxIndep === null || ns > maxIndep.ns)) maxIndep = { ns, d };
-    s += `<g class="row ${state.sel === d.id ? "sel" : ""}" data-id="${d.id}">
-      <rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" fill="transparent"/>
-      <text x="${left - 10}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#888" : "#222"}">${d.label.length > 40 ? d.label.slice(0, 39) + "…" : d.label}${d.verified ? "" : " *"}</text>
+    const ns = isRef || d.intervalUnconfirmed || ref.intervalUnconfirmed ? null : nSigma(d, ref);
+    if (ns !== null && !shared && (maxIndep === null || ns > maxIndep.ns)) maxIndep = { ns, d };
+    const limit = Math.floor((narrow ? W - 20 : left - 12) / 8);
+    s += `<g class="row ${state.sel === d.id ? "sel" : ""}" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.label}, H0 ${d.value}">
+      <rect class="hit" x="0" y="${start}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="4" y="${narrow || summary ? start + 18 : y + 4}" font-size="13" fill="${shared ? "#666" : "#222"}">${d.label.length > limit ? d.label.slice(0, limit-1) + "…" : d.label}${d.verified ? "" : " *"}</text>
+      <text x="4" y="${start + 35}" font-size="11" fill="#546579">${summary}</text>
       <line x1="${x(d.value - d.dn)}" x2="${x(d.value + d.up)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/>
       <circle cx="${x(d.value)}" cy="${y}" r="${isRef ? 5.5 : 4.5}" fill="${col}"/>
-      <text x="${W - 6}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#aaa" : "#222"}">${isRef ? "ref" : ns.toFixed(1) + (shared ? "†" : "")}</text>
+      <text x="${W - 6}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#777" : "#222"}">${isRef ? "ref" : (ns === null ? "–" : ns.toFixed(1)) + (shared ? marker : "")}</text>
     </g>`;
   });
-  s += `<text x="0" y="${H - 4}" font-size="11" fill="#888">* not yet verified   † shares data with the reference   orange: direct (local) route</text>`;
   svg.innerHTML = s;
-  svg.querySelectorAll(".row").forEach(g => g.onclick = () => { state.sel = g.dataset.id; card(); render(); });
+  svg.querySelectorAll(".row").forEach(g => {
+    g.onclick = () => {
+      state.sel = g.dataset.id;
+      svg.querySelector(".sel")?.classList.remove("sel");
+      g.classList.add("sel");
+      card();
+      if (compact.matches) info.showModal();
+      else document.getElementById("card").scrollIntoView({block:"nearest"});
+    };
+    g.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); }
+    };
+  });
   document.getElementById("sN").textContent = rows.length;
   document.getElementById("sG").textContent = groups(rows);
   document.getElementById("sMax").textContent = maxIndep ? maxIndep.ns.toFixed(1) + "σ" : "–";
   document.getElementById("refName").textContent = ref.label + (rows.includes(ref) ? "" : " (filtered out)");
-  const f = [];
-  const allModels = new Set(DATA.map(d => d.model));
-  if (state.models.size < allModels.size) f.push(`VALUES ?model { ${[...state.models].map(m => `"${m}"`).join(" ")} }`);
+  const f = [`FILTER (STR(?model) = "${state.model}")`];
   for (const x of state.dropped) f.push(`FILTER NOT EXISTS { ?run prov:used/rdfs:label "${x}" }`);
   if (state.verifiedOnly) f.push(`FILTER (?unverified = false)`);
   document.getElementById("filters").textContent = f.length ? "# added by your choices\n" + f.join("\n") : "# no extra filters";
@@ -666,22 +924,52 @@ function card() {
   document.getElementById("card").innerHTML = `
     <h3>${d.label}</h3>
     <div>H0 = <b>${d.value}</b> <sup>+${d.up}</sup><sub>−${d.dn}</sub>
-      <span class="badge ${d.verified ? "ok" : "todo"}">${d.verified ? "verified" : "to check"}</span></div>
+      <span class="badge ${d.verified ? "ok" : "todo"}">${d.verified ? "no open checks" : "to check"}</span></div>
     <dl>
       <dt>Source</dt><dd><a href="${d.src}" target="_blank" rel="noopener">${d.cite}</a></dd>
-      <dt>Model</dt><dd>${d.model}</dd>
-      <dt>Data products</dt><dd>${list(d.data)}</dd>
-      <dt>External priors</dt><dd>${list(d.prior)}</dd>
+      <dt>Model</dt><dd>${modelLabel(d.model)}</dd>
+      <dt>Data products</dt><dd>${d.data.map(x => productName(x) + (products[x].cuts ? ` · ${products[x].cuts.replaceAll("<", "&lt;")}` : "")).join("<br>")}</dd>
+      <dt>Priors</dt><dd>${list(d.prior)}</dd>
       <dt>Codes</dt><dd>${list(d.code)}</dd>
       ${d.informedBy.length ? `<dt>Builds on</dt><dd>${d.informedBy.map(i => byId[i] ? byId[i].label : i).join(", ")}</dd>` : ""}
       ${d.note.length ? `<dt>Still to check</dt><dd>${d.note.join("; ")}</dd>` : ""}
     </dl>
     ${d.id === state.ref ? "" : `<button id="mkref">Use as reference</button>`}`;
   const b = document.getElementById("mkref");
-  if (b) b.onclick = () => { state.ref = d.id; card(); render(); };
+  if (b) b.onclick = () => {
+    state.ref = d.id; info.close(); card(); render();
+    document.querySelector(".stats").scrollIntoView({block:"start"});
+  };
 }
 
-controls(); render();
+const compact = matchMedia("(max-width: 1160px)");
+const info = document.getElementById("info");
+const panel = document.getElementById("filterPanel");
+function layout() {
+  info.close();
+  panel.open = !compact.matches;
+  const target = compact.matches ? info : document.querySelector(".right");
+  target.insertBefore(document.getElementById("card"), target.querySelector("details"));
+  render();
+}
+document.getElementById("close").onclick = () => info.close();
+const placeholder = document.getElementById("card").innerHTML;
+function resetView(model) {
+  Object.assign(state, initialState(model));
+  document.getElementById("card").innerHTML = placeholder;
+  document.getElementById("verifiedOnly").checked = document.getElementById("hideShared").checked = false;
+  controls(); render();
+}
+document.getElementById("reset").onclick = () => {
+  resetView(); layout(); window.scrollTo(0,0);
+};
+document.getElementById("showPlot").onclick = () => {
+  if (compact.matches) panel.open = false;
+  document.querySelector(".stats").scrollIntoView();
+};
+compact.addEventListener("change", layout);
+window.addEventListener("resize", render);
+controls(); layout();
 </script>
 </body>
 </html>

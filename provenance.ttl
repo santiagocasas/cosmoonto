@@ -346,3 +346,221 @@ agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
     a aiprov:Artefact ;
     aiprov:filePath "docs/explorer/" ;
     prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/explorer-2026-12-06> .
+
+agent:openai-astra-fast a aiprov:AIAgent ;
+    aiprov:model "openai/gpt-6.3-astra-fast" ; aiprov:provider "OpenAI" .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/w1-direction-2026-12-14>
+    a aiprov:HumanContribution ;
+    rdfs:label "Prioritize evidence for the CosmoGold talk, implement hybrid verification with OpenCode, and leave long runs to Santiago."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/w1-2026-12-14>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Implemented a resumable W1 extraction and verifier workflow with optional Clef routing and human review. Compared three DESI DR2 H0 rows with local paper text and prepared a talk slide. Tested offline with simulated responses; no live batch or scientific approval."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/w1-direction-2026-12-14> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-14"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/w1-files-2026-12-14>
+    a aiprov:Artefact ;
+    aiprov:filePath "swarm/tools/w1.py", "swarm/tools/llm.py", "swarm/tools/validate.py",
+        "swarm/tools/review.py", "swarm/README.md", ".opencode/agents/cosmo-verifier.md",
+        "docs/desi-h0.svg", "docs/TALK.md" ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/w1-2026-12-14> .
+
+<urn:cosmoonto:direction:talk-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Use an opening appropriate for professional cosmologists who know the origin of the acoustic-scale prior."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:talk-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Compared published DESI DR1 and DR2 baseline and CamSpec results in local paper text and revised the opening to highlight residual differences in analysis inputs."@en ;
+    prov:used <urn:cosmoonto:direction:talk-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:talk-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/TALK.md", "docs/desi-release-comparison.svg" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:talk-2026-12-15> .
+
+<urn:cosmoonto:direction:w1-recovery-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Recover the failed W1 run using Blablador external-user limits and leave live batches to Santiago."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:w1-recovery-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Rechecked pilot evidence, corrected field comparisons, and added streaming, progress, pacing, cooldowns and failure handling. Exercised request handling with simulated SDK responses."@en ;
+    prov:used <urn:cosmoonto:direction:w1-recovery-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:w1-recovery-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/tools/w1.py", "swarm/tools/llm.py", "swarm/tools/validate.py",
+        "swarm/tools/review.py", "swarm/README.md" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:w1-recovery-2026-12-15> .
+
+<urn:cosmoonto:direction:explorer-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Make the explorer accessible from a PDF talk via QR code on phones and desktops."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:explorer-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Adapted the existing snapshot for touch and desktop, prepared a local GitHub Pages copy and a linked PDF slide, exercised controls in Chrome at five widths and decoded both QR assets locally."@en ;
+    prov:used <urn:cosmoonto:direction:explorer-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:explorer-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/explorer/template.html", "docs/explorer/index.html",
+        "docs/explorer-qr.png", "docs/explorer-slide.pdf", "santiagocasas.github.io/cosmoonto/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:explorer-2026-12-15> .
+
+<urn:cosmoonto:direction:site-sync-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Keep the explorer in CosmoOnto and automate copying it to the personal GitHub Pages checkout."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:site-sync-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Added local snapshot synchronization with optional graph export and website formatting."@en ;
+    prov:used <urn:cosmoonto:direction:site-sync-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:site-sync-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/explorer/sync-site.sh", "docs/explorer/export_data.py" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:site-sync-2026-12-15> .
+
+<urn:cosmoonto:direction:h0graph-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Reserve the project homepage for documentation and put the explorer at /cosmoonto/H0graph/."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:h0graph-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Retargeted website synchronization, the QR image and the linked slide to the H0graph path."@en ;
+    prov:used <urn:cosmoonto:direction:h0graph-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:h0graph-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/explorer/sync-site.sh", "docs/explorer-qr.png", "docs/explorer-slide.pdf",
+        "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:h0graph-2026-12-15> .
+
+<urn:cosmoonto:direction:w1-overnight-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Investigate the overnight verifier failures and the flags reported by W1 status."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:w1-overnight-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Diagnosed 11 timeouts and one malformed verification, recovered four archived batch replies by quoting YAML notes, and recomputed automated evidence checks for human review."@en ;
+    prov:used <urn:cosmoonto:direction:w1-overnight-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:w1-overnight-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/tools/w1.py", "swarm/out/W1/_validation.md", "swarm/out/REVIEW.md",
+        "swarm/out/W1/des-all-w0wa.yaml", "swarm/out/W1/h0dn-2025.yaml",
+        "swarm/out/W1/des-y6-all-cmb-lcdm.yaml", "swarm/out/W1/act-dr6-ede.yaml" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:w1-overnight-2026-12-15> .
+
+<urn:cosmoonto:direction:numeric-review-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Investigate the outstanding W1 numerical evidence checks and disagreements."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:numeric-review-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Compared seven flagged analyses with local paper sources, checked 27 excerpts and proposed numerical resolutions for human review, including the combined GWTC-4 siren interval."@en ;
+    prov:used <urn:cosmoonto:direction:numeric-review-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:numeric-review-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/out/W1-numerical-review.yaml" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:numeric-review-2026-12-15> .
+
+<urn:cosmoonto:direction:numeric-acceptance-2026-12-15> a aiprov:HumanContribution ;
+    rdfs:label "Accept the seven proposed W1 numerical resolutions."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:numeric-acceptance-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Applied Planck table precision and the combined GWTC-4 interval, retained the other five values, regenerated the graph and local website copy, and checked the expanded H0 plot at phone and desktop widths."@en ;
+    prov:used <urn:cosmoonto:direction:numeric-acceptance-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:numeric-acceptance-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/out/W1-numerical-review.yaml", "kg/constraints/h0_w0wa.yaml",
+        "kg/constraints/h0_w0wa.ttl", "docs/explorer/template.html", "docs/explorer/index.html",
+        "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:numeric-acceptance-2026-12-15> .
+
+<urn:cosmoonto:direction:model-view-2026-12-15> a prov:Entity ;
+    rdfs:label "Compare one model at a time, omit cosmography from the plot and clarify the verification filter."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:model-view-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Restricted the explorer to single-model views with model-specific references and counts of rows without open checks. Checked switching, filtering and reset at two browser widths."@en ;
+    prov:used <urn:cosmoonto:direction:model-view-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:model-view-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/explorer/export_data.py", "docs/explorer/template.html", "docs/explorer/index.html",
+        "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:model-view-2026-12-15> .
+
+<urn:cosmoonto:direction:ede-extraction-2026-12-15> a prov:Entity ;
+    rdfs:label "Extract EDE constraints from the H0 Olympics and World Cup papers to expand the single-row comparison."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:ede-extraction-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Collected agent extractions and ACT DR6 results into a review proposal for axion-like EDE, separating model extensions and noting statistical uncertainties."@en ;
+    prov:used <urn:cosmoonto:direction:ede-extraction-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:ede-extraction-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/out/EDE-review.yaml" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:ede-extraction-2026-12-15> .
+
+<urn:cosmoonto:direction:ede-inclusion-2026-12-15> a prov:Entity ;
+    rdfs:label "Approve the seven proposed EDE additions to the graph and explorer."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:ede-inclusion-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Added seven axion-like EDE analyses, exposed prior ranges, omitted sigma comparisons with unconfirmed interval levels, rebuilt the graph and explorer, and checked exported numbers and responsive filters."@en ;
+    prov:used <urn:cosmoonto:direction:ede-inclusion-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:ede-inclusion-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "swarm/out/EDE-review.yaml", "kg/constraints/h0_w0wa.yaml", "kg/constraints/build_graph.py",
+        "kg/constraints/h0_w0wa.ttl", "docs/explorer/export_data.py", "docs/explorer/template.html",
+        "docs/explorer/index.html", "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:ede-inclusion-2026-12-15> .
+
+<urn:cosmoonto:direction:cmb-labels-2026-12-15> a prov:Entity ;
+    rdfs:label "Clarify whether CMB combinations include Planck 2018 and how they relate to CamSpec."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:cmb-labels-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Expanded CMB product lists and explorer labels, distinguished Planck releases and likelihood cuts, and checked overlap filtering at phone and desktop widths."@en ;
+    prov:used <urn:cosmoonto:direction:cmb-labels-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:cmb-labels-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/h0_w0wa.yaml", "kg/constraints/h0_w0wa.ttl", "docs/explorer/template.html",
+        "docs/explorer/index.html", "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:cmb-labels-2026-12-15> .
+
+<urn:cosmoonto:direction:cmb-graph-2026-12-15> a prov:Entity ;
+    rdfs:label "Represent Planck product distinctions and observational overlap in the graph and synchronize the ontology."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:cmb-graph-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Encoded releases, likelihoods, multipole selections and symmetric product overlap. Updated both contexts, SPARQL filtering and the explorer; checked mappings, overlap behavior and browser display."@en ;
+    prov:used <urn:cosmoonto:direction:cmb-graph-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:cmb-graph-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "ontology/cosmo-onto.ttl", "ontology/cosmo-context.jsonld", "ro-crate-metadata.json",
+        "kg/constraints/h0_w0wa.yaml", "kg/constraints/h0_w0wa.ttl", "kg/constraints/build_graph.py",
+        "kg/constraints/queries/h0-tensions-no-shared-data.rq", "docs/explorer/export_data.py",
+        "docs/explorer/template.html", "docs/explorer/index.html", "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:cmb-graph-2026-12-15> .

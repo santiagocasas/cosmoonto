@@ -1,4 +1,5 @@
-# H0 tensions between analyses that share no data product, strongest first.
+# H0 tensions without identical products, recorded observation overlap or direct provenance.
+# Missing links do not establish independence.
 # Change the FILTER to ask a different question, for example
 #   FILTER NOT EXISTS { ?ra prov:used <https://example.org/cosmo-onto/kg/data/desi-dr2-bao> }
 # to drop every analysis that uses DESI DR2 BAO.
@@ -17,6 +18,8 @@ WHERE {
   ?b cosmo:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ; prov:wasGeneratedBy ?rb .
   ?ra rdfs:label ?analysisA ; cosmo:assumesModel/rdfs:label ?modelA .
   ?rb rdfs:label ?analysisB ; cosmo:assumesModel/rdfs:label ?modelB .
+  FILTER NOT EXISTS { ?ra prov:used/cosmo:overlapsObservationsWith/^prov:used ?rb }
+  FILTER NOT EXISTS { ?ra (prov:wasInformedBy|^prov:wasInformedBy) ?rb }
   FILTER (STR(?a) < STR(?b) && ?sigma >= 3)
 }
 ORDER BY DESC(?sigma)

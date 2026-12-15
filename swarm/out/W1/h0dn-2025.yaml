@@ -1,0 +1,133 @@
+task: W1
+item: h0dn-2025
+w1_input: 764903c1b7d0124f7ac11e38bb669fbf1b4e92c67120a9c901b6463675ce8bd5
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'cl: VALUE_NOT_IN_QUOTE'
+- 'ladder: null'
+- 'depends_on: null'
+- 'unanswered: ladder (full list of indicators and anchors)'
+- 'unanswered: depends_on'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:07:22.921501+00:00'
+claims:
+- field: constraints.H0.value
+  value: 73.5
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: vardef.tex (Hvaluebase definition)
+  quote: \newcommand{\Hvaluebase}{73.50}
+  confidence: high
+  agrees_with_yaml: true
+  note: The abstract uses the macro \Hvaluebase which is defined as 73.50 in vardef.tex.
+    The main results table (Tables/vartable.tex) lists V00 (Baseline) as 73.499. The
+    YAML value 73.5 matches the rounded value in vardef.tex and the abstract presentation.
+- field: constraints.H0.err_plus
+  value: 0.81
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: vardef.tex (Herrorbase definition)
+  quote: \newcommand{\Herrorbase}{0.81}
+  confidence: high
+  agrees_with_yaml: true
+  note: The abstract uses the macro \Herrorbase which is defined as 0.81 in vardef.tex.
+    The main results table (Tables/vartable.tex) lists V00 (Baseline) 1-sigma error
+    as 0.809. The YAML value 0.81 matches the rounded value in vardef.tex.
+- field: constraints.H0.err_minus
+  value: 0.81
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: vardef.tex (Herrorbase definition)
+  quote: \newcommand{\Herrorbase}{0.81}
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper reports symmetric errors for the baseline result. The abstract uses
+    the macro \Herrorbase which is defined as 0.81 in vardef.tex.
+- field: statistic
+  value: covariance-weighted-network
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: abstract
+  quote: A covariance-weighted combination yields a relative uncertainty of 1.1\%
+    (baseline) or 0.9\% (all estimators);
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper describes the method as a covariance-weighted combination. The appendix
+    notes that due to linearity and Gaussianity, the Best Linear Unbiased Estimator
+    (BLUE) is used, which corresponds to the maximum likelihood/posterior mean in
+    this context.
+- field: datasets
+  value:
+  - distance-network
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: abstract
+  quote: we constructed a rigorous and transparent \textit{Distance Network} to find
+    a consensus value and uncertainty for the locally-measured Hubble constant.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper refers to the combined dataset as the 'Distance Network' or 'Local
+    Distance Network'. The YAML label 'distance-network' is consistent.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: Tables/vartable.tex
+  quote: \# & $ H_0 $ & 1--$\sigma$ &  \multicolumn{1}{c}{$ \chi^2 $} & $ N_{\rm dof}
+    $ & Reduced & Description \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The table header explicitly states '1--$\sigma$', which corresponds to 68%
+    confidence level. The YAML does not specify CL, but standard reporting implies
+    1-sigma.
+- field: ladder
+  value: null
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: abstract
+  quote: A broad and comprehensive list of experts across all relevant distance measurement
+    domains were invited to critically review the available data sets, spanning parallaxes,
+    detached eclipsing binaries (DEB), masers, Cepheids, the Tip of the Red Giant
+    Branch (TRGB), Miras, carbon-rich AGB stars (JAGB), Type Ia supernovae (SNe~Ia),
+    Surface Brightness Fluctuations (SBF), Type II supernovae (SNe~II), the Fundamental
+    Plane, and Tully-Fisher relations.
+  confidence: high
+  agrees_with_yaml: false
+  note: 'The YAML lists specific primary/secondary indicators. The paper lists a broader
+    set including DEB, Parallax, FP, and TF. The YAML ''primary'' list (cepheid, trgb,
+    jagb, mira, maser) and ''secondary'' list (sn-ia, sn-ii, sbf, tully-fisher) are
+    subsets of the paper''s list. The paper also mentions ''anchors'' like NGC 4258
+    (maser) and LMC (parallax/DEB). The YAML ''anchors: []'' is incorrect as the paper
+    explicitly uses geometric anchors (NGC 4258, LMC, etc.).'
+- field: depends_on
+  value: null
+  source:
+    arxiv: '2510.23823'
+    version: v1
+  loc: abstract
+  quote: Compared to early Universe+$\Lambda$CDM results, our result differs by $\Hsigmabase\sigma$
+    from the CMB anisotropies within flat $\Lambda$CDM, $ \Hvaluecmb \pm \Herrorcmb
+    \Hunit $ from Planck+SPT+ACT \citep[Eq.~(54)~of][]{2025arXiv250620707C} and $5.0\sigma$
+    from BBN+BAO within flat $\Lambda$CDM from DESI DR2 \citep[$68.51 \pm 0.58 \Hunit$;
+    Tab.~V~of][]{DESI:2025zgx}.
+  confidence: medium
+  agrees_with_yaml: false
+  note: The YAML lists 'sh0es-r22', 'cchp-2025-trgb', 'mcp-2020' as dependencies.
+    The paper cites these works (e.g., Riess et al. 2022, Freedman et al. 2025, Pesce
+    et al. 2020) as sources for data/calibrations, but the 'Distance Network' is a
+    new consensus analysis combining them, not strictly dependent on their final H0
+    values in the same way a compilation might be. However, the data sources are indeed
+    these groups. The YAML 'depends_on' likely refers to the source papers for the
+    data. The paper text confirms the use of data from these groups (e.g., 'SH0ES',
+    'CCHP', 'MCP' are mentioned in figure captions and text).

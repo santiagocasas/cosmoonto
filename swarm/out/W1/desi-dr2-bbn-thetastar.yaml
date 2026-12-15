@@ -1,0 +1,125 @@
+task: W1
+item: desi-dr2-bbn-thetastar
+w1_input: f11e8a7b98ed8d6d2d2303aed25edb35376a927720e29b026451762d38c124eb
+stage: verify
+issues:
+- 'datasets: check agreement'
+- 'cl: check agreement'
+- 'external_priors.theta_star.mean: check agreement'
+- 'external_priors.theta_star.mean: paper quotes 100 theta_star; check scaling before
+  use'
+- 'external_priors.theta_star.sigma: check agreement'
+- 'external_priors.theta_star.sigma: paper quotes 100 theta_star; check scaling before
+  use'
+- 'datasets: first pass reported [''DESI BAO+BBN+θ* (Planck)'']; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-14T23:10:52.563022+00:00'
+claims:
+- field: statistic
+  value: marginalized posterior means
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption (tab:cosmo_constraints)
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible,
+    or the 68\% upper limits when only one-sided constraints are possible.
+  confidence: high
+  agrees_with_yaml: true
+  note: The table caption explicitly identifies the two-sided results as marginalized
+    posterior means, not best-fit or MAP values.
+- field: datasets
+  value:
+  - DESI
+  - BBN
+  - $\theta_*$
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat \LambdaCDM block, H0 result row
+  quote: DESI+BBN+$\theta_*$ & $0.2967\pm 0.0045$ & $68.45\pm 0.47$
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper labels DESI as DESI DR2 BAO, but this constraint also uses the BBN
+    and CMB acoustic-scale priors. The YAML datasets list containing only desi-dr2-bao
+    is incomplete. The conclusions likewise name DESI BAO, BBN, and the Planck theta*
+    result.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption; credible-interval percentage
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible,
+    or the 68\% upper limits when only one-sided constraints are possible.
+  confidence: high
+  agrees_with_yaml: false
+  note: The two-sided H0 constraint has a 68% credible interval. The YAML entry has
+    no cl field.
+- field: constraints.H0.value
+  value: 68.45
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V (tab:cosmo_constraints), flat \LambdaCDM block, DESI+BBN+$\theta_*$
+    row
+  quote: DESI+BBN+$\theta_*$ & $0.2967\pm 0.0045$ & $68.45\pm 0.47$
+  confidence: high
+  agrees_with_yaml: true
+  note: Table V, Eq. 20, and the conclusions all give 68.45 for this combination.
+    A separate DESI+BBN result conflicts elsewhere in the paper, 68.51 in Table V
+    and Eq. 19 versus 68.50 in the conclusions, but that is not this dataset combination.
+    The abstract does not quote an H0 value.
+- field: constraints.H0.err_plus
+  value: 0.47
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, DESI+BBN+$\theta_*$ row; symmetric published uncertainty
+  quote: DESI+BBN+$\theta_*$ & $0.2967\pm 0.0045$ & $68.45\pm 0.47$
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper publishes a symmetric uncertainty of 0.47; the positive magnitude
+    is recorded here.
+- field: constraints.H0.err_minus
+  value: 0.47
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, DESI+BBN+$\theta_*$ row; symmetric published uncertainty
+  quote: DESI+BBN+$\theta_*$ & $0.2967\pm 0.0045$ & $68.45\pm 0.47$
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper publishes a symmetric uncertainty of 0.47; the positive magnitude
+    is recorded here.
+- field: external_priors.theta_star.mean
+  question: numerical theta* prior
+  value: 1.0411
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Equation labelled eq:thetastar_prior; mean of the published scaled parameter
+    100\theta_\ast
+  quote: 100\theta_\ast = 1.04110 \pm 0.00053.
+  confidence: high
+  agrees_with_yaml: false
+  note: The published mean is for 100 theta*, not unscaled theta*. The YAML does not
+    provide a numerical mean. The surrounding text identifies this as a Gaussian prior
+    whose mean matches the Planck LCDM result.
+- field: external_priors.theta_star.sigma
+  question: numerical theta* prior
+  value: 0.00053
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Equation labelled eq:thetastar_prior; standard deviation of the published scaled
+    parameter 100\theta_\ast
+  quote: 100\theta_\ast = 1.04110 \pm 0.00053.
+  confidence: high
+  agrees_with_yaml: false
+  note: The published sigma is for 100 theta*, not unscaled theta*. The YAML does
+    not provide a numerical sigma. The text states that this width was conservatively
+    increased by approximately 75% over the Planck-reported uncertainty.

@@ -1,0 +1,238 @@
+task: W1
+item: act-dr6-pact-lb
+w1_input: f37cc670de7e02fd324d895548cbf7dabda5b17c7785b38694cdcd70ee84b2a4
+stage: verify
+issues:
+- 'statistic: null'
+- 'cl: null'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'codes.likelihood: check agreement'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'datasets: first pass reported [''P-ACT+CMB lensing from ACT and Planck+BAO data
+  from DESI DR1'']; compare attempts'
+- 'cl: first pass reported [68]; compare attempts'
+- 'neutrinos.sum_mnu: first pass reported [0.06]; compare attempts'
+- 'model: first pass reported [''flat-LCDM'']; compare attempts'
+- 'to_verify.neutrinos: omitted by verifier; compare attempts'
+- 'to_verify.codes: omitted by verifier; compare attempts'
+- 'to_verify.exact Planck multipole cut in P-ACT: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T00:29:57.790072+00:00'
+claims:
+- field: statistic
+  value: null
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Joint results from ACT and Planck, line 1046; main-table caption, line 974
+  quote: The marginalized constraints for these data are given in Table \ref{tab:lcdm_params},
+    and in Appendix \ref{apx:param_tables}.
+  confidence: medium
+  agrees_with_yaml: false
+  note: 'not stated: the paper calls these marginalized constraints but does not identify
+    the quoted central value as a posterior mean, median, best fit/MAP, or profile
+    maximum. Thus posterior-mean is unconfirmed.'
+- field: datasets
+  value:
+  - P-ACT-LB
+  - ACT
+  - \Planck\ Sroll2 large-scale EE
+  - $\ell<1000$ \Planck\ data (P-ACT)
+  - CMB lensing from ACT and Planck
+  - BAO data from DESI DR1
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Table tab:lcdm_params caption, line 974; dataset definitions, lines 840 and
+    854
+  quote: from the ACT data (including the \Planck\ Sroll2 large-scale EE data to constrain
+    the optical depth), and its combination with \WMAP\ (W-ACT), $\ell<1000$ \Planck\
+    data (P-ACT), and CMB lensing from ACT and Planck and BAO data from DESI DR1 (P-ACT-LB).
+  confidence: high
+  agrees_with_yaml: true
+  note: P-ACT uses ACT DR6 TT/TE/EE, Planck_cut PR3 plik_lite, low-ell Planck temperature,
+    and Sroll2 low-ell polarization. LB adds the joint ACT DR6 and Planck PR4 lensing
+    bandpowers and DESI DR1 BAO, matching the YAML components.
+- field: cl
+  value: null
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: P-ACT-LB main-table caption and joint-results discussion, lines 974 and 1046
+  quote: The marginalized constraints for these data are given in Table \ref{tab:lcdm_params},
+    and in Appendix \ref{apx:param_tables}.
+  confidence: medium
+  agrees_with_yaml: false
+  note: not stated in the supplied text for this P-ACT-LB H0 constraint. The explicit
+    68% caption at line 1060 concerns separate P-ACT TT/TE/EE splits, so no confidence
+    interval is inferred by convention.
+- field: constraints.H0.value
+  value: 68.22
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082;
+    also abstract line 73 and summary line 146
+  quote: H_0=68.22\pm0.36~{\rm km/s/Mpc} \ (\pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: 'The abstract, summary, and displayed result agree to the same digits. The
+    main results table is an embedded PDF in text.txt, so its numeric row cannot be
+    read independently. Other numbers are different combinations: P-ACT gives 67.62+/-0.50
+    and DESI DR2 P-ACT-LB2 gives 68.43+/-0.27; they do not conflict with this DR1
+    entry.'
+- field: constraints.H0.err_plus
+  value: 0.36
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082;
+    symmetric published error
+  quote: H_0=68.22\pm0.36~{\rm km/s/Mpc} \ (\pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper publishes a symmetric +/-0.36 error; the positive magnitude is recorded.
+    The abstract and summary repeat the same precision.
+- field: constraints.H0.err_minus
+  value: 0.36
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082;
+    symmetric published error
+  quote: H_0=68.22\pm0.36~{\rm km/s/Mpc} \ (\pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper publishes a symmetric +/-0.36 error; the positive magnitude is recorded.
+    The abstract and summary repeat the same precision.
+- field: model
+  value: spatially flat universe
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, The lensed CMB theory, line 862
+  quote: We assume a spatially flat universe with adiabatic power-law scalar fluctuations,
+    including three neutrinos species with a total mass sum of $0.06$~eV carried by
+    one massive eigenstate
+  confidence: high
+  agrees_with_yaml: true
+  note: The same methods paragraph identifies the baseline theoretical model as \LCDM,
+    so this agrees with flat-LCDM.
+- field: neutrinos.sum_mnu
+  value: fixed
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, The lensed CMB theory, line 862
+  quote: We assume a spatially flat universe with adiabatic power-law scalar fluctuations,
+    including three neutrinos species with a total mass sum of $0.06$~eV carried by
+    one massive eigenstate
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: The total neutrino mass is assumed rather than sampled; three species are
+    included, with the total mass carried by one massive eigenstate.
+- field: neutrinos.value_eV
+  value: 0.06
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, The lensed CMB theory, line 862; unscaled value in eV
+  quote: including three neutrinos species with a total mass sum of $0.06$~eV carried
+    by one massive eigenstate
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: Published total mass sum is 0.06 eV, with no parameter rescaling.
+- field: codes.sampler
+  value: Cobaya
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, Parameter extraction and priors, line 870
+  quote: To extract parameter constraints we run MCMC chains with \texttt{Cobaya}
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: The paper explicitly uses Cobaya for MCMC parameter extraction, whereas YAML
+    codes is empty.
+- field: codes.boltzmann
+  value: camb
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, The lensed CMB theory, line 862
+  quote: The lensed theory spectra are computed as part of the \texttt{Cobaya}~\citep{Cobaya}
+    software, which calls \texttt{camb}~\citep{Lewis_camb}
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: Cobaya calls camb for the lensed theory spectra; this is absent from YAML
+    codes.
+- field: codes.likelihood
+  value: MFLike
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, Multi-frequency likelihood, line 666; parameter tables, line 1754
+  quote: we use a Gaussian likelihood to describe the multi-frequency power spectra,
+    implemented in the \texttt{MFLike}
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: MFLike is the ACT multi-frequency likelihood. The appendix states that the
+    reported estimated parameters use the multi-frequency likelihood; YAML codes is
+    empty.
+- field: codes.likelihood
+  value: plik_lite
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, Combination with Planck or WMAP, line 840
+  quote: We use the \Planck\ {\texttt{plik\_lite}} likelihood which combines the 100,
+    143 and 217~GHz data and uses the full multipole range of the \Planck\ data to
+    pre-marginalize over foreground contamination.
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: This is the Planck PR3 likelihood used for the Planck_cut component of P-ACT;
+    it is absent from YAML codes.
+- field: codes.likelihood
+  value: Sroll2
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, Combination with Planck or WMAP, lines 838 and 840
+  quote: substituting in the Sroll2 likelihood for low-ell polarization.
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: P-ACT uses Sroll2 for low-ell polarization. The simplified Gaussian tau prior
+    mentioned at line 838 belongs to the separate ACT+tau-prior combination, not a
+    necessary replacement here.
+- field: datasets
+  value:
+  - '\Planck$_{\rm cut}$ high-$\ell$ TT: $\ell<1000$'
+  - '\Planck$_{\rm cut}$ high-$\ell$ TE/EE: $\ell<600$'
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Methods, Combination with Planck or WMAP, line 840
+  quote: includes a ``\Planck$_{\rm cut}$" dataset using \Planck\ high-$\ell$ data
+    at $\ell<1000$ in TT and $\ell<600$ in TE/EE from the \citep{planck_spectra:2019}
+    PR3 likelihood, as well as the low-$\ell$ \Planck\ temperature likelihood and
+    substituting in the Sroll2 likelihood for low-ell polarization.
+  confidence: high
+  agrees_with_yaml: true
+  question: exact Planck multipole cut in P-ACT
+  note: The exact P-ACT Planck high-ell cuts are ell<1000 in TT and ell<600 in TE/EE.
+    These are upper cuts on the Planck data, distinct from the ACT array-dependent
+    minimum-multipole cuts.

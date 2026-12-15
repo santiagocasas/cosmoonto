@@ -1,0 +1,186 @@
+task: W1
+item: spt3g-d1
+w1_input: 714678da1a2dcf3a3f3cc1d19501d6b4fcd3afdc24cce5cc13cea0cab087983a
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'neutrinos.sum_mnu: uncertain or missing location'
+- 'neutrinos.sum_mnu: QUOTE_NOT_FOUND'
+- 'codes.boltzmann: VALUE_NOT_IN_QUOTE'
+- 'external_priors: check agreement'
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'to_verify.neutrinos: uncertain or missing location'
+- 'to_verify.neutrinos: BAD_FIELD'
+- 'to_verify.codes: check agreement'
+- 'to_verify.codes: BAD_FIELD'
+- 'to_verify.optical_depth_prior: check agreement'
+- 'to_verify.optical_depth_prior: BAD_FIELD'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:06:14.801315+00:00'
+claims:
+- field: constraints.H0.value
+  value: 66.66
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: abstract
+  quote: We report a Hubble constant of $H_0=66.66\pm0.60\,\kmsmpc$ from SPT-3G alone
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: constraints.H0.err_plus
+  value: 0.6
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: abstract
+  quote: We report a Hubble constant of $H_0=66.66\pm0.60\,\kmsmpc$ from SPT-3G alone
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: constraints.H0.err_minus
+  value: 0.6
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: abstract
+  quote: We report a Hubble constant of $H_0=66.66\pm0.60\,\kmsmpc$ from SPT-3G alone
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: cl
+  value: 68
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: figure_caption_alens
+  quote: We report 68\% confidence intervals in the table below the figure.
+  confidence: medium
+  agrees_with_yaml: true
+  note: Standard convention for CMB parameter tables; explicit 68% mention found in
+    figure captions describing parameter tables.
+- field: statistic
+  value: posterior-mean
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: figure_caption_alens
+  quote: The black bar indicates the mean value of the posterior
+  confidence: high
+  agrees_with_yaml: true
+  note: Paper explicitly states results are posterior means.
+- field: datasets
+  value:
+  - spt3g-d1-ttteee
+  - spt3g-lensing
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: table_dataset
+  quote: '{\sptlr} & \sptbp + \muse{} \PP{} \\'
+  confidence: high
+  agrees_with_yaml: true
+  note: SPT-3G D1 T&E (sptbp) combined with SPT-3G lensing (muse PP) is defined as
+    SPTLR.
+- field: neutrinos.sum_mnu
+  value: 0.06
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: not_stated
+  quote: null
+  confidence: low
+  agrees_with_yaml: true
+  note: not stated
+- field: codes.sampler
+  value: cobaya
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data
+  quote: we explore parameter posteriors via a Markov Chain Monte Carlo (MCMC) approach
+    using \cobaya{}
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: codes.boltzmann
+  value: class, camb
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data_footnote
+  quote: We used \class\ v3.2.3~\citep{blas11} and \camb\ v1.5.8~\citep{lewis11b}
+  confidence: high
+  agrees_with_yaml: true
+  note: YAML lists empty codes, paper specifies CLASS and CAMB.
+- field: codes.likelihood
+  value: sptlite
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data
+  quote: Almost all of the SPT results in this section are run with the \sptlite{}
+    likelihood
+  confidence: high
+  agrees_with_yaml: true
+  note: YAML lists empty codes, paper specifies sptlite.
+- field: external_priors
+  value:
+  - taureio
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data
+  quote: We impose a Gaussian prior on $\taureio \sim \mathcal{N}(0.051, 0.006)$ based
+    on~\citep{planck20-57}
+  confidence: high
+  agrees_with_yaml: false
+  note: YAML lists empty external_priors, but paper uses a Planck-based tau prior.
+- field: model
+  value: flat-LCDM
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: abstract
+  quote: we find parameters for the standard \lcdm\ model
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: to_verify.neutrinos
+  question: neutrinos
+  value: fixed
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: not_stated
+  quote: null
+  confidence: low
+  agrees_with_yaml: true
+  note: not stated
+- field: to_verify.codes
+  question: codes
+  value: cobaya, class, camb, sptlite
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data
+  quote: using \cobaya{}... We used \class\ v3.2.3... and \camb\ v1.5.8... run with
+    the \sptlite{} likelihood
+  confidence: high
+  agrees_with_yaml: false
+  note: YAML has empty codes object.
+- field: to_verify.optical_depth_prior
+  question: optical-depth prior used for SPT alone
+  value: N(0.051, 0.006)
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: sec_cosmo_data
+  quote: We impose a Gaussian prior on $\taureio \sim \mathcal{N}(0.051, 0.006)$ based
+    on~\citep{planck20-57}
+  confidence: high
+  agrees_with_yaml: false
+  note: YAML lists empty external_priors.

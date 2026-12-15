@@ -1,0 +1,641 @@
+# W1 validation
+
+1 of 29 files pass.
+
+## FAIL act-dr6-ede.yaml
+- `OK` constraints.H0.value = 69.9 (Section 5.2 (Early Dark Energy), Eq. 14)
+- `OK` constraints.H0.err_plus = 0.8 (Section 5.2 (Early Dark Energy), Eq. 14)
+- `OK` constraints.H0.err_minus = 1.5 (Section 5.2 (Early Dark Energy), Eq. 14)
+- `OK` cl = 68 (Section 5.2 (Early Dark Energy), Eq. 14)
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior' (Section 4 (Analysis methodology))
+- `QUOTE_NOT_FOUND` datasets = ['ACT DR6 TT/TE/EE', 'Planck large-scale TT/TE/EE', 'Planck Sroll2 (tau)', 'ACT DR6 CMB lensing', 'Planck CMB lensing', 'DESI DR1 BAO'] (Section 3 (Data) and Section 5.2 (Early Dark Energy))
+- `BAD_FIELD` to_verify.dataset combination for the EDE fit = '\\pactlb' (Section 5.2 (Early Dark Energy))
+- `BAD_FIELD` to_verify.EDE priors = None (Section 5.2 (Early Dark Energy))
+- `BAD_FIELD` to_verify.codes = {'sampler': 'Cobaya', 'boltzmann': 'camb or class', 'likelihood': 'MFLike or ACT-lite'} (Section 4 (Analysis methodology))
+- constraints.H0.value: check verbatim quote/length
+- constraints.H0.err_plus: check verbatim quote/length
+- constraints.H0.err_minus: check verbatim quote/length
+- cl: check verbatim quote/length
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: QUOTE_NOT_FOUND
+- to_verify.dataset combination for the EDE fit: BAD_FIELD
+- to_verify.EDE priors: null
+- to_verify.codes: check agreement
+- to_verify.codes: BAD_FIELD
+## FAIL act-dr6-pact-lb.yaml
+- `NULL_STATED` statistic = None (Joint results from ACT and Planck, line 1046; main-table caption, line 974)
+- `OK` datasets = ['P-ACT-LB', 'ACT', '\\Planck\\ Sroll2 large-scale EE', '$\\ell<1000$ \\Planck\\ data (P-ACT)', 'CMB lensing from ACT and Planck', 'BAO data from DESI DR1'] (Table tab:lcdm_params caption, line 974; dataset definitions, lines 840 and 854)
+- `NULL_STATED` cl = None (P-ACT-LB main-table caption and joint-results discussion, lines 974 and 1046)
+- `OK` constraints.H0.value = 68.22 (Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082; also abstract line 73 and summary line 146)
+- `OK` constraints.H0.err_plus = 0.36 (Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082; symmetric published error)
+- `OK` constraints.H0.err_minus = 0.36 (Implications for cosmological tensions, displayed P-ACT-LB equation, line 1082; symmetric published error)
+- `OK` model = 'spatially flat universe' (Methods, The lensed CMB theory, line 862)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 'fixed' (Methods, The lensed CMB theory, line 862)
+- `OK` neutrinos.value_eV = 0.06 (Methods, The lensed CMB theory, line 862; unscaled value in eV)
+- `OK` codes.sampler = 'Cobaya' (Methods, Parameter extraction and priors, line 870)
+- `OK` codes.boltzmann = 'camb' (Methods, The lensed CMB theory, line 862)
+- `OK` codes.likelihood = 'MFLike' (Methods, Multi-frequency likelihood, line 666; parameter tables, line 1754)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'plik_lite' (Methods, Combination with Planck or WMAP, line 840)
+- `OK` codes.likelihood = 'Sroll2' (Methods, Combination with Planck or WMAP, lines 838 and 840)
+- `VALUE_NOT_IN_QUOTE` datasets = ['\\Planck$_{\\rm cut}$ high-$\\ell$ TT: $\\ell<1000$', '\\Planck$_{\\rm cut}$ high-$\\ell$ TE/EE: $\\ell<600$'] (Methods, Combination with Planck or WMAP, line 840)
+- statistic: null
+- cl: null
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.boltzmann: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- codes.likelihood: check agreement
+- datasets: VALUE_NOT_IN_QUOTE
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- datasets: first pass reported ['P-ACT+CMB lensing from ACT and Planck+BAO data from DESI DR1']; compare attempts
+- cl: first pass reported [68]; compare attempts
+- neutrinos.sum_mnu: first pass reported [0.06]; compare attempts
+- model: first pass reported ['flat-LCDM']; compare attempts
+- to_verify.neutrinos: omitted by verifier; compare attempts
+- to_verify.codes: omitted by verifier; compare attempts
+- to_verify.exact Planck multipole cut in P-ACT: omitted by verifier; compare attempts
+## FAIL act-dr6-pact-lb2.yaml
+- `NULL_STATED` statistic = None (Main cosmological-results table caption, Table tab:lcdm_params)
+- `VALUE_NOT_IN_QUOTE` datasets = ['P-ACT', 'CMB lensing from ACT and Planck', 'DESI DR2 BAO'] (Appendix Updates with DESI DR2 data, Figure fig:LCDM_DR2 caption)
+- `NULL_STATED` cl = None (Implications for cosmological tensions, P-ACT-LB2 H_0 equation)
+- `OK` constraints.H0.value = 68.43 (Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088)
+- `OK` constraints.H0.err_plus = 0.27 (Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088)
+- `OK` constraints.H0.err_minus = 0.27 (Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 'fixed' (The lensed CMB theory, baseline model assumptions)
+- `OK` neutrinos.value_eV = 0.06 (The lensed CMB theory, baseline model assumptions; mass in eV)
+- `OK` codes.sampler = 'Cobaya' (Parameter extraction and priors)
+- `OK` codes.boltzmann = 'camb' (The lensed CMB theory)
+- `OK` codes.likelihood = 'MFLike' (Multi-frequency likelihood, Section likelihood)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'plik_lite' (Combination with Planck or WMAP, baseline P-ACT definition)
+- statistic: null
+- datasets: VALUE_NOT_IN_QUOTE
+- cl: null
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.boltzmann: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- datasets: first pass reported ['P-ACT-LB2']; compare attempts
+- cl: first pass reported [68]; compare attempts
+- neutrinos.sum_mnu: first pass reported [0.06]; compare attempts
+## FAIL cchp-2025-jwst-jagb.yaml
+- `OK` statistic = 'peak marginalized \\ho distributions' (Section \ref{sec:mcmc}, paragraph introducing Table \ref{tab:mcmc})
+- `OK` datasets = ['JAGB + \\csp B band', '8 SN calibrators', 'z$>$0.01'] (Table \ref{tab:hovalues}, JAGB section, row for 67.80)
+- `NULL_STATED` cl = None (Section \ref{sec:mcmc}, description of marginalized parameter uncertainties)
+- `OK` constraints.H0.value = 67.8 (Table \ref{tab:mcmc}, header JAGB$_{JWST}$, H$_0$ row)
+- `OK` constraints.H0.err_stat = 2.17 (Table \ref{tab:mcmc}, header JAGB$_{JWST}$, H$_0$ row and table note a)
+- `OK` constraints.H0.err_sys = 1.64 (Abstract, JWST-only JAGB result)
+- `OK` ladder.anchors = ['\\ngc~4258'] (Section \ref{sec:overview}, description of Cycle 1 JWST observations and absolute calibration)
+- statistic: check agreement
+- datasets: check agreement
+- cl: null
+- statistic: first pass reported ['best-fit']; compare attempts
+- datasets: first pass reported ['jwst-jagb+sn-ia-calibrators']; compare attempts
+- cl: first pass reported [68]; compare attempts
+- ladder.anchors: first pass reported ['ngc4258-maser']; compare attempts
+## FAIL cchp-2025-jwst-trgb.yaml
+- `OK` statistic = 'peak marginalized \\ho distributions' (Section Markov Chain Monte Carlo Analysis, text.txt line 632)
+- `OK` datasets = ['TRGB + \\csp B band', '11 SN calibrators', '\\jwst distances only', 'z$>$0.01'] (Table Summary of \ho Values and Statistical Uncertainties, TRGB JWST-only row, text.txt line 701)
+- `VALUE_NOT_IN_QUOTE` cl = 68 (Section Markov Chain Monte Carlo Analysis, text.txt line 626; percentile endpoints define the central interval)
+- `OK` constraints.H0.value = 68.81 (Table pymc MCMC Parameter Output, TRGB$_{JWST}$ column, H$_0$ row, text.txt line 667)
+- `OK` constraints.H0.err_stat = 1.8 (Table pymc MCMC Parameter Output, TRGB$_{JWST}$ column, H$_0$ row, text.txt line 667)
+- `OK` constraints.H0.err_sys = 1.32 (Abstract, text.txt line 99)
+- `VALUE_NOT_IN_QUOTE` ladder.anchors = ['ngc4258-maser'] (Section The Chicago-Carnegie Hubble Program: An Overview, text.txt line 163)
+- statistic: check agreement
+- datasets: check agreement
+- cl: check agreement
+- cl: VALUE_NOT_IN_QUOTE
+- constraints.H0.err_stat: check agreement
+- ladder.anchors: VALUE_NOT_IN_QUOTE
+- constraints.H0.err_stat: first pass reported [1.79]; compare attempts
+- statistic: first pass reported ['best-fit']; compare attempts
+- datasets: first pass reported ['jwst-trgb+sn-ia-calibrators']; compare attempts
+- ladder.anchors: first pass reported ['ngc4258-maser']; compare attempts
+## FAIL cchp-2025-trgb.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'best-fit' (abstract)
+- `VALUE_NOT_IN_QUOTE` datasets = ['hst-trgb', 'jwst-trgb', 'sn-ia-calibrators'] (abstract)
+- `VALUE_NOT_IN_QUOTE` cl = 68 (sec:mcmc)
+- `OK` constraints.H0.value = 70.39 (tab:mcmc)
+- `OK` constraints.H0.err_stat = 1.22 (tab:mcmc)
+- `OK` constraints.H0.err_sys = 1.33 (abstract)
+- `OK` constraints.H0.err_other = 0.7 (abstract)
+- `VALUE_NOT_IN_QUOTE` ladder.anchors = 'ngc4258-maser' (abstract)
+- `BAD_FIELD` SN Ia sample used in the Hubble flow = 'Carnegie Supernova Program (CSP)' (sec:h0)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- cl: VALUE_NOT_IN_QUOTE
+- ladder.anchors: VALUE_NOT_IN_QUOTE
+- SN Ia sample used in the Hubble flow: check agreement
+- SN Ia sample used in the Hubble flow: BAD_FIELD
+## FAIL cmb-spa.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior mean' (Section 5.1 (Initial cosmological results) / Figure 10 caption)
+- `VALUE_NOT_IN_QUOTE` datasets = ['SPT-3G D1 TTTEEE', 'SPT-3G D1 PP (lensing)', 'ACT DR6 TTTEEE', 'ACT DR6 PP (lensing)', 'Planck 2018 PR3 TTTEEE', 'Planck PR4 PP (lensing)'] (Table 1 (Summary of data sets used in the analysis))
+- `OK` cl = 68 (Figure 10 caption / Section 5.1)
+- `OK` constraints.H0.value = 67.19 (Abstract / Section 5.1)
+- `OK` constraints.H0.err_plus = 0.38 (Abstract / Section 5.1)
+- `OK` constraints.H0.err_minus = 0.38 (Abstract / Section 5.1)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 0.06 (Section 5.1 (Initial cosmological results) / Table 1 context)
+- `OK` codes.sampler = 'cobaya' (Section 5 (Cosmological constraints))
+- `VALUE_NOT_IN_QUOTE` codes.boltzmann = 'class, camb' (Section 5 (Cosmological constraints))
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'sptlite, clipy, ACT-lite' (Section 5.1 / Section 5.2)
+- `VALUE_NOT_IN_QUOTE` model = 'flat-LCDM' (Abstract)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.boltzmann: check agreement
+- codes.boltzmann: VALUE_NOT_IN_QUOTE
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- model: VALUE_NOT_IN_QUOTE
+- unanswered: neutrinos
+- unanswered: codes
+- unanswered: datasets
+## FAIL des-all-desi-dr2-cmb-w0wa.yaml
+- `OK` statistic = 'posterior mean' (Results, general parameter-estimation convention preceding the reported constraints)
+- `OK` datasets = ['All DES', 'DESI BAO', 'CMB'] (Results, dataset label attached to the baseline w0-wa constraint)
+- `OK` cl = 68 (Results, general credible-level convention)
+- `OK` constraints.w0.value = -0.82 (Supplemental Material, Table tab:full_params, All data (All DES + DESI BAO + CMB) row, w0 column; posterior mean outside parentheses)
+- `OK` constraints.w0.err_plus = 0.05 (Supplemental Material, Table tab:full_params, All data row, w0 column; positive magnitude of the symmetric 68 percent uncertainty)
+- `OK` constraints.w0.err_minus = 0.05 (Supplemental Material, Table tab:full_params, All data row, w0 column; magnitude of the symmetric 68 percent uncertainty)
+- `OK` constraints.wa.value = -0.63 (Supplemental Material, Table tab:full_params, All data (All DES + DESI BAO + CMB) row, wa column; posterior mean outside parentheses)
+- `OK` constraints.wa.err_plus = 0.21 (Supplemental Material, Table tab:full_params, All data row, wa column; upper 68 percent error magnitude)
+- `OK` constraints.wa.err_minus = 0.18 (Supplemental Material, Table tab:full_params, All data row, wa column; lower 68 percent error magnitude)
+- `NULL_STATED` source.arxiv = None (Paper header and preprint identifiers)
+- `OK` datasets = ['\\textit{Planck} collaboration Public Release 3 (PR3)', 'Atacama Cosmology Telescope DR6', 'South Pole Telescope SPT-3G DR1'] (Datasets, External Data, primary-CMB combination)
+- `OK` neutrinos.sum_mnu = 0.06 (Datasets, DES 3x2pt methods; fixed baseline sum of neutrino masses in eV, not a Gaussian prior mean)
+- `OK` codes.sampler = 'Nautilus nested sampler' (Results, parameter-inference method)
+- `NULL_STATED` codes.boltzmann = None (Results, parameter-inference method; no Boltzmann code is identified in the supplied text)
+- `NULL_STATED` codes.likelihood = None (Results, parameter-inference method; no likelihood code is identified in the supplied text)
+- `VALUE_NOT_IN_QUOTE` model = '$w_0 w_a$CDM (CPL)' (Introduction, dark-energy parameterization)
+- `NULL_STATED` external_priors = None (Datasets, DES 3x2pt methods, cosmological-prior statement)
+- source.arxiv: null
+- neutrinos.sum_mnu: check agreement
+- codes.sampler: check agreement
+- codes.boltzmann: null
+- codes.likelihood: null
+- model: check agreement
+- model: VALUE_NOT_IN_QUOTE
+- external_priors: null
+- datasets: first pass reported ['3x2pt+SN+DES BAO+DESI BAO+CMB']; compare attempts
+- codes.sampler: first pass reported ['Nautilus']; compare attempts
+- external_priors: first pass reported [[]]; compare attempts
+- model: first pass reported ['flat-w0waCDM']; compare attempts
+- to_verify.arXiv id: omitted by verifier; compare attempts
+- to_verify.which CMB datasets: omitted by verifier; compare attempts
+- to_verify.neutrinos: omitted by verifier; compare attempts
+- to_verify.codes: omitted by verifier; compare attempts
+## FAIL des-all-desi-dr2-w0wa.yaml
+- `OK` statistic = 'posterior mean' (Results, parameter-estimation convention, lines 151-152)
+- `OK` datasets = ['3$\\times$2pt', 'SN', 'DES BAO', 'DESI BAO'] (Figure fig:w0wa caption, line 144; dataset definitions in lines 116, 124 and 132)
+- `OK` cl = 68 (Results, All DES + DESI BAO constraint, line 174; percent credible level)
+- `OK` constraints.w0.value = -0.84 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_0 column, line 996)
+- `OK` constraints.w0.err_plus = 0.06 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_0 column, line 996)
+- `OK` constraints.w0.err_minus = 0.07 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_0 column, line 996)
+- `OK` constraints.wa.value = -0.53 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_a column, line 996)
+- `OK` constraints.wa.err_plus = 0.33 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_a column, line 996)
+- `OK` constraints.wa.err_minus = 0.28 (Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except CMB) row, w_a column, line 996)
+- `BAD_FIELD` preference_over_lcdm_sigma = 2.3 (Table table:significance, All DES + DESI BAO (All except CMB) row, line 213)
+- `NULL_STATED` source.arxiv = None (Title and preprint block, lines 51-70; identifier absent from supplied text.txt)
+- `VALUE_NOT_IN_QUOTE` datasets = 'DES BAO excluding the overlap region when combined with DESI BAO' (Datasets, Baryon Acoustic Oscillations, line 124; overlap-excluded distance measurement)
+- `OK` neutrinos.sum_mnu = 0.06 (Datasets, DES Y6 3x2pt methodology, line 110; fixed sum of neutrino masses in eV)
+- `OK` codes.sampler = 'Nautilus nested sampler' (Results, inference methods, line 151)
+- `NULL_STATED` codes.boltzmann = None (Results inference methods and remainder of supplied text.txt; no Boltzmann solver identified)
+- `NULL_STATED` codes.likelihood = None (Results inference methods and remainder of supplied text.txt; no likelihood code identified)
+- preference_over_lcdm_sigma: BAD_FIELD
+- source.arxiv: null
+- datasets: expected list
+- datasets: VALUE_NOT_IN_QUOTE
+- neutrinos.sum_mnu: check agreement
+- codes.sampler: check agreement
+- codes.boltzmann: null
+- codes.likelihood: null
+## FAIL des-all-w0wa.yaml
+- `OK` statistic = 'posterior mean' (sec:results)
+- `OK` datasets = ['3$\\times$2pt', 'DES BAO', 'SN'] (sec:results)
+- `OK` cl = 68 (sec:results)
+- `OK` constraints.w0.value = -0.84 (sec:results)
+- `OK` constraints.w0.err_plus = 0.1 (sec:results)
+- `OK` constraints.w0.err_minus = 0.1 (sec:results)
+- `OK` constraints.wa.value = -0.44 (sec:results)
+- `OK` constraints.wa.err_plus = 0.6 (sec:results)
+- `OK` constraints.wa.err_minus = 0.55 (sec:results)
+- `OK` neutrinos.sum_mnu = 0.06 (sec:methodology)
+- `OK` codes.sampler = 'Nautilus' (sec:results)
+- `NULL_STATED` codes.boltzmann = None (sec:methodology)
+- `NULL_STATED` codes.likelihood = None (sec:methodology)
+- `QUOTE_NOT_FOUND` model = 'flat-w0waCDM' (abstract)
+- `VALUE_NOT_IN_QUOTE` external_priors = [] (sec:methodology)
+- `BAD_FIELD` to_verify.arXiv id (taken from a DES talk slide, not from arXiv itself) = '2605.27221' (header)
+- `BAD_FIELD` to_verify.SN sample is Dovekie = True (sec:sne)
+- `BAD_FIELD` to_verify.neutrinos = 'fixed to 0.06 eV' (sec:methodology)
+- `BAD_FIELD` to_verify.codes = 'Nautilus' (sec:results)
+- codes.sampler: check agreement
+- codes.boltzmann: null
+- codes.likelihood: null
+- model: QUOTE_NOT_FOUND
+- external_priors: VALUE_NOT_IN_QUOTE
+- to_verify.arXiv id (taken from a DES talk slide, not from arXiv itself): BAD_FIELD
+- to_verify.SN sample is Dovekie: BAD_FIELD
+- to_verify.neutrinos: BAD_FIELD
+- to_verify.codes: check agreement
+- to_verify.codes: BAD_FIELD
+- unanswered: arXiv id (taken from a DES talk slide, not from arXiv itself)
+- unanswered: SN sample is Dovekie
+- unanswered: neutrinos
+- unanswered: codes
+## FAIL des-dovekie-cmb-desi-dr2-w0wa.yaml
+- `OK` statistic = 'medians of the marginalised posterior' (Table \ref{tab:cosmology} caption)
+- `OK` cl = 68.27 (Table \ref{tab:cosmology} caption; confidence level in percent)
+- `OK` datasets = ['DES-Dovekie', 'CMB', 'BAO'] (Table \ref{tab:cosmology}, section heading for the quoted full-combination row)
+- `OK` constraints.w0.value = -0.803 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row)
+- `OK` constraints.w0.err_plus = 0.054 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive magnitude of symmetric uncertainty)
+- `OK` constraints.w0.err_minus = 0.054 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive magnitude of symmetric uncertainty)
+- `OK` constraints.wa.value = -0.72 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row)
+- `OK` constraints.wa.err_plus = 0.21 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive magnitude of symmetric uncertainty)
+- `OK` constraints.wa.err_minus = 0.21 (Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive magnitude of symmetric uncertainty)
+- `OK` model = 'Flat $w_0w_a$CDM' (Section \ref{sec:Cosmo:subsec:w0waCDM})
+- `OK` codes.sampler = 'Nautilus' (Section \ref{sec:CosmoMethods}, nominal cosmology sampling)
+- `NULL_STATED` codes.boltzmann = None (Section \ref{sec:CosmoMethods}; nominal cosmology software description)
+- `OK` neutrinos.sum_mnu = 0.06 (Section \ref{sec:CosmoMethods}, CMB assumptions; fixed value in eV, not a sampled Gaussian-prior mean)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'Planck simall + Commander for $\\ell < 30$; Plik-lite via Planck-py for $\\ell < 1000, 600$ (TT, and TE, EE respectively)' (Section \ref{sec:CosmoMethods}, CMB likelihoods; $\ell$ values are angular multipole cutoffs)
+- `OK` codes.likelihood = 'ACT-DR6-Lite' (Section \ref{sec:CosmoMethods}, ACT TTTEEE likelihood)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'SPT-3G via candl' (Section \ref{sec:CosmoMethods}, SPT-3G power-spectrum likelihood)
+- `OK` codes.likelihood = 'actplanck-baseline' (Section \ref{sec:CosmoMethods}, combined ACT and Planck lensing likelihood)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'SPT-3G lensing via candl' (Section \ref{sec:CosmoMethods}, SPT-3G lensing likelihood)
+- datasets: check agreement
+- codes.boltzmann: null
+- neutrinos.sum_mnu: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- codes.likelihood: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- codes.likelihood: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- statistic: first pass reported ['posterior']; compare attempts
+- datasets: first pass reported ['DES-Dovekie+Planck+ACT+SPT+DESI DR2']; compare attempts
+- cl: first pass reported [68]; compare attempts
+- codes.likelihood: first pass reported [None]; compare attempts
+- model: first pass reported ['flat-w0waCDM']; compare attempts
+- to_verify.neutrinos: omitted by verifier; compare attempts
+- to_verify.exact CMB likelihood combination: omitted by verifier; compare attempts
+## FAIL des-y6-all-cmb-lcdm.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior mean' (Section 5, paragraph 1)
+- `QUOTE_NOT_FOUND` datasets = ['DES Y6 3x2pt', 'DESI DR2 BAO', 'DES BAO (excl DESI)', 'DES SN', 'SPT CL', 'Planck 2018', 'ACT DR6', 'SPT-3G DR1'] (Table 2 caption)
+- `OK` cl = 68 (Section 5, paragraph 1)
+- `VALUE_NOT_IN_QUOTE` constraints.H0.value = 68.3 (Section 5.4, paragraph 4)
+- `VALUE_NOT_IN_QUOTE` constraints.H0.err_plus = 0.3 (Section 5.4, paragraph 4)
+- `VALUE_NOT_IN_QUOTE` constraints.H0.err_minus = 0.2 (Section 5.4, paragraph 4)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 'varied' (Section 4.1, paragraph 2)
+- `OK` codes.sampler = 'Nautilus' (Section 4.2, paragraph 2)
+- `OK` codes.boltzmann = 'CAMB' (Section 4.1, paragraph 1)
+- `OK` codes.likelihood = 'CosmoSIS' (Section 4, paragraph 1)
+- `VALUE_NOT_IN_QUOTE` model = 'flat-LCDM' (Section 4.1, paragraph 2)
+- `VALUE_NOT_IN_QUOTE` external_priors = [] (Table 1)
+- `BAD_FIELD` to_verify.neutrinos = 'varied' (Section 4.1, paragraph 2)
+- `BAD_FIELD` to_verify.which CMB datasets = 'Planck 2018, ACT DR6, SPT-3G DR1' (Table 2 caption)
+- `BAD_FIELD` to_verify.SN sample = 'DES SN' (Table 2 caption)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: check agreement
+- datasets: QUOTE_NOT_FOUND
+- constraints.H0.value: check agreement
+- constraints.H0.value: VALUE_NOT_IN_QUOTE
+- constraints.H0.err_plus: check agreement
+- constraints.H0.err_plus: VALUE_NOT_IN_QUOTE
+- constraints.H0.err_minus: check agreement
+- constraints.H0.err_minus: VALUE_NOT_IN_QUOTE
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.boltzmann: check agreement
+- codes.likelihood: check agreement
+- model: VALUE_NOT_IN_QUOTE
+- external_priors: VALUE_NOT_IN_QUOTE
+- to_verify.neutrinos: BAD_FIELD
+- to_verify.which CMB datasets: check agreement
+- to_verify.which CMB datasets: BAD_FIELD
+- to_verify.SN sample: check agreement
+- to_verify.SN sample: BAD_FIELD
+## FAIL desi-dr1-bbn-thetastar.yaml
+- `OK` statistic = 'marginalised means' (Table tab:parameter_table1 caption)
+- `OK` datasets = ['DESI+BBN+$\\theta_\\ast$'] (Table tab:parameter_table1, Flat Lambda CDM block, DESI+BBN+theta_star row)
+- `OK` cl = 68 (Table tab:parameter_table1 caption; confidence level in percent)
+- `OK` constraints.H0.value = 68.52 (Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, H0 column in km s^-1 Mpc^-1)
+- `OK` constraints.H0.err_plus = 0.62 (Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, symmetric H0 uncertainty)
+- `OK` constraints.H0.err_minus = 0.62 (Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, symmetric H0 uncertainty)
+- `OK` external_priors.omega_b.mean = 0.02218 (Section Big Bang Nucleosynthesis and Omega_b h^2, eq:BBN_LCDM; mean of physical baryon density omega_b = Omega_b h^2 in standard LCDM)
+- `OK` external_priors.omega_b.sigma = 0.00055 (Section Big Bang Nucleosynthesis and Omega_b h^2, eq:BBN_LCDM; sigma in omega_b = Omega_b h^2 units for standard LCDM, not scaled by 100)
+- `OK` external_priors.theta_star.mean = 1.0411 (Section Cosmic Microwave Background; implemented Gaussian prior mean for the scaled quantity 100 theta_star, not unscaled theta_star)
+- `OK` external_priors.theta_star.sigma = 0.00053 (Section Cosmic Microwave Background; paper quotes variance 0.00053^2 for 100 theta_star, so sigma is 0.00053 in scaled 100 theta_star units)
+- `OK` codes.sampler = 'Metropolis-Hastings MCMC sampler' (Section Cosmological inference)
+- `OK` codes.boltzmann = 'CAMB' (Section Cosmological inference)
+- `OK` codes.likelihood = 'our new DESI BAO likelihoods' (Section Cosmological inference; DESI BAO likelihoods included in cobaya)
+- external_priors.omega_b.mean: check agreement
+- external_priors.omega_b.sigma: check agreement
+- external_priors.theta_star.mean: check agreement
+- external_priors.theta_star.mean: paper quotes 100 theta_star; check scaling before use
+- external_priors.theta_star.sigma: check agreement
+- external_priors.theta_star.sigma: paper quotes 100 theta_star; check scaling before use
+- codes.sampler: check agreement
+- codes.boltzmann: check agreement
+- codes.likelihood: check agreement
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- datasets: first pass reported ['DESI BAO+BBN+$\\theta_\\ast$']; compare attempts
+- to_verify: omitted by verifier; compare attempts
+## FAIL desi-dr1-cmb-desy5-w0wa.yaml
+- `OK` statistic = 'marginalised means' (Table 3 caption)
+- `OK` datasets = ['DESI', 'CMB', 'DESY5'] (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` cl = 68 (Table 3 caption; credible-interval percentage)
+- `VALUE_NOT_IN_QUOTE` model = 'flat-w0waCDM' (Section 5.2 heading and Table 3 model block)
+- `OK` constraints.w0.value = -0.727 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` constraints.w0.err_plus = 0.067 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` constraints.w0.err_minus = 0.067 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` constraints.wa.value = -1.05 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` constraints.wa.err_plus = 0.31 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` constraints.wa.err_minus = 0.27 (Table 3, flat w0waCDM block, DESI+CMB+DESY5 row)
+- `OK` neutrinos.sum_mnu = 'fixed' (Section 7.1, comparison with the fixed-neutrino-mass w0waCDM results)
+- `OK` neutrinos.value_eV = 0.06 (Section 7.1; sum of neutrino masses in eV)
+- `VALUE_NOT_IN_QUOTE` codes.sampler = 'Metropolis-Hastings MCMC sampler in cobaya' (Section 2.5, Cosmological inference)
+- `OK` codes.boltzmann = 'CAMB' (Section 2.5, Cosmological inference)
+- `OK` codes.likelihood = ['DESI BAO', 'DESY5 SN~Ia'] (Section 2.5, Cosmological inference)
+- `OK` codes.likelihood = ['simall', 'Commander', 'plik'] (Section 2.3.2, baseline Planck PR3 TT/TE/EE likelihoods)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'actplanck_baseline' (Section 2.3.2, Planck NPIPE PR4 plus ACT DR6 CMB-lensing likelihood footnote)
+- `BAD_FIELD` preference_over_lcdm_sigma = 3.9 (Section 5.2, MAP-based significance for DESI+CMB+DESY5)
+- model: VALUE_NOT_IN_QUOTE
+- codes.sampler: VALUE_NOT_IN_QUOTE
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- preference_over_lcdm_sigma: BAD_FIELD
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- datasets: first pass reported ['DESI BAO+CMB+DESY5']; compare attempts
+- codes.sampler: first pass reported ['Metropolis-Hastings MCMC']; compare attempts
+- codes.likelihood: first pass reported ['cobaya']; compare attempts
+- to_verify.neutrinos: omitted by verifier; compare attempts
+- to_verify.codes: omitted by verifier; compare attempts
+- to_verify.which Planck likelihood (DR1 analysis): omitted by verifier; compare attempts
+## FAIL desi-dr1-cmb-union3-w0wa.yaml
+- `OK` statistic = 'marginalised means' (Table 3 caption (tab:parameter_table1))
+- `OK` datasets = ['DESI', 'CMB', 'Union3'] (Table 3, flat w0waCDM block, DESI+CMB+Union3 row)
+- `OK` cl = 68 (Table 3 caption (tab:parameter_table1))
+- `OK` constraints.w0.value = -0.65 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column)
+- `OK` constraints.w0.err_plus = 0.1 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column)
+- `OK` constraints.w0.err_minus = 0.1 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column)
+- `OK` constraints.wa.value = -1.27 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column)
+- `OK` constraints.wa.err_plus = 0.4 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column)
+- `OK` constraints.wa.err_minus = 0.34 (Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column)
+- `VALUE_NOT_IN_QUOTE` model = 'flat w0waCDM' (Section 5.3 subsection heading and Table 3 model block)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 'fixed' (Priors table caption (tab:priors), baseline fixed-neutrino assumption)
+- `OK` neutrinos.value_eV = 0.06 (Priors table caption (tab:priors), sum_mnu expressed in eV)
+- `VALUE_NOT_IN_QUOTE` codes.sampler = 'Metropolis-Hastings MCMC sampler in cobaya' (Section 4.3, Cosmological inference)
+- `OK` codes.boltzmann = 'CAMB' (Section 4.3, Cosmological inference)
+- `VALUE_NOT_IN_QUOTE` codes.likelihood = 'Planck official PR3 simall, Commander, and plik likelihoods' (Section 4.2, Cosmic Microwave Background; baseline Planck DR1-analysis likelihoods)
+- model: VALUE_NOT_IN_QUOTE
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.sampler: VALUE_NOT_IN_QUOTE
+- codes.boltzmann: check agreement
+- codes.likelihood: check agreement
+- codes.likelihood: VALUE_NOT_IN_QUOTE
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- neutrinos.value_eV: first pass reported [None]; compare attempts
+- codes.sampler: first pass reported ['Metropolis-Hastings MCMC']; compare attempts
+- codes.likelihood: first pass reported ['cobaya']; compare attempts
+- external_priors: omitted by verifier; compare attempts
+- model: first pass reported ['flat-w0waCDM']; compare attempts
+## FAIL desi-dr2-bbn-thetastar.yaml
+- `OK` statistic = 'marginalized posterior means' (Table V caption (tab:cosmo_constraints))
+- `OK` datasets = ['DESI', 'BBN', '$\\theta_*$'] (Table V, flat \LambdaCDM block, H0 result row)
+- `OK` cl = 68 (Table V caption; credible-interval percentage)
+- `OK` constraints.H0.value = 68.45 (Table V (tab:cosmo_constraints), flat \LambdaCDM block, DESI+BBN+$\theta_*$ row)
+- `OK` constraints.H0.err_plus = 0.47 (Table V, DESI+BBN+$\theta_*$ row; symmetric published uncertainty)
+- `OK` constraints.H0.err_minus = 0.47 (Table V, DESI+BBN+$\theta_*$ row; symmetric published uncertainty)
+- `OK` external_priors.theta_star.mean = 1.0411 (Equation labelled eq:thetastar_prior; mean of the published scaled parameter 100\theta_\ast)
+- `OK` external_priors.theta_star.sigma = 0.00053 (Equation labelled eq:thetastar_prior; standard deviation of the published scaled parameter 100\theta_\ast)
+- datasets: check agreement
+- cl: check agreement
+- external_priors.theta_star.mean: check agreement
+- external_priors.theta_star.mean: paper quotes 100 theta_star; check scaling before use
+- external_priors.theta_star.sigma: check agreement
+- external_priors.theta_star.sigma: paper quotes 100 theta_star; check scaling before use
+- datasets: first pass reported ['DESI BAO+BBN+θ* (Planck)']; compare attempts
+## PASS desi-dr2-bbn.yaml
+- `OK` statistic = 'marginalized posterior means' (Table V caption (`tab:cosmo_constraints`), text.txt:791)
+- `OK` datasets = ['DESI', 'BBN'] (Table V, $\Lambda$CDM block, DESI+BBN row, text.txt:747)
+- `OK` cl = 68 (Table V caption (`tab:cosmo_constraints`), two-sided constraints, text.txt:791)
+- `OK` constraints.H0.value = 68.51 (Table V, $\Lambda$CDM block, DESI+BBN row, $H_0$ [km s$^{-1}$ Mpc$^{-1}$] column, text.txt:747)
+- `OK` constraints.H0.err_plus = 0.58 (Table V, $\Lambda$CDM block, DESI+BBN row, symmetric $H_0$ uncertainty, text.txt:747)
+- `OK` constraints.H0.err_minus = 0.58 (Table V, $\Lambda$CDM block, DESI+BBN row, symmetric $H_0$ uncertainty, text.txt:747)
+- `OK` external_priors[0].mean = 0.02218 (Eq. (14) (`eq:BBN_LCDM`), standard $\Lambda$CDM; unscaled prior mean for $\omega_b=\Ob h^2$, text.txt:672)
+- `OK` external_priors[0].sigma = 0.00055 (Eq. (14) (`eq:BBN_LCDM`), standard $\Lambda$CDM; unscaled $\pm$ term for $\omega_b=\Ob h^2$, text.txt:672)
+## FAIL desi-dr2-cmb-desy5-w0wa.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior-mean' (Section IV, paragraph 2)
+- `OK` datasets = ['DESI', 'CMB', 'DESY5'] (Table V, row 'DESI+CMB+DESY5')
+- `OK` cl = 68 (Table V caption)
+- `OK` constraints.w0.value = -0.752 (Table V, row 'DESI+CMB+DESY5', column w0)
+- `OK` constraints.w0.err_plus = 0.057 (Table V, row 'DESI+CMB+DESY5', column w0)
+- `OK` constraints.w0.err_minus = 0.057 (Table V, row 'DESI+CMB+DESY5', column w0)
+- `OK` constraints.wa.value = -0.86 (Table V, row 'DESI+CMB+DESY5', column wa)
+- `OK` constraints.wa.err_plus = 0.23 (Table V, row 'DESI+CMB+DESY5', column wa)
+- `OK` constraints.wa.err_minus = 0.2 (Table V, row 'DESI+CMB+DESY5', column wa)
+- `BAD_FIELD` preference_over_lcdm_sigma = 4.2 (Section IV, paragraph 3)
+- `BAD_FIELD` w0, wa prior ranges = None (Section III, paragraph 2)
+- `BAD_FIELD` later DES-SN5YR recalibration not included = None (Section III, subsection SNe)
+- statistic: VALUE_NOT_IN_QUOTE
+- preference_over_lcdm_sigma: BAD_FIELD
+- w0, wa prior ranges: null
+- later DES-SN5YR recalibration not included: null
+## FAIL desi-dr2-cmb-lcdm.yaml
+- `OK` statistic = 'marginalized posterior means' (Table V caption (tab:cosmo_constraints), text.txt line 791)
+- `OK` datasets = ['DESI+CMB'] (Table V, flat-LCDM block, DESI+CMB row, text.txt line 749)
+- `VALUE_NOT_IN_QUOTE` datasets = ['\\Planck\\ $TT$, $EE$ and $TE$: \\texttt{simall}, \\texttt{Commander}, \\texttt{CamSpec}', '\\Planck\\ and ACT DR6 CMB lensing'] (Section External Data, CMB baseline definition, text.txt line 686)
+- `OK` model = 'flat $\\Lambda$CDM' (Abstract, text.txt line 276; Table V base-LCDM block, lines 744-749)
+- `OK` cl = 68 (Table V caption, text.txt line 791)
+- `OK` constraints.H0.value = 68.17 (Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines 832-837)
+- `OK` constraints.H0.err_plus = 0.28 (Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines 832-837)
+- `OK` constraints.H0.err_minus = 0.28 (Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines 832-837)
+- datasets: VALUE_NOT_IN_QUOTE
+## FAIL desi-dr2-cmb-pantheonplus-w0wa.yaml
+- `OK` statistic = 'marginalized posterior means' (Table V caption, tab:cosmo_constraints, line 791)
+- `OK` datasets = ['DESI', 'CMB', 'Pantheon+'] (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` cl = 68 (Table V caption, tab:cosmo_constraints, line 791)
+- `OK` constraints.w0.value = -0.838 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` constraints.w0.err_plus = 0.055 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` constraints.w0.err_minus = 0.055 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` constraints.wa.value = -0.62 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` constraints.wa.err_plus = 0.22 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `OK` constraints.wa.err_minus = 0.19 (Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776)
+- `BAD_FIELD` preference_over_lcdm_sigma = 2.8 (tab:dchisq, DESI+CMB+Pantheon+ row, line 914)
+- `OK` external_priors.w0 = [-3, 1] (Dark Energy section, uniform parameter-prior statement, line 858; unscaled w0 limits)
+- `OK` external_priors.wa = [-3, 2] (Dark Energy section, uniform parameter-prior statement, line 858; unscaled wa limits)
+- `OK` constraints.w0.value = -0.845 (Neutrino-constraints table, w0waCDM+sum_mnu block, DESI BAO+CMB+Pantheon+ row, line 1031)
+- preference_over_lcdm_sigma: BAD_FIELD
+- external_priors.w0: check agreement
+- external_priors.wa: check agreement
+- constraints.w0.value: check agreement
+- w0, wa prior ranges: omitted by verifier; compare attempts
+## FAIL desi-dr2-cmb-union3-w0wa.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior-mean' (Section IV, paragraph 2)
+- `VALUE_NOT_IN_QUOTE` datasets = ['DESI DR2 BAO', 'CMB', 'Union3'] (Table V, row 'DESI+CMB+Union3')
+- `OK` cl = 68 (Table V caption)
+- `OK` constraints.w0.value = -0.667 (Table V, row 'DESI+CMB+Union3', column w0)
+- `OK` constraints.w0.err_plus = 0.088 (Table V, row 'DESI+CMB+Union3', column w0)
+- `OK` constraints.w0.err_minus = 0.088 (Table V, row 'DESI+CMB+Union3', column w0)
+- `OK` constraints.wa.value = -1.09 (Table V, row 'DESI+CMB+Union3', column wa)
+- `OK` constraints.wa.err_plus = 0.31 (Table V, row 'DESI+CMB+Union3', column wa)
+- `OK` constraints.wa.err_minus = 0.27 (Table V, row 'DESI+CMB+Union3', column wa)
+- `BAD_FIELD` preference_over_lcdm_sigma = 3.8 (Section IV, paragraph 4)
+- `BAD_FIELD` w0, wa prior ranges = None (Section III, paragraph 3)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- preference_over_lcdm_sigma: BAD_FIELD
+- w0, wa prior ranges: null
+## FAIL desi-dr2-cmb-w0wa.yaml
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior-mean' (Section IV, paragraph 2)
+- `VALUE_NOT_IN_QUOTE` datasets = ['DESI BAO', 'CMB'] (Table V, row 'DESI+CMB')
+- `OK` cl = 68 (Table V caption)
+- `OK` constraints.w0.value = -0.42 (Table V, row 'DESI+CMB')
+- `OK` constraints.w0.err_plus = 0.21 (Table V, row 'DESI+CMB')
+- `OK` constraints.w0.err_minus = 0.21 (Table V, row 'DESI+CMB')
+- `OK` constraints.wa.value = -1.75 (Table V, row 'DESI+CMB')
+- `OK` constraints.wa.err_plus = 0.58 (Table V, row 'DESI+CMB')
+- `OK` constraints.wa.err_minus = 0.58 (Table V, row 'DESI+CMB')
+- `BAD_FIELD` to_verify = None (Section III.D, paragraph 1)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- to_verify: null
+## FAIL gwtc4-sirens.yaml
+- `NULL_STATED` constraints.H0.value = None (contents__3-results.tex, Section 4.1)
+- `OK` statistic = 'median' (contents__3-results.tex, Section 4)
+- `QUOTE_NOT_FOUND` datasets = ['GWTC-4.0', 'GLADE+', 'GW170817'] (contents__3-results.tex, Section 4.1)
+- `OK` cl = 68.3 (contents__3-results.tex, Section 4)
+- `VALUE_NOT_IN_QUOTE` model = 'flat-LCDM' (contents__1-introduction.tex, End of Introduction)
+- `BAD_FIELD` to_verify.value = None (contents__3-results.tex, Section 4.1)
+- `BAD_FIELD` to_verify.H0 prior range = None (contents__2-method.tex)
+- `BAD_FIELD` to_verify.population model = 'FullPop-4.0' (contents__2-method.tex, Section 2.3)
+- constraints.H0.value: null
+- datasets: QUOTE_NOT_FOUND
+- model: VALUE_NOT_IN_QUOTE
+- to_verify.value: null
+- to_verify.H0 prior range: null
+- to_verify.population model: BAD_FIELD
+## FAIL h0dn-2025.yaml
+- `OK` constraints.H0.value = 73.5 (vardef.tex (Hvaluebase definition))
+- `OK` constraints.H0.err_plus = 0.81 (vardef.tex (Herrorbase definition))
+- `OK` constraints.H0.err_minus = 0.81 (vardef.tex (Herrorbase definition))
+- `VALUE_NOT_IN_QUOTE` statistic = 'covariance-weighted-network' (abstract)
+- `VALUE_NOT_IN_QUOTE` datasets = ['distance-network'] (abstract)
+- `VALUE_NOT_IN_QUOTE` cl = 68 (Tables/vartable.tex)
+- `NULL_STATED` ladder = None (abstract)
+- `NULL_STATED` depends_on = None (abstract)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- cl: VALUE_NOT_IN_QUOTE
+- ladder: null
+- depends_on: null
+- unanswered: ladder (full list of indicators and anchors)
+- unanswered: depends_on
+## FAIL mcp-2020.yaml
+- `OK` statistic = 'posterior median' (Table 2 (tab:HubbleConstants), table comments)
+- `OK` datasets = ['UGC 3789', 'NGC 6264', 'NGC 6323', 'NGC 5765b', 'CGCG 074-064', 'NGC 4258'] (Abstract; fiducial combination labeled Fit using all galaxies in Table 2 treatment (1))
+- `NULL_STATED` cl = None (Table 2 (tab:HubbleConstants), table comments)
+- `OK` constraints.H0.value = 73.9 (Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies)
+- `OK` constraints.H0.err_plus = 3.0 (Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies)
+- `OK` constraints.H0.err_minus = 3.0 (Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies)
+- `VALUE_NOT_IN_QUOTE` ladder.n_objects = 6 (Section 3.1 (sec:PeculiarUncertainties), fiducial all-galaxy fit)
+- cl: null
+- ladder.n_objects: VALUE_NOT_IN_QUOTE
+- cl: first pass reported [68]; compare attempts
+- n_objects: omitted by verifier; compare attempts
+## FAIL planck2018-base.yaml
+- `OK` statistic = 'marginalized means' (Table 2 (table:default), caption, line 2212)
+- `OK` datasets = ['\\planckalllensing'] (Table 2 (table:default), caption, line 2212; label definitions at lines 229-249)
+- `OK` cl = 68 (Table 2 (table:default), caption, line 2212; percent)
+- `OK` constraints.H0.value = 67.36 (Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250; km s^-1 Mpc^-1)
+- `OK` constraints.H0.err_plus = 0.54 (Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250; km s^-1 Mpc^-1)
+- `OK` constraints.H0.err_minus = 0.54 (Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250; km s^-1 Mpc^-1)
+- `VALUE_NOT_IN_QUOTE` neutrinos.sum_mnu = 'fixed' (Section 2.1, Theoretical model, line 1462)
+- `OK` neutrinos.value_eV = 0.06 (Section 2.1, Theoretical model, line 1462; eV)
+- `OK` codes.boltzmann = 'CAMB' (Section 2.1, Theoretical model, lines 1485-1487)
+- `OK` codes.sampler = 'CosmoMC' (Section 2.1, Theoretical model, line 1487)
+- `OK` codes.likelihood = 'Plik' (Section 2.2, Power spectra and likelihoods, lines 1543-1545)
+- constraints.H0.value: check agreement
+- constraints.H0.err_plus: check agreement
+- constraints.H0.err_minus: check agreement
+- neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE
+- codes.boltzmann: check verbatim quote/length
+- codes.likelihood: check verbatim quote/length
+- statistic: first pass reported ['posterior-mean']; compare attempts
+- datasets: first pass reported ['TTTEEE+lowE+lensing']; compare attempts
+- neutrinos.sum_mnu: first pass reported [0.06]; compare attempts
+- to_verify: omitted by verifier; compare attempts
+## FAIL sh0es-r22.yaml
+- `OK` constraints.H0.value = 73.04 (Table 5, Row 1 (Baseline))
+- `VALUE_NOT_IN_QUOTE` constraints.H0.err_plus = 1.04 (Abstract / Conclusion)
+- `VALUE_NOT_IN_QUOTE` constraints.H0.err_minus = 1.04 (Abstract / Conclusion)
+- `VALUE_NOT_IN_QUOTE` statistic = 'best-fit-with-systematics' (Section 5.1)
+- `QUOTE_NOT_FOUND` datasets = ['hst-cepheids', 'pantheon-plus-calibrators'] (Section 2 / Figure 2 Caption)
+- `VALUE_NOT_IN_QUOTE` cl = 68.27 (Section 5.1)
+- `VALUE_NOT_IN_QUOTE` ladder.anchors = ['ngc4258-maser', 'lmc-deb', 'mw-gaia-parallax'] (Section 1.1 / Section 2)
+- `NULL_STATED` codes = None (Section 5.1)
+- constraints.H0.err_plus: VALUE_NOT_IN_QUOTE
+- constraints.H0.err_minus: VALUE_NOT_IN_QUOTE
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: QUOTE_NOT_FOUND
+- cl: VALUE_NOT_IN_QUOTE
+- ladder.anchors: VALUE_NOT_IN_QUOTE
+- codes: null
+## FAIL spt3g-d1.yaml
+- `OK` constraints.H0.value = 66.66 (abstract)
+- `OK` constraints.H0.err_plus = 0.6 (abstract)
+- `OK` constraints.H0.err_minus = 0.6 (abstract)
+- `OK` cl = 68 (figure_caption_alens)
+- `VALUE_NOT_IN_QUOTE` statistic = 'posterior-mean' (figure_caption_alens)
+- `VALUE_NOT_IN_QUOTE` datasets = ['spt3g-d1-ttteee', 'spt3g-lensing'] (table_dataset)
+- `QUOTE_NOT_FOUND` neutrinos.sum_mnu = 0.06 (not_stated)
+- `OK` codes.sampler = 'cobaya' (sec_cosmo_data)
+- `VALUE_NOT_IN_QUOTE` codes.boltzmann = 'class, camb' (sec_cosmo_data_footnote)
+- `OK` codes.likelihood = 'sptlite' (sec_cosmo_data)
+- `OK` external_priors = ['taureio'] (sec_cosmo_data)
+- `VALUE_NOT_IN_QUOTE` model = 'flat-LCDM' (abstract)
+- `BAD_FIELD` to_verify.neutrinos = 'fixed' (not_stated)
+- `BAD_FIELD` to_verify.codes = 'cobaya, class, camb, sptlite' (sec_cosmo_data)
+- `BAD_FIELD` to_verify.optical_depth_prior = 'N(0.051, 0.006)' (sec_cosmo_data)
+- statistic: VALUE_NOT_IN_QUOTE
+- datasets: VALUE_NOT_IN_QUOTE
+- neutrinos.sum_mnu: uncertain or missing location
+- neutrinos.sum_mnu: QUOTE_NOT_FOUND
+- codes.boltzmann: VALUE_NOT_IN_QUOTE
+- external_priors: check agreement
+- model: VALUE_NOT_IN_QUOTE
+- to_verify.neutrinos: uncertain or missing location
+- to_verify.neutrinos: BAD_FIELD
+- to_verify.codes: check agreement
+- to_verify.codes: BAD_FIELD
+- to_verify.optical_depth_prior: check agreement
+- to_verify.optical_depth_prior: BAD_FIELD
+## FAIL tdcosmo-2025.yaml
+- `OK` statistic = 'medians' (Table \ref{tab:results_LCDM}, table footnote; Section 4.1)
+- `OK` datasets = ['TDCOSMO-2025', 'Pantheon+'] (Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row)
+- `VALUE_NOT_IN_QUOTE` cl = 68 (Table \ref{tab:results_LCDM}, table footnote)
+- `OK` constraints.H0.value = 71.6 (Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; H0 in km s$^{-1}$ Mpc$^{-1}$)
+- `OK` constraints.H0.err_plus = 3.9 (Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; positive magnitude in km s$^{-1}$ Mpc$^{-1}$)
+- `OK` constraints.H0.err_minus = 3.3 (Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; positive magnitude in km s$^{-1}$ Mpc$^{-1}$)
+- `OK` model = 'Flat \\lcdm' (Table \ref{tab:cosmo_model_LCDM}, $\Lambda$CDM1a model block; Table \ref{tab:results_LCDM} caption)
+- `OK` external_priors.Omega_m.mean = 0.334 (Section 4.2.1 Pantheon+ methods; native dimensionless $\Omega_{\mathrm{m}}$ scale, unscaled)
+- `OK` external_priors.Omega_m.sigma = 0.018 (Section 4.2.1 Pantheon+ methods; native dimensionless $\Omega_{\mathrm{m}}$ scale, unscaled)
+- `OK` codes.sampler = 'emcee' (Acknowledgements, Software)
+- `OK` codes.likelihood = 'hierArc version 1.2.0' (Acknowledgements, Software)
+- `NULL_STATED` codes.boltzmann = None (Methods and Acknowledgements, Software; full-text code search)
+- `OK` codes.lens_model = 'lenstronomy version 1.13.1' (Acknowledgements, Software)
+- `VALUE_NOT_IN_QUOTE` codes.kinematics = 'squirrel pipeline using pPXF' (Acknowledgements, Software)
+- cl: VALUE_NOT_IN_QUOTE
+- codes.sampler: check agreement
+- codes.likelihood: check agreement
+- codes.boltzmann: null
+- codes.lens_model: check agreement
+- codes.kinematics: check agreement
+- codes.kinematics: VALUE_NOT_IN_QUOTE

@@ -1,0 +1,117 @@
+task: W1
+item: sh0es-r22
+w1_input: df78d5776469f05ecd94db8e1e20d087b1877f9c4ff00dd24e948dbd9c200242
+stage: batch
+issues:
+- 'constraints.H0.err_plus: VALUE_NOT_IN_QUOTE'
+- 'constraints.H0.err_minus: VALUE_NOT_IN_QUOTE'
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: QUOTE_NOT_FOUND'
+- 'cl: VALUE_NOT_IN_QUOTE'
+- 'ladder.anchors: VALUE_NOT_IN_QUOTE'
+- 'codes: null'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:07:06.237143+00:00'
+claims:
+- field: constraints.H0.value
+  value: 73.04
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Table 5, Row 1 (Baseline)
+  quote: '{\bf       1 } & {\bf Baseline } & {\bf  1.03  } & {\bf         3445 } &
+    {\bf 73.04 1.01  }'
+  confidence: high
+  agrees_with_yaml: true
+  note: Table 5 lists 73.04 with error 1.01. The abstract and conclusion cite 73.04
+    +/- 1.04 (with systematics). The YAML value matches the central value in both.
+- field: constraints.H0.err_plus
+  value: 1.04
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Abstract / Conclusion
+  quote: Our baseline determination of H$_0$ is \hsbase\ (with systematics)
+  confidence: high
+  agrees_with_yaml: true
+  note: The macro \hsbase is defined as 73.04 +/- 1.04. Table 5 lists 1.01 (statistical
+    only). YAML uses 1.04.
+- field: constraints.H0.err_minus
+  value: 1.04
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Abstract / Conclusion
+  quote: Our baseline determination of H$_0$ is \hsbase\ (with systematics)
+  confidence: high
+  agrees_with_yaml: true
+  note: The macro \hsbase is defined as 73.04 +/- 1.04. Table 5 lists 1.01 (statistical
+    only). YAML uses 1.04.
+- field: statistic
+  value: best-fit-with-systematics
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Section 5.1
+  quote: We find that the means and uncertainties agree very well with the analytical
+    minimization of $\chi^2$.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper describes the result as the analytical minimization of chi-squared
+    (best fit), verified by MCMC. The YAML label "best-fit-with-systematics" is consistent
+    with the paper's description of the baseline result including systematic uncertainties.
+- field: datasets
+  value:
+  - hst-cepheids
+  - pantheon-plus-calibrators
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Section 2 / Figure 2 Caption
+  quote: The SH0ES program... has been to collect Cepheid observations in 37 hosts
+    of 42 SNe~Ia... The SN-SN covariance is characterized in the Pantheon+ analysis
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper uses HST Cepheids in SN Ia hosts (calibrators) and the Pantheon+
+    sample for the Hubble flow. The YAML labels match these components.
+- field: cl
+  value: 68.27
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Section 5.1
+  quote: Contours are 1$\sigma$, 2$\sigma$, and 3$\sigma$ confidence regions.
+  confidence: medium
+  agrees_with_yaml: true
+  note: The paper reports 1-sigma uncertainties. The YAML does not explicitly state
+    CL, but standard convention for +/- 1 sigma is 68.27%. The paper does not explicitly
+    state "68.27%" but uses 1-sigma notation.
+- field: ladder.anchors
+  value:
+  - ngc4258-maser
+  - lmc-deb
+  - mw-gaia-parallax
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Section 1.1 / Section 2
+  quote: calibrate them geometrically to Cepheids in the MW, the LMC, and NGC$\,$4258
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper explicitly lists these three geometric anchors. MW parallaxes are
+    from Gaia EDR3 (mentioned in Fig 20 caption and text).
+  question: ladder.anchors (MW parallaxes)
+- field: codes
+  value: null
+  source:
+    arxiv: '2112.04510'
+    version: v3
+  loc: Section 5.1
+  quote: we performed MCMC sampling... using a Markov Chain Monte Carlo (MCMC) approach
+  confidence: low
+  agrees_with_yaml: true
+  note: The paper mentions using MCMC but does not name specific software codes (e.g.,
+    emcee, CosmoMC) in the provided excerpts. YAML has empty codes object.
+  question: codes

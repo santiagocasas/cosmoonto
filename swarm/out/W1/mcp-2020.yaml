@@ -1,0 +1,109 @@
+task: W1
+item: mcp-2020
+w1_input: bec044a339af0c70d187e95e6d784b0228cf5ff1845ddb6cf35aaa38c47629c1
+stage: verify
+issues:
+- 'cl: null'
+- 'ladder.n_objects: VALUE_NOT_IN_QUOTE'
+- 'cl: first pass reported [68]; compare attempts'
+- 'n_objects: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T02:22:51.129070+00:00'
+claims:
+- field: statistic
+  value: posterior median
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Table 2 (tab:HubbleConstants), table comments
+  quote: For each fit we quote the posterior median and 1$\sigma$ confidence interval
+    (i.e., 16th to 84th percentile).
+  confidence: high
+  agrees_with_yaml: true
+  note: The table explicitly identifies the quoted central values as posterior medians,
+    refining the YAML value posterior. Figure 1 maximum-likelihood wording concerns
+    the plotted distance-velocity relation, not the statistic quoted in Table 2.
+- field: datasets
+  value:
+  - UGC 3789
+  - NGC 6264
+  - NGC 6323
+  - NGC 5765b
+  - CGCG 074-064
+  - NGC 4258
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Abstract; fiducial combination labeled Fit using all galaxies in Table 2 treatment
+    (1)
+  quote: UGC 3789, NGC 6264, NGC 6323, and NGC 5765b.  Combining these updated distance
+    measurements with those for the maser galaxies CGCG 074-064 and NGC 4258, and
+    assuming a fixed velocity uncertainty of 250\,\kms associated with peculiar motions
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML mcp-masers label corresponds to this six-galaxy, maser-only combination.
+    The fiducial fit assigns a fixed peculiar-velocity uncertainty of 250 km/s and
+    applies no peculiar-velocity corrections.
+- field: cl
+  value: null
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Table 2 (tab:HubbleConstants), table comments
+  quote: For each fit we quote the posterior median and 1$\sigma$ confidence interval
+    (i.e., 16th to 84th percentile).
+  confidence: high
+  agrees_with_yaml: false
+  note: not stated as a numeric percent; the paper specifies a 1$\sigma$ interval
+    from the 16th to the 84th percentile. The YAML entry does not explicitly record
+    cl.
+- field: constraints.H0.value
+  value: 73.9
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies
+  quote: '& \textbf{Fit using all galaxies:}          & 73.9^{+3.0}_{-3.0} \\'
+  confidence: high
+  agrees_with_yaml: true
+  note: 'The main table, abstract, and conclusions all give 73.9 at the same precision.
+    An unrelated internal discrepancy occurs for the alternative 2M++ treatment: Table
+    2 gives 71.8^{+2.7}_{-2.7}, whereas Section 3.4 gives 71.8 \pm 2.9.'
+- field: constraints.H0.err_plus
+  value: 3.0
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies
+  quote: '& \textbf{Fit using all galaxies:}          & 73.9^{+3.0}_{-3.0} \\'
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive upper-error magnitude; the abstract and conclusions likewise report
+    \pm 3.0.
+- field: constraints.H0.err_minus
+  value: 3.0
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Table 2 (tab:HubbleConstants), treatment (1), Fit using all galaxies
+  quote: '& \textbf{Fit using all galaxies:}          & 73.9^{+3.0}_{-3.0} \\'
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive lower-error magnitude; the abstract and conclusions likewise report
+    \pm 3.0.
+- field: ladder.n_objects
+  value: 6
+  question: n_objects
+  source:
+    arxiv: '2001.09213'
+    version: v2
+  loc: Section 3.1 (sec:PeculiarUncertainties), fiducial all-galaxy fit
+  quote: The result from fitting this model to all six maser galaxies simultaneously
+    is $H_0 =  73.9 \pm 3.0$\,\kmsmpc, and \autoref{tab:HubbleConstants} lists the
+    values obtained from leave-one-out jackknife tests.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper writes the count as six; the conclusions also state that the constraint
+    considers only six megamaser-hosting galaxies.

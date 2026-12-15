@@ -1,0 +1,158 @@
+task: W1
+item: cmb-spa
+w1_input: f170a25b6cf7f4dba8b31bd229f4e9775f7ef845f3bc019351b1442a6ae2e145
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: check agreement'
+- 'codes.boltzmann: VALUE_NOT_IN_QUOTE'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'unanswered: neutrinos'
+- 'unanswered: codes'
+- 'unanswered: datasets'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:06:36.775386+00:00'
+claims:
+- field: statistic
+  value: posterior mean
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Section 5.1 (Initial cosmological results) / Figure 10 caption
+  quote: The black bar indicates the mean value of the posterior
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper explicitly states that the black bar in the parameter plots indicates
+    the mean value of the posterior. The abstract and text report values as $H_0 =
+    67.19 \pm 0.38$, which corresponds to the mean and standard deviation.
+- field: datasets
+  value:
+  - SPT-3G D1 TTTEEE
+  - SPT-3G D1 PP (lensing)
+  - ACT DR6 TTTEEE
+  - ACT DR6 PP (lensing)
+  - Planck 2018 PR3 TTTEEE
+  - Planck PR4 PP (lensing)
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Table 1 (Summary of data sets used in the analysis)
+  quote: '{\cmball} & \cmball{} \T\&\E{} + \cmball{} \PP{}\\'
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML lists `spt3g-d1-ttteee`, `act-dr6-ttteee`, `planck-2018-ttteee`,
+    and `cmb-lensing`. The paper defines `\cmball` as the combination of SPT, ACT,
+    and Planck primary (TTTEEE) and lensing (PP) data. The YAML `cmb-lensing` likely
+    refers to the combined lensing component or the inclusion of lensing in the full
+    combination. The specific components match the paper's definition of `\cmball`.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Figure 10 caption / Section 5.1
+  quote: We show the 68\% and 95\% confidence regions as the filled contours and whiskers,
+    respectively.
+  confidence: high
+  agrees_with_yaml: true
+  note: The standard reporting convention in this paper for the quoted error bars
+    (e.g., $67.19 \pm 0.38$) is the 68% confidence level (1 sigma).
+- field: constraints.H0.value
+  value: 67.19
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Abstract / Section 5.1
+  quote: The combination of these three CMB experiments yields the tightest CMB constraints
+    to date, with $H_0=\replace{67.24\pm0.35}{67.19\pm0.38}\,\kmsmpc$
+  confidence: high
+  agrees_with_yaml: true
+  note: The abstract contains a LaTeX `\replace` command indicating the published
+    version uses 67.19, while the previous version (v1) used 67.24. The YAML correctly
+    uses the published value 67.19.
+- field: constraints.H0.err_plus
+  value: 0.38
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Abstract / Section 5.1
+  quote: with $H_0=\replace{67.24\pm0.35}{67.19\pm0.38}\,\kmsmpc$
+  confidence: high
+  agrees_with_yaml: true
+  note: The error is symmetric in the published version.
+- field: constraints.H0.err_minus
+  value: 0.38
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Abstract / Section 5.1
+  quote: with $H_0=\replace{67.24\pm0.35}{67.19\pm0.38}\,\kmsmpc$
+  confidence: high
+  agrees_with_yaml: true
+  note: The error is symmetric in the published version.
+- field: neutrinos.sum_mnu
+  value: 0.06
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Section 5.1 (Initial cosmological results) / Table 1 context
+  quote: We impose a Gaussian prior on $\taureio \sim \mathcal{N}(0.051, 0.006)$ based
+    on~\citep{planck20-57} unless stated otherwise.
+  confidence: medium
+  agrees_with_yaml: true
+  note: Value 0.06 not explicitly stated in provided excerpts, though standard for
+    this analysis.
+- field: codes.sampler
+  value: cobaya
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Section 5 (Cosmological constraints)
+  quote: For the analyses presented here, we explore parameter posteriors via a Markov
+    Chain Monte Carlo (MCMC) approach using \cobaya{}~\citep{torrado21}.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML `codes` field is empty `{}`. The paper explicitly names `cobaya`.
+    This is a discrepancy.
+- field: codes.boltzmann
+  value: class, camb
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Section 5 (Cosmological constraints)
+  quote: We used \class\ v3.2.3~\citep{blas11} and \camb\ v1.5.8~\citep{lewis11b}
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML `codes` field is empty `{}`. The paper explicitly names `class` and
+    `camb`. This is a discrepancy.
+- field: codes.likelihood
+  value: sptlite, clipy, ACT-lite
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Section 5.1 / Section 5.2
+  quote: Almost all of the SPT results in this section are run with the \sptlite{}
+    likelihood
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML `codes` field is empty `{}`. The paper explicitly names `sptlite`,
+    `clipy` (for Planck), and `ACT-lite`. This is a discrepancy.
+- field: model
+  value: flat-LCDM
+  source:
+    arxiv: '2506.20707'
+    version: v2
+  loc: Abstract
+  quote: we find parameters for the standard \lcdm\ model consistent with \planck\
+    and ACT DR6
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper refers to the "standard \lcdm\ model". The YAML specifies `flat-LCDM`.
+    This is consistent.

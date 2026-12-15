@@ -1,0 +1,249 @@
+task: W1
+item: des-all-desi-dr2-cmb-w0wa
+w1_input: b92da3b98c01b29a44c3746fcb87e4195ae2be96d796ad1483c8a3ffbd7dd9bf
+stage: verify
+issues:
+- 'source.arxiv: null'
+- 'neutrinos.sum_mnu: check agreement'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: null'
+- 'codes.likelihood: null'
+- 'model: check agreement'
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'external_priors: null'
+- 'datasets: first pass reported [''3x2pt+SN+DES BAO+DESI BAO+CMB'']; compare attempts'
+- 'codes.sampler: first pass reported [''Nautilus'']; compare attempts'
+- 'external_priors: first pass reported [[]]; compare attempts'
+- 'model: first pass reported [''flat-w0waCDM'']; compare attempts'
+- 'to_verify.arXiv id: omitted by verifier; compare attempts'
+- 'to_verify.which CMB datasets: omitted by verifier; compare attempts'
+- 'to_verify.neutrinos: omitted by verifier; compare attempts'
+- 'to_verify.codes: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T04:49:44.440992+00:00'
+claims:
+- field: statistic
+  value: posterior mean
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, general parameter-estimation convention preceding the reported constraints
+  quote: Unless otherwise stated, all parameter constraints are quoted as the posterior
+    mean in each parameter with the 68\% credible level (C.L.) of posterior volume.
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML value posterior is consistent but less specific. The table also reports
+    MAP values in parentheses; those are not the quoted constraints.
+- field: datasets
+  value:
+  - All DES
+  - DESI BAO
+  - CMB
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, dataset label attached to the baseline w0-wa constraint
+  quote: '{All DES + DESI BAO + CMB\\(68\% C.L.),}'
+  confidence: high
+  agrees_with_yaml: true
+  note: All DES means 3x2pt + SN + DES BAO; SN is DES-Dovekie. When combined with
+    DESI DR2 BAO, DES BAO excludes the overlapping area. CMB means the primary-CMB
+    combination detailed in the separate CMB claim. No CMB lensing is included.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, general credible-level convention
+  quote: Unless otherwise stated, all parameter constraints are quoted as the posterior
+    mean in each parameter with the 68\% credible level (C.L.) of posterior volume.
+  confidence: high
+  agrees_with_yaml: true
+  note: The reported central values and error magnitudes use the 68 percent credible
+    level.
+- field: constraints.w0.value
+  value: -0.82
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data (All DES + DESI BAO
+    + CMB) row, w0 column; posterior mean outside parentheses
+  quote: $-0.82 \pm 0.05$ \\ $(-0.78)$
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results equation, and conclusions agree. The parenthetical
+    -0.78 is the MAP, not the posterior mean. The alternative varying-neutrino-mass
+    test reports w0=-0.80 with symmetric 0.06 errors and is not the baseline.
+- field: constraints.w0.err_plus
+  value: 0.05
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data row, w0 column; positive
+    magnitude of the symmetric 68 percent uncertainty
+  quote: $-0.82 \pm 0.05$ \\ $(-0.78)$
+  confidence: high
+  agrees_with_yaml: true
+  note: The symmetric table uncertainty gives equal positive error magnitudes; the
+    abstract, Results equation, and conclusions agree.
+- field: constraints.w0.err_minus
+  value: 0.05
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data row, w0 column; magnitude
+    of the symmetric 68 percent uncertainty
+  quote: $-0.82 \pm 0.05$ \\ $(-0.78)$
+  confidence: high
+  agrees_with_yaml: true
+  note: The symmetric table uncertainty gives equal positive error magnitudes; the
+    abstract, Results equation, and conclusions agree.
+- field: constraints.wa.value
+  value: -0.63
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data (All DES + DESI BAO
+    + CMB) row, wa column; posterior mean outside parentheses
+  quote: $-0.63^{+0.21}_{-0.18}$ \\ $(-0.75)$
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results equation, and conclusions agree. The parenthetical
+    -0.75 is the MAP. The alternative varying-neutrino-mass test reports wa=-0.74
+    with errors +0.25/-0.21 and is not the baseline.
+- field: constraints.wa.err_plus
+  value: 0.21
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data row, wa column; upper
+    68 percent error magnitude
+  quote: $-0.63^{+0.21}_{-0.18}$ \\ $(-0.75)$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the abstract, Results equation, conclusions, and main parameter table.
+- field: constraints.wa.err_minus
+  value: 0.18
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All data row, wa column; lower
+    68 percent error magnitude
+  quote: $-0.63^{+0.21}_{-0.18}$ \\ $(-0.75)$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the abstract, Results equation, conclusions, and main parameter table.
+- field: source.arxiv
+  question: arXiv id
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Paper header and preprint identifiers
+  quote: \preprint{DES-2026-0979}
+  confidence: high
+  agrees_with_yaml: false
+  note: 'not stated: the supplied text contains DES and Fermilab preprint identifiers
+    but no arXiv identifier.'
+- field: datasets
+  question: which CMB datasets
+  value:
+  - \textit{Planck} collaboration Public Release 3 (PR3)
+  - Atacama Cosmology Telescope DR6
+  - South Pole Telescope SPT-3G DR1
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Datasets, External Data, primary-CMB combination
+  quote: Additionally, we consider CMB temperature and polarization (TT, EE and TE)
+    anisotropy power spectra from the \textit{Planck} collaboration Public Release
+    3 (PR3)~\cite{Planck2020_cosmo}, the Atacama Cosmology Telescope DR6~\cite{ACTDR6},
+    and South Pole Telescope SPT-3G DR1~\cite{SPT3G-DR1}.
+  confidence: high
+  agrees_with_yaml: true
+  note: These TT, EE, and TE spectra comprise cmb-primary. CMB lensing is explicitly
+    excluded.
+- field: neutrinos.sum_mnu
+  question: neutrinos
+  value: 0.06
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Datasets, DES 3x2pt methods; fixed baseline sum of neutrino masses in eV, not
+    a Gaussian prior mean
+  quote: (4) we fix the sum of neutrino masses to $\sum m_\nu = 0.06\,\mathrm{eV}$,
+    to reduce projection effects in the marginalized posteriors.
+  confidence: high
+  agrees_with_yaml: false
+  note: The baseline fixes sum_mnu at 0.06 eV; the YAML does not record this. A separate
+    robustness test varies sum_mnu with a uniform prior above 0.06 eV and obtains
+    an upper bound of 0.18 eV at 95 percent CL, with different w0 and wa values.
+- field: codes.sampler
+  question: codes
+  value: Nautilus nested sampler
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, parameter-inference method
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: Nautilus is explicitly identified; the YAML codes mapping is empty.
+- field: codes.boltzmann
+  question: codes
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, parameter-inference method; no Boltzmann code is identified in the
+    supplied text
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: 'not stated: only the sampler is explicitly identified in the analysis text.'
+- field: codes.likelihood
+  question: codes
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, parameter-inference method; no likelihood code is identified in the
+    supplied text
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: 'not stated: CosmoLike and CosmoSIS macro definitions alone do not establish
+    that either code was used.'
+- field: model
+  value: $w_0 w_a$CDM (CPL)
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Introduction, dark-energy parameterization
+  quote: 'Going beyond that, a commonly used framework to capture such dynamics at
+    low redshifts is the Chevallier–Polarski–Linder (CPL) parameterization~\cite{chevallier_polarski,
+    linder_w0wa} (referred to as $w_0 w_a$CDM):'
+  confidence: high
+  agrees_with_yaml: false
+  note: The CPL w0waCDM model is explicit, but spatial flatness is not stated. The
+    word flat in the methods describes the w0 and wa priors, so flat-w0waCDM cannot
+    be fully verified from this text.
+- field: external_priors
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Datasets, DES 3x2pt methods, cosmological-prior statement
+  quote: and we adopt the same cosmological parameter priors as in Ref. \citepalias{y6-3x2pt},
+    except for the additional flat priors $w_0 \in [-3, -0.33]$ and $w_a \in [-3,
+    3]$,  with $w_0 + w_a < 0$.
+  confidence: high
+  agrees_with_yaml: false
+  note: 'not stated: no external-prior set is enumerated. The paper specifies flat
+    w0 and wa ranges and inherits other cosmological priors by reference; this does
+    not verify an empty external_priors list.'

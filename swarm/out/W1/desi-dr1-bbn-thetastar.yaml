@@ -1,0 +1,197 @@
+task: W1
+item: desi-dr1-bbn-thetastar
+w1_input: 0963709c6309c0473e6cdcefa35be956c9810ca751efa3b3f8b5e2c1ed74ac94
+stage: verify
+issues:
+- 'external_priors.omega_b.mean: check agreement'
+- 'external_priors.omega_b.sigma: check agreement'
+- 'external_priors.theta_star.mean: check agreement'
+- 'external_priors.theta_star.mean: paper quotes 100 theta_star; check scaling before
+  use'
+- 'external_priors.theta_star.sigma: check agreement'
+- 'external_priors.theta_star.sigma: paper quotes 100 theta_star; check scaling before
+  use'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: check agreement'
+- 'codes.likelihood: check agreement'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'datasets: first pass reported [''DESI BAO+BBN+$\\theta_\\ast$'']; compare attempts'
+- 'to_verify: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T03:59:52.802761+00:00'
+claims:
+- field: statistic
+  value: marginalised means
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1 caption
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: The table caption identifies the quoted statistic as marginalised means, consistent
+    with YAML posterior-mean; it is not a median, best fit, MAP, or profile-likelihood
+    maximum.
+- field: datasets
+  value:
+  - DESI+BBN+$\theta_\ast$
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1, Flat Lambda CDM block, DESI+BBN+theta_star row
+  quote: DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$ &---&---&---\\
+  confidence: high
+  agrees_with_yaml: true
+  note: This is the paper’s full label for the combination. YAML lists the DESI DR1
+    BAO dataset under datasets and BBN and theta_star under external_priors. The table
+    caption identifies DESI as DESI DR1 BAO data.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1 caption; confidence level in percent
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted symmetric constraint is associated with the table’s 68% credible-interval
+    convention; the methods also describe the symmetric case using the posterior mean
+    and sample standard deviation.
+- field: constraints.H0.value
+  value: 68.52
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, H0 column
+    in km s^-1 Mpc^-1
+  quote: DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$ &---&---&---\\
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, main-text equation, H0 discussion, and conclusions
+    agree at the same precision. Other H0 values elsewhere belong to different data
+    combinations or model extensions, not conflicting baseline results.
+- field: constraints.H0.err_plus
+  value: 0.62
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, symmetric
+    H0 uncertainty
+  quote: DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$ &---&---&---\\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the upper symmetric uncertainty; the abstract and conclusions
+    use the same digits.
+- field: constraints.H0.err_minus
+  value: 0.62
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table tab:parameter_table1, Flat Lambda CDM, DESI+BBN+theta_star, symmetric
+    H0 uncertainty
+  quote: DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$ &---&---&---\\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the lower symmetric uncertainty; the abstract and conclusions
+    use the same digits.
+- field: external_priors.omega_b.mean
+  value: 0.02218
+  question: numerical BBN and theta* priors (differ from DR2)
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Big Bang Nucleosynthesis and Omega_b h^2, eq:BBN_LCDM; mean of physical
+    baryon density omega_b = Omega_b h^2 in standard LCDM
+  quote: \Ob h^2= 0.02218 \pm 0.00055
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML identifies the BBN omega_b prior but does not record its numerical
+    mean. The paper immediately afterward gives a different prior for the additional-light-relics
+    model; that is a separate case, not a conflict.
+- field: external_priors.omega_b.sigma
+  value: 0.00055
+  question: numerical BBN and theta* priors (differ from DR2)
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Big Bang Nucleosynthesis and Omega_b h^2, eq:BBN_LCDM; sigma in omega_b
+    = Omega_b h^2 units for standard LCDM, not scaled by 100
+  quote: \Ob h^2= 0.02218 \pm 0.00055
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML does not record the numerical sigma. This is the standard-LCDM BBN
+    constraint adopted as a prior; the separate additional-light-relics constraint
+    must not be substituted for this analysis.
+- field: external_priors.theta_star.mean
+  value: 1.0411
+  question: numerical BBN and theta* priors (differ from DR2)
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Cosmic Microwave Background; implemented Gaussian prior mean for the
+    scaled quantity 100 theta_star, not unscaled theta_star
+  quote: To achieve this, we implement a Gaussian external prior on the quantity $100\theta_\ast$
+    with mean $1.04110$ and variance $0.00053^2$.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML does not record the numerical mean. The nearby temperature-and-polarisation-only
+    Planck measurement has different digits and a smaller uncertainty; the implemented
+    prior uses the lensing-included mean and a conservatively increased width.
+- field: external_priors.theta_star.sigma
+  value: 0.00053
+  question: numerical BBN and theta* priors (differ from DR2)
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Cosmic Microwave Background; paper quotes variance 0.00053^2 for 100
+    theta_star, so sigma is 0.00053 in scaled 100 theta_star units
+  quote: To achieve this, we implement a Gaussian external prior on the quantity $100\theta_\ast$
+    with mean $1.04110$ and variance $0.00053^2$.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML does not record the numerical sigma. This is the implemented conservative
+    prior width, distinct from the smaller uncertainty in the preceding temperature-and-polarisation-only
+    Planck measurement.
+- field: codes.sampler
+  value: Metropolis-Hastings MCMC sampler
+  question: codes
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Cosmological inference
+  quote: All Bayesian inference is performed using the Metropolis-Hastings MCMC sampler
+    \cite{LewisMCMC:2002, LewisMCMC:2013} in \texttt{cobaya}.
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper states the sampler and identifies cobaya as its host code; YAML
+    codes is empty.
+- field: codes.boltzmann
+  value: CAMB
+  question: codes
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Cosmological inference
+  quote: When running \texttt{cobaya}, we rely on the Boltzmann code \texttt{CAMB}~\cite{LewisCAMB:2000,
+    HowlettCAMB:2012} for theoretical cosmology calculations.
+  confidence: high
+  agrees_with_yaml: false
+  note: The Boltzmann code is explicitly stated; YAML codes is empty.
+- field: codes.likelihood
+  value: our new DESI BAO likelihoods
+  question: codes
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section Cosmological inference; DESI BAO likelihoods included in cobaya
+  quote: We included in the cosmological inference code \texttt{cobaya} \cite{Torrado:2019,Torrado:2021}
+    the PantheonPlus, Union3 and DESY5 SN~Ia likelihoods, as well as our new DESI
+    BAO likelihoods.
+  confidence: high
+  agrees_with_yaml: false
+  note: The DESI BAO likelihood is included in cobaya; no separate likelihood-package
+    name is stated. YAML codes is empty.

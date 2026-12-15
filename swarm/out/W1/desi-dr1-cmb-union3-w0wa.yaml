@@ -1,0 +1,217 @@
+task: W1
+item: desi-dr1-cmb-union3-w0wa
+w1_input: 820fd33d761bcccd8b98a3a6644fae6b9eaec923df5b51e4b06b84bda796aded
+stage: verify
+issues:
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.sampler: VALUE_NOT_IN_QUOTE'
+- 'codes.boltzmann: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'neutrinos.value_eV: first pass reported [None]; compare attempts'
+- 'codes.sampler: first pass reported [''Metropolis-Hastings MCMC'']; compare attempts'
+- 'codes.likelihood: first pass reported [''cobaya'']; compare attempts'
+- 'external_priors: omitted by verifier; compare attempts'
+- 'model: first pass reported [''flat-w0waCDM'']; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T03:38:20.455880+00:00'
+claims:
+- field: statistic
+  value: marginalised means
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3 caption (tab:parameter_table1)
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML posterior-mean designation agrees with the table caption. These are
+    marginalised posterior results, not best-fit or MAP values.
+- field: datasets
+  value:
+  - DESI
+  - CMB
+  - Union3
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The table caption defines CMB as Planck temperature and polarisation data
+    plus CMB lensing from combined Planck and ACT data. Thus the YAML expansion to
+    DESI DR1 BAO, Planck TTTEEE, Planck+ACT lensing, and Union3 agrees.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3 caption (tab:parameter_table1)
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: Confidence level in percent. The methods specify mean and standard deviation
+    for symmetric one-dimensional marginal posteriors and the 68% minimal credible
+    interval otherwise.
+- field: constraints.w0.value
+  value: -0.65
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Table 3 is retained as requested. The flat-model body equation eq:DESI_CMB_Union3_w0waCDM
+    instead reports w0=-0.64 +/- 0.11 for the same named combination, so the body
+    and table conflict.
+- field: constraints.w0.err_plus
+  value: 0.1
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the symmetric Table 3 uncertainty. The flat-model body
+    equation instead gives w0=-0.64 +/- 0.11.
+- field: constraints.w0.err_minus
+  value: 0.1
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, w or w0 column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the symmetric Table 3 uncertainty. The flat-model body
+    equation instead gives w0=-0.64 +/- 0.11.
+- field: constraints.wa.value
+  value: -1.27
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The flat-model body equation eq:DESI_CMB_Union3_w0waCDM gives the same wa
+    central value and asymmetric uncertainties.
+- field: constraints.wa.err_plus
+  value: 0.4
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published upper uncertainty; the body equation agrees.
+- field: constraints.wa.err_minus
+  value: 0.34
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+Union3 row, wa column
+  quote: DESI+CMB+Union3 & $0.3230\pm 0.0095$ & $66.53\pm 0.94$ &---& $-0.65\pm 0.10$
+    & $-1.27^{+0.40}_{-0.34}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published lower uncertainty; the body equation agrees.
+- field: model
+  value: flat w0waCDM
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 5.3 subsection heading and Table 3 model block
+  quote: \subsection{Flat $w_0w_a$CDM model}
+  confidence: high
+  agrees_with_yaml: true
+  note: The selected Table 3 row is in the w0waCDM block without free spatial curvature;
+    the following block separately adds Omega_k.
+- field: neutrinos.sum_mnu
+  value: fixed
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Priors table caption (tab:priors), baseline fixed-neutrino assumption
+  quote: A single massive neutrino of mass $\sumnu = 0.06 \; \eV$ is assumed, except
+    in the $\Lambda$CDM+$m_\nu$ model, for which we consider three degenerate massive
+    neutrino species ($N_{\nu}=3$ in \texttt{CAMB}).
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: For this w0waCDM analysis the sum is fixed, using one massive eigenstate;
+    the three-degenerate-species exception applies to the LambdaCDM+m_nu extension.
+- field: neutrinos.value_eV
+  value: 0.06
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Priors table caption (tab:priors), sum_mnu expressed in eV
+  quote: A single massive neutrino of mass $\sumnu = 0.06 \; \eV$ is assumed, except
+    in the $\Lambda$CDM+$m_\nu$ model, for which we consider three degenerate massive
+    neutrino species ($N_{\nu}=3$ in \texttt{CAMB}).
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: The value is the sum of neutrino masses in eV, not the mass of each of three
+    degenerate species.
+- field: codes.sampler
+  value: Metropolis-Hastings MCMC sampler in cobaya
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 4.3, Cosmological inference
+  quote: All Bayesian inference is performed using the Metropolis-Hastings MCMC sampler
+    \cite{LewisMCMC:2002, LewisMCMC:2013} in \texttt{cobaya}.
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: The paper explicitly states the sampler, but the YAML codes mapping is empty.
+    Additional nested-sampling chains used PolyChord for Bayesian evidence, not the
+    main MCMC constraints.
+- field: codes.boltzmann
+  value: CAMB
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 4.3, Cosmological inference
+  quote: When running \texttt{cobaya}, we rely on the Boltzmann code \texttt{CAMB}~\cite{LewisCAMB:2000,
+    HowlettCAMB:2012} for theoretical cosmology calculations.
+  confidence: high
+  agrees_with_yaml: false
+  question: codes
+  note: The paper explicitly states the Boltzmann code, but the YAML codes mapping
+    is empty.
+- field: codes.likelihood
+  value: Planck official PR3 simall, Commander, and plik likelihoods
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 4.2, Cosmic Microwave Background; baseline Planck DR1-analysis likelihoods
+  quote: We use as our baseline the temperature (TT) and polarisation (EE) auto-spectra,
+    plus their cross-spectra (TE), as incorporated in the \texttt{simall}, \texttt{Commander}
+    (for multipoles $\ell<30$) and \texttt{plik} (for $\ell\geq30$) likelihoods from
+    the official PR3 release
+  confidence: high
+  agrees_with_yaml: false
+  question: which Planck likelihood (DR1 analysis)
+  note: The baseline high-multipole likelihood is official PR3 plik, not the PR4 CamSpec
+    or HiLLiPoP alternatives examined in the appendix. The YAML codes mapping does
+    not record this information.

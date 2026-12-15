@@ -1,0 +1,168 @@
+task: W1
+item: planck2018-base
+w1_input: 2e9dba798eb96b3ea9b93258ddf62ca01e37652444a274fda2854222fd3789bb
+stage: verify
+issues:
+- 'constraints.H0.value: check agreement'
+- 'constraints.H0.err_plus: check agreement'
+- 'constraints.H0.err_minus: check agreement'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.boltzmann: check verbatim quote/length'
+- 'codes.likelihood: check verbatim quote/length'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'datasets: first pass reported [''TTTEEE+lowE+lensing'']; compare attempts'
+- 'neutrinos.sum_mnu: first pass reported [0.06]; compare attempts'
+- 'to_verify: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T00:24:59.395175+00:00'
+claims:
+- field: statistic
+  value: marginalized means
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), caption, line 2212
+  quote: Results for the parameter best fits, marginalized means and $68\,\%$ errors
+    from our default analysis using the \plik\ likelihood are given in the first two
+    numerical columns.
+  confidence: high
+  agrees_with_yaml: true
+  note: The text preceding Table 2 explicitly calls these "marginalized posterior
+    mean values." The selected H0 result is therefore the Plik posterior mean, not
+    the separate Plik best-fit value of 67.32.
+- field: datasets
+  value:
+  - \planckalllensing
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), caption, line 2212; label definitions at lines 229-249
+  quote: Base-\lcdm\ cosmological parameters from \planckalllensing.
+  confidence: high
+  agrees_with_yaml: true
+  note: This is the paper label verbatim. Its macro definitions expand to Planck TT,TE,EE+lowE+lensing,
+    matching planck-2018-ttteee, planck-2018-lowE, and planck-2018-lensing. No BAO
+    or other external dataset enters this result.
+- field: cl
+  value: 68
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), caption, line 2212; percent
+  quote: Results for the parameter best fits, marginalized means and $68\,\%$ errors
+    from our default analysis using the \plik\ likelihood are given in the first two
+    numerical columns.
+  confidence: high
+  agrees_with_yaml: true
+  note: The H0 uncertainty is a 68% marginalized-posterior interval.
+- field: constraints.H0.value
+  value: 67.36
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250;
+    km s^-1 Mpc^-1
+  quote: $H_0 \,[\Hunit]$& $67.32$& $67.36\pm0.54*$& $67.39\pm0.54*$& $+0.1$& $67.37\pm0.54*$\cr
+  confidence: high
+  agrees_with_yaml: false
+  question: Table 2 gives more digits than the abstract
+  note: YAML gives 67.4, but the preferred main-table Plik posterior mean is 67.36.
+    The abstract and conclusions give the rounded 67.4±0.5. The same Table 2 row separately
+    gives Plik best fit 67.32, CamSpec 67.39±0.54, and Combined 67.37±0.54. Elsewhere,
+    67.27±0.60 omits lensing and 67.66±0.42 adds BAO, so those are different data
+    combinations.
+- field: constraints.H0.err_plus
+  value: 0.54
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250;
+    km s^-1 Mpc^-1
+  quote: $H_0 \,[\Hunit]$& $67.32$& $67.36\pm0.54*$& $67.39\pm0.54*$& $+0.1$& $67.37\pm0.54*$\cr
+  confidence: high
+  agrees_with_yaml: false
+  question: Table 2 gives more digits than the abstract
+  note: The published symmetric table uncertainty is ±0.54, whereas YAML records the
+    abstract-rounded 0.5.
+- field: constraints.H0.err_minus
+  value: 0.54
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Table 2 (table:default), H_0 row, Plik [1] marginalized-mean column, line 2250;
+    km s^-1 Mpc^-1
+  quote: $H_0 \,[\Hunit]$& $67.32$& $67.36\pm0.54*$& $67.39\pm0.54*$& $+0.1$& $67.37\pm0.54*$\cr
+  confidence: high
+  agrees_with_yaml: false
+  question: Table 2 gives more digits than the abstract
+  note: The published table uses a symmetric ±0.54 uncertainty; the negative error
+    magnitude is therefore 0.54.
+- field: neutrinos.sum_mnu
+  value: fixed
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Section 2.1, Theoretical model, line 1462
+  quote: Our baseline assumption is the \lcdm\ model with purely adiabatic scalar
+    primordial perturbations with a power-law spectrum. We assume three neutrinos
+    species, approximated as two massless states and a single massive neutrino of
+    mass $m_\nu = 0.06\eV$.
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: The baseline fixes the massive eigenstate at 0.06 eV rather than sampling
+    the neutrino mass.
+- field: neutrinos.value_eV
+  value: 0.06
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Section 2.1, Theoretical model, line 1462; eV
+  quote: We assume three neutrinos species, approximated as two massless states and
+    a single massive neutrino of mass $m_\nu = 0.06\eV$.
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: With two massless states and one 0.06 eV massive state, this is the baseline
+    minimal-mass assumption; it is not a fitted neutrino-mass constraint.
+- field: codes.boltzmann
+  value: CAMB
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Section 2.1, Theoretical model, lines 1485-1487
+  quote: Our main results are based upon the lensed CMB power spectra computed with
+    the August 2017 version of the \CAMB\footnote{\url{https://camb.info}} Boltzmann
+    code
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: The main results use the August 2017 version of CAMB.
+- field: codes.sampler
+  value: CosmoMC
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Section 2.1, Theoretical model, line 1487
+  quote: Boltzmann code \citep{Lewis:1999bs} and parameter constraints are based on
+    the July 2018 version of {\tt CosmoMC}\footnote{\url{https://cosmologist.info/cosmomc/}}
+    \citep{Lewis:2002ah,Lewis:2013hha}.
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: Parameter constraints use the July 2018 version of CosmoMC.
+- field: codes.likelihood
+  value: Plik
+  source:
+    arxiv: '1807.06209'
+    version: v4
+  loc: Section 2.2, Power spectra and likelihoods, lines 1543-1545
+  quote: The \plik\ likelihood, which is adopted as the baseline in this paper, is
+    described in Sect.~\ref{sec:plik}
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: Plik is the baseline high-multipole likelihood and the likelihood used for
+    the selected Table 2 Plik [1] result; CamSpec is a separate comparison column.

@@ -1,0 +1,115 @@
+task: W1
+item: gwtc4-sirens
+w1_input: 07e2f1f1dc52350a8f65c995b5b622f86cf89b2ae769a60d215ca081faa14f8c
+stage: batch
+issues:
+- 'constraints.H0.value: null'
+- 'datasets: QUOTE_NOT_FOUND'
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'to_verify.value: null'
+- 'to_verify.H0 prior range: null'
+- 'to_verify.population model: BAD_FIELD'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:09:05.157131+00:00'
+claims:
+- field: constraints.H0.value
+  value: null
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__3-results.tex, Section 4.1
+  quote: This yields $ H_0 = \HzeroCatFullpopCombinedsixty \, (\HzeroCatFullpopCombinedninety)
+    \, \Hunit$
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper text contains LaTeX macros (\HzeroCatFullpopCombinedsixty) instead
+    of numeric values for the main result. The specific numerical value is not stated
+    in the provided excerpts.
+- field: statistic
+  value: median
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__3-results.tex, Section 4
+  quote: When quoting results, we report the median value plus its 68.3\% (90\%) symmetric
+    \ac{CI}.
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML specifies "posterior", which is consistent with the paper reporting
+    the median of the posterior distribution.
+- field: datasets
+  value:
+  - GWTC-4.0
+  - GLADE+
+  - GW170817
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__3-results.tex, Section 4.1
+  quote: Section~\ref{subsec:lcdm_results} focuses on the measurement of $H_0$ in
+    a flat-$\Lambda$CDM model, obtained by combining population information with galaxy
+    catalog data from GLADE+ ... and the bright siren result of GW170817.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper uses GWTC-4.0 (implied by "thisgwtc" and title context), GLADE+
+    for dark sirens, and GW170817 as a bright siren.
+- field: cl
+  value: 68.3
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__3-results.tex, Section 4
+  quote: When quoting results, we report the median value plus its 68.3\% (90\%) symmetric
+    \ac{CI}.
+  confidence: high
+  agrees_with_yaml: true
+  note: The primary confidence level reported is 68.3%.
+- field: model
+  value: flat-LCDM
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__1-introduction.tex, End of Introduction
+  quote: Throughout this paper, unless otherwise stated, we assume a flat-$\Lambda$CDM
+    cosmology
+  confidence: high
+  agrees_with_yaml: true
+  note: The main analysis assumes a flat-LambdaCDM model.
+- field: to_verify.value
+  question: value
+  value: null
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__3-results.tex, Section 4.1
+  quote: This yields $ H_0 = \HzeroCatFullpopCombinedsixty \, (\HzeroCatFullpopCombinedninety)
+    \, \Hunit$
+  confidence: high
+  agrees_with_yaml: true
+  note: Numeric value not present in text excerpts (macros used).
+- field: to_verify.H0 prior range
+  question: H0 prior range
+  value: null
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__2-method.tex
+  quote: not stated
+  confidence: low
+  agrees_with_yaml: true
+  note: The H0 prior range is not explicitly stated in the provided excerpts.
+- field: to_verify.population model
+  question: population model
+  value: FullPop-4.0
+  source:
+    arxiv: '2509.04348'
+    version: v1
+  loc: contents__2-method.tex, Section 2.3
+  quote: we compare our analysis obtained using \textit{single\textendash population}
+    models ... to that obtained using a \textit{multi-population} model ... i.e.,
+    the \fullpop model.
+  confidence: high
+  agrees_with_yaml: true
+  note: The fiducial model is FullPop-4.0 (multi-population).

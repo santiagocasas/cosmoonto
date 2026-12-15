@@ -1,0 +1,121 @@
+task: W1
+item: cchp-2025-trgb
+w1_input: 9507c8973c20ec97fe951d6aa3ce3945034669c947662a5f86add5dea67974bc
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'cl: VALUE_NOT_IN_QUOTE'
+- 'ladder.anchors: VALUE_NOT_IN_QUOTE'
+- 'SN Ia sample used in the Hubble flow: check agreement'
+- 'SN Ia sample used in the Hubble flow: BAD_FIELD'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:07:45.875338+00:00'
+claims:
+- field: statistic
+  value: best-fit
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: abstract
+  quote: Our current best (highest precision) estimate is \ho = 70.39 $\pm$ 1.22 (stat)
+    $\pm$ 1.33 (sys) $\pm$ 0.70 ($\sigma_{SN})$, based on the TRGB method alone
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper describes this as the "best (highest precision) estimate" and "best
+    current estimate".
+- field: datasets
+  value:
+  - hst-trgb
+  - jwst-trgb
+  - sn-ia-calibrators
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: abstract
+  quote: based on the TRGB method alone, with a total of 24 \sn calibrators from both
+    \hst and \jwst data.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper specifies the combination of HST and JWST TRGB data with 24 SN calibrators.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: sec:mcmc
+  quote: The adopted parameter fits are given by the marginalized distributions and
+    uncertainties quoted are 16th, 50th and 84th percentiles.
+  confidence: high
+  agrees_with_yaml: true
+  note: 16th-84th percentiles correspond to 1-sigma (68%) confidence level.
+- field: constraints.H0.value
+  value: 70.39
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: tab:mcmc
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22
+  confidence: high
+  agrees_with_yaml: true
+  note: Value matches the main results table (Table 1) and abstract.
+- field: constraints.H0.err_stat
+  value: 1.22
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: tab:mcmc
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22
+  confidence: high
+  agrees_with_yaml: true
+  note: Statistical error matches the main results table (Table 1) and abstract.
+- field: constraints.H0.err_sys
+  value: 1.33
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: abstract
+  quote: \ho = 70.39 $\pm$ 1.22 (stat) $\pm$ 1.33 (sys) $\pm$ 0.70 ($\sigma_{SN})$
+  confidence: high
+  agrees_with_yaml: true
+  note: Systematic error is stated in the abstract and summary text, not explicitly
+    in the MCMC table which lists only statistical error.
+- field: constraints.H0.err_other
+  value: 0.7
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: abstract
+  quote: \ho = 70.39 $\pm$ 1.22 (stat) $\pm$ 1.33 (sys) $\pm$ 0.70 ($\sigma_{SN})$
+  confidence: high
+  agrees_with_yaml: true
+  note: The third error term is labeled $\sigma_{SN}$ in the abstract.
+- field: ladder.anchors
+  question: ladder.anchors
+  value: ngc4258-maser
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: abstract
+  quote: It also includes the galaxy \ngc 4258, whose   geometric distance provides
+    the zero-point calibration.
+  confidence: high
+  agrees_with_yaml: true
+  note: NGC 4258 is identified as the geometric anchor.
+- field: SN Ia sample used in the Hubble flow
+  question: SN Ia sample used in the Hubble flow
+  value: Carnegie Supernova Program (CSP)
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: sec:h0
+  quote: 'In this paper, we apply our independent  TRGB and JAGB star distances to
+    two samples of distant supernovae: 1) the (\csp) \citep{uddin_2024} and 2) the
+    Pantheon+ sample'
+  confidence: high
+  agrees_with_yaml: false
+  note: The primary result (70.39) is based on the CSP sample (specifically B-band
+    CSP). Pantheon+ is used for comparison. The YAML does not specify the SN sample,
+    but the paper explicitly uses CSP for the main H0 determination.

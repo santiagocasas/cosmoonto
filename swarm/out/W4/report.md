@@ -1,6 +1,6 @@
 # W4: ontology and graph checks
 
-Ontology: 252 triples.
+Ontology: 273 triples.
 
 ## Axioms on `cosmo:inTensionWith`
 
@@ -13,22 +13,22 @@ Ontology: 252 triples.
 
 ## compilation (h0_w0wa.ttl)
 
-- Triples: 2533; after OWL-RL with ontology: 5455
+- Triples: 3566; after OWL-RL with ontology: 7184
 - SHACL before reasoning: conforms
 - SHACL after reasoning: conforms
 
 | `inTensionWith` | before | after OWL-RL | after OWL-RL + 2 sigma rule |
 |---|---|---|---|
-| edges | 0 | 0 | 76 |
+| edges | 0 | 0 | 96 |
 | self | 0 | 0 | 0 |
-| pairs | 0 | 0 | 38 |
+| pairs | 0 | 0 | 48 |
 | below 2sigma | 0 | 0 | 0 |
 | no metric | 0 | 0 | 0 |
 | non constraint nodes | 0 | 0 | 0 |
 
 ## prototype (prototype-kg.ttl)
 
-- Triples: 194; after OWL-RL with ontology: 1190
+- Triples: 194; after OWL-RL with ontology: 1245
 - SHACL before reasoning: 64 violations
 - SHACL after reasoning: 60 violations
 

@@ -526,7 +526,7 @@ def draw_matrix(g: Graph, outbase: pathlib.Path, threshold: float) -> None:
         fig.text(0.715, y, MODEL_NAME[m], fontsize=12.5, color=MODEL_COLOR[m], va="top")
         y -= 0.035
     fig.text(0.70, y - 0.03,
-             "* No metric: the H0 interval is not\nconfirmed (cl unknown), so no\nGaussian σ is computed.",
+             "* H0 value is in the graph, but its source\ndoes not state the interval probability\n(cl: null in the YAML), so no σ is computed.",
              fontsize=11, color=MUTED, va="top", linespacing=1.4)
     save(fig, outbase)
 

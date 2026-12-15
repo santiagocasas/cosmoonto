@@ -120,7 +120,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
   document.getElementById("legend").innerHTML = Object.entries(T.model_name)
     .filter(([m]) => T.nodes.some(n => n.model === m))
     .map(([m, name]) => `<span><i class="dot" style="background:${T.model_color[m]}"></i>${name}</span>`).join("") +
-    `<span><i class="dot" style="background:none;border:1.5px dashed ${css("--muted")}"></i>no σ computed (interval unconfirmed)</span>`;
+    `<span><i class="dot" style="background:none;border:1.5px dashed ${css("--muted")}"></i>no σ computed (source does not state the interval probability)</span>`;
   // groups on a wide ellipse, members on a small circle inside each group
   const G = T.groups, centers = {};
   centers[G[0]] = [270, 400]; centers[G[1]] = [560, 150]; centers[G[2]] = [860, 130]; centers[G[3]] = [960, 500]; centers[G[4]] = [1330, 330];

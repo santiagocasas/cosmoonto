@@ -136,6 +136,7 @@ Proposed concept-paper sections:
 | CMB vs BAO: tensions between observables (6) | **talk** | §2 | slide 2 row |
 | SPT: CMB vs DESI from 2.0σ to 3.7σ by combination, lensing method, τ prior, 3σ threshold (photos) | **talk** | §2, §5 | slide "One comparison, eight answers" |
 | SO LAT public chains and masks: RO-Crate as the publishing convention (4) | **talk** (one line) | §6 | "Let's build it together"; RO-Crate backup |
+| H0 Distance Network as an implicit knowledge graph (11) | **talk** (one line + notes) | §1 or §2 (cosmology already builds such graphs, implicitly) | "Other fields built this as a community", last bullet |
 | Ontology : data :: Lean/Mathlib : maths (10) | **talk** (one closing line) | §7 (framing; also intro) | "Where this goes", italic line |
 | Hubble World Cup model classes, early/late (5) | paper (backup only) | §3 | backup "taxonomy before ontology" |
 | Occam: number of free parameters as a model property (7) | paper (backup only) | §3 | backup "taxonomy before ontology" |
@@ -146,3 +147,7 @@ Proposed concept-paper sections:
 On note 10: "Lean for data" holds in spirit. The precise claim is that an ontology gives a shared formal vocabulary that results connect to and can be checked against for consistency and classification, the way Mathlib gives a shared library of definitions.
 - It does not prove that numbers are correct: OWL reasoning is much weaker than Lean's type theory.
 - The paper can push further: Lean could certify properties of tension metrics (see the earlier Lean note), while the ontology records the provenance. That makes two complementary layers.
+
+## Note 11 (own idea, 15 Dec morning, on the H0 Distance Network paper, arXiv:2510.23823)
+
+> this thing of the local distance network is essentially like the beginnings of a knowledge graph/ontology, no? I mean tracking the provenance of things, with interoperable and intercheangeable settings:  https://arxiv.org/html/2510.23823

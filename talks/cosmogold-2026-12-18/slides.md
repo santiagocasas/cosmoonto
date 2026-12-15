@@ -190,6 +190,7 @@ at most named once in passing.
 - **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
 - **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
 - **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
+- **Closest to home: the H<sub>0</sub> Distance Network** (2025): anchors, indicators and calibration edges, swappable to make variants. A knowledge graph in all but name, but kept inside one covariance matrix
 
 <div class="rule">
 
@@ -200,6 +201,14 @@ Each began with a few groups and one concrete pain, and grew by being useful. No
 <!--
 ~50 s. Main message, part 3: this is a community effort. Cosmology has the
 concrete pain (tensions); it does not have the shared vocabulary.
+H0DN (arXiv:2510.23823; H0DN Collaboration incl. Riess, Scolnic, Verde; baseline
+H0 = 73.50 ± 0.81): typed nodes (geometric anchors NGC 4258, LMC/SMC, MW
+parallaxes; primary indicators Cepheids, TRGB, JAGB, Miras; secondary SNe Ia,
+SBF, TF, FP), calibration edges, any indicator can be dropped and rerun. But the
+graph lives implicitly in one design matrix; shared anchors and SN samples are
+handled by hand. The ontology makes that graph explicit and reusable across
+papers (e.g. SH0ES and CCHP share the NGC 4258 anchor). Bridge line: Licia
+Verde is on both the "tale of many H0" paper and H0DN.
 -->
 
 ---

@@ -13,7 +13,7 @@ Ontology: 273 triples.
 
 ## compilation (h0_w0wa.ttl)
 
-- Triples: 3566; after OWL-RL with ontology: 7184
+- Triples: 3591; after OWL-RL with ontology: 7235
 - SHACL before reasoning: conforms
 - SHACL after reasoning: conforms
 

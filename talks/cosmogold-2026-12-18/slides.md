@@ -56,60 +56,316 @@ Placeholder. Speak freely; keep the slide sparse.
 -->
 
 ---
+## This week at CosmoGold
 
-## How much did DESI DR2 move H<sub>0</sub>?
-
-| DESI BAO + CMB, flat ΛCDM | DR1 | DR2 | ΔH<sub>0</sub> |
-|---|---|---|---|
-| Published baselines | 67.97 ± 0.38 (Plik) | 68.17 ± 0.28 (CamSpec) | **+0.20** |
-| CamSpec in both | 67.73 ± 0.36 (CamSpec, appendix) | 68.17 ± 0.28 (CamSpec) | **+0.44** |
-
-<div class="rule">
-
-Neither comparison isolates the BAO release: the Planck + ACT lensing likelihood code also changed between the papers. I want to ask the literature for the closest matching analysis, appendix runs included, and get back a list of what still differs.
-
-</div>
-
-<div class="tiny">DESI Collaboration, arXiv:2404.03002 (summary table, CMB appendix) and 2503.14738v3 (Table V, CMB likelihood footnote). Differences of published means, not significances.</div>
-
-<!--
-~45 s. Open with the question, not the answer. 68.17 − 67.97 = +0.20; ask "what
-else changed between releases?" DR1 used Plik, DR2 CamSpec; the DR1 appendix
-CamSpec run gives 67.73, so +0.44. Even that spans a lensing code update.
-Optional, if honest: the Planck likelihood is among the most reused objects in
-any such graph (link to Karim's work).
--->
-
----
-
-## Monday, in this room
-
-A result is a **number plus its assumptions**, written in prose. From Monday:
-
-| What we heard | What a machine would need to know |
+| What was shown | What one needs to know to compare it |
 |---|---|
-| H<sub>0</sub>: "a curiosity" until the first Planck release, 2013 | **when, and on what evidence**, a discrepancy became a tension |
-| Σm<sub>ν</sub> vs τ: moves with the CMB likelihood and experiment | which **likelihood** and which **τ**; and *how many such tensions exist?* |
-| "Is the CMB *the CMB*?" TT, polarisation, lensing, foregrounds | a shared **taxonomy of data products**, before any reasoning |
-| CMB vs BAO: the CMB experiments agree, the observables do not | tensions between **observables**, not only between experiments |
+| H<sub>0</sub> tension: "a curiosity" until the first Planck release (2013) | when, and with which data release, a discrepancy became a tension |
+| Σm<sub>ν</sub> and τ: bounds move with the CMB likelihood and experiment | which likelihood and which τ each bound used |
+| "Is the CMB *the CMB*?": TT, polarisation, lensing, foregrounds | which data products a "CMB" result contains |
+| CMB vs BAO: the CMB experiments agree with each other, not with BAO | tensions between observables, not only between experiments |
+| CMB vs DESI: 2.0σ to 3.7σ depending on the CMB combination | which combination, lensing method and τ prior were used |
 
-<div class="rule">
+- Each comparison was assembled by hand from several papers
+- None of them can currently be checked or repeated by a program
 
-Every one of these is a comparison across papers, rebuilt by hand. None can be re-checked by a machine today.
+<!--
+~60 s.
+- Credit speakers: Bouchet (H0 since P13, tau and mnu), Fabbian ("is the CMB
+  the CMB?"), Lesgourgues (Hubble World Cup, CMB vs BAO), SPT talk (CMB vs DESI).
+- Do not define ontology yet; only list what information is needed.
+-->
+
+---
+## In the literature
+
+**How much did DESI DR2 move H<sub>0</sub>?** (DESI BAO + CMB, flat ΛCDM)
+
+| | DR1 | DR2 | ΔH<sub>0</sub> |
+|---|---|---|---|
+| Published baselines | 67.97 ± 0.38 (Plik) | 68.17 ± 0.28 (CamSpec) | +0.20 |
+| CamSpec in both | 67.73 ± 0.36 (appendix) | 68.17 ± 0.28 | +0.44 |
+
+- Neither row isolates the BAO release: the Planck + ACT lensing likelihood code also changed
+- Reviews already list "many H<sub>0</sub>" by hand (Verde, Schöneberg & Gil-Marín 2023)
+- The H<sub>0</sub> Distance Network (2025) builds a calibration graph: anchors, indicators, swappable variants; it lives inside one covariance matrix
+
+<div class="tiny">DESI Collaboration, arXiv:2404.03002 and 2503.14738v3 (Table V). H0DN Collaboration, arXiv:2510.23823. Differences of published means, not significances.</div>
+
+<!--
+~70 s.
+- 68.17 − 67.97 = +0.20; ask what else changed between the releases.
+- DR1 used Plik, DR2 CamSpec; the DR1 appendix CamSpec run gives 67.73, so +0.44.
+- I would like to ask the literature for the closest matching analysis,
+  appendix runs included, and get the list of what still differs.
+- H0DN: typed nodes (NGC 4258, LMC/SMC, MW parallaxes; Cepheids, TRGB, JAGB,
+  Miras; SNe Ia, SBF, TF, FP) and calibration edges; any indicator can be
+  dropped and rerun. Shared anchors are handled by hand inside the covariance.
+- Verde is an author of both the "many H0" review and H0DN.
+-->
+
+---
+## What an ontology is
+
+<div class="cols">
+<div class="box">
+
+**Philosophy**
+What exists? Does a concept survive when the theory changes?
+
+</div>
+<div class="box">
+
+**Computer science**
+An agreed list of *kinds of things* and *relations* between them, written so that software can check and reason over it
+
+</div>
+</div>
+
+| subject | relation | object |
+|---|---|---|
+| DESI DR2 BAO + BBN | *assumes* | flat ΛCDM |
+| DESI DR2 BAO + BBN | *uses prior* | ω<sub>b</sub> = 0.02218 ± 0.00055 (BBN) |
+| H<sub>0</sub> = 68.51 ± 0.58 | *was generated by* | DESI DR2 BAO + BBN |
+
+- Every statement is a triple (subject, relation, object)
+- Unlike a database schema, it is shared by groups that never coordinated
+- Design choice: record relations first; "H<sub>0</sub> as a ΛCDM parameter" may not survive a new model, "this dataset constrains that distance ratio" will
+
+<!--
+~70 s.
+- This talk uses the computer-science meaning.
+- One design decision is taken from the philosophy side: relations first.
+-->
+
+---
+## Starting from an existing ontology: W3C PROV-O
+
+![w:1080](img/prov-cosmoonto.png)
+
+<div class="small">
+
+PROV-O (W3C standard): *entities* are used and generated by *activities*, run by *agents*. CosmoOnto adds cosmology-specific subclasses, so generic provenance tools can read it.
 
 </div>
 
 <!--
-~80 s. Credit speakers by name: Bouchet (Planck legacy: H0 from P13, tau-mnu),
-Fabbian ("is the CMB the CMB?"), Atkins (SO LAT public chains, masks), Lesgourgues (Hubble world cup: model classes,
-CMB vs BAO, Occam), Galli (SPT: Planck should have blinded), Wandelt (simulation-based, likelihood-free inference). Do not define ontology yet.
-The field already knows there are many H0 (Verde, Schöneberg & Gil-Marín, "A
-tale of many H0"); what is missing is a form a machine can use.
+~50 s.
+- Top row: generic PROV-O. Middle: CosmoOnto classes. Bottom: one DESI result.
+- Codes (CAMB) and samplers (Cobaya) are PROV software agents.
+-->
+
+---
+## Other fields built this as a community
+
+- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
+- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
+- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
+- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
+
+- Each started with a few groups and one concrete problem, and grew because it was useful
+- Each became a convention that data producers follow, not a project of one person
+
+<!--
+~50 s.
+- Most of the audience has not used an ontology; these are familiar examples.
+- Cosmology has the concrete problem (comparing results, tensions) but no shared vocabulary.
+-->
+
+---
+## CosmoOnto today
+
+![bg right:40% contain](img/cosmo-onto-hierarchy.png)
+
+- **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood (explicit or learned) → Boltzmann code → sampler → posterior → constraint → tension*
+- Built on **W3C PROV**: an inference *is* a provenance activity, so generic tools understand it
+- **Compilation**: 36 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses (8 EDE), 46 constraints, 3,566 triples; each with data products, release, likelihood, ℓ-range, model, priors, codes and the table the number came from
+- **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* (48 pairs today); symmetric, deliberately not transitive
+- **Shared observations are explicit**: two Planck products that reuse the same sky are linked by *overlaps observations with*, even when the likelihood names differ
+- Consistency checks (SHACL + OWL-RL) run on every change; the graph is consistent after reasoning
+
+<div class="tiny">
+
+<span class="prelim">Status: row-by-row checks against the papers in progress.</span>
+
+</div>
+
+<!--
+~50 s.
+- Give numbers, not syntax.
+- "Not transitive": A in tension with B and B with C says nothing about A and C;
+  an earlier, agent-written version of the ontology got this wrong.
+-->
+
+---
+## Explorer: all results
+
+![bg right:56% contain](img/explorer-default.png)
+
+- 12 flat-ΛCDM H<sub>0</sub> results, reference DESI DR2 BAO + CMB
+- Every number comes from the graph through one SPARQL query
+- Grey: shares a data product or reuses the same observations as the reference
+- \* = checks still open
+
+<div class="tiny">santiagocasas.github.io/cosmoonto/H0graph/</div>
+
+<!--
+~40 s (screenshot, scroll).
+- 12 flat-ΛCDM analyses, reference DESI DR2 BAO + CMB.
+- Grey marks: rows that share a data product or reuse the same observations as the reference.
+-->
+
+---
+## Explorer: overlaps removed
+
+![bg right:56% contain](img/explorer-filtered.png)
+
+- One filter: "hide known or possible overlap with the reference"
+- 12 results become 5
+- The overlap comes from shared data products and from *overlaps observations with*
+- Offsets: 1D Gaussian, correlations ignored
+
+<!--
+~40 s.
+- One checkbox: the graph removes every result that shares data with the reference.
+- 12 rows become 5; this is the question "how many independent measurements?" answered by a query.
+- Offsets use 1D Gaussian errors and ignore correlations.
+-->
+
+---
+## One comparison, eight answers
+
+![bg right:52% contain](img/spt-desi-consistency.png)
+
+"Is the CMB consistent with DESI BAO in ΛCDM?", asked on Monday with the newest CMB data:
+
+- The answer runs from **2.0σ to 3.7σ** depending on which CMB experiments are combined
+- Swapping the lensing reconstruction (MUSE → QE) moves CMB-SPA **2.8σ → 2.1σ**
+- The prior on τ moves it by **~0.4σ**
+- Pass or fail is set by a **3σ threshold**: itself a choice
+
+- Each of these choices can be stored as a relation in the graph
+
+<div class="tiny">Values as shown in Monday's SPT-3G talk (Camphuis et al., SPT collaboration 2026); to be checked against the paper.</div>
+
+<!--
+~60 s.
+- Credit the SPT speaker by name.
+- The spread across combinations (1.7σ) is comparable to the tensions being discussed.
+-->
+
+---
+## Agents alone, or agents with an ontology?
+
+| Task | Agent alone | Agent + ontology |
+|---|---|---|
+| Extract a result | value found; assumptions often dropped | fixed slots: data, release, likelihood, prior, model |
+| Missing information | guessed or left out silently | slot left empty and flagged |
+| Compare two results | by name ("Planck" vs "Planck") | by recorded data products and observation overlap |
+| Check the output | re-read the paper | validator: quote from the paper, shape checks, human sign-off |
+| Reuse | answer stays in one chat | stored in a graph others can query |
+
+- Example: with 6 lineage facts a reasoner finds 9 of 150 "no shared data" H<sub>0</sub> pairs that do share upstream data (SH0ES and CCHP both use the NGC 4258 anchor)
+- A direct test (free vs ontology-guided extraction on the same papers) is in preparation
+
+<!--
+~70 s.
+- The compilation was filled this way: agents propose rows, a validator checks
+  every number against the paper text, I sign.
+- h0swarm.org (37 agents, 248 claims on 10 Dec) shows agents are already
+  working on H0; the open question is how their outputs are compared and checked.
+- Lineage facts in the demo are still marked to verify.
+-->
+
+---
+## Publishing results as RO-Crates
+
+![bg right:42% contain](img/novacrate-walk-1-constraint.png)
+
+- **RO-Crate**: a folder plus one JSON-LD file that describes every item in it (researchobject.org; used e.g. by WorkflowHub)
+- Contents for one analysis: input file, chains, masks, likelihood version, priors, README
+- Each item points to CosmoOnto terms, so the graph can be filled from the crate without retyping
+- Simons Observatory LAT plans to release chains, data, masks and constraints; DESI, Euclid and others release similar products
+- Packaging them in one convention makes them comparable across collaborations
+
+<!--
+~60 s.
+- Screenshot: one S8 constraint in a demo crate, opened in NovaCrate.
+- Credit Atkins' SO LAT talk for the public-products point.
+- Ask: next time you publish chains, add the metadata file.
+-->
+
+---
+## Building it as a community
+
+<div class="cols">
+<div>
+
+**From words to a convention**
+1. Glossary: agree what terms mean (*is S<sub>8</sub> one thing? is "the CMB"?*)
+2. Taxonomy: classes of data products and models (early / late, extra parameters)
+3. Ontology: relations a program can check
+4. Convention: exported by samplers, followed by collaborations (as CF in climate)
+
+**Three ways to join**
+1. Publish your next chains as an RO-Crate
+2. Check one row of the compilation against your own paper
+3. Propose or challenge one term
+
+</div>
+<div>
+
+**Starting now**
+- Open GitHub organisation: **[org name, to decide]**
+- Ontology, compilation and explorer, open and versioned
+- Issues as the place to discuss terms
+
+<img src="img/explorer-qr.png" style="width:170px;height:170px;display:block;margin:10px 0;">
+
+santiagocasas.github.io/cosmoonto/H0graph/
+
+</div>
+</div>
+
+<!--
+~70 s.
+- This is the main request of the talk.
+- If RedH0T is named as a first home, confirm with the PIs first.
+-->
+
+---
+## Summary
+
+- Comparing cosmological results needs information that is currently only in the text of papers
+- An ontology (built on PROV-O) gives that information a shared, checkable form
+- Agents can fill it at scale; the ontology makes their output checkable
+- It needs a community: glossary, taxonomy, then a convention
+- Concept paper (January): why cosmology needs an ontology, and how to build it together
+
+*Comparison: what Mathlib is for Lean, a shared ontology could be for cosmology's results; a common library that new results connect to.*
+
+<div class="small">
+
+santiagocasas.github.io/cosmoonto/H0graph/ · [org link] · Santiago Casas, RWTH Aachen
+
+</div>
+
+<!--
+~40 s.
+- The Mathlib comparison is an analogy: OWL checks consistency and classifies;
+  it does not prove that numbers are correct.
+- Leave the QR slide up for questions.
 -->
 
 ---
 
-## AI is already reading it
+<!-- _class: part -->
+
+# Backup
+
+---
+
+## Backup: AI is already reading it
 
 ![bg right:48% contain](img/h0swarm-live-2026-12-10.png)
 
@@ -134,7 +390,7 @@ we like it or not. The question is what they are comparing.
 
 ---
 
-## Throwing everything at an LLM is not enough
+## Backup: throwing everything at an LLM is not enough
 
 <div class="cols">
 <div>
@@ -173,172 +429,7 @@ no numbers yet (unless the swarm produced them by Tue 15 Dec).
 
 ---
 
-## What an ontology is
-
-<div class="cols">
-<div class="box">
-
-**Philosophy**
-What exists? Does a concept survive when the theory changes?
-
-</div>
-<div class="box">
-
-**Computer science**
-An agreed vocabulary of *kinds of things* and *relations*, written so that software can check and reason over it.
-
-</div>
-</div>
-
-| subject | relation | object |
-|---|---|---|
-| DESI DR2 BAO + BBN | *assumes* | flat ΛCDM |
-| DESI DR2 BAO + BBN | *uses prior* | ω<sub>b</sub> = 0.02218 ± 0.00055 (BBN) |
-| H<sub>0</sub> = 68.51 ± 0.58 | *was generated by* | DESI DR2 BAO + BBN |
-
-<div class="small">
-
-Not a database schema: a schema belongs to one database; an ontology is shared by groups that never coordinated. Design choice from the philosophy side: **record relations first**. If ΛCDM goes, "H<sub>0</sub> as a parameter" may not survive; "this dataset constrains that distance ratio" will.
-
-</div>
-
-<!--
-~75 s. Two meanings, one example, one design decision. Structural realism,
-at most named once in passing.
--->
-
----
-
-## Other fields built this as a community
-
-- **Gene Ontology** (biology, 1998): three model-organism databases agreed on terms; systematic comparison of gene function became possible
-- **CF conventions** (climate): the shared metadata under every model intercomparison (CMIP)
-- **PDG and HEPData** (particle physics): curated values, averages, machine-readable tables
-- **IVOA, Unified Astronomy Thesaurus** (astronomy): catalogues and keywords, *not yet inference*
-- **Closest to home: the H<sub>0</sub> Distance Network** (2025): anchors, indicators and calibration edges, swappable to make variants. A knowledge graph in all but name, but kept inside one covariance matrix
-
-<div class="rule">
-
-Each began with a few groups and one concrete pain, and grew by being useful. None was built by one person.
-
-</div>
-
-<!--
-~50 s. Main message, part 3: this is a community effort. Cosmology has the
-concrete pain (tensions); it does not have the shared vocabulary.
-H0DN (arXiv:2510.23823; H0DN Collaboration incl. Riess, Scolnic, Verde; baseline
-H0 = 73.50 ± 0.81): typed nodes (geometric anchors NGC 4258, LMC/SMC, MW
-parallaxes; primary indicators Cepheids, TRGB, JAGB, Miras; secondary SNe Ia,
-SBF, TF, FP), calibration edges, any indicator can be dropped and rerun. But the
-graph lives implicitly in one design matrix; shared anchors and SN samples are
-handled by hand. The ontology makes that graph explicit and reusable across
-papers (e.g. SH0ES and CCHP share the NGC 4258 anchor). Bridge line: Licia
-Verde is on both the "tale of many H0" paper and H0DN.
--->
-
----
-
-## CosmoOnto today
-
-![bg right:40% contain](img/cosmo-onto-hierarchy.png)
-
-- **Ontology**: ~24 classes, ~18 relations; the inference chain *data → likelihood (explicit or learned) → Boltzmann code → sampler → posterior → constraint → tension*
-- Built on **W3C PROV**: an inference *is* a provenance activity, so generic tools understand it
-- **Compilation**: 36 published H<sub>0</sub> and w<sub>0</sub>w<sub>a</sub> analyses (8 EDE), 46 constraints, 3,566 triples; each with data products, release, likelihood, ℓ-range, model, priors, codes and the table the number came from
-- **Tensions are computed, never typed**: a declared 2σ rule derives *in tension with* (48 pairs today); symmetric, deliberately not transitive
-- **Shared observations are explicit**: two Planck products that reuse the same sky are linked by *overlaps observations with*, even when the likelihood names differ
-- Consistency checks (SHACL + OWL-RL) run on every change; the graph is consistent after reasoning
-
-<div class="tiny">
-
-<span class="prelim">Status: row-by-row checks against the papers in progress.</span>
-
-</div>
-
-<!--
-~60 s. Numbers, not syntax. The "not transitive" line is a nice aside for
-cosmologists: A in tension with B and B with C says nothing about A and C;
-an earlier, agent-written version of the ontology got this wrong.
--->
-
----
-
-## Live: ask the graph
-
-![w:1050](img/explorer.png)
-
-<div class="small">
-
-Four moves: (1) SH0ES as reference; (2) drop DESI DR2 BAO; (3) switch reference to Planck; (4) hide rows that share data → **3 independent groups** today. 1D Gaussian, correlations ignored; rows marked * still to verify.
-
-</div>
-
-<!--
-~3 min. LIVE in the browser (offline HTML file); this screenshot is the
-fallback if the laptop fails, and the recorded video is the second fallback.
-Rehearse the four moves. Say what the counter means: groups of analyses that
-share no data product. Point out the grey rows: their Nσ double counts.
--->
-
----
-
-## One comparison, eight answers
-
-![bg right:52% contain](img/spt-desi-consistency.png)
-
-"Is the CMB consistent with DESI BAO in ΛCDM?", asked on Monday with the newest CMB data:
-
-- The answer runs from **2.0σ to 3.7σ** depending on which CMB experiments are combined
-- Swapping the lensing reconstruction (MUSE → QE) moves CMB-SPA **2.8σ → 2.1σ**
-- The prior on τ moves it by **~0.4σ**
-- Pass or fail is set by a **3σ threshold**: itself a choice
-
-<div class="rule">
-
-Each of these is a recorded choice. In the graph they become edges you can follow, not footnotes.
-
-</div>
-
-<div class="tiny">Values as shown in Monday's SPT-3G talk (Camphuis et al., SPT collaboration 2026); to be checked against the paper.</div>
-
-<!--
-~60 s. Credit the SPT/IAP speaker by name. This is the room's own result: the
-same question has eight answers, and the spread (1.7σ) is larger than the
-difference people argue about. Then go to the next slide: this is what the
-compilation measures systematically.
--->
-
----
-
-## Same data, different choice
-
-| Analyses (shared data) | Recorded difference | Shift |
-|---|---|---|
-| DESI DR1 BAO + CMB: Plik → CamSpec | high-ℓ likelihood (and Planck processing) | H<sub>0</sub> 67.97 → 67.73 (−0.24) |
-| SPT-3G + ACT + Planck: preprint vs published | data/likelihood version | H<sub>0</sub> 67.24 ± 0.35 → 67.19 ± 0.38 |
-| TDCOSMO 2025: arXiv v2 vs published | analysis update | H<sub>0</sub> 72.1 → 71.6 |
-| P-ACT + lensing + DESI DR1: ΛCDM vs EDE | model | H<sub>0</sub> 68.22 ± 0.36 → 69.9 +0.8/−1.5 |
-| DES SN + DESI DR2 + CMB: original vs recalibrated | SN calibration | w<sub>0</sub>w<sub>a</sub> preference 4.2σ → 3.2σ |
-| [fill from swarm W2 by 15 Dec] | | |
-
-<div class="rule">
-
-Tensions are quoted to 0.1σ. Recorded analysis choices move them by **[floor, to compute]**. Without the pairing structure in the graph, this number cannot be measured.
-
-</div>
-
-<div class="tiny"><span class="prelim">Rows from the first-pass compilation; to be rechecked against the papers before the talk.</span></div>
-
-<!--
-~90 s. The scientific content of the talk. State how many pairs it rests on.
-Only show the headline floor number if at least ~10 strict pairs exist after
-the data freeze; otherwise show the table and say "this is what we can measure
-once the compilation grows".
--->
-
----
-
-## AI, with the ontology as the contract
+## Backup: AI, with the ontology as the contract
 
 <div class="cols3">
 <div class="box">
@@ -375,75 +466,31 @@ the swarm runs on research-hosted models (Blablador), not a big budget.
 
 ---
 
-## Let's build it together
+## Backup: same data, different choice
 
-<div class="cols">
-<div>
-
-**Starting today**
-- An open GitHub organisation: **[org name, to decide]**
-- The ontology, the compilation and the explorer, open and versioned
-- Issues as the place to argue about terms: *is S<sub>8</sub> one thing? is the CMB?*
-- SO LAT will release chains, masks and constraints: shipped as RO-Crates, they enter the graph with no typing
-
-**Three ways to join**
-1. Publish your next chains as an **RO-Crate** (input file, chains, masks, README)
-2. Check one row of the compilation against your own paper
-3. Propose or challenge one term
-
-</div>
-<div>
-
-**What it takes**
-- About thirty agreed terms
-- An export from the samplers' input files at analysis time
-- An open, versioned compilation that agents can fill and humans sign
-
-<img src="img/explorer-qr.png" style="width:170px;height:170px;display:block;margin:10px 0;">
-
-santiagocasas.github.io/cosmoonto/H0graph/
-
-</div>
-</div>
-
-<!--
-~90 s. The call to action. Be concrete: what you want from them this week.
-If RedH0T is named as a first home, confirm with the PIs first.
--->
-
----
-
-## Where this goes
-
-- **Provenance of tensions**: with which release, and by whose threshold, did a discrepancy become a tension?
-- **How many tensions are there?** Counted across the literature, experiment vs experiment and observable vs observable
-- **Tension as a function of assumptions**: which minimal set of choices has to change for a tension to disappear?
-- **Concept paper** (January): why cosmology needs an ontology, and why we should build it together
-
-*What Mathlib is for Lean, a shared ontology can be for cosmology's results: a common library that every new result connects to and is checked against.*
+| Analyses (shared data) | Recorded difference | Shift |
+|---|---|---|
+| DESI DR1 BAO + CMB: Plik → CamSpec | high-ℓ likelihood (and Planck processing) | H<sub>0</sub> 67.97 → 67.73 (−0.24) |
+| SPT-3G + ACT + Planck: preprint vs published | data/likelihood version | H<sub>0</sub> 67.24 ± 0.35 → 67.19 ± 0.38 |
+| TDCOSMO 2025: arXiv v2 vs published | analysis update | H<sub>0</sub> 72.1 → 71.6 |
+| P-ACT + lensing + DESI DR1: ΛCDM vs EDE | model | H<sub>0</sub> 68.22 ± 0.36 → 69.9 +0.8/−1.5 |
+| DES SN + DESI DR2 + CMB: original vs recalibrated | SN calibration | w<sub>0</sub>w<sub>a</sub> preference 4.2σ → 3.2σ |
+| [fill from swarm W2 by 15 Dec] | | |
 
 <div class="rule">
 
-Cosmology needs an ontology to handle its corpus. AI makes building it possible. The ontology makes the AI trustworthy. And it only works as a community.
+Tensions are quoted to 0.1σ. Recorded analysis choices move them by **[floor, to compute]**. Without the pairing structure in the graph, this number cannot be measured.
 
 </div>
 
-<div class="small">
-
-santiagocasas.github.io/cosmoonto/H0graph/ · [org link] · Santiago Casas, RWTH Aachen
-
-</div>
+<div class="tiny"><span class="prelim">Rows from the first-pass compilation; to be rechecked against the papers before the talk.</span></div>
 
 <!--
-~45 s. The Mathlib line is an analogy, not a claim of proof: OWL checks consistency and classifies; it does not verify that numbers are true. Repeat the four-sentence message. Leave the QR / link slide up for
-questions.
+~90 s. The scientific content of the talk. State how many pairs it rests on.
+Only show the headline floor number if at least ~10 strict pairs exist after
+the data freeze; otherwise show the table and say "this is what we can measure
+once the compilation grows".
 -->
-
----
-
-<!-- _class: part -->
-
-# Backup
 
 ---
 

@@ -61,7 +61,9 @@ plt.rcParams.update(
     {
         "font.family": ["Inter", "DejaVu Sans", "sans-serif"],
         "svg.fonttype": "none",
-        "svg.hashsalt": "cosmoonto",  # stable element ids, so reruns give clean diffs
+        "svg.hashsalt": "cosmoonto",
+        "hatch.color": MUTED,
+        "hatch.linewidth": 0.6,  # stable element ids, so reruns give clean diffs
         "text.color": INK,
     }
 )
@@ -489,6 +491,11 @@ def draw_matrix(g: Graph, outbase: pathlib.Path, threshold: float) -> None:
             ax.add_patch(plt.Rectangle((j - 0.45, i - 0.45), 0.9, 0.9, fc=CONTEXT_FILL, ec="none"))
         if sd:
             ax.plot(i, j, "o", ms=5, color=MUTED)
+    # pairs with no metric (an interval probability the source does not state): hatched, both triangles
+    for i in range(n):
+        for j in range(n):
+            if i != j and (i not in has_metric or j not in has_metric):
+                ax.add_patch(plt.Rectangle((j - 0.45, i - 0.45), 0.9, 0.9, fc=PAPER, ec=MUTED, lw=0, hatch="////"))
     for i in range(n):
         ax.add_patch(plt.Rectangle((i - 0.5, i - 0.5), 1, 1, fc=RULE, ec="none"))
     # group separators
@@ -500,7 +507,7 @@ def draw_matrix(g: Graph, outbase: pathlib.Path, threshold: float) -> None:
         ax.axhline(hi + 0.5, color=INK, lw=0.8)
         ax.axvline(hi + 0.5, color=INK, lw=0.8)
     labels = [SHORT.get(r["id"], r["label"]) for r in nodes]
-    ax.set_yticks(range(n), [lab + ("" if k in has_metric else " *") for k, lab in enumerate(labels)], fontsize=9.5)
+    ax.set_yticks(range(n), labels, fontsize=9.5)
     ax.set_xticks(range(n), labels, fontsize=9.5, rotation=60, ha="left", rotation_mode="anchor")
     ax.xaxis.tick_top()
     for t, r in zip(ax.get_yticklabels(), nodes):
@@ -525,8 +532,10 @@ def draw_matrix(g: Graph, outbase: pathlib.Path, threshold: float) -> None:
     for m in ["cosmography", "flat-lcdm", "ede"]:
         fig.text(0.715, y, MODEL_NAME[m], fontsize=12.5, color=MODEL_COLOR[m], va="top")
         y -= 0.035
-    fig.text(0.70, y - 0.03,
-             "* H0 value is in the graph, but its source\ndoes not state the interval probability\n(cl: null in the YAML), so no σ is computed.",
+    fig.patches.append(plt.Rectangle((0.70, y - 0.062), 0.016, 0.028, transform=fig.transFigure, fc=PAPER,
+                                     ec=MUTED, lw=0, hatch="////"))
+    fig.text(0.722, y - 0.03,
+             "Hatched = no σ: the H0 value is in the\ngraph, but its source does not state the\ninterval probability (cl: null in the YAML).",
              fontsize=11, color=MUTED, va="top", linespacing=1.4)
     save(fig, outbase)
 

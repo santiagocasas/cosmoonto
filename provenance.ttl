@@ -626,3 +626,19 @@ agent:openai-astra-fast a aiprov:AIAgent ;
     aiprov:filePath "docs/figures/graph_slides.py", "docs/figures/graph-classes.svg", "docs/figures/graph-desi.svg",
         "docs/figures/graph-overlap.svg", "docs/figures/graph-slides.pdf" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:graph-slides-2026-12-15> .
+
+<urn:cosmoonto:direction:pla-table-2026-12-16> a prov:Entity ;
+    rdfs:label "Start from the gap and from the Planck Legacy Archive cosmological-parameters table (advice of Santiago's professor, discussed with Antony Lewis): the table's dataset tags are a ready-made example to build into the ontology, as glossary, taxonomy, ontology and convention."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:pla-table-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Encoded the 20 PLA dataset tags (definitions copied from the table as pasted by the author) as a SKOS glossary with a taxonomy, mapped them to likelihoods, priors, data products and releases using the CosmoMC 2018 grid script and .ini files, added a chain-name parser for 16 grid chains, eight ontology terms (DataCombination, hasComponent, addedByImportanceSampling, usesDataCombination, priorOn, hasTag, subsetOf, spectraSelection), SHACL shapes, tests and a shared-data report. The wiki page itself was not reachable from the sandbox; definitions and overlap judgements still need the author's check."@en ;
+    prov:used <urn:cosmoonto:direction:pla-table-2026-12-16> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:pla-table-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/pla_2018.yaml", "kg/pla/build_pla.py", "kg/pla/pla-2018.ttl", "kg/pla/README.md",
+        "kg/pla/results/shared-data.md", "kg/shapes/pla-shapes.ttl", "tests/test_pla.py", "ontology/cosmo-onto.ttl",
+        "ontology/cosmo-context.jsonld", "ro-crate-metadata.json" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:pla-table-2026-12-16> .

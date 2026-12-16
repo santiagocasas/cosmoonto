@@ -7,6 +7,13 @@
       "fromRelease": {"@id": "cosmo:fromRelease", "@type": "@id"},
       "productLikelihood": {"@id": "cosmo:productLikelihood", "@type": "@id"},
       "multipoleSelection": "cosmo:multipoleSelection",
+      "spectraSelection": "cosmo:spectraSelection",
+      "subsetOf": {"@id": "cosmo:subsetOf", "@type": "@id"},
+      "hasComponent": {"@id": "cosmo:hasComponent", "@type": "@id"},
+      "addedByImportanceSampling": {"@id": "cosmo:addedByImportanceSampling", "@type": "@id"},
+      "usesDataCombination": {"@id": "cosmo:usesDataCombination", "@type": "@id"},
+      "priorOn": {"@id": "cosmo:priorOn", "@type": "@id"},
+      "hasTag": {"@id": "cosmo:hasTag", "@type": "@id"},
       "overlapsObservationsWith": {"@id": "cosmo:overlapsObservationsWith", "@type": "@id"},
       "measures": {
         "@id": "cosmo:measures",

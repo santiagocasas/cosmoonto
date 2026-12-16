@@ -1,0 +1,262 @@
+# Planck Legacy Archive (PLA) 2018 cosmological-parameter grid, as a CosmoOnto worked example.
+#
+# Human-edited source of truth. Build the graph with
+#     python kg/pla/build_pla.py
+#
+# Where things come from
+#   table    : the dataset-tag table on the PLA wiki page "Cosmological Parameters"
+#              (definitions below are copied verbatim from it, as pasted by Santiago on 16 Dec 2026;
+#              the wiki host is not reachable from the cloud sandbox, so re-check against the page).
+#   grid     : CosmoMC python/planck/settings_planck_2018.py, the script that generates the grid
+#              (and therefore the chain names), plus the batch3/*.ini files it points to.
+#   cosmoonto: written here. Every such text carries an editorial note saying so.
+#
+# Ladder: tags (glossary) -> groups (taxonomy, skos:broader) -> components with classes and
+# relations (ontology) -> chain-name grammar (convention).
+
+source:
+  table: https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters
+  grid: https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py
+
+# --------------------------------------------------------------------------------------------
+# Taxonomy: broader groups for the tags (written by CosmoOnto)
+# --------------------------------------------------------------------------------------------
+groups:
+  planck-highl: Planck high-ℓ CMB power spectra
+  planck-lowl: Planck low-ℓ CMB power spectra
+  planck-lensing: Planck CMB lensing
+  cmb-other: Other CMB data
+  bao: Baryon acoustic oscillations
+  sne: Type Ia supernovae
+  local-h0: Local distance-ladder H0
+  galaxy-lensing-clustering: Galaxy weak lensing and clustering
+  priors: Priors on parameters
+
+# --------------------------------------------------------------------------------------------
+# Glossary: the 20 dataset tags of the PLA table (definitions verbatim from the table)
+# --------------------------------------------------------------------------------------------
+tags:
+  plikHM:
+    group: planck-highl
+    definition: "Baseline high-ℓ Planck power spectra (plik cross-half-mission, 30 ≤ ℓ ≤ 2508)"
+  CamSpecHM:
+    group: planck-highl
+    definition: "High-ℓ Planck power spectra (CamSpec cross-half-mission, 30 ≤ ℓ ≤ 2500)"
+  CleanedCamSpecHM:
+    group: planck-highl
+    definition: "Foreground-cleaned high-L Planck CamSpec spectra (cross-half-mission, 30 ≤ ℓ ≤ 2500)"
+  lowl:
+    group: planck-lowl
+    definition: "Low-ℓ: Planck temperature only (2 ≤ ℓ ≤ 29)"
+  lowE:
+    group: planck-lowl
+    definition: "Low-ℓ HFI polarization EE likelihood (2 ≤ ℓ ≤ 29)"
+  lensing:
+    group: planck-lensing
+    definition: "Planck lensing conservative power spectrum reconstruction likelihood"
+  zre6p5:
+    group: priors
+    definition: "A hard prior zre > 6.5"
+  reion:
+    group: priors
+    definition: "A hard prior zre > 6.5, combined with Gaussian prior zre = 7 ± 1"
+  BAO:
+    group: bao
+    definition: "Baryon oscillation data from DR12, MGS, and 6DF"
+  Pantheon18:
+    group: sne
+    definition: "Supernova data from the Pantheon sample, with updated main distance file with heliocentric redshifts"
+  JLA:
+    group: sne
+    definition: "Supernova data from the SDSS-II/SNLS3 Joint Light-curve Analysis"
+  Riess18:
+    group: local-h0
+    definition: "Local Hubble parameter measurement from Riess et al.(a), H0 = 73.45 ± 1.66"
+  BK15:
+    group: cmb-other
+    definition: "Bicep-Keck (+Planck/WMAP) 2015 analysis (arXiv:1810.05216)"
+  theta:
+    group: priors
+    definition: "θMC = 1.0409 ± 0.0006 Gaussian prior"
+  WMAP:
+    group: cmb-other
+    definition: "The full WMAP (temperature and polarization) 9-year data"
+  lenspriors:
+    group: priors
+    definition: "Standard base parameters with ns = 0.96 ± 0.02, Ωbh² = 0.0222 ± 0.0005, 100>H0>40, τ=0.055"
+  DESpriors:
+    group: priors
+    definition: "DES cosmological parameter priors (flat on 0.1< Ωm<0.9, 0.03<Ωb<0.07, 55<H0<91, 0.5<10⁹As<5, YP=0.245341 and, if varied, 0.05 eV< Σ mν <1 eV)"
+  DES:
+    group: galaxy-lensing-clustering
+    definition: "DES 1yr, cosmic shear+galaxy auto+cross"
+  DESlens:
+    group: galaxy-lensing-clustering
+    definition: "DES 1yr, cosmic shear only"
+  DESwt:
+    group: galaxy-lensing-clustering
+    definition: "DES 1yr, galaxy auto+cross only"
+
+# Tags that appear in chain names but not in the PLA table (definitions written by CosmoOnto).
+spectra_tags:
+  TT: "Temperature power spectrum only."
+  TE: "Temperature-E-mode cross spectrum only."
+  EE: "E-mode polarisation power spectrum only."
+  TTTEEE: "Temperature, temperature-E cross and E-mode spectra combined."
+
+# Model tags: the part of a chain name before the data. base = flat 6-parameter ΛCDM.
+model_tags:
+  base: {definition: "Flat ΛCDM with six base parameters (Ωbh², Ωch², θMC, τ, ln(10¹⁰As), ns), one massive neutrino of 0.06 eV."}
+  mnu: {parameter: mnu, definition: "Sum of neutrino masses Σmν varied."}
+  nnu: {parameter: nnu, definition: "Effective number of relativistic species Neff varied."}
+  omegak: {parameter: omegak, definition: "Spatial curvature Ωk varied."}
+  w: {parameter: w, definition: "Constant dark-energy equation of state w varied."}
+  wa: {parameter: wa, definition: "Time dependence wa of the dark-energy equation of state, w(a) = w + (1 - a) wa."}
+  r: {parameter: r, definition: "Tensor-to-scalar ratio r varied."}
+  nrun: {parameter: nrun, definition: "Running of the scalar spectral index dns/dlnk varied."}
+  Alens: {parameter: Alens, definition: "Phenomenological lensing amplitude AL scaling the lensing of the CMB power spectra."}
+  yhe: {parameter: yhe, definition: "Primordial helium fraction YP varied (not fixed by BBN consistency)."}
+
+parameters:
+  zrei: "Mid-point redshift of reionisation, z_re"
+  tau: "Optical depth to reionisation, τ"
+  theta_MC: "Approximate angular size of the sound horizon at last scattering, 100 θMC"
+  ns: "Scalar spectral index, ns"
+  ombh2: "Physical baryon density, Ωbh²"
+  H0: "Hubble constant, H0"
+  omegam: "Matter density parameter, Ωm"
+  omegab: "Baryon density parameter, Ωb"
+  As: "Primordial scalar amplitude, As"
+  YP: "Primordial helium mass fraction, YP"
+  mnu: "Sum of neutrino masses, Σmν"
+  nnu: "Effective number of relativistic species, Neff"
+  omegak: "Curvature density parameter, Ωk"
+  w: "Dark-energy equation of state, w0"
+  wa: "Dark-energy equation-of-state evolution, wa"
+  r: "Tensor-to-scalar ratio, r"
+  nrun: "Running of the spectral index, dns/dlnk"
+  Alens: "Lensing amplitude, AL"
+  yhe: "Primordial helium mass fraction, YP (as a varied parameter)"
+
+# --------------------------------------------------------------------------------------------
+# Ontology: releases, data products (the data selections) and their likelihoods
+# --------------------------------------------------------------------------------------------
+releases:
+  planck-2018-pr3: "Planck 2018 PR3"          # same IRI as in kg/constraints/h0_w0wa.ttl
+  boss-dr12: "SDSS-III BOSS DR12"
+  sdss-dr7: "SDSS DR7 (Main Galaxy Sample)"
+  6dfgs: "6dF Galaxy Survey"
+  pantheon-2018: "Pantheon (Scolnic et al. 2018)"
+  jla-2014: "JLA (Betoule et al. 2014)"
+  riess-2018a: "Riess et al. 2018a (arXiv:1801.01120)"
+  bk15: "BICEP2/Keck Array 2015 (arXiv:1810.05216)"
+  wmap-9yr: "WMAP 9-year"
+  des-y1: "DES Year 1"
+
+# A likelihood is the code plus settings that turn a data selection into a probability.
+# `config` is the CosmoMC batch3 file the grid uses for it.
+likelihoods:
+  plikHM_TT:            {tag: plikHM, spectra: TT, config: plik_rd12_HM_v22_TT.ini, product: planck-plik-hm-tt}
+  plikHM_TTTEEE:        {tag: plikHM, spectra: TTTEEE, config: plik_rd12_HM_v22_TTTEEE.ini, product: planck-plik-hm-ttteee}
+  CamSpecHM_TT:         {tag: CamSpecHM, spectra: TT, config: nonclik_v10_7_TT.ini, product: planck-camspec-hm-tt}
+  CamSpecHM_TTTEEE:     {tag: CamSpecHM, spectra: TTTEEE, config: nonclik_v10_7_TTTEEE.ini, product: planck-camspec-hm-ttteee}
+  CleanedCamSpecHM_TT:  {tag: CleanedCamSpecHM, spectra: TT, config: nonclik_v10_7_TT_clean.ini, product: planck-camspec-hm-cleaned-tt}
+  lowl:                 {tag: lowl, config: lowl.ini (Commander), product: planck-commander-lowl-tt}
+  lowE:                 {tag: lowE, config: simall_EE.ini (SimAll 100x143), product: planck-simall-lowe-ee}
+  lensing:              {tag: lensing, config: lensing.ini (with CMB spectra in the fit), product: planck-lensing-smica}
+  lensonly:             {tag: lensing, config: lensonly.ini (CMB-marginalised, used without CMB spectra), product: planck-lensing-smica}
+  BAO_DR12:             {tag: BAO, config: DR12_BAO_consensus.ini, product: boss-dr12-consensus-bao}
+  BAO_MGS:              {tag: BAO, config: BAO.ini (sdss_MGS_bao), product: sdss-mgs-bao}
+  BAO_6DF:              {tag: BAO, config: BAO.ini (sdss_6DF_bao), product: 6dfgs-bao}
+  Pantheon18:           {tag: Pantheon18, config: Pantheon18.ini, product: pantheon18-sne}
+  JLA:                  {tag: JLA, config: JLA.ini, product: jla-sne}
+  Riess18:              {tag: Riess18, config: HST_Riess2018.ini, product: riess18-h0}
+  BK15:                 {tag: BK15, config: BK15.ini, product: bk15-bb}
+  WMAP:                 {tag: WMAP, config: WMAP.ini, product: wmap9-tt-pol}
+  DES:                  {tag: DES, config: DES.ini (xip xim gammat wtheta), product: des-y1-3x2pt}
+  DESlens:              {tag: DESlens, config: DES_lensing.ini (xip xim), product: des-y1-shear}
+  DESwt:                {tag: DESwt, config: DES_wt.ini (gammat wtheta), product: des-y1-ggl-clustering}
+
+products:
+  planck-plik-hm-tt:            {label: "Planck plik half-mission TT spectra", release: planck-2018-pr3, multipoles: "30–2508", spectra: TT}
+  planck-plik-hm-ttteee:        {label: "Planck plik half-mission TT, TE, EE spectra", release: planck-2018-pr3, multipoles: "30–2508 (TT)", spectra: TTTEEE}
+  planck-camspec-hm-tt:         {label: "Planck CamSpec half-mission TT spectra", release: planck-2018-pr3, multipoles: "30–2500", spectra: TT}
+  planck-camspec-hm-ttteee:     {label: "Planck CamSpec half-mission TT, TE, EE spectra", release: planck-2018-pr3, multipoles: "30–2500 (TT)", spectra: TTTEEE}
+  planck-camspec-hm-cleaned-tt: {label: "Planck CamSpec foreground-cleaned half-mission TT spectrum", release: planck-2018-pr3, multipoles: "30–2500", spectra: TT}
+  planck-commander-lowl-tt:     {label: "Planck Commander low-ℓ temperature", release: planck-2018-pr3, multipoles: "2–29", spectra: TT}
+  planck-simall-lowe-ee:        {label: "Planck HFI SimAll low-ℓ EE", release: planck-2018-pr3, multipoles: "2–29", spectra: EE}
+  planck-lensing-smica:         {label: "Planck SMICA lensing reconstruction, conservative range", release: planck-2018-pr3, multipoles: "8–400 (lensing L)"}
+  boss-dr12-consensus-bao:      {label: "BOSS DR12 consensus BAO", release: boss-dr12}
+  sdss-mgs-bao:                 {label: "SDSS MGS BAO", release: sdss-dr7}
+  6dfgs-bao:                    {label: "6dFGS BAO", release: 6dfgs}
+  pantheon18-sne:               {label: "Pantheon SN Ia light curves and distances", release: pantheon-2018}
+  jla-sne:                      {label: "JLA SN Ia light curves and distances", release: jla-2014}
+  riess18-h0:                   {label: "Riess et al. 2018a local H0", release: riess-2018a}
+  bk15-bb:                      {label: "BICEP2/Keck + Planck + WMAP B-mode spectra", release: bk15}
+  wmap9-tt-pol:                 {label: "WMAP 9-year temperature and polarisation", release: wmap-9yr}
+  des-y1-3x2pt:                 {label: "DES Y1 3x2pt data vector", release: des-y1}
+  des-y1-shear:                 {label: "DES Y1 cosmic shear (xi+, xi-)", release: des-y1}
+  des-y1-ggl-clustering:        {label: "DES Y1 galaxy-galaxy lensing and clustering (gammat, wtheta)", release: des-y1}
+
+# A prior is a restriction on parameters added to the likelihood, from the grid .ini files.
+priors:
+  zre6p5:     {tag: zre6p5, config: "zre_prior.ini: use_min_zre=6.5 (applied to Planck chains as a post-processing filter)", params: [zrei]}
+  reion:      {tag: reion, config: "reion_tau.ini: use_min_zre=6.5, zre_prior = 7 1", params: [zrei]}
+  theta:      {tag: theta, config: "prior[theta] = 1.0409 0.0006", params: [theta_MC]}
+  lenspriors: {tag: lenspriors, config: "lensonly_priors.ini: prior[ns]=0.96 0.02, prior[omegabh2]=0.0222 0.0005, tau fixed 0.055, H0 40 to 100", params: [ns, ombh2, H0, tau]}
+  DESpriors:  {tag: DESpriors, config: "DES_astro_priors.ini (astro parameterisation)", params: [omegam, omegab, H0, As, YP, mnu]}
+
+# --------------------------------------------------------------------------------------------
+# Shared observations (what matters for double counting). Asserted symmetrically by the builder.
+# Overlap means the products reuse observations. It does not say how correlated they are.
+# --------------------------------------------------------------------------------------------
+overlap_groups:
+  - why: "Same Planck HFI half-mission maps, different likelihood pipelines (plik, CamSpec, cleaned CamSpec). Combining two of them counts the same data twice."
+    members: [planck-plik-hm-tt, planck-plik-hm-ttteee, planck-camspec-hm-tt, planck-camspec-hm-ttteee, planck-camspec-hm-cleaned-tt]
+  - why: "All built from the same Planck time-ordered data. The Planck likelihoods split them by multipole range or estimator and treat the cross-covariance as small, but they are not independent observations."
+    members: [planck-plik-hm-ttteee, planck-commander-lowl-tt, planck-simall-lowe-ee, planck-lensing-smica]
+  - why: "As above, for the other high-ℓ selections."
+    members: [planck-plik-hm-tt, planck-camspec-hm-tt, planck-camspec-hm-ttteee, planck-camspec-hm-cleaned-tt, planck-commander-lowl-tt, planck-simall-lowe-ee, planck-lensing-smica]
+  - why: "BK15 uses WMAP 23 and 33 GHz and Planck 30 to 353 GHz polarisation maps (maps_use in BK15.ini)."
+    members: [bk15-bb, wmap9-tt-pol]
+  - why: "BK15 uses Planck single-frequency polarisation maps; the Planck low-ℓ EE likelihood uses the 100 and 143 GHz polarisation maps."
+    members: [bk15-bb, planck-simall-lowe-ee]
+  - why: "Pantheon contains the SDSS and SNLS supernovae that make up most of JLA."
+    members: [pantheon18-sne, jla-sne]
+  - why: "Shear-only and galaxy-galaxy-lensing plus clustering share the DES Y1 source-galaxy shapes."
+    members: [des-y1-shear, des-y1-ggl-clustering]
+
+subsets:
+  - [planck-plik-hm-tt, planck-plik-hm-ttteee, "The TT data vector is part of the TTTEEE one."]
+  - [planck-camspec-hm-tt, planck-camspec-hm-ttteee, "The TT data vector is part of the TTTEEE one."]
+  - [des-y1-shear, des-y1-3x2pt, "DES_lensing.ini selects xip, xim from the 3x2pt data vector."]
+  - [des-y1-ggl-clustering, des-y1-3x2pt, "DES_wt.ini selects gammat, wtheta from the 3x2pt data vector."]
+
+# Plausible overlaps or correlations not asserted, because they are unchecked or are not
+# shared observations. Kept as editorial notes so the absence of a link is not read as independence.
+not_asserted:
+  - [riess18-h0, pantheon18-sne, "to verify: the Hubble-flow SNe of Riess et al. 2018a may share objects with Pantheon."]
+  - [planck-lensing-smica, des-y1-3x2pt, "not an observation overlap: same large-scale structure on overlapping sky, so correlated, but different photons."]
+  - [boss-dr12-consensus-bao, sdss-mgs-bao, "not an observation overlap as far as known: different SDSS target samples and redshifts."]
+
+# --------------------------------------------------------------------------------------------
+# Convention: chain names <model tags>_<data tags>[_post_<importance tags>]
+# Example names produced by the 2018 grid script (group in settings_planck_2018.py).
+# --------------------------------------------------------------------------------------------
+chains:
+  - {name: base_plikHM_TTTEEE_lowl_lowE_lensing, grid_group: basebest}
+  - {name: base_plikHM_TTTEEE_lowl_lowE_lensing_post_BAO, grid_group: basebest}
+  - {name: base_CamSpecHM_TTTEEE_lowl_lowE_lensing, grid_group: basebest}
+  - {name: base_CleanedCamSpecHM_TT_lowl_lowE, grid_group: cleaned}
+  - {name: base_plikHM_TT_lowl_reion, grid_group: nopoltau}
+  - {name: base_mnu_plikHM_TTTEEE_lowl_lowE_BAO_post_Pantheon18, grid_group: mnu}
+  - {name: base_w_wa_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_Pantheon18_post_lensing, grid_group: de}
+  - {name: base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_JLA_post_lensing, grid_group: geom}
+  - {name: base_nnu_plikHM_TTTEEE_lowl_lowE_Riess18_post_BAO, grid_group: HST}
+  - {name: base_r_plikHM_TTTEEE_lowl_lowE_BK15_lensing, grid_group: BK15}
+  - {name: base_WMAP_post_BAO, grid_group: WMAP}
+  - {name: base_lensing_lenspriors_theta, grid_group: lensonly}
+  - {name: base_DES_lenspriors, grid_group: DES}
+  - {name: base_DESlens_DESpriors, grid_group: DESastro}
+  - {name: base_DESwt_DESpriors, grid_group: DESastro}
+  - {name: base_DES_DESpriors_lensing, grid_group: DESastro}

@@ -1,0 +1,47 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix cosmo: <https://w3id.org/cosmo-onto#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex:    <https://example.org/cosmo-onto/shapes/> .
+
+# Contract for the PLA 2018 worked example (kg/pla/pla-2018.ttl), on top of
+# compilation-shapes.ttl. Each shape is one rung of glossary -> taxonomy -> ontology.
+
+# Glossary: every tag has one name and a definition.
+ex:TagShape a sh:NodeShape ;
+  sh:targetSubjectsOf skos:inScheme ;
+  sh:class skos:Concept ;
+  sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "A tag has exactly one preferred label." ] ;
+  sh:property [ sh:path skos:definition ; sh:minCount 1 ;
+                sh:message "A tag has a definition." ] .
+
+# Ontology: every component of a data combination is a likelihood or a prior, and carries the tag people use for it.
+ex:ComponentShape a sh:NodeShape ;
+  sh:targetObjectsOf cosmo:hasComponent, cosmo:addedByImportanceSampling ;
+  sh:or ( [ sh:class cosmo:Likelihood ] [ sh:class cosmo:PriorSpecification ] ) ;
+  sh:property [ sh:path cosmo:hasTag ; sh:minCount 1 ; sh:class skos:Concept ;
+                sh:message "A component carries at least one community tag." ] .
+
+ex:CombinationShape a sh:NodeShape ;
+  sh:targetClass cosmo:DataCombination ;
+  sh:property [ sh:path cosmo:hasComponent ; sh:minCount 1 ;
+                sh:message "A combination samples at least one component before any importance sampling." ] .
+
+ex:LikelihoodDataShape a sh:NodeShape ;
+  sh:targetClass cosmo:Likelihood ;
+  sh:property [ sh:path [ sh:inversePath cosmo:productLikelihood ] ; sh:minCount 1 ;
+                sh:message "A likelihood says which data product it evaluates." ] .
+
+ex:PriorShape a sh:NodeShape ;
+  sh:targetClass cosmo:PriorSpecification ;
+  sh:property [ sh:path cosmo:priorOn ; sh:minCount 1 ; sh:class cosmo:CosmologicalParameter ;
+                sh:message "A prior names the parameters it restricts." ] .
+
+# Validated before reasoning, so the overlap a subset implies must be written down.
+ex:SubsetShape a sh:NodeShape ;
+  sh:targetSubjectsOf cosmo:subsetOf ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "A subset must also be asserted to overlap its superset." ;
+    sh:select """SELECT $this ?value WHERE {
+      $this <https://w3id.org/cosmo-onto#subsetOf> ?value .
+      FILTER NOT EXISTS { $this <https://w3id.org/cosmo-onto#overlapsObservationsWith> ?value } }""" ] .

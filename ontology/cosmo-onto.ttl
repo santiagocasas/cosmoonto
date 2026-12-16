@@ -11,7 +11,7 @@ cosmo: a owl:Ontology ;
   dcterms:creator    <https://orcid.org/0000-0002-4751-5138> ;
   dcterms:created    "2026-04-28"^^xsd:date ;
   dcterms:license    <https://creativecommons.org/licenses/by/4.0/> ;
-  dcterms:modified   "2026-12-15"^^xsd:date ;
+  dcterms:modified   "2026-12-16"^^xsd:date ;
   dcterms:title      "CosmoOnto" ;
   owl:versionInfo    "0.3" ;
   owl:versionIRI     <https://w3id.org/cosmo-onto/0.3> ;
@@ -143,9 +143,51 @@ cosmo:ParameterCorrelation a owl:Class ;
   rdfs:label "Parameter correlation" ;
   rdfs:comment "A reified representation of the correlation between two parameters, with a correlation coefficient." .
 
+cosmo:DataCombination a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Data combination" ;
+  rdfs:comment "The set of likelihoods and priors that one inference run combines, e.g. what the Planck chain name plikHM_TTTEEE_lowl_lowE_lensing stands for. Components added afterwards by importance sampling are marked with addedByImportanceSampling." .
+
 # ===========================================================================
 # Object properties
 # ===========================================================================
+
+cosmo:hasComponent a owl:ObjectProperty ;
+  rdfs:domain cosmo:DataCombination ;
+  rdfs:label "has component" ;
+  rdfs:comment "A likelihood or prior specification that is part of a data combination." .
+
+cosmo:addedByImportanceSampling a owl:ObjectProperty ;
+  rdfs:subPropertyOf cosmo:hasComponent ;
+  rdfs:domain cosmo:DataCombination ;
+  rdfs:label "added by importance sampling" ;
+  rdfs:comment "A component that was not in the sampled likelihood but was added by reweighting the chain afterwards (the part after _post_ in a CosmoMC or PLA chain name)." .
+
+cosmo:usesDataCombination a owl:ObjectProperty ;
+  rdfs:subPropertyOf prov:used ;
+  rdfs:domain cosmo:InferenceProcess ;
+  rdfs:range cosmo:DataCombination ;
+  rdfs:label "uses data combination" ;
+  rdfs:comment "Relates an inference process to the data combination it samples." .
+
+cosmo:priorOn a owl:ObjectProperty ;
+  rdfs:domain cosmo:PriorSpecification ;
+  rdfs:range cosmo:CosmologicalParameter ;
+  rdfs:label "prior on" ;
+  rdfs:comment "A parameter that a prior specification restricts, bounds or fixes." .
+
+cosmo:hasTag a owl:ObjectProperty ;
+  rdfs:subPropertyOf dcterms:subject ;
+  rdfs:range skos:Concept ;
+  rdfs:label "has tag" ;
+  rdfs:comment "Links a resource to the community short name (a SKOS concept in a glossary scheme) that people use for it, e.g. a likelihood to the PLA tag plikHM. One tag can stand for more than one resource, depending on context." .
+
+cosmo:subsetOf a owl:ObjectProperty, owl:TransitiveProperty ;
+  rdfs:subPropertyOf cosmo:overlapsObservationsWith ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range cosmo:SurveyDataProduct ;
+  rdfs:label "subset of" ;
+  rdfs:comment "Every observation in this product is also in the other one, e.g. a cosmic-shear-only data vector taken from a 3x2pt data vector. A subset always overlaps." .
 
 cosmo:fromRelease a owl:ObjectProperty ;
   rdfs:domain cosmo:SurveyDataProduct ;
@@ -164,6 +206,12 @@ cosmo:multipoleSelection a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:label "multipole selection" ;
   rdfs:comment "Reported angular multipole cuts for the selected spectra." .
+
+cosmo:spectraSelection a owl:DatatypeProperty ;
+  rdfs:domain cosmo:SurveyDataProduct ;
+  rdfs:range xsd:string ;
+  rdfs:label "spectra selection" ;
+  rdfs:comment "Which CMB power spectra are used, in the usual shorthand, e.g. TT or TTTEEE." .
 
 cosmo:overlapsObservationsWith a owl:ObjectProperty, owl:SymmetricProperty ;
   rdfs:domain cosmo:SurveyDataProduct ;

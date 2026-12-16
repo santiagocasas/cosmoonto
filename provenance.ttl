@@ -626,3 +626,18 @@ agent:openai-astra-fast a aiprov:AIAgent ;
     aiprov:filePath "kg/constraints/overview_figures.py", "kg/constraints/overview_template.html", "docs/kg-overview.html",
         "docs/figures/kg-overview-classes.png", "docs/figures/kg-overview-tension-groups.png", "docs/figures/kg-overview-tension-matrix.png" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:kg-overview-2026-12-15> .
+
+<urn:cosmoonto:direction:graph-slides-2026-12-15> a prov:Entity ;
+    rdfs:label "Visualize the graph at class and instance levels for the talk."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:graph-slides-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Rendered a selected class map, its DESI DR2 instance and a Planck overlap example, checking depicted paths against the compiled graph."@en ;
+    prov:used <urn:cosmoonto:direction:graph-slides-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:graph-slides-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/figures/graph_slides.py", "docs/figures/graph-classes.svg", "docs/figures/graph-desi.svg",
+        "docs/figures/graph-overlap.svg", "docs/figures/graph-slides.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:graph-slides-2026-12-15> .

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="DejaVu Sans">
+<title>Where does the DESI DR2 value come from?</title><rect width="1600" height="900" fill="#fafaf7"/>
+<text x="64" y="62" text-anchor="start" font-size="25" font-weight="bold" fill="#007269">COSMOONTO    /    INSTANCES</text>
+<text x="1536" y="62" text-anchor="end" font-size="24" font-weight="normal" fill="#456074">02   /   03</text>
+<text x="60" y="137" text-anchor="start" font-size="53" font-weight="bold" fill="#142d40">Where does the DESI DR2 value come from?</text>
+<rect x="55.0" y="183" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="235" y="233" text-anchor="middle" font-size="27" font-weight="bold" fill="white">H₀</text>
+<text x="235" y="268" text-anchor="middle" font-size="22" font-weight="normal" fill="white">Hubble constant</text>
+<rect x="620.0" y="183" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="800" y="245" text-anchor="middle" font-size="27" font-weight="bold" fill="white">Flat ΛCDM</text>
+<rect x="1185.0" y="183" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="1365" y="233" text-anchor="middle" font-size="27" font-weight="bold" fill="white">Planck PR4</text>
+<text x="1365" y="268" text-anchor="middle" font-size="22" font-weight="normal" fill="white">NPIPE</text>
+<rect x="55.0" y="401" width="360" height="106" rx="18" fill="#007269"/>
+<text x="235" y="451" text-anchor="middle" font-size="27" font-weight="bold" fill="white">68.17 ± 0.28</text>
+<text x="235" y="486" text-anchor="middle" font-size="22" font-weight="normal" fill="white">km s⁻¹ Mpc⁻¹</text>
+<rect x="620.0" y="401" width="360" height="106" rx="18" fill="#007269"/>
+<text x="800" y="451" text-anchor="middle" font-size="27" font-weight="bold" fill="white">DESI DR2 BAO + CMB</text>
+<text x="800" y="486" text-anchor="middle" font-size="22" font-weight="normal" fill="white">Flat ΛCDM fit</text>
+<rect x="1185.0" y="401" width="360" height="106" rx="18" fill="#007269"/>
+<text x="1365" y="451" text-anchor="middle" font-size="27" font-weight="bold" fill="white">Planck TT, TE, EE</text>
+<text x="1365" y="486" text-anchor="middle" font-size="22" font-weight="normal" fill="white">ℓ ≥ 30</text>
+<rect x="55.0" y="619" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="235" y="669" text-anchor="middle" font-size="27" font-weight="bold" fill="white">vs Planck 2018</text>
+<text x="235" y="704" text-anchor="middle" font-size="22" font-weight="normal" fill="white">1D Gaussian comparison</text>
+<rect x="620.0" y="619" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="800" y="681" text-anchor="middle" font-size="27" font-weight="bold" fill="white">CAMB</text>
+<rect x="1185.0" y="619" width="360" height="106" rx="18" fill="#142d40"/>
+<text x="1365" y="681" text-anchor="middle" font-size="27" font-weight="bold" fill="white">CamSpec</text>
+<path d="M415 454l205 0" stroke="#456074" stroke-width="4"/>
+<path transform="translate(620 454) rotate(0)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<text x="517.5" y="438" text-anchor="middle" font-size="22" font-weight="normal" fill="#456074">wasGeneratedBy</text>
+<path d="M980 454l205 0" stroke="#456074" stroke-width="4"/>
+<path transform="translate(1185 454) rotate(0)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<text x="1082.5" y="438" text-anchor="middle" font-size="22" font-weight="normal" fill="#456074">used</text>
+<path d="M235 401l0 -112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(235 289) rotate(-90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="229" y="329.0" width="12" height="32" fill="#fafaf7"/>
+<text x="235" y="353.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">constrains</text>
+<path d="M800 401l0 -112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(800 289) rotate(-90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="794" y="329.0" width="12" height="32" fill="#fafaf7"/>
+<text x="800" y="353.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">assumesModel</text>
+<path d="M1365 401l0 -112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(1365 289) rotate(-90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="1359" y="329.0" width="12" height="32" fill="#fafaf7"/>
+<text x="1365" y="353.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">fromRelease</text>
+<path d="M235 619l0 -112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(235 507) rotate(-90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="229" y="547.0" width="12" height="32" fill="#fafaf7"/>
+<text x="235" y="571.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">comparesConstraint</text>
+<path d="M800 507l0 112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(800 619) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="794" y="547.0" width="12" height="32" fill="#fafaf7"/>
+<text x="800" y="571.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">usesTheoryCode</text>
+<path d="M1365 507l0 112" stroke="#456074" stroke-width="4"/>
+<path transform="translate(1365 619) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="1359" y="547.0" width="12" height="32" fill="#fafaf7"/>
+<text x="1365" y="571.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">productLikelihood</text>
+<path d="M64 760H1536" stroke="#bacacc" stroke-width="2"/>
+<text x="64" y="813" text-anchor="start" font-size="29" font-weight="bold" fill="#142d40">The CMB input can be traced to a specific release, multipole cut and likelihood.</text>
+<text x="64" y="861" text-anchor="start" font-size="23" font-weight="normal" fill="#456074">DESI DR2 · arXiv:2503.14738v3, Table V. One of five input products shown; comparison added by CosmoOnto.</text>
+</svg>

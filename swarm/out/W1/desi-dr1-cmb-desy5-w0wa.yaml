@@ -1,0 +1,253 @@
+task: W1
+item: desi-dr1-cmb-desy5-w0wa
+w1_input: 69cc17a9c9476a68349d1d93004d124f172411d8b0434ac24476543c5b4f990b
+stage: verify
+issues:
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: VALUE_NOT_IN_QUOTE'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'preference_over_lcdm_sigma: BAD_FIELD'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'datasets: first pass reported [''DESI BAO+CMB+DESY5'']; compare attempts'
+- 'codes.sampler: first pass reported [''Metropolis-Hastings MCMC'']; compare attempts'
+- 'codes.likelihood: first pass reported [''cobaya'']; compare attempts'
+- 'to_verify.neutrinos: omitted by verifier; compare attempts'
+- 'to_verify.codes: omitted by verifier; compare attempts'
+- 'to_verify.which Planck likelihood (DR1 analysis): omitted by verifier; compare
+  attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T03:51:09.412069+00:00'
+claims:
+- field: statistic
+  value: marginalised means
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3 caption
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: Section 5.2 explicitly introduces these numbers with "We find marginalised
+    posterior means". They are posterior means, not the MAP/best-fit values reported
+    elsewhere.
+- field: datasets
+  value:
+  - DESI
+  - CMB
+  - DESY5
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: DESI is DESI DR1 BAO. The caption defines CMB as Planck temperature/polarisation
+    plus Planck+ACT CMB lensing. Section 2.4 defines DESY5 as the concise label for
+    DES-SN5YR.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3 caption; credible-interval percentage
+  quote: Results are quoted for the marginalised means and 68\% credible intervals
+    in each case, including for upper limits.
+  confidence: high
+  agrees_with_yaml: true
+  note: The tabulated errors are 68% credible intervals, not the 95% contours also
+    shown in figures.
+- field: model
+  value: flat-w0waCDM
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 5.2 heading and Table 3 model block
+  quote: \subsection{Flat $w_0w_a$CDM model}
+  confidence: high
+  agrees_with_yaml: true
+  note: This is the flat w0waCDM block, not the following w0waCDM+curvature block.
+- field: constraints.w0.value
+  value: -0.727
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Table 3 and the corresponding main-text displayed constraint agree exactly.
+- field: constraints.w0.err_plus
+  value: 0.067
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The published symmetric \pm error supplies both error magnitudes.
+- field: constraints.w0.err_minus
+  value: 0.067
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The published symmetric \pm error supplies both error magnitudes.
+- field: constraints.wa.value
+  value: -1.05
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The central value and published precision match the main-text displayed constraint.
+- field: constraints.wa.err_plus
+  value: 0.31
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published upper error.
+- field: constraints.wa.err_minus
+  value: 0.27
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Table 3, flat w0waCDM block, DESI+CMB+DESY5 row
+  quote: DESI+CMB+DESY5 & $0.3160\pm 0.0065$ & $67.24\pm 0.66$ &---& $-0.727\pm 0.067$
+    & $-1.05^{+0.31}_{-0.27}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published lower error. Appendix B also gives MAP
+    values w0=-0.733 and wa=-1.010; these are a different statistic, not conflicting
+    posterior means.
+- field: neutrinos.sum_mnu
+  value: fixed
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 7.1, comparison with the fixed-neutrino-mass w0waCDM results
+  quote: obtained with fixed $\sumnu=0.06$ eV.
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: The priors-table caption further specifies one massive neutrino and two massless
+    ones for this baseline assumption.
+- field: neutrinos.value_eV
+  value: 0.06
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 7.1; sum of neutrino masses in eV
+  quote: obtained with fixed $\sumnu=0.06$ eV.
+  confidence: high
+  agrees_with_yaml: true
+  question: neutrinos
+  note: This is the fixed sum of neutrino masses in eV, not a sampled constraint or
+    upper limit.
+- field: codes.sampler
+  value: Metropolis-Hastings MCMC sampler in cobaya
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 2.5, Cosmological inference
+  quote: All Bayesian inference is performed using the Metropolis-Hastings MCMC sampler
+    \cite{LewisMCMC:2002, LewisMCMC:2013} in \texttt{cobaya}.
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: This describes the main posterior chains. Section 5.2 also used auxiliary
+    PolyChord nested-sampling chains for Bayesian evidence and verified their posteriors
+    against the main MCMC chains.
+- field: codes.boltzmann
+  value: CAMB
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 2.5, Cosmological inference
+  quote: When running \texttt{cobaya}, we rely on the Boltzmann code \texttt{CAMB}~\cite{LewisCAMB:2000,
+    HowlettCAMB:2012} for theoretical cosmology calculations.
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: Higher precision settings recommended by ACT were used with the combined Planck+ACT
+    lensing likelihood.
+- field: codes.likelihood
+  value:
+  - DESI BAO
+  - DESY5 SN~Ia
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 2.5, Cosmological inference
+  quote: We included in the cosmological inference code \texttt{cobaya} \cite{Torrado:2019,Torrado:2021}
+    the PantheonPlus, Union3 and DESY5 SN~Ia likelihoods, as well as our new DESI
+    BAO likelihoods.
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: For this entry the relevant likelihoods implemented in cobaya are DESI BAO
+    and DESY5 SN Ia, alongside the CMB likelihoods.
+- field: codes.likelihood
+  value:
+  - simall
+  - Commander
+  - plik
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 2.3.2, baseline Planck PR3 TT/TE/EE likelihoods
+  quote: as incorporated in the \texttt{simall}, \texttt{Commander} (for multipoles
+    $\ell<30$) and \texttt{plik} (for $\ell\geq30$) likelihoods from the official
+    PR3 release
+  confidence: high
+  agrees_with_yaml: true
+  question: which Planck likelihood (DR1 analysis)
+  note: The baseline high-ell TTTEEE likelihood is official Planck PR3 plik, with
+    Commander and simall at low ell. PR4 CamSpec/HiLLiPoP are alternatives tested
+    in an appendix, not the main-analysis baseline.
+- field: codes.likelihood
+  value: actplanck_baseline
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 2.3.2, Planck NPIPE PR4 plus ACT DR6 CMB-lensing likelihood footnote
+  quote: \footnote{The likelihood is available from \url{https://github.com/ACTCollaboration/act_dr6_lenslike};
+    we use the \texttt{actplanck\_baseline} option.}
+  confidence: high
+  agrees_with_yaml: true
+  question: codes
+  note: This is the baseline combined Planck+ACT CMB-lensing likelihood included in
+    the table label CMB.
+- field: preference_over_lcdm_sigma
+  value: 3.9
+  source:
+    arxiv: '2404.03002'
+    version: v3
+  loc: Section 5.2, MAP-based significance for DESI+CMB+DESY5
+  quote: These correspond to preferences for a \wowacdm\ model over \lcdm\ model at
+    the $2.5\sigma$, $3.5\sigma$ and $3.9\sigma$ significance levels, respectively.
+  confidence: high
+  agrees_with_yaml: true
+  note: The DESY5 value is consistently 3.9 sigma in the abstract, figure caption
+    and main text. Elsewhere, DESI+CMB without SN is about 2.6 sigma in the main text
+    but about 2.2 sigma in the conclusions; that separate-combination discrepancy
+    does not alter this entry.

@@ -1,0 +1,222 @@
+task: W1
+item: des-all-desi-dr2-w0wa
+w1_input: 15b279750f048aed88510058276fc0e8ae11c02cb659b2883459f9788a100f23
+stage: verify
+issues:
+- 'preference_over_lcdm_sigma: BAD_FIELD'
+- 'source.arxiv: null'
+- 'datasets: expected list'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'neutrinos.sum_mnu: check agreement'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: null'
+- 'codes.likelihood: null'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T04:37:09.570180+00:00'
+claims:
+- field: statistic
+  value: posterior mean
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, parameter-estimation convention, lines 151-152
+  quote: Unless otherwise stated, all parameter constraints are quoted as the posterior
+    mean in each parameter with the 68\% credible level (C.L.) of posterior volume.
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted constraints are posterior means, not the parenthesized MAP values
+    in the full-parameter table.
+- field: datasets
+  value:
+  - 3$\times$2pt
+  - SN
+  - DES BAO
+  - DESI BAO
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Figure fig:w0wa caption, line 144; dataset definitions in lines 116, 124 and
+    132
+  quote: from all DES probes combined with DESI BAO (3$\times$2pt + SN + DES BAO +
+    DESI BAO; blue filled)
+  confidence: high
+  agrees_with_yaml: true
+  note: The corresponding full-table row is All DES + DESI BAO (All except CMB). SN
+    is the DES Dovekie recalibrated sample, DESI is DR2 BAO, and DES BAO excludes
+    the DESI overlap in this combination.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, All DES + DESI BAO constraint, line 174; percent credible level
+  quote: '{All DES + DESI BAO\\(68\% C.L.),}'
+  confidence: high
+  agrees_with_yaml: true
+  note: The errors define the 68 percent credible level of posterior volume.
+- field: constraints.w0.value
+  value: -0.84
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_0 column, line 996
+  quote: \makecell{$-0.84^{+0.06}_{-0.07}$ \\ $(-0.87)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main results table is used. The abstract, Results equation and Conclusion
+    have identical posterior-mean digits; the parenthesized -0.87 is the MAP value.
+- field: constraints.w0.err_plus
+  value: 0.06
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_0 column, line 996
+  quote: \makecell{$-0.84^{+0.06}_{-0.07}$ \\ $(-0.87)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results and Conclusion agree; the positive error
+    magnitude is recorded.
+- field: constraints.w0.err_minus
+  value: 0.07
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_0 column, line 996
+  quote: \makecell{$-0.84^{+0.06}_{-0.07}$ \\ $(-0.87)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results and Conclusion agree; the positive error
+    magnitude is recorded.
+- field: constraints.wa.value
+  value: -0.53
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_a column, line 996
+  quote: \makecell{$-0.53^{+0.33}_{-0.28}$ \\ $(-0.43)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main results table is used. The abstract, Results equation and Conclusion
+    have identical posterior-mean digits; the parenthesized -0.43 is the MAP value.
+- field: constraints.wa.err_plus
+  value: 0.33
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_a column, line 996
+  quote: \makecell{$-0.53^{+0.33}_{-0.28}$ \\ $(-0.43)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results and Conclusion agree; the positive error
+    magnitude is recorded.
+- field: constraints.wa.err_minus
+  value: 0.28
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Supplemental Material, Table tab:full_params, All DES + DESI BAO (All except
+    CMB) row, w_a column, line 996
+  quote: \makecell{$-0.53^{+0.33}_{-0.28}$ \\ $(-0.43)$}
+  confidence: high
+  agrees_with_yaml: true
+  note: The main table, abstract, Results and Conclusion agree; the positive error
+    magnitude is recorded.
+- field: preference_over_lcdm_sigma
+  value: 2.3
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Table table:significance, All DES + DESI BAO (All except CMB) row, line 213
+  quote: All DES + DESI BAO ({All except CMB})      & $2.3$ &  {$2.2$} & $110$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The 2.3 value is the posterior-distance significance. The same row gives 2.2
+    for the distinct MAP-based Delta-chi-squared metric; this is not a conflicting
+    value of the same statistic.
+- field: source.arxiv
+  question: arXiv id
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Title and preprint block, lines 51-70; identifier absent from supplied text.txt
+  quote: \title{Constraints on Dynamical Dark Energy from Multiple Probes in the Full
+    Dark Energy Survey}
+  confidence: high
+  agrees_with_yaml: false
+  note: not stated
+- field: datasets
+  question: DES BAO overlap with DESI handled how
+  value: DES BAO excluding the overlap region when combined with DESI BAO
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Datasets, Baryon Acoustic Oscillations, line 124; overlap-excluded distance
+    measurement
+  quote: Since the DES footprint overlaps with DESI by $\sim$1,000~deg$^2$, a separate
+    analysis excluding this overlap region yields $D_M(z_\mathrm{eff})/r_d = 19.74
+    \pm 0.60$~\cite{Mena26}, which we use when combining with DESI BAO to avoid double-counting
+    information.
+  confidence: high
+  agrees_with_yaml: true
+  note: The overlap-excluded DES BAO measurement avoids double-counting. The full
+    DES BAO dataset is used only when DESI BAO is absent.
+- field: neutrinos.sum_mnu
+  question: neutrinos
+  value: 0.06
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Datasets, DES Y6 3x2pt methodology, line 110; fixed sum of neutrino masses
+    in eV
+  quote: (4) we fix the sum of neutrino masses to $\sum m_\nu = 0.06\,\mathrm{eV}$,
+    to reduce projection effects in the marginalized posteriors.
+  confidence: high
+  agrees_with_yaml: false
+  note: The baseline fixes the mass sum rather than sampling it; the YAML has no neutrinos
+    entry. The later varying-mass robustness test is separate from this baseline result.
+- field: codes.sampler
+  question: codes
+  value: Nautilus nested sampler
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results, inference methods, line 151
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: Nautilus is explicitly identified, but the YAML codes mapping is empty.
+- field: codes.boltzmann
+  question: codes
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results inference methods and remainder of supplied text.txt; no Boltzmann
+    solver identified
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: true
+  note: not stated
+- field: codes.likelihood
+  question: codes
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: Results inference methods and remainder of supplied text.txt; no likelihood
+    code identified
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: true
+  note: not stated

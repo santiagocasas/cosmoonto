@@ -1,0 +1,121 @@
+task: W1
+item: cchp-2025-jwst-jagb
+w1_input: 635f902f3072fb4127b86d3512bd9a3db4d0d0e3091a24f5829c96e425b18e9b
+stage: verify
+issues:
+- 'statistic: check agreement'
+- 'datasets: check agreement'
+- 'cl: null'
+- 'statistic: first pass reported [''best-fit'']; compare attempts'
+- 'datasets: first pass reported [''jwst-jagb+sn-ia-calibrators'']; compare attempts'
+- 'cl: first pass reported [68]; compare attempts'
+- 'ladder.anchors: first pass reported [''ngc4258-maser'']; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T02:15:04.927581+00:00'
+claims:
+- field: statistic
+  value: peak marginalized \ho distributions
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Section \ref{sec:mcmc}, paragraph introducing Table \ref{tab:mcmc}
+  quote: 'Using B-band \csp \sn data and the new \jwst data, we obtained the following
+    peak marginalized \ho distributions: 68.81 $\pm$ 1.79 \hounits for the TRGB and
+    67.80 $\pm$ 1.49 \hounits for JAGB (statistical errors).'
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper calls the central result a peak of the marginalized posterior, not
+    a best fit. It separately states that marginalized parameter fits use the 16th,
+    50th and 84th percentiles. The 1.49 value here is the unscaled statistical error;
+    the main MCMC table reports the adopted scaled error.
+- field: datasets
+  value:
+  - JAGB + \csp B band
+  - 8 SN calibrators
+  - z$>$0.01
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table \ref{tab:hovalues}, JAGB section, row for 67.80
+  quote: 67.80       &       +1.50 -1.48       &       JAGB + \csp B band ; 8 SN calibrators\tablenotemark{c},
+    z$>$0.01    &    {\ttfamily pymc}     \\
+  confidence: high
+  agrees_with_yaml: false
+  note: The number belongs to JWST JAGB distances tied to the CSP B-band sample, with
+    eight SN calibrators and z>0.01; the YAML dataset labels omit the CSP B-band and
+    sample-selection details. The separate Pantheon+ comparison uses eight calibrators
+    but gives H0=68.80, so it is not this constraint.
+- field: cl
+  value: null
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Section \ref{sec:mcmc}, description of marginalized parameter uncertainties
+  quote: The adopted parameter fits are given by the marginalized distributions and
+    uncertainties quoted are 16th, 50th and 84th percentiles.
+  confidence: high
+  agrees_with_yaml: false
+  note: not stated as a numeric confidence-level percent. Only the percentile convention
+    is given, so no CL percentage is inferred.
+- field: constraints.H0.value
+  value: 67.8
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table \ref{tab:mcmc}, header JAGB$_{JWST}$, H$_0$ row
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22 & 68.81 $\pm$ 1.80 & 67.80 $\pm$  2.17\tablenotemark{a}
+    & 69.02 $\pm$ 1.56
+  confidence: high
+  agrees_with_yaml: true
+  note: The main pymc MCMC table and abstract both give 67.80 for JWST-only JAGB;
+    YAML 67.8 is the same value at reduced displayed precision. The separate Pantheon+
+    JAGB comparison gives 68.80, and the conclusions emphasize the overall adopted
+    TRGB result rather than another JAGB value.
+- field: constraints.H0.err_stat
+  value: 2.17
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table \ref{tab:mcmc}, header JAGB$_{JWST}$, H$_0$ row and table note a
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22 & 68.81 $\pm$ 1.80 & 67.80 $\pm$  2.17\tablenotemark{a}
+    & 69.02 $\pm$ 1.56
+  confidence: high
+  agrees_with_yaml: true
+  note: 'The main MCMC table gives the adopted scaled statistical error 2.17, matching
+    the abstract and YAML. Conflicting unscaled values appear elsewhere: the Section
+    MCMC text gives 1.49 and Table hovalues gives +1.50/-1.48. The text says the inflation
+    factor is 2.45, whereas the MCMC table footnote says 1.45; these internal discrepancies
+    do not replace the published main-table value.'
+- field: constraints.H0.err_sys
+  value: 1.64
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Abstract, JWST-only JAGB result
+  quote: and   \ho = 67.80  $\pm$ 2.17   (stat) $\pm$ 1.64 (sys) \hounits for the
+    JAGB method.
+  confidence: high
+  agrees_with_yaml: true
+  note: The explicit systematic error in H0 units is 1.64. Table hoerrors instead
+    tabulates the JWST JAGB systematic component as 2.4% and lists an additional sigma_SN
+    term of 1% separately; the YAML field matches the abstract's explicitly named
+    (sys) component.
+- field: ladder.anchors
+  question: ladder.anchors
+  value:
+  - \ngc~4258
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Section \ref{sec:overview}, description of Cycle 1 JWST observations and absolute
+    calibration
+  quote: In addition, we obtained observations of \ngc~4258, a galaxy  that is host
+    to H$_2$O megamasers, and which provides a  geometric distance and our absolute
+    calibration.
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted main JWST JAGB result is anchored to the NGC 4258 megamaser geometric
+    distance alone. Appendix A describes preliminary Milky Way, LMC and SMC zero-point
+    comparisons, not additional anchors for this quoted main-text H0 value.

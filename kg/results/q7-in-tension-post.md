@@ -1,4 +1,4 @@
-# q7-in-tension-transitive (pre-reasoning)
+# q7-in-tension (post-reasoning)
 
 Rows: 2
 

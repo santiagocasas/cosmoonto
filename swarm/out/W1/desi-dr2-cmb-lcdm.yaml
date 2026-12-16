@@ -1,0 +1,113 @@
+task: W1
+item: desi-dr2-cmb-lcdm
+w1_input: f6723186d11bec7432acf40a5f70633938f12768ca43988d7cef1cfcd034a47f
+stage: verify
+issues:
+- 'datasets: VALUE_NOT_IN_QUOTE'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-14T23:15:01.942647+00:00'
+claims:
+- field: statistic
+  value: marginalized posterior means
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption (tab:cosmo_constraints), text.txt line 791
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted H0 result is a marginalized posterior mean, not a best fit or MAP.
+    The methods describe best-fit/MAP calculations separately.
+- field: datasets
+  value:
+  - DESI+CMB
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat-LCDM block, DESI+CMB row, text.txt line 749
+  quote: DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$ & --- & --- & --- \\
+  confidence: high
+  agrees_with_yaml: true
+  note: This is the paper's label for the full combination. The caption defines DESI
+    as DESI DR2 BAO; the CMB components are documented in the following claim.
+- field: datasets
+  value:
+  - '\Planck\ $TT$, $EE$ and $TE$: \texttt{simall}, \texttt{Commander}, \texttt{CamSpec}'
+  - \Planck\ and ACT DR6 CMB lensing
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section External Data, CMB baseline definition, text.txt line 686
+  quote: the temperature ($TT$), polarization ($EE$) and cross ($TE$) power spectra
+    from \Planck, specifically using the \texttt{simall}, \texttt{Commander} (for
+    $\ell<30$) and \texttt{CamSpec} (for $\ell\geq30$) likelihoods, plus the combination
+    of \Planck\ and ACT DR6 CMB lensing
+  confidence: high
+  agrees_with_yaml: true
+  note: These are the components of CMB in DESI+CMB and correspond to planck-camspec-ttteee,
+    planck-simall, planck-commander, and planck-act-dr6-lensing. Table V's caption
+    states that DESI labels DESI DR2 BAO.
+- field: model
+  value: flat $\Lambda$CDM
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Abstract, text.txt line 276; Table V base-LCDM block, lines 744-749
+  quote: The results are well described by a flat $\Lambda$CDM model
+  confidence: high
+  agrees_with_yaml: true
+  note: The target row is in Table V's base LCDM block; curvature is varied only in
+    the separate LCDM+Omega_K block.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption, text.txt line 791
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible
+  confidence: high
+  agrees_with_yaml: true
+  note: H0 has a two-sided constraint, so its quoted interval is at the 68% credible
+    level.
+- field: constraints.H0.value
+  value: 68.17
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines
+    832-837
+  quote: DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$ & --- & --- & --- \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Units are km s^-1 Mpc^-1. Eq. (21) repeats 68.17±0.28 exactly. Neither the
+    abstract nor Conclusions gives a conflicting DESI+CMB H0 value. Separately, Conclusions
+    reports DESI+BBN H0=68.50±0.58, whereas the main text and Table V give 68.51±0.58;
+    that concerns a different data combination.
+- field: constraints.H0.err_plus
+  value: 0.28
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines
+    832-837
+  quote: DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$ & --- & --- & --- \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper prints a symmetric ±0.28 uncertainty; the positive error magnitude
+    is therefore 0.28.
+- field: constraints.H0.err_minus
+  value: 0.28
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, H0 column, flat-LCDM DESI+CMB row, text.txt line 749; Eq. (21), lines
+    832-837
+  quote: DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$ & --- & --- & --- \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper prints a symmetric ±0.28 uncertainty; the negative error magnitude
+    is therefore 0.28.

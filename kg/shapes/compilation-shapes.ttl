@@ -1,0 +1,67 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix cosmo: <https://w3id.org/cosmo-onto#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/cosmo-onto/shapes/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix kg:    <https://example.org/cosmo-onto/kg/> .
+
+# Contract for the H0 / w0-wa compilation graph (kg/constraints/h0_w0wa.ttl).
+# Each shape is one thing a downstream query relies on.
+
+ex:AnalysisShape a sh:NodeShape ;
+  sh:targetClass cosmo:InferenceProcess ;
+  sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+                sh:message "Every analysis cites its source paper." ] ;
+  sh:property [ sh:path cosmo:assumesModel ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "Every analysis assumes exactly one model." ] ;
+  sh:property [ sh:path prov:used ; sh:minCount 1 ;
+                sh:message "Every analysis uses at least one data product." ] .
+
+# Optional metadata. Validate before reasoning so range inference cannot
+# supply a missing release, likelihood or product type.
+ex:ProductShape a sh:NodeShape ;
+  sh:targetSubjectsOf cosmo:fromRelease, cosmo:productLikelihood,
+                      cosmo:multipoleSelection, cosmo:overlapsObservationsWith ;
+  sh:class cosmo:SurveyDataProduct ;
+  sh:property [ sh:path cosmo:fromRelease ; sh:class cosmo:DataRelease ] ;
+  sh:property [ sh:path cosmo:productLikelihood ; sh:class cosmo:Likelihood ] ;
+  sh:property [ sh:path cosmo:multipoleSelection ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path cosmo:overlapsObservationsWith ; sh:class cosmo:SurveyDataProduct ] ;
+  sh:property [ sh:path [ sh:inversePath cosmo:overlapsObservationsWith ] ;
+                sh:equals cosmo:overlapsObservationsWith ;
+                sh:message "Observation overlap must be recorded in both directions." ] ;
+  sh:sparql [ sh:message "Observation overlap must link distinct products." ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/cosmo-onto#overlapsObservationsWith> $this . }""" ] .
+
+# Explicit triangles are legitimate. Forbid axioms that derive new edges.
+ex:OverlapAxioms a sh:NodeShape ;
+  sh:targetNode cosmo:overlapsObservationsWith ;
+  sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue owl:TransitiveProperty ] ] ;
+  sh:property [ sh:path owl:propertyChainAxiom ; sh:maxCount 0 ] .
+
+ex:ConstraintShape a sh:NodeShape ;
+  sh:targetClass cosmo:ParameterConstraint ;
+  sh:property [ sh:path cosmo:constrains ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cosmo:CosmologicalParameter ] ;
+  sh:property [ sh:path cosmo:centralValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ] ;
+  sh:property [ sh:path cosmo:uncertaintyPlus ; sh:minCount 1 ; sh:datatype xsd:double ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path cosmo:uncertaintyMinus ; sh:minCount 1 ; sh:datatype xsd:double ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:class cosmo:InferenceProcess ;
+                sh:message "Every number is attributed to an analysis." ] ;
+  sh:property [ sh:path kg:sourceLine ; sh:datatype xsd:string ;
+                sh:message "A traced source line is a plain citation string." ] .
+
+ex:TensionMetricShape a sh:NodeShape ;
+  sh:targetClass cosmo:TensionMetric ;
+  sh:property [ sh:path cosmo:comparesConstraint ; sh:minCount 2 ; sh:maxCount 2 ; sh:class cosmo:ParameterConstraint ;
+                sh:message "A tension metric compares exactly two constraints." ] ;
+  sh:property [ sh:path cosmo:tensionSigma ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path cosmo:usesTensionMethod ; sh:minCount 1 ] .
+
+ex:NoSelfTension a sh:NodeShape ;
+  sh:targetSubjectsOf cosmo:inTensionWith ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "A constraint cannot be in tension with itself." ;
+    sh:select """SELECT $this WHERE { $this <https://w3id.org/cosmo-onto#inTensionWith> $this . }""" ] .

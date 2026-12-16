@@ -1,0 +1,35 @@
+# Which model runs which workstream. Keys come ONLY from the environment variables named in
+# key_env; never write a key in this file or anywhere in the repo.
+#
+# Check what a backend serves today with:  python swarm/tools/llm.py models <backend>
+# Blablador model names change; its aliases (alias-large, alias-fast, alias-code) are the stable choice.
+
+backends:
+  blablador:
+    kind: openai-compatible
+    base_url: https://api.helmholtz-blablador.fz-juelich.de/v1
+    key_env: BLABLADOR_API_KEY
+  saia:                       # KISSKI / GWDG Chat AI
+    kind: openai-compatible
+    base_url: https://chat-ai.academiccloud.de/v1
+    key_env: SAIA_API_KEY
+  openai:
+    kind: openai-compatible
+    base_url: https://api.openai.com/v1
+    key_env: OPENAI_API_KEY
+  local:                      # a model served on freyja itself (vLLM, Ollama, llama.cpp server)
+    kind: openai-compatible
+    base_url: http://127.0.0.1:8000/v1    # Ollama: http://127.0.0.1:11434/v1
+    key_env: LOCAL_API_KEY                # any non-empty value; local servers ignore it
+  anthropic:
+    kind: anthropic
+    key_env: ANTHROPIC_API_KEY  # or leave unset after `ant auth login`
+
+# Per workstream. `max_chars` bounds the paper excerpts sent per job (local models have small contexts).
+workstreams:
+  W1: {backend: blablador, model: alias-large, max_chars: 40000}
+  W2: {backend: blablador, model: alias-large, max_chars: 60000}
+  W3: {backend: anthropic, model: claude-opus-5-5, effort: high, max_chars: 300000}
+  W5: {backend: anthropic, model: claude-opus-5-5, effort: high, max_chars: 0}
+
+parallel: 4

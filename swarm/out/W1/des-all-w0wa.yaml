@@ -1,0 +1,242 @@
+task: W1
+item: des-all-w0wa
+w1_input: a0ebc5e25da6488344046a8d21012e6a06db5d4252a50d1f95e85e0149729535
+stage: batch
+issues:
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: null'
+- 'codes.likelihood: null'
+- 'model: QUOTE_NOT_FOUND'
+- 'external_priors: VALUE_NOT_IN_QUOTE'
+- 'to_verify.arXiv id (taken from a DES talk slide, not from arXiv itself): BAD_FIELD'
+- 'to_verify.SN sample is Dovekie: BAD_FIELD'
+- 'to_verify.neutrinos: BAD_FIELD'
+- 'to_verify.codes: check agreement'
+- 'to_verify.codes: BAD_FIELD'
+- 'unanswered: arXiv id (taken from a DES talk slide, not from arXiv itself)'
+- 'unanswered: SN sample is Dovekie'
+- 'unanswered: neutrinos'
+- 'unanswered: codes'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:13:17.012164+00:00'
+claims:
+- field: statistic
+  value: posterior mean
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: Unless otherwise stated, all parameter constraints are quoted as the posterior
+    mean in each parameter with the 68\% credible level (C.L.) of posterior volume.
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML specifies 'posterior', which aligns with the paper's statement that
+    constraints are quoted as the posterior mean.
+- field: datasets
+  value:
+  - 3$\times$2pt
+  - DES BAO
+  - SN
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: All DES (68\% C.L.)\\(3$\times$2pt + DES BAO + SN),
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper names the combination "All DES" consisting of 3x2pt, DES BAO, and
+    SN. The YAML lists des-dovekie (SN), des-y6-bao (BAO), and des-y6-3x2pt.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: All DES (68\% C.L.)
+  confidence: high
+  agrees_with_yaml: true
+  note: The constraints are reported at 68% C.L.
+- field: constraints.w0.value
+  value: -0.84
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_0 &= -0.84 \pm 0.10
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the value in the main results section and abstract.
+- field: constraints.w0.err_plus
+  value: 0.1
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_0 &= -0.84 \pm 0.10
+  confidence: high
+  agrees_with_yaml: true
+  note: The error is symmetric $\pm 0.10$.
+- field: constraints.w0.err_minus
+  value: 0.1
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_0 &= -0.84 \pm 0.10
+  confidence: high
+  agrees_with_yaml: true
+  note: The error is symmetric $\pm 0.10$.
+- field: constraints.wa.value
+  value: -0.44
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_a &= -0.44^{+0.60}_{-0.55}
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the value in the main results section and abstract.
+- field: constraints.wa.err_plus
+  value: 0.6
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_a &= -0.44^{+0.60}_{-0.55}
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the upper error bound.
+- field: constraints.wa.err_minus
+  value: 0.55
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: w_a &= -0.44^{+0.60}_{-0.55}
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the lower error bound.
+- field: neutrinos.sum_mnu
+  value: 0.06
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:methodology
+  quote: we fix the sum of neutrino masses to $\sum m_\nu = 0.06\,\mathrm{eV}$, to
+    reduce projection effects in the marginalized posteriors.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper states the sum of neutrino masses is fixed to 0.06 eV. The YAML
+    does not explicitly list this in external_priors but implies it via the model
+    setup or omission. Since the YAML `external_priors` is empty, this might be considered
+    a discrepancy if the YAML expects explicit priors, but usually fixed parameters
+    are not listed as priors in this schema unless they are Gaussian. However, the
+    prompt asks to verify `neutrinos`. The value is 0.06.
+- field: codes.sampler
+  value: Nautilus
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML `codes` field is empty `{}`. The paper explicitly states Nautilus
+    is used.
+- field: codes.boltzmann
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:methodology
+  quote: The analysis described in this Letter largely follows the methodology in
+    Ref.~\citep[][hereafter \citetalias{y6-3x2pt}]{y6-3x2pt}
+  confidence: low
+  agrees_with_yaml: true
+  note: The specific Boltzmann code (e.g., CLASS or CAMB) is not explicitly named
+    in the provided excerpts, only referenced via the methodology of the Y6-3x2pt
+    paper. The YAML is empty, which is consistent with "not stated" in the excerpt.
+- field: codes.likelihood
+  value: null
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:methodology
+  quote: The analysis described in this Letter largely follows the methodology in
+    Ref.~\citep[][hereafter \citetalias{y6-3x2pt}]{y6-3x2pt}
+  confidence: low
+  agrees_with_yaml: true
+  note: The specific likelihood code is not explicitly named in the provided excerpts.
+- field: model
+  value: flat-w0waCDM
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: abstract
+  quote: assuming a time-dependent equation of state $w(a)=w_0+w_a(1-a)$... (referred
+    to as $w_0 w_a$CDM)
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper uses the CPL parameterization, referred to as w0waCDM. Flatness
+    is implied by the standard DES Y6 analysis context and the parameter list in Table
+    S1 (no curvature parameter listed).
+- field: external_priors
+  value: []
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:methodology
+  quote: we adopt the same cosmological parameter priors as in Ref. \citepalias{y6-3x2pt},
+    except for the additional flat priors $w_0 \in [-3, -0.33]$ and $w_a \in [-3,
+    3]$
+  confidence: medium
+  agrees_with_yaml: true
+  note: 'The YAML lists `external_priors: []`. The paper mentions priors on w0 and
+    wa, but these are model priors, not external data priors (like BAO or CMB priors).
+    The combination "All DES" does not use external CMB or DESI BAO priors. Thus,
+    an empty list for external priors is correct for this specific analysis entry.'
+- field: to_verify.arXiv id (taken from a DES talk slide, not from arXiv itself)
+  value: '2605.27221'
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: header
+  quote: arXiv:2605.27221
+  confidence: high
+  agrees_with_yaml: true
+  note: The arXiv ID in the source matches the job item.
+- field: to_verify.SN sample is Dovekie
+  value: true
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:sne
+  quote: In this work, we use DES-Dovekie~\cite{Popovic2025a}, a reanalysis of the
+    original DES SNe data with updated photometric cross-calibration.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper explicitly states the use of DES-Dovekie.
+- field: to_verify.neutrinos
+  value: fixed to 0.06 eV
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:methodology
+  quote: we fix the sum of neutrino masses to $\sum m_\nu = 0.06\,\mathrm{eV}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Neutrino mass is fixed, not varied.
+- field: to_verify.codes
+  value: Nautilus
+  source:
+    arxiv: '2605.27221'
+    version: v1
+  loc: sec:results
+  quote: We use the Nautilus nested sampler \cite{Lange2023} for all parameter inference
+    reported here.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML `codes` field is empty, but the paper specifies Nautilus.

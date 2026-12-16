@@ -39,49 +39,101 @@
   details { margin-top:14px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
   pre { font-size:11.5px; background:#f3f3f1; padding:10px; overflow:auto; white-space:pre; }
   .legend { font-size:12px; color:var(--muted); margin-top:6px; }
-  @media (max-width: 1000px) { main { grid-template-columns:1fr; } aside.left, aside.right { border:0; } }
+  main { max-width:1600px; margin:auto; }
+  main > * { min-width:0; overflow-wrap:anywhere; }
+  button, .chip, summary { min-height:44px; margin:0; }
+  .chip { text-align:left; color:var(--ink); }
+  label { display:flex; align-items:center; gap:8px; min-height:44px; }
+  input { width:20px; height:20px; flex:none; }
+  .row:focus rect.hit { fill:#dce9fa; }
+  .stats { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:10px; }
+  .stat span { display:block; line-height:1.3; }
+  #plot { display:block; margin-top:10px; }
+  #reset { float:right; margin-left:8px; }
+  dialog { width:min(440px,94vw); max-height:85vh; border:0; border-radius:14px; padding:20px; }
+  dialog::backdrop { background:#10254488; }
+  #close { float:right; margin-left:8px; }
+  #mkref { background:#155caf; color:white; }
+  #filterPanel > summary { color:#155caf; font-weight:600; font-size:16px; }
+  #filterPanel { margin:0; }
+  @media (max-width: 1160px) {
+    main { grid-template-columns:100%; max-width:820px; }
+    aside.left, aside.right { border:0; }
+    header, aside, section { padding:12px; }
+    aside.left { padding-bottom:0; }
+    #filterPanel > summary { padding:10px; background:var(--tint); border-radius:6px; }
+    h1 { font-size:19px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Ask the graph: which H0 values can be compared, and how much do they disagree?</h1>
-  <p>Every point is a published analysis stored with its data products, model, priors and codes (CosmoOnto knowledge graph).
-     Change an assumption on the left and the tensions are recomputed. <span class="warn">Preliminary: first-pass compilation, rows marked "to check" are not yet verified against the papers.</span></p>
+  <button id="reset">Reset</button>
+  <h1>CosmoOnto · Compare H₀ measurements</h1>
+  <p>Tap a row to inspect its data and priors or make it the reference. Try excluding a data product.
+     <span class="warn">Preliminary: * means checks remain, including metadata.</span></p>
 </header>
 <main>
   <aside class="left">
+    <details id="filterPanel" open><summary>Filter analyses</summary>
     <h2>Model</h2><div id="models"></div>
     <h2>Rows</h2>
-    <label><input type="checkbox" id="verifiedOnly"> verified rows only</label>
-    <label><input type="checkbox" id="hideShared"> hide rows that share data with the reference</label>
+    <label><input type="checkbox" id="verifiedOnly"> No open checks <span id="checkedCount"></span></label>
+    <p class="legend">Includes checks on data, priors and methods as well as H₀.
+       Values traced to a line of the arXiv source: <span id="tracedCount"></span>.</p>
+    <label><input type="checkbox" id="hideShared"> Hide known or possible overlap with the reference</label>
     <h2>Drop a data product</h2>
     <div class="chips" id="datasets"></div>
-    <p class="legend">Click a data product to remove every analysis that used it.</p>
+    <p class="legend">Tap to exclude all analyses using that product. Tap again to restore.</p>
+    <button id="showPlot">Show results</button></details>
   </aside>
   <section>
     <div class="stats">
       <div class="stat"><b id="sN">–</b><span>analyses shown</span></div>
-      <div class="stat"><b id="sG">–</b><span>independent groups<br>(no shared data)</span></div>
-      <div class="stat"><b id="sMax">–</b><span>largest tension with the<br>reference, independent rows</span></div>
+      <div class="stat"><b id="sG">–</b><span>groups linked by data or provenance</span></div>
+      <div class="stat"><b id="sMax">–</b><span>largest offset from reference without known direct overlap</span></div>
     </div>
-    <div class="legend">Reference: <b id="refName"></b>. Grey points share data with the reference, so their N<sub>σ</sub> double counts. 1D Gaussian, facing errors, correlations ignored.</div>
-    <svg id="plot" width="100%" viewBox="0 0 760 600" role="img" aria-label="Whisker plot of H0 constraints"></svg>
+    <div class="legend"><b id="modelName"></b> · Reference: <b id="refName"></b>. Grey † = shared product or direct provenance link. Grey ‡ = different products reuse observations. Orange = direct route. Offsets use facing 1D Gaussian errors and ignore correlations.</div>
+    <p class="legend"><b>What does CMB include?</b> Each paper combines different data. Planck 2018 (PR3) and NPIPE (PR4) reprocess much of the same sky. Plik and CamSpec are likelihoods. “Cut” means a restricted multipole range. Select a row for its recorded inputs.</p>
+    <p id="edeNote" class="legend" hidden>World Cup II whiskers show the published errors. Their credible level is unconfirmed, so offsets involving these rows are omitted.</p>
+    <p id="empty" hidden>No matches. Clear filters or use Reset to return to flat ΛCDM.</p>
+    <svg id="plot" width="100%" viewBox="0 0 760 600" role="group" aria-label="Hubble constant constraints"></svg>
   </section>
   <aside class="right">
     <div class="card" id="card"><p class="legend">Click a row to see what the graph knows about it.</p></div>
     <details><summary>The query behind this page</summary><pre id="query">%%QUERY%%</pre><pre id="filters"></pre></details>
   </aside>
 </main>
+<dialog id="info" aria-label="Analysis details"><button id="close">Close</button></dialog>
 <script>
 const DATA = /*DATA*/[];
-const state = { ref: DATA.some(d => d.id === "sh0es-r22") ? "sh0es-r22" : DATA[0].id, sel: null,
-                models: new Set(DATA.map(d => d.model)), dropped: new Set(), verifiedOnly: false, hideShared: false };
+const modelLabel = m => m === "flat-LCDM" ? "Flat ΛCDM" : "Axion-like EDE (n = 3)";
+const initialState = (model = "flat-LCDM") => {
+  const rows = DATA.filter(d => d.model === model);
+  const ref = rows.find(d => d.id === (model === "EDE" ? "act-dr6-ede" : "desi-dr2-cmb-lcdm")) || rows[0];
+  return {model, ref: ref.id, sel: null, dropped: new Set(), verifiedOnly: false, hideShared: false};
+};
+const state = initialState();
 const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+
+const products = /*PRODUCTS*/{};
+const productName = x => products[x].title || x;
+const spectra = d => d.data.find(x => products[x].release && x !== "planck-2018-lowE");
+const overlaps = (a, b) => a.data.some(x => products[x].overlaps?.some(y => b.data.includes(y)));
+function cmbSummary(d) {
+  const parts = [];
+  if (spectra(d)) parts.push(productName(spectra(d)) + (d.code.includes("Plik") ? " Plik" : ""));
+  else if (d.data.includes("planck-sroll2")) parts.push("Planck low-ℓ EE only");
+  if (d.data.includes("act-dr6-ttteee")) parts.push("ACT");
+  if (d.data.includes("spt3g-d1-ttteee")) parts.push("SPT");
+  if (d.data.some(x => x.endsWith("-lensing"))) parts.push("lensing");
+  return parts.join(" + ");
+}
 
 function sharesData(a, b) {
   if (a.id === b.id) return true;
   if (a.data.some(x => b.data.includes(x))) return true;
-  return a.informedBy.includes(b.id) || b.informedBy.includes(a.id);
+  return a.informedBy.includes(b.id) || b.informedBy.includes(a.id) || overlaps(a, b);
 }
 function nSigma(a, b) {
   return a.value < b.value ? (b.value - a.value) / Math.hypot(a.up, b.dn)
@@ -98,24 +150,31 @@ function groups(rows) {               // connected components over "shares data"
   return n;
 }
 function visible() {
-  return DATA.filter(d => state.models.has(d.model) && !d.data.some(x => state.dropped.has(x))
+  return DATA.filter(d => d.model === state.model && !d.data.some(x => state.dropped.has(x))
     && (!state.verifiedOnly || d.verified)
     && (!state.hideShared || d.id === state.ref || !sharesData(d, byId[state.ref])));
 }
 
 function controls() {
-  const models = [...new Set(DATA.map(d => d.model))].sort();
+  const models = [...new Set(DATA.map(d => d.model))];
   document.getElementById("models").innerHTML = models.map(m =>
-    `<label><input type="checkbox" data-model="${m}" ${state.models.has(m) ? "checked" : ""}> ${m}</label>`).join("");
+    `<label><input type="radio" name="model" data-model="${m}" ${state.model === m ? "checked" : ""}> ${modelLabel(m)}</label>`).join("");
   document.querySelectorAll("[data-model]").forEach(el => el.onchange = () => {
-    el.checked ? state.models.add(el.dataset.model) : state.models.delete(el.dataset.model); render(); });
-  const count = {}; DATA.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
+    resetView(el.dataset.model);
+    document.querySelector("[data-model]:checked").focus({preventScroll:true});
+  });
+  const rows = DATA.filter(d => d.model === state.model);
+  document.getElementById("modelName").textContent = modelLabel(state.model);
+  document.getElementById("edeNote").hidden = state.model !== "EDE";
+  document.getElementById("checkedCount").textContent = `(${rows.filter(d => d.verified).length}/${rows.length})`;
+  document.getElementById("tracedCount").textContent = `${rows.filter(d => d.sourceLine.length).length}/${rows.length}`;
+  const count = {}; rows.forEach(d => d.data.forEach(x => count[x] = (count[x] || 0) + 1));
   const ds = Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
   const box = document.getElementById("datasets");
-  box.innerHTML = ds.map(x => `<span class="chip" data-ds="${x}" title="used by ${count[x]} analyses">${x} · ${count[x]}</span>`).join("");
+  box.innerHTML = ds.map(x => `<button class="chip" data-ds="${x}" aria-pressed="false">${productName(x)} · ${count[x]}</button>`).join("");
   box.querySelectorAll(".chip").forEach(el => el.onclick = () => {
     const x = el.dataset.ds; state.dropped.has(x) ? state.dropped.delete(x) : state.dropped.add(x);
-    el.classList.toggle("off"); render(); });
+    el.setAttribute("aria-pressed", el.classList.toggle("off")); render(); });
   document.getElementById("verifiedOnly").onchange = e => { state.verifiedOnly = e.target.checked; render(); };
   document.getElementById("hideShared").onchange = e => { state.hideShared = e.target.checked; render(); };
 }
@@ -124,42 +183,60 @@ function render() {
   const rows = visible();
   const ref = byId[state.ref];
   const svg = document.getElementById("plot");
-  const W = 760, left = 300, right = 80, top = 30, rowH = Math.min(30, 540 / Math.max(rows.length, 1));
+  const W = Math.max(280, svg.clientWidth), narrow = W < 720;
+  const left = narrow ? 14 : 335, right = 55, top = 34, rowH = narrow ? 76 : 48;
+  document.getElementById("empty").hidden = !!rows.length;
   const H = top + rows.length * rowH + 58;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const lo = 64, hi = 78, x = v => left + (v - lo) / (hi - lo) * (W - left - right);
+  const lo = 2 * Math.floor(Math.min(64, ...rows.map(d => d.value - d.dn)) / 2);
+  const hi = 2 * Math.ceil(Math.max(78, ...rows.map(d => d.value + d.up)) / 2);
+  const step = 2 * Math.ceil((hi - lo) * 28 / (2 * (W - left - right)));
+  const x = v => left + (v - lo) / (hi - lo) * (W - left - right);
   let s = "";
-  for (let t = lo; t <= hi; t += 2)
+  for (let t = lo; t <= hi; t += step)
     s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 48}" stroke="#eee"/>
           <text x="${x(t)}" y="${H - 30}" font-size="12" text-anchor="middle" fill="#666">${t}</text>`;
   s += `<text x="${(left + W - right) / 2}" y="${top - 14}" font-size="12" text-anchor="middle" fill="#666">H0 [km/s/Mpc]</text>`;
-  s += `<text x="${W - 6}" y="${top - 14}" font-size="12" text-anchor="end" fill="#666">Nσ to ref.</text>`;
+  s += `<text x="${W - 6}" y="${top - 14}" font-size="12" text-anchor="end" fill="#666">Δ / σ</text>`;
   if (rows.includes(ref)) s += `<rect x="${x(ref.value - ref.dn)}" y="${top - 8}" width="${x(ref.value + ref.up) - x(ref.value - ref.dn)}" height="${H - 48 - top + 8}" fill="${'#2a78d6'}" opacity=".08"/>`;
   let maxIndep = null;
   rows.forEach((d, i) => {
-    const y = top + i * rowH + rowH / 2;
+    const start = top + i * rowH, y = start + (narrow ? 56 : rowH / 2);
+    const summary = cmbSummary(d);
+    const marker = overlaps(d, ref) ? "‡" : "†";
     const isRef = d.id === state.ref, shared = !isRef && sharesData(d, ref);
     const col = isRef ? "var(--blue)" : shared ? "var(--grey)" : d.route === "direct" ? "var(--orange)" : "#222";
-    const ns = isRef ? null : nSigma(d, ref);
-    if (!isRef && !shared && (maxIndep === null || ns > maxIndep.ns)) maxIndep = { ns, d };
-    s += `<g class="row ${state.sel === d.id ? "sel" : ""}" data-id="${d.id}">
-      <rect class="hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" fill="transparent"/>
-      <text x="${left - 10}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#888" : "#222"}">${d.label.length > 40 ? d.label.slice(0, 39) + "…" : d.label}${d.verified ? "" : " *"}</text>
+    const ns = isRef || d.intervalUnconfirmed || ref.intervalUnconfirmed ? null : nSigma(d, ref);
+    if (ns !== null && !shared && (maxIndep === null || ns > maxIndep.ns)) maxIndep = { ns, d };
+    const limit = Math.floor((narrow ? W - 20 : left - 12) / 8);
+    s += `<g class="row ${state.sel === d.id ? "sel" : ""}" data-id="${d.id}" role="button" tabindex="0" aria-label="${d.label}, H0 ${d.value}">
+      <rect class="hit" x="0" y="${start}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="4" y="${narrow || summary ? start + 18 : y + 4}" font-size="13" fill="${shared ? "#666" : "#222"}">${d.label.length > limit ? d.label.slice(0, limit-1) + "…" : d.label}${d.verified ? "" : " *"}</text>
+      <text x="4" y="${start + 35}" font-size="11" fill="#546579">${summary}</text>
       <line x1="${x(d.value - d.dn)}" x2="${x(d.value + d.up)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/>
       <circle cx="${x(d.value)}" cy="${y}" r="${isRef ? 5.5 : 4.5}" fill="${col}"/>
-      <text x="${W - 6}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#aaa" : "#222"}">${isRef ? "ref" : ns.toFixed(1) + (shared ? "†" : "")}</text>
+      <text x="${W - 6}" y="${y + 4}" font-size="12.5" text-anchor="end" fill="${shared ? "#777" : "#222"}">${isRef ? "ref" : (ns === null ? "–" : ns.toFixed(1)) + (shared ? marker : "")}</text>
     </g>`;
   });
-  s += `<text x="0" y="${H - 4}" font-size="11" fill="#888">* not yet verified   † shares data with the reference   orange: direct (local) route</text>`;
   svg.innerHTML = s;
-  svg.querySelectorAll(".row").forEach(g => g.onclick = () => { state.sel = g.dataset.id; card(); render(); });
+  svg.querySelectorAll(".row").forEach(g => {
+    g.onclick = () => {
+      state.sel = g.dataset.id;
+      svg.querySelector(".sel")?.classList.remove("sel");
+      g.classList.add("sel");
+      card();
+      if (compact.matches) info.showModal();
+      else document.getElementById("card").scrollIntoView({block:"nearest"});
+    };
+    g.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); }
+    };
+  });
   document.getElementById("sN").textContent = rows.length;
   document.getElementById("sG").textContent = groups(rows);
   document.getElementById("sMax").textContent = maxIndep ? maxIndep.ns.toFixed(1) + "σ" : "–";
   document.getElementById("refName").textContent = ref.label + (rows.includes(ref) ? "" : " (filtered out)");
-  const f = [];
-  const allModels = new Set(DATA.map(d => d.model));
-  if (state.models.size < allModels.size) f.push(`VALUES ?model { ${[...state.models].map(m => `"${m}"`).join(" ")} }`);
+  const f = [`FILTER (STR(?model) = "${state.model}")`];
   for (const x of state.dropped) f.push(`FILTER NOT EXISTS { ?run prov:used/rdfs:label "${x}" }`);
   if (state.verifiedOnly) f.push(`FILTER (?unverified = false)`);
   document.getElementById("filters").textContent = f.length ? "# added by your choices\n" + f.join("\n") : "# no extra filters";
@@ -171,22 +248,53 @@ function card() {
   document.getElementById("card").innerHTML = `
     <h3>${d.label}</h3>
     <div>H0 = <b>${d.value}</b> <sup>+${d.up}</sup><sub>−${d.dn}</sub>
-      <span class="badge ${d.verified ? "ok" : "todo"}">${d.verified ? "verified" : "to check"}</span></div>
+      <span class="badge ${d.verified ? "ok" : "todo"}">${d.verified ? "no open checks" : "to check"}</span></div>
     <dl>
       <dt>Source</dt><dd><a href="${d.src}" target="_blank" rel="noopener">${d.cite}</a></dd>
-      <dt>Model</dt><dd>${d.model}</dd>
-      <dt>Data products</dt><dd>${list(d.data)}</dd>
-      <dt>External priors</dt><dd>${list(d.prior)}</dd>
+      <dt>Model</dt><dd>${modelLabel(d.model)}</dd>
+      <dt>Data products</dt><dd>${d.data.map(x => productName(x) + (products[x].cuts ? ` · ${products[x].cuts.replaceAll("<", "&lt;")}` : "")).join("<br>")}</dd>
+      <dt>Priors</dt><dd>${list(d.prior)}</dd>
       <dt>Codes</dt><dd>${list(d.code)}</dd>
       ${d.informedBy.length ? `<dt>Builds on</dt><dd>${d.informedBy.map(i => byId[i] ? byId[i].label : i).join(", ")}</dd>` : ""}
+      <dt>Value traced to</dt><dd>${d.sourceLine.length ? d.sourceLine.join("<br>") : "not traced yet"}</dd>
       ${d.note.length ? `<dt>Still to check</dt><dd>${d.note.join("; ")}</dd>` : ""}
     </dl>
     ${d.id === state.ref ? "" : `<button id="mkref">Use as reference</button>`}`;
   const b = document.getElementById("mkref");
-  if (b) b.onclick = () => { state.ref = d.id; card(); render(); };
+  if (b) b.onclick = () => {
+    state.ref = d.id; info.close(); card(); render();
+    document.querySelector(".stats").scrollIntoView({block:"start"});
+  };
 }
 
-controls(); render();
+const compact = matchMedia("(max-width: 1160px)");
+const info = document.getElementById("info");
+const panel = document.getElementById("filterPanel");
+function layout() {
+  info.close();
+  panel.open = !compact.matches;
+  const target = compact.matches ? info : document.querySelector(".right");
+  target.insertBefore(document.getElementById("card"), target.querySelector("details"));
+  render();
+}
+document.getElementById("close").onclick = () => info.close();
+const placeholder = document.getElementById("card").innerHTML;
+function resetView(model) {
+  Object.assign(state, initialState(model));
+  document.getElementById("card").innerHTML = placeholder;
+  document.getElementById("verifiedOnly").checked = document.getElementById("hideShared").checked = false;
+  controls(); render();
+}
+document.getElementById("reset").onclick = () => {
+  resetView(); layout(); window.scrollTo(0,0);
+};
+document.getElementById("showPlot").onclick = () => {
+  if (compact.matches) panel.open = false;
+  document.querySelector(".stats").scrollIntoView();
+};
+compact.addEventListener("change", layout);
+window.addEventListener("resize", render);
+controls(); layout();
 </script>
 </body>
 </html>

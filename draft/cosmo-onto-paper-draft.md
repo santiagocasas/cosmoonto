@@ -296,9 +296,9 @@ WHERE {
 
 Query 3 is the core demonstration: the S₈ tension between the Planck and KiDS-1000 constraints is surfaced automatically from the graph structure, with no natural-language parsing required. Query 4 illustrates the PROV-O compatibility: the same query works using generic `prov:used` and `prov:wasGeneratedBy` without any cosmology-specific predicates.
 
-**Query 5: Transitive tension inference via OWL-RL reasoning**
+**Query 5: Tension as a declared rule, not an axiom**
 
-A key ontology-specific capability is demonstrated with OWL-RL closure. The `cosmo:inTensionWith` property is declared as both `owl:SymmetricProperty` and `owl:TransitiveProperty`, with a property chain axiom deriving it from `cosmo:comparesConstraint`. This means tension relations propagate logically through the graph.
+Whether two constraints are "in tension" depends on a number crossing a threshold. OWL has no arithmetic, so the ontology cannot decide this by itself, and it should not try. `cosmo:inTensionWith` is therefore declared symmetric and nothing more: it is never asserted by hand and never inferred by the reasoner. A short, visible rule (`kg/rules/in-tension.rq`) adds the relation when a computed `cosmo:TensionMetric` comparing two constraints reaches the declared threshold, 2σ by default. Changing the threshold is a one-line, recorded choice rather than an edit to the data.
 
 ```sparql
 SELECT DISTINCT ?constraintA ?labelA ?constraintB ?labelB
@@ -310,14 +310,7 @@ WHERE {
 }
 ```
 
-Before OWL-RL reasoning, the prototype KG contains two explicit `inTensionWith` assertions:
-- Planck S₈ ↔ KiDS S₈
-- Planck S₈ ↔ DES Y3 S₈
-
-After OWL-RL closure, a third inferred relationship appears:
-- DES Y3 S₈ ↔ KiDS S₈
-
-This transitive inference is logically entailed by the ontology axioms: if DES Y3 is in tension with Planck, and Planck is in tension with KiDS, then DES Y3 is in tension with KiDS. The query result grows from 2 to 3 rows, demonstrating that the ontology makes implicit relationships explicit. This is the key evidence that CosmoOnto is more than a typed schema — it is an ontology that enables deductive reasoning over cosmological results.
+On the prototype graph the query returns no rows before the rule is applied, and two after it: Planck S₈ against KiDS-1000 S₈ (2.5σ) and Planck S₈ against DES Y3 S₈ (2.3σ). It does not return DES Y3 against KiDS-1000. An earlier version of the ontology declared the relation transitive and did return that pair; but the two lensing results agree with each other, and tension is not transitive. We keep this as a design lesson: the ontology makes the inputs and the outcome of a tension calculation attributable, while the decision of what counts as a tension stays in an explicit rule that a reader can inspect and change. On the 29-analysis H₀ and w₀–w_a compilation the same rule yields 38 pairs at or above 2σ.
 
 ---
 

@@ -1,0 +1,131 @@
+task: W1
+item: desi-dr2-cmb-w0wa
+w1_input: 1e44668f520aa452c2354b0ff593211a68fc8fc8874d0c5d65118cc8310551c0
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'to_verify: null'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:09:21.451772+00:00'
+claims:
+- field: statistic
+  value: posterior-mean
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section IV, paragraph 2
+  quote: For 1D marginalized posterior results we quote the mean and standard deviation
+    when the distributions are symmetric and the 68\% minimal credible interval when
+    they are not.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper explicitly states that means and standard deviations are quoted
+    for symmetric distributions.
+- field: datasets
+  value:
+  - DESI BAO
+  - CMB
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML lists specific Planck likelihoods (CamSpec, Simall, Commander) and
+    ACT lensing. The paper text confirms these are the components of the 'CMB' likelihood
+    used in the baseline analysis (Section III.C).
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML does not explicitly state the CL, but the errors provided match the
+    68% credible intervals reported in the paper.
+- field: constraints.w0.value
+  value: -0.42
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the value in Table V.
+- field: constraints.w0.err_plus
+  value: 0.21
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the error in Table V.
+- field: constraints.w0.err_minus
+  value: 0.21
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the error in Table V.
+- field: constraints.wa.value
+  value: -1.75
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the value in Table V.
+- field: constraints.wa.err_plus
+  value: 0.58
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the error in Table V.
+- field: constraints.wa.err_minus
+  value: 0.58
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB'
+  quote: DESI+CMB & $0.353\pm 0.021$ & $63.6^{+1.6}_{-2.1}$ & --- & $-0.42\pm 0.21$
+    & $-1.75\pm 0.58$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches the error in Table V.
+- field: to_verify
+  question: w0, wa prior ranges (paper refers to Table 2 of its ref. 38)
+  value: null
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section III.D, paragraph 1
+  quote: Prior ranges on all sampled parameters match those given in Table 2 of \cite{DESI2024.VI.KP7A}.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper states the priors match Ref 38 (DESI2024.VI.KP7A) but does not list
+    the specific numerical ranges for w0 and wa in the provided text excerpts.

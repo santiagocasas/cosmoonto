@@ -1,0 +1,121 @@
+task: W1
+item: cchp-2025-jwst-trgb
+w1_input: 8cd54c5335f7120b447d5816d706769d4340ca6b224cfaf1b889c6785b592bc8
+stage: verify
+issues:
+- 'statistic: check agreement'
+- 'datasets: check agreement'
+- 'cl: check agreement'
+- 'cl: VALUE_NOT_IN_QUOTE'
+- 'constraints.H0.err_stat: check agreement'
+- 'ladder.anchors: VALUE_NOT_IN_QUOTE'
+- 'constraints.H0.err_stat: first pass reported [1.79]; compare attempts'
+- 'statistic: first pass reported [''best-fit'']; compare attempts'
+- 'datasets: first pass reported [''jwst-trgb+sn-ia-calibrators'']; compare attempts'
+- 'ladder.anchors: first pass reported [''ngc4258-maser'']; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T02:08:01.774193+00:00'
+claims:
+- field: statistic
+  value: peak marginalized \ho distributions
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Section Markov Chain Monte Carlo Analysis, text.txt line 632
+  quote: 'Using B-band \csp \sn data and the new \jwst data, we obtained the following
+    peak marginalized \ho distributions: 68.81 $\pm$ 1.79 \hounits for the TRGB'
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper calls this the peak of a marginalized distribution, not a best fit.
+    The methods also describe adopted parameter fits using 16th, 50th and 84th percentiles,
+    but the sentence attached to this value explicitly says 'peak marginalized'.
+- field: datasets
+  value:
+  - TRGB + \csp B band
+  - 11 SN calibrators
+  - \jwst distances only
+  - z$>$0.01
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table Summary of \ho Values and Statistical Uncertainties, TRGB JWST-only row,
+    text.txt line 701
+  quote: 68.81      &       +1.80 -1.77       &       TRGB + \csp B band ; 11 SN calibrators,
+    \jwst distances only, z$>$0.01   &    {\ttfamily pymc}  \\
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML identifies JWST TRGB and SN-Ia calibrators but omits the CSP B-band
+    data, the 11-calibrator count, and the redshift cut. The conclusions instead emphasize
+    the adopted full HST+JWST sample, which is a different data combination.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Section Markov Chain Monte Carlo Analysis, text.txt line 626; percentile endpoints
+    define the central interval
+  quote: The adopted parameter fits are given by the marginalized distributions and
+    uncertainties quoted are 16th, 50th and 84th percentiles.
+  confidence: medium
+  agrees_with_yaml: false
+  note: The YAML has no confidence-level field. The explicitly quoted 16th and 84th
+    percentile endpoints define a central 68% interval; the paper does not separately
+    print '68%'.
+- field: constraints.H0.value
+  value: 68.81
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table pymc MCMC Parameter Output, TRGB$_{JWST}$ column, H$_0$ row, text.txt
+    line 667
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22 & 68.81 $\pm$ 1.80 & 67.80 $\pm$  2.17\tablenotemark{a}
+    & 69.02 $\pm$ 1.56
+  confidence: high
+  agrees_with_yaml: true
+  note: The abstract and MCMC prose also give 68.81. The conclusions quote a different
+    adopted result for the full HST+JWST sample, not for this JWST-only analysis.
+- field: constraints.H0.err_stat
+  value: 1.8
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Table pymc MCMC Parameter Output, TRGB$_{JWST}$ column, H$_0$ row, text.txt
+    line 667
+  quote: H$_0$ (\hounits) &  70.39 $\pm$ 1.22 & 68.81 $\pm$ 1.80 & 67.80 $\pm$  2.17\tablenotemark{a}
+    & 69.02 $\pm$ 1.56
+  confidence: high
+  agrees_with_yaml: false
+  note: The preferred main MCMC table gives 1.80, whereas the YAML, abstract, and
+    MCMC prose give 1.79. The separate summary of H0 values gives asymmetric statistical
+    errors of +1.80 and -1.77 for this row.
+- field: constraints.H0.err_sys
+  value: 1.32
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: Abstract, text.txt line 99
+  quote: Based on our new \jwst data only, and tying into \sne, we find values of
+    \ho = 68.81 $\pm$  1.79 (stat) $\pm$ 1.32 (sys) for the TRGB
+  confidence: high
+  agrees_with_yaml: true
+  note: The absolute systematic uncertainty of 1.32 is quoted in the abstract. The
+    Error Budget separately lists a 1.9% systematic error for JWST TRGB; no alternative
+    absolute JWST-only systematic value is stated there.
+- field: ladder.anchors
+  question: ladder.anchors
+  value:
+  - ngc4258-maser
+  source:
+    arxiv: '2408.06153'
+    version: v3
+  loc: 'Section The Chicago-Carnegie Hubble Program: An Overview, text.txt line 163'
+  quote: In addition, we obtained observations of \ngc~4258, a galaxy  that is host
+    to H$_2$O megamasers, and which provides a  geometric distance and our absolute
+    calibration.
+  confidence: high
+  agrees_with_yaml: true
+  note: The JWST-only calibration uses NGC 4258 alone, with its geometric maser distance.
+    Other anchors discussed elsewhere in the paper belong to external checks or the
+    earlier HST calibration, not this analysis.

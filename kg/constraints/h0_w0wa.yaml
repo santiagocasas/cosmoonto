@@ -7,15 +7,59 @@
 # Provenance rules
 #   - Every number was read from the cited source on the date in `transcribed`.
 #   - `loc` says where in the source the number sits.
+#   - `source_lines` (optional, per constraint): [file, line, verbatim quote] from
+#     swarm/corpus/<arxiv><version>/<file> (gitignored). The build checks that the
+#     quotes contain the value and errors at the stated precision; `validate.py
+#     source-lines` checks each quote is on its line. This traces the number only;
+#     it does not close any `to_verify` item.
 #   - `to_verify` lists fields filled from general knowledge of the paper and
 #     NOT yet checked against the text. Empty list = everything checked.
 #   - value: null means the row is a placeholder; the number still has to be read.
 #
 # Units: H0 in km/s/Mpc. Errors are 68% unless `cl` says otherwise.
-# First pass: 2026-11-13. Not yet reviewed by a human.
+# First pass: 2026-11-13. Accepted numerical resolutions: swarm/out/W1-numerical-review.yaml.
 
 schema_version: 0.1
 transcribed: 2026-11-13
+
+# Selections used by the analyses below. Overlap groups are explicit pairwise
+# statements within each list, not a transitive closure or a covariance model.
+products:
+  planck-2018-ttteee:
+    release: Planck 2018 PR3
+    label: Planck 2018 PR3
+    source: 1807.06209v4
+  planck-large-scale:
+    release: Planck 2018 PR3
+    likelihood: Plik lite
+    label: Planck PR3 Plik lite (cut)
+    multipoles: "TT ℓ < 1000; TE/EE ℓ < 600"
+    source: 2503.14452v2
+  planck-camspec-ttteee:
+    release: Planck NPIPE PR4
+    likelihood: CamSpec
+    label: Planck PR4 CamSpec
+    multipoles: "TT/TE/EE ℓ ≥ 30"
+    source: 2503.14738v3
+  planck-camspec-cut-ttteee:
+    release: Planck NPIPE PR4
+    likelihood: CamSpec
+    label: Planck PR4 CamSpec (cut)
+    multipoles: "v12.7: TT/TE 30 < ℓ < 1000; EE 30 < ℓ < 600"
+    source: 2607.13283v1
+  planck-sroll2: {label: Planck low-ℓ EE · SRoll2, likelihood: SRoll2}
+  planck-simall: {label: Planck low-ℓ EE · SimAll, likelihood: SimAll}
+  planck-commander: {label: Planck low-ℓ TT · Commander, likelihood: Commander}
+  planck-2018-lowE: {label: Planck 2018 low-ℓ EE, release: Planck 2018 PR3, likelihood: SimAll}
+  planck-act-dr6-lensing: {label: Planck + ACT DR6 lensing}
+  act-dr6-ttteee: {label: ACT DR6 TT/TE/EE}
+  spt3g-d1-ttteee: {label: SPT-3G D1 TT/TE/EE}
+
+observation_overlap:
+  - [planck-2018-ttteee, planck-large-scale, planck-camspec-ttteee, planck-camspec-cut-ttteee]
+  - [planck-2018-lowE, planck-simall, planck-sroll2]
+  - [planck-act-dr6-lensing, act-dr6-lensing]
+  - [planck-act-dr6-lensing, planck-lensing]
 
 analyses:
 
@@ -32,22 +76,24 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: CosmoMC, likelihood: Plik}
     constraints:
-      - {parameter: H0, value: 67.4, err_plus: 0.5, err_minus: 0.5, loc: "abstract"}
-    to_verify: [neutrinos, codes, "Table 2 gives more digits than the abstract"]
+      - {parameter: H0, value: 67.36, err_plus: 0.54, err_minus: 0.54, loc: "Table 2, TT,TE,EE+lowE+lensing",
+         source_lines: [[text.txt, 2396, 'H_0=(67.36 \pm 0.54)\Hunit}{\shortall\dataplus\lensing}']]}
+    to_verify: [neutrinos, codes]
 
   - id: act-dr6-pact-lb
     label: P-ACT + CMB lensing + DESI DR1 BAO
     probe_class: cmb+bao
     route: inverse-distance-ladder
     source: {arxiv: "2503.14452", doi: "10.1088/1475-7516/2025/11/062", version: v2}
-    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr1-bao]
+    datasets: [act-dr6-ttteee, planck-large-scale, planck-sroll2, act-dr6-lensing, planck-lensing, desi-dr1-bao]
     model: flat-LCDM
     neutrinos: {sum_mnu: fixed, value_eV: 0.06}
     external_priors: []
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.22, err_plus: 0.36, err_minus: 0.36, loc: "abstract"}
+      - {parameter: H0, value: 68.22, err_plus: 0.36, err_minus: 0.36, loc: "abstract",
+         source_lines: [[text.txt, 1082, 'H_0=68.22\pm0.36~{\rm km/s/Mpc} \ (\pactlb)']]}
     to_verify: [neutrinos, codes, "exact Planck multipole cut in P-ACT"]
 
   - id: act-dr6-pact-lb2
@@ -55,14 +101,15 @@ analyses:
     probe_class: cmb+bao
     route: inverse-distance-ladder
     source: {arxiv: "2503.14452", doi: "10.1088/1475-7516/2025/11/062", version: v2}
-    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr2-bao]
+    datasets: [act-dr6-ttteee, planck-large-scale, planck-sroll2, act-dr6-lensing, planck-lensing, desi-dr2-bao]
     model: flat-LCDM
     neutrinos: {sum_mnu: fixed, value_eV: 0.06}
     external_priors: []
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.43, err_plus: 0.27, err_minus: 0.27, loc: "abstract; Appendix H"}
+      - {parameter: H0, value: 68.43, err_plus: 0.27, err_minus: 0.27, loc: "abstract; Appendix H",
+         source_lines: [[text.txt, 1086, 'H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)']]}
     to_verify: [neutrinos, codes]
 
   - id: spt3g-d1
@@ -77,7 +124,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 66.66, err_plus: 0.60, err_minus: 0.60, loc: "abstract"}
+      - {parameter: H0, value: 66.66, err_plus: 0.60, err_minus: 0.60, loc: "abstract",
+         source_lines: [[text.txt, 60, 'We report a Hubble constant of $H_0=66.66\pm0.60\,\kmsmpc$ from SPT-3G alone']]}
     to_verify: [neutrinos, codes, "optical-depth prior used for SPT alone"]
 
   - id: cmb-spa
@@ -85,14 +133,17 @@ analyses:
     probe_class: cmb
     route: inverse-distance-ladder
     source: {arxiv: "2506.20707", doi: "10.1103/7wt3-9v2y", version: v2}
-    datasets: [spt3g-d1-ttteee, act-dr6-ttteee, planck-2018-ttteee, cmb-lensing]
+    datasets: [spt3g-d1-ttteee, act-dr6-ttteee, planck-large-scale, planck-act-dr6-lensing, spt3g-lensing]
     model: flat-LCDM
     neutrinos: {sum_mnu: fixed, value_eV: 0.06}
     external_priors: []
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 67.19, err_plus: 0.38, err_minus: 0.38, loc: "abstract (published version)"}
+      # source_lines: \replace{old}{new} prints its second argument.
+      - {parameter: H0, value: 67.19, err_plus: 0.38, err_minus: 0.38, loc: "abstract (published version)",
+         source_lines: [[text.txt, 62, 'with $H_0=\replace{67.24\pm0.35}{67.19\pm0.38}\,\kmsmpc$'],
+                        [text.txt, 3530, '\newcommand{\replace}[2]{{}{\RR{#2}}}']]}
     notes: "arXiv v1 quoted 67.24 +/- 0.35; the published value differs. Keep `version` explicit."
     to_verify: [neutrinos, codes, datasets]
 
@@ -110,7 +161,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya}
     constraints:
-      - {parameter: H0, value: 68.51, err_plus: 0.58, err_minus: 0.58, loc: "Eq. 19; Table V"}
+      - {parameter: H0, value: 68.51, err_plus: 0.58, err_minus: 0.58, loc: "Eq. 19; Table V",
+         source_lines: [[text.txt, 747, 'DESI+BBN & $0.2977\pm 0.0086$ & $68.51\pm 0.58$']]}
     to_verify: []
 
   - id: desi-dr2-bbn-thetastar
@@ -127,7 +179,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya}
     constraints:
-      - {parameter: H0, value: 68.45, err_plus: 0.47, err_minus: 0.47, loc: "Eq. 20; Table V"}
+      - {parameter: H0, value: 68.45, err_plus: 0.47, err_minus: 0.47, loc: "Eq. 20; Table V",
+         source_lines: [[text.txt, 827, '{H_0 = (68.45\pm 0.47)\;\kmsMpc}{DESI+BBN+$\theta_\ast$}']]}
     to_verify: ["numerical theta* prior"]
 
   - id: desi-dr2-cmb-lcdm
@@ -142,7 +195,8 @@ analyses:
     statistic: posterior-mean
     codes: {boltzmann: CAMB, sampler: Cobaya, likelihood: CamSpec}
     constraints:
-      - {parameter: H0, value: 68.17, err_plus: 0.28, err_minus: 0.28, loc: "Eq. 21; Table V"}
+      - {parameter: H0, value: 68.17, err_plus: 0.28, err_minus: 0.28, loc: "Eq. 21; Table V",
+         source_lines: [[text.txt, 749, 'DESI+CMB & $0.3027\pm 0.0036$ & $68.17\pm 0.28$']]}
     to_verify: []
 
   # ------------------------------------------------------- distance ladder
@@ -254,7 +308,9 @@ analyses:
     blinded: true
     codes: {}
     constraints:
-      - {parameter: H0, value: 71.6, err_plus: 3.9, err_minus: 3.3, loc: "abstract (published version)"}
+      - {parameter: H0, value: 71.6, err_plus: 3.9, err_minus: 3.3, loc: "abstract (published version)",
+         source_lines: [[text.txt, 78, '\newcommand{\hnotflcdmonea}{71.6^{+3.9}_{-3.3}}'],
+                        [text.txt, 222, '$H_0=\hnotflcdmonea$ \ksmpc.']]}
     notes: "8 time-delay lenses. arXiv v2 quoted 72.1; value changed between versions."
     to_verify: [statistic, codes]
 
@@ -266,12 +322,15 @@ analyses:
     datasets: [gwtc-4.0, glade-plus, gw170817]
     model: flat-LCDM
     external_priors: []
-    statistic: posterior
+    statistic: posterior-median
+    cl: 68.3
     codes: {}
     constraints:
-      - {parameter: H0, value: null, loc: "abstract"}
-    notes: "141 dark sirens (FAR < 0.25/yr) + bright siren GW170817. PLACEHOLDER: value not yet read."
-    to_verify: [value, "H0 prior range", "population model"]
+      - {parameter: H0, value: 76.6, err_plus: 13.0, err_minus: 9.5, loc: "abstract, FullPop-4.0 + GW170817, median and 68.3% credible interval",
+         source_lines: [[text.txt, 2214, '\newcommand{\HzeroCatFullpopCombinedsixty}{\ensuremath{76.6}_{-9.5}^{+13.0}}'],
+                        [text.txt, 1038, 'This value is reported as a median with 68.3\% (90\%) symmetric credible interval']]}
+    notes: "141 dark sirens (FAR < 0.25/yr) + bright siren GW170817. GLADE+ catalog, FullPop-4.0."
+    to_verify: ["H0 prior range", "population model"]
 
   # ------------------------------------------------------- dynamical DE
   - id: desi-dr2-cmb-w0wa
@@ -388,7 +447,8 @@ analyses:
     statistic: posterior-mean
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.52, err_plus: 0.62, err_minus: 0.62, loc: "abstract"}
+      - {parameter: H0, value: 68.52, err_plus: 0.62, err_minus: 0.62, loc: "abstract",
+         source_lines: [[text.txt, 659, 'DESI+BBN+$\theta_\ast$ & $0.2948\pm 0.0074$ & $68.52\pm 0.62$']]}
     to_verify: ["numerical BBN and theta* priors (differ from DR2)", codes]
 
   - id: des-dovekie-cmb-desi-dr2-w0wa
@@ -459,27 +519,161 @@ analyses:
     probe_class: cmb+sn+bao+3x2pt
     route: inverse-distance-ladder
     source: {arxiv: "2601.14559", doi: "10.1103/nnlj-gyr2", version: v1}
-    datasets: [des-y6-3x2pt, desi-dr2-bao, des-dovekie, spt-clusters, cmb-primary]
+    datasets: [des-y6-3x2pt, desi-dr2-bao, des-dovekie, spt-clusters, planck-large-scale, planck-simall, act-dr6-ttteee, spt3g-d1-ttteee]
     model: flat-LCDM
     neutrinos: {sum_mnu: varied}
     external_priors: []
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2, loc: "abstract (quoted as h = 0.683 +0.003 -0.002)"}
+      - {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2, loc: "abstract (quoted as h = 0.683 +0.003 -0.002)",
+         source_lines: [[text.txt, 336, '$h = 0.683^{+0.003}_{-0.002}$']]}
     to_verify: [neutrinos, "which CMB datasets", "SN sample"]
 
-  - id: act-dr6-ede
-    label: P-ACT + CMB lensing + DESI DR1 BAO (early dark energy)
+  # Axion-like EDE, n=3. Approved additions 2026-12-15: swarm/out/EDE-review.yaml.
+  # Parameter ranges are sampling priors, not external H0 calibrations.
+  - id: olympics-ede
+    label: Olympics · Planck 2018 + lensing + BAO
     probe_class: cmb+bao
     route: inverse-distance-ladder
-    source: {arxiv: "2503.14454", doi: "10.1088/1475-7516/2025/11/063", version: v2}
-    datasets: [act-dr6-ttteee, planck-large-scale, act-dr6-lensing, planck-lensing, desi-dr1-bao]
+    source: {arxiv: "2107.10291", version: v2}
+    datasets: [planck-2018-ttteee, planck-2018-lowE, planck-2018-lensing, boss-dr12-bao, sdss-dr7-mgs-bao, 6dfgs-bao]
     model: EDE
+    model_priors:
+      - {f_EDE: [0, 0.3], log10_zc: [3, 4.5], theta_i: [0, 3]}
+    external_priors: []
+    statistic: posterior-mean
+    codes: {}
+    constraints:
+      # source_lines: Table 2 is imported from this sheet of the arXiv source.
+      - {parameter: H0, value: 68.51, err_plus: 0.55, err_minus: 0.55, loc: "Table 2, EDE (Test A)",
+         source_lines: [[src/sheets/H0Table_nohalofit.csv, 12, '\edetable,3,68.51 \pm 0.55']]}
+    notes: "Posterior standard deviation; non-Gaussian posterior. SH0ES used for comparison only."
+    to_verify: [neutrinos, codes]
+
+  - id: act-dr6-ede-act
+    label: ACT DR6 + Planck low-ℓ EE (Sroll2)
+    probe_class: cmb
+    route: inverse-distance-ladder
+    source: &act_ede_source {arxiv: "2503.14454", doi: "10.1088/1475-7516/2025/11/063", version: v2}
+    datasets: [act-dr6-ttteee, planck-sroll2]
+    model: EDE
+    model_priors: &act_ede_priors
+      - {f_EDE: [0.001, 0.5], log10_zc: [3, 4.3], theta_i: [0.1, 3.1]}
     external_priors: []
     statistic: posterior
     codes: {}
     constraints:
-      - {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5, loc: "abstract"}
+      - {parameter: H0, value: 67.5, err_plus: 0.9, err_minus: 1.7, loc: "Early dark energy, ACT (68%)",
+         source_lines: [[text.txt, 459, 'H_0 &=& 67.5^{+0.9}_{-1.7} \quad (68\%, \act)']]}
+    to_verify: [neutrinos, codes, statistic]
+
+  - id: act-dr6-ede-pact
+    label: P-ACT (Planck + ACT DR6)
+    probe_class: cmb
+    route: inverse-distance-ladder
+    source: *act_ede_source
+    datasets: [act-dr6-ttteee, planck-large-scale, planck-sroll2]
+    model: EDE
+    model_priors: *act_ede_priors
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 69.3, err_plus: 0.9, err_minus: 1.5, loc: "Early dark energy, P-ACT (68%)",
+         source_lines: [[text.txt, 460, 'H_0 &=& 69.3^{+0.9}_{-1.5}'],
+                        [text.txt, 461, '(68\%, \pact) \label{eq.ede_h0_pact}']]}
+    to_verify: [neutrinos, codes, statistic]
+
+  - id: act-dr6-ede-pact-lb-boss
+    label: P-ACT + lensing + BOSS/eBOSS BAO
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: *act_ede_source
+    datasets: [act-dr6-ttteee, planck-large-scale, planck-sroll2, act-dr6-lensing, planck-lensing, boss-dr12-bao, eboss-dr16-lrg-bao]
+    model: EDE
+    model_priors: *act_ede_priors
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 69.2, err_plus: 0.7, err_minus: 1.3, loc: "Early dark energy, P-ACT-LB_BOSS (68%)",
+         source_lines: [[text.txt, 470, '$H_0=69.2^{+0.7}_{-1.3}$~km/s/Mpc (68\%, \pactlbb)']]}
+    to_verify: [neutrinos, codes, statistic]
+
+  - id: act-dr6-ede
+    label: P-ACT + lensing + DESI DR1 BAO
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: *act_ede_source
+    datasets: [act-dr6-ttteee, planck-large-scale, planck-sroll2, act-dr6-lensing, planck-lensing, desi-dr1-bao]
+    model: EDE
+    model_priors: *act_ede_priors
+    external_priors: []
+    statistic: posterior
+    codes: {}
+    constraints:
+      - {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5, loc: "abstract",
+         source_lines: [[text.txt, 466, 'H_0 &=& 69.9^{+0.8}_{-1.5}'],
+                        [text.txt, 467, '(68\%, \pactlb) \label{eq.ede_h0_pactlb}']]}
     notes: "Same data as act-dr6-pact-lb, different model. Posterior is prior-volume sensitive in EDE."
-    to_verify: ["dataset combination for the EDE fit", "EDE priors", codes]
+    to_verify: [neutrinos, codes, statistic]
+
+  - id: world-cup-ii-ede-cmb
+    label: World Cup II · CMB
+    probe_class: cmb
+    route: inverse-distance-ladder
+    source: &wc_ede_source {arxiv: "2607.13283", version: v1}
+    datasets: [planck-camspec-cut-ttteee, planck-commander, planck-sroll2, act-dr6-ttteee, spt3g-d1-ttteee, spt3g-lensing, act-dr6-lensing, planck-lensing]
+    model: EDE
+    neutrinos: {sum_mnu: free}
+    model_priors: &wc_ede_priors
+      - {f_EDE: [0.0001, 0.3], log10_zc: [3, 4], theta_i: [0.01, 3.1]}
+      - {H0: [60, 80], sum_mnu_meV: [0, 30000]}
+    external_priors: []
+    statistic: posterior
+    cl: null
+    codes: {boltzmann: AxiCLASS}
+    constraints:
+      # source_lines: Table 16 (CMB only); the paper does not state the interval probability.
+      - {parameter: H0, value: 69.0, err_plus: 1.1, err_minus: 1.1, loc: "Table 16, EDE",
+         source_lines: [[text.txt, 1736, '\ede & $69.0 \pm 1.1$']]}
+    to_verify: [central statistic, credible interval probability]
+
+  - id: world-cup-ii-ede-bao
+    label: World Cup II · CMB + DESI DR2
+    probe_class: cmb+bao
+    route: inverse-distance-ladder
+    source: *wc_ede_source
+    datasets: [planck-camspec-cut-ttteee, planck-commander, planck-sroll2, act-dr6-ttteee, spt3g-d1-ttteee, spt3g-lensing, act-dr6-lensing, planck-lensing, desi-dr2-bao]
+    model: EDE
+    neutrinos: {sum_mnu: free}
+    model_priors: *wc_ede_priors
+    external_priors: []
+    statistic: posterior
+    cl: null
+    codes: {boltzmann: AxiCLASS}
+    constraints:
+      # source_lines: Table 15 (CMB+BAO).
+      - {parameter: H0, value: 69.95, err_plus: 0.92, err_minus: 0.92, loc: "Table 15, EDE",
+         source_lines: [[text.txt, 1707, '\ede & $69.95 \pm 0.92$']]}
+    to_verify: [central statistic, credible interval probability]
+
+  - id: world-cup-ii-ede-sn
+    label: World Cup II · CMB + DESI DR2 + Pantheon+
+    probe_class: cmb+bao+sn
+    route: inverse-distance-ladder
+    source: *wc_ede_source
+    datasets: [planck-camspec-cut-ttteee, planck-commander, planck-sroll2, act-dr6-ttteee, spt3g-d1-ttteee, spt3g-lensing, act-dr6-lensing, planck-lensing, desi-dr2-bao, pantheon-plus]
+    model: EDE
+    neutrinos: {sum_mnu: free}
+    model_priors: *wc_ede_priors
+    external_priors: []
+    statistic: posterior
+    cl: null
+    codes: {boltzmann: AxiCLASS}
+    constraints:
+      # source_lines: Table 12 (CMB+BAO+SN).
+      - {parameter: H0, value: 69.76, err_plus: 0.87, err_minus: 0.87, loc: "Table 12, EDE (uncalibrated Pantheon+)",
+         source_lines: [[text.txt, 1618, '\ede & $69.76 \pm 0.87$']]}
+    to_verify: [central statistic, credible interval probability]

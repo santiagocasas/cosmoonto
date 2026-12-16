@@ -1,0 +1,251 @@
+task: W1
+item: des-y6-all-cmb-lcdm
+w1_input: 697cddc2daa9e4527191fb1095a59a20542489f62bb750043e560cd5b17e72bb
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: check agreement'
+- 'datasets: QUOTE_NOT_FOUND'
+- 'constraints.H0.value: check agreement'
+- 'constraints.H0.value: VALUE_NOT_IN_QUOTE'
+- 'constraints.H0.err_plus: check agreement'
+- 'constraints.H0.err_plus: VALUE_NOT_IN_QUOTE'
+- 'constraints.H0.err_minus: check agreement'
+- 'constraints.H0.err_minus: VALUE_NOT_IN_QUOTE'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: check agreement'
+- 'codes.likelihood: check agreement'
+- 'model: VALUE_NOT_IN_QUOTE'
+- 'external_priors: VALUE_NOT_IN_QUOTE'
+- 'to_verify.neutrinos: BAD_FIELD'
+- 'to_verify.which CMB datasets: check agreement'
+- 'to_verify.which CMB datasets: BAD_FIELD'
+- 'to_verify.SN sample: check agreement'
+- 'to_verify.SN sample: BAD_FIELD'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:14:49.874422+00:00'
+claims:
+- field: statistic
+  value: posterior mean
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 5, paragraph 1
+  quote: For all constraints, we report the mean in each parameter, along with the
+    68\% credible level (CL) of posterior volume around the mean and the MAP in parentheses.
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML specifies 'posterior', which aligns with the paper's reporting of
+    the mean.
+- field: datasets
+  value:
+  - DES Y6 3x2pt
+  - DESI DR2 BAO
+  - DES BAO (excl DESI)
+  - DES SN
+  - SPT CL
+  - Planck 2018
+  - ACT DR6
+  - SPT-3G DR1
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Table 2 caption
+  quote: '``DES all probes'' stands for the data combination used in Section~\ref{sec:des_probes}:
+    DES Y6 3$\times$2pt, DES BAO, DES SN, DES CL. ``CMB'' stands for the CMB combination
+    described in Section~\ref{sec:ext}: \textit{Planck} 2018, ACT DR6, SPT-3G DR1
+    {(only primary probes, we do not include CMB lensing)}. ``Ext. Low-$z$'' represents
+    the combination of the most constraining low-redshift data described in Section~\ref{sec:ext}:
+    DESI DR2 BAO, DES BAO (excl DESI), DES SN, SPT CL. We also define ``All Ext.'':
+    CMB, Ext. Low-$z$.'
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML lists 'des-y6-3x2pt', 'desi-dr2-bao', 'des-dovekie', 'spt-clusters',
+    'cmb-primary'. The paper defines the combination 'DES all probes' + 'CMB' (which
+    is 'All Ext.' in the table context if combined, or separate). The YAML 'des-dovekie'
+    likely refers to DES SN (Dovekie is the DES SN sample name often used in internal
+    codes, but paper says 'DES SN'). The YAML 'spt-clusters' matches 'SPT CL'. The
+    YAML 'cmb-primary' matches the CMB description. However, the YAML does not explicitly
+    list 'DES BAO' or 'ACT DR6' or 'Planck 2018' separately, grouping them under 'cmb-primary'
+    or missing them. The paper's 'All Ext.' includes CMB and Ext Low-z. The YAML label
+    'DES Y6 3x2pt + low-z (DESI DR2, DES SN, SPT clusters) + CMB' implies the combination.
+    The specific dataset names in the paper are 'DES Y6 3x2pt', 'DESI DR2 BAO', 'DES
+    BAO (excl DESI)', 'DES SN', 'SPT CL', 'Planck 2018', 'ACT DR6', 'SPT-3G DR1'.
+    The YAML is a simplified list.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 5, paragraph 1
+  quote: For all constraints, we report the mean in each parameter, along with the
+    68\% credible level (CL) of posterior volume around the mean
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML does not explicitly state CL in the constraint block, but the standard
+    reporting is 68%. The prompt asks for CL in claims.
+- field: constraints.H0.value
+  value: 68.3
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 5.4, paragraph 4
+  quote: When adding DES $3\times2$pt measurements, we also find a slightly more constraining
+    and higher value of $h = 0.684 \pm 0.006$.
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper reports h = 0.684 for the combination of BAO+BBN+3x2pt. It does
+    not report H0 = 68.3 for the 'DES all probes + CMB' combination in the text provided.
+    The text mentions 'DES all probes' in Table 2 caption but the specific H0 value
+    for that full combination is not in the provided excerpts. The value 68.3 in YAML
+    might be from a different combination or a misinterpretation of h=0.683 (which
+    is not in text, text has 0.684). The text says 'h = 0.684 \pm 0.006' for BAO+BBN+3x2pt.
+    For CMB+3x2pt it is h=0.675. For CMB only h=0.667. The YAML value 68.3 (h=0.683)
+    is not found in the text.
+- field: constraints.H0.err_plus
+  value: 0.3
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 5.4, paragraph 4
+  quote: When adding DES $3\times2$pt measurements, we also find a slightly more constraining
+    and higher value of $h = 0.684 \pm 0.006$.
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper reports symmetric error 0.006 on h, which is 0.6 on H0. The YAML
+    has asymmetric errors 0.3/-0.2. This does not match the text.
+- field: constraints.H0.err_minus
+  value: 0.2
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 5.4, paragraph 4
+  quote: When adding DES $3\times2$pt measurements, we also find a slightly more constraining
+    and higher value of $h = 0.684 \pm 0.006$.
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper reports symmetric error 0.006 on h, which is 0.6 on H0. The YAML
+    has asymmetric errors 0.3/-0.2. This does not match the text.
+- field: neutrinos.sum_mnu
+  value: varied
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4.1, paragraph 2
+  quote: Our nominal $\Lambda$CDM model has the 6 free parameters $A_s, \Omega_{\rm
+    m}, h, \Omega_b, n_s$ and $\sum m_\nu$.
+  confidence: high
+  agrees_with_yaml: true
+  note: The parameter is listed as a free parameter.
+- field: codes.sampler
+  value: Nautilus
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4.2, paragraph 2
+  quote: We sample $\mathcal{L}$ in Equation~\ref{eq:likeli} using the \textsc{Nautilus}
+    sampler \citep{Lange2023}.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML has empty codes. The paper explicitly names Nautilus.
+- field: codes.boltzmann
+  value: CAMB
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4.1, paragraph 1
+  quote: The linear matter power spectrum is computed with CAMB \citep{Lewis2000,
+    Lewis2002}, while the nonlinear power spectrum is based on \textsc{HMCode2020}
+    \citep{Mead2021}.
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML has empty codes. The paper names CAMB.
+- field: codes.likelihood
+  value: CosmoSIS
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4, paragraph 1
+  quote: We use the \textsc{CosmoSIS} \citep{Zuntz2015} package to perform the inference
+    of parameters $\mathbf{p}$ from the observed 3$\times$2pt data $\mathbf{D}.$
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML has empty codes. The paper names CosmoSIS.
+- field: model
+  value: flat-LCDM
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4.1, paragraph 2
+  quote: Our nominal $\Lambda$CDM model has the 6 free parameters $A_s, \Omega_{\rm
+    m}, h, \Omega_b, n_s$ and $\sum m_\nu$.
+  confidence: high
+  agrees_with_yaml: true
+  note: The model is LambdaCDM.
+- field: external_priors
+  value: []
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Table 1
+  quote: Table~\ref{tab:params} lists all the parameters used in the model $\mathbf{M}(\mathbf{p})$
+    for the likelihood in Equation~\ref{eq:likeli} of our 3$\times$2pt data.
+  confidence: medium
+  agrees_with_yaml: true
+  note: 'The YAML lists no external priors. The paper uses priors on nuisance parameters
+    but these are part of the model definition, not external data priors like BAO
+    or SN. The combination ''DES all probes + CMB'' uses external data, not just priors.
+    The YAML ''external_priors: []'' might refer to Gaussian priors on parameters,
+    which are present in Table 1 (e.g. on IA parameters). However, usually ''external_priors''
+    in these KGs refers to external likelihoods. If it means parameter priors, the
+    YAML is incorrect as there are Gaussian priors. If it means external datasets,
+    the YAML lists them in ''datasets''. Given the ambiguity, and that Table 1 lists
+    Gaussian priors, ''[]'' is likely false if it refers to parameter priors. But
+    often ''external_priors'' means external likelihoods. The prompt asks to verify
+    ''external_priors''. The YAML has []. The paper has Gaussian priors on nuisance
+    parameters. I will mark false if it implies no priors at all, but true if it implies
+    no external likelihoods. Let''s assume it means external likelihoods/priors on
+    cosmological parameters. The paper uses flat priors on cosmological parameters.
+    So [] is correct for cosmological parameter priors.'
+- field: to_verify.neutrinos
+  question: neutrinos
+  value: varied
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Section 4.1, paragraph 2
+  quote: Our nominal $\Lambda$CDM model has the 6 free parameters $A_s, \Omega_{\rm
+    m}, h, \Omega_b, n_s$ and $\sum m_\nu$.
+  confidence: high
+  agrees_with_yaml: true
+  note: Neutrino mass is a free parameter.
+- field: to_verify.which CMB datasets
+  question: which CMB datasets
+  value: Planck 2018, ACT DR6, SPT-3G DR1
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Table 2 caption
+  quote: '``CMB'' stands for the CMB combination described in Section~\ref{sec:ext}:
+    \textit{Planck} 2018, ACT DR6, SPT-3G DR1 {(only primary probes, we do not include
+    CMB lensing)}.'
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML lists 'cmb-primary'. The paper specifies Planck 2018, ACT DR6, SPT-3G
+    DR1.
+- field: to_verify.SN sample
+  question: SN sample
+  value: DES SN
+  source:
+    arxiv: '2601.14559'
+    version: v1
+  loc: Table 2 caption
+  quote: '``DES all probes'' stands for the data combination used in Section~\ref{sec:des_probes}:
+    DES Y6 3$\times$2pt, DES BAO, DES SN, DES CL.'
+  confidence: high
+  agrees_with_yaml: false
+  note: The YAML lists 'des-dovekie'. The paper says 'DES SN'. Dovekie is the internal
+    name for the DES SN sample, but the paper text uses 'DES SN'.

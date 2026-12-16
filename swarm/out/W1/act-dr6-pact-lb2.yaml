@@ -1,0 +1,178 @@
+task: W1
+item: act-dr6-pact-lb2
+w1_input: 594d4499651d8e9ceecbc7aed5841f27af1ecd7022f7ee5cac8efaaa0a78daab
+stage: verify
+issues:
+- 'statistic: null'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'cl: null'
+- 'neutrinos.sum_mnu: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.boltzmann: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'statistic: first pass reported [''posterior-mean'']; compare attempts'
+- 'datasets: first pass reported [''P-ACT-LB2'']; compare attempts'
+- 'cl: first pass reported [68]; compare attempts'
+- 'neutrinos.sum_mnu: first pass reported [0.06]; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T00:40:07.093514+00:00'
+claims:
+- field: statistic
+  value: null
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Main cosmological-results table caption, Table tab:lcdm_params
+  quote: Marginalized constraints on the \LCDM\ sampled and derived parameters from
+    the ACT data
+  confidence: high
+  agrees_with_yaml: false
+  note: 'not stated: the text calls these marginalized constraints but does not identify
+    the P-ACT-LB2 H0 central value as a posterior mean or median. MAP best-fitting
+    parameter values are discussed separately and reported on LAMBDA, so the YAML
+    posterior-mean classification is not supported by the stated text.'
+- field: datasets
+  value:
+  - P-ACT
+  - CMB lensing from ACT and Planck
+  - DESI DR2 BAO
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Appendix Updates with DESI DR2 data, Figure fig:LCDM_DR2 caption
+  quote: for P-ACT combined with CMB lensing from ACT and \Planck, and baryon acoustic
+    oscillation data from DESI DR2 (P-ACT-LB2).
+  confidence: high
+  agrees_with_yaml: true
+  note: P-ACT is ACT DR6 TT/TE/EE plus Planck_cut PR3 high-ell TT at ell<1000 and
+    TE/EE at ell<600, Planck low-ell temperature, and Sroll2 low-ell polarization.
+    The lensing input is the joint ACT DR6 and Planck PR4 likelihood. This matches
+    the five YAML dataset entries.
+- field: cl
+  value: null
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, P-ACT-LB2 H_0 equation
+  quote: H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)
+  confidence: high
+  agrees_with_yaml: true
+  note: 'not stated: no confidence level is explicitly attached to this P-ACT-LB2
+    value in text.txt. The explicit 68% statements elsewhere concern ACT subsets or
+    P-ACT TT/TE/EE splits, so no interval is inferred from the symmetric-error convention.'
+- field: constraints.H0.value
+  value: 68.43
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088
+  quote: H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)
+  confidence: high
+  agrees_with_yaml: true
+  note: 'Units are km/s/Mpc. The abstract, summary footnote, and this main-text equation
+    give identical digits. Other values are for different combinations: 68.22±0.36
+    for P-ACT-LB with DESI DR1 and 67.62±0.50 for P-ACT; they are not conflicting
+    P-ACT-LB2 results.'
+- field: constraints.H0.err_plus
+  value: 0.27
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088
+  quote: H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published symmetric uncertainty, in km/s/Mpc; the
+    abstract and summary give the same precision.
+- field: constraints.H0.err_minus
+  value: 0.27
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Implications for cosmological tensions, P-ACT-LB2 H_0 equation, lines 1085-1088
+  quote: H_0=68.43\pm0.27~{\rm km/s/Mpc} \ (\pactlbb)
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude of the published symmetric uncertainty, in km/s/Mpc; the
+    abstract and summary give the same precision.
+- field: neutrinos.sum_mnu
+  question: neutrinos
+  value: fixed
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: The lensed CMB theory, baseline model assumptions
+  quote: including three neutrinos species with a total mass sum of $0.06$~eV carried
+    by one massive eigenstate
+  confidence: high
+  agrees_with_yaml: true
+  note: The baseline model assumes this total mass while varying the six basic LCDM
+    parameters; it is therefore fixed, as in the YAML.
+- field: neutrinos.value_eV
+  question: neutrinos
+  value: 0.06
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: The lensed CMB theory, baseline model assumptions; mass in eV
+  quote: including three neutrinos species with a total mass sum of $0.06$~eV carried
+    by one massive eigenstate
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper specifies three neutrino species, with the total 0.06 eV carried
+    by one massive eigenstate.
+- field: codes.sampler
+  question: codes
+  value: Cobaya
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Parameter extraction and priors
+  quote: To extract parameter constraints we run MCMC chains with \texttt{Cobaya}
+  confidence: high
+  agrees_with_yaml: false
+  note: The sampler is Cobaya MCMC, with R-1<0.01; codes is empty in the YAML.
+- field: codes.boltzmann
+  question: codes
+  value: camb
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: The lensed CMB theory
+  quote: The lensed theory spectra are computed as part of the \texttt{Cobaya}~\citep{Cobaya}
+    software, which calls \texttt{camb}~\citep{Lewis_camb}
+  confidence: high
+  agrees_with_yaml: false
+  note: Cobaya calls camb for the theory spectra; codes is empty in the YAML.
+- field: codes.likelihood
+  question: codes
+  value: MFLike
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Multi-frequency likelihood, Section likelihood
+  quote: we use a Gaussian likelihood to describe the multi-frequency power spectra,
+    implemented in the \texttt{MFLike}
+  confidence: high
+  agrees_with_yaml: false
+  note: The reported parameter tables use the multi-frequency likelihood; the text
+    identifies LAT_MFLike version 1.0.0. This likelihood is absent from the empty
+    YAML codes mapping.
+- field: codes.likelihood
+  question: codes
+  value: plik_lite
+  source:
+    arxiv: '2503.14452'
+    version: v2
+  loc: Combination with Planck or WMAP, baseline P-ACT definition
+  quote: We use the \Planck\ {\texttt{plik\_lite}} likelihood which combines the 100,
+    143 and 217~GHz data
+  confidence: high
+  agrees_with_yaml: false
+  note: This is the Planck PR3 component likelihood used in P-ACT; Sroll2 supplies
+    the low-ell polarization constraint. Neither is recorded in the empty YAML codes
+    mapping.

@@ -2,6 +2,10 @@
   "@context": {
     "cosmo": "https://w3id.org/cosmo-onto#",
     "prov": "http://www.w3.org/ns/prov#",
+    "fromRelease": {"@id": "cosmo:fromRelease", "@type": "@id"},
+    "productLikelihood": {"@id": "cosmo:productLikelihood", "@type": "@id"},
+    "multipoleSelection": "cosmo:multipoleSelection",
+    "overlapsObservationsWith": {"@id": "cosmo:overlapsObservationsWith", "@type": "@id"},
     "measures": {
       "@id": "cosmo:measures",
       "@type": "@id"

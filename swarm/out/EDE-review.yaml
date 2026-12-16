@@ -1,0 +1,46 @@
+status: accepted
+approval_scope: Seven new numerical rows for the graph and explorer; open metadata checks remain.
+model: axion-like EDE (n=3)
+parameter: H0
+units: km/s/Mpc
+shoes_calibration: false
+scope: Exclude NEDE, curvature and CPL extensions. Rows share data; do not combine as independent measurements.
+sources:
+  olympics:
+    source: https://arxiv.org/pdf/2107.10291v2#page=32
+    statistic: posterior mean and standard deviation
+    note: Non-Gaussian posterior; see section 2 criterion 1 and section 4.1.
+    priors_section: "3.3.4"
+    priors: {f_EDE: [0, 0.3], log10_zc: [3, 4.5], theta_i: [0, 3]}
+    rows:
+      - datasets: Planck 2018 TTTEEE + lensing + BOSS DR12 + SDSS DR7 MGS + 6dFGS BAO
+        loc: Table 2, swarm/corpus/2107.10291/src/sheets/H0Table_nohalofit.csv line 12
+        evidence: "EDE 3 68.51 ± 0.55"
+        value: 68.51
+        err_plus: 0.55
+        err_minus: 0.55
+  world-cup-ii:
+    source: https://arxiv.org/html/2607.13283v1
+    statistic: marginalized posterior
+    to_verify: [central statistic, credible interval probability]
+    definitions:
+      CMB: Planck PR4 CamSpec with multipole cuts, Commander, SROLL2, ACT DR6, SPT-3G D1, SPT-3G two-year and ACT+Planck lensing
+      BAO: DESI DR2
+      SN: uncalibrated Pantheon+
+    priors_section: "II.1 and Table 1"
+    priors: {f_EDE: [0.0001, 0.3], log10_zc: [3, 4], theta_i: [0.01, 3.1], H0: [60, 80], sum_mnu_meV: [0, 30000]}
+    rows:
+      - {datasets: CMB, loc: 'Table 16, swarm/corpus/2607.13283/text.txt line 1736', evidence: '69.0\pm 1.1', value: 69.0, err_plus: 1.1, err_minus: 1.1}
+      - {datasets: CMB+BAO, loc: 'Table 15, swarm/corpus/2607.13283/text.txt line 1707', evidence: '69.95\pm 0.92', value: 69.95, err_plus: 0.92, err_minus: 0.92}
+      - {datasets: CMB+BAO+SN, loc: 'Table 12, swarm/corpus/2607.13283/text.txt line 1618', evidence: '69.76\pm 0.87', value: 69.76, err_plus: 0.87, err_minus: 0.87}
+  act-dr6:
+    source: https://arxiv.org/abs/2503.14454v2
+    loc: Early dark energy section, swarm/corpus/2503.14454/text.txt lines 450–471
+    credible_percent: 68
+    priors: {f_EDE: [0.001, 0.5], log10_zc: [3, 4.3], theta_i: [0.1, 3.1]}
+    note: ACT includes Planck Sroll2 low-ell EE. L denotes ACT DR6 + Planck NPIPE lensing.
+    rows:
+      - {datasets: ACT, value: 67.5, err_plus: 0.9, err_minus: 1.7}
+      - {datasets: P-ACT, value: 69.3, err_plus: 0.9, err_minus: 1.5}
+      - {datasets: P-ACT-LB_BOSS, value: 69.2, err_plus: 0.7, err_minus: 1.3}
+      - {datasets: P-ACT-LB, value: 69.9, err_plus: 0.8, err_minus: 1.5, existing_id: act-dr6-ede}

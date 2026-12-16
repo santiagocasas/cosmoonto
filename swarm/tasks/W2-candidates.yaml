@@ -1,0 +1,19 @@
+# Candidate papers for W2 beyond those already in the compilation.
+# status VERIFY: id from memory. fetch_papers.py checks that the fetched title matches `expect_title`
+# (case-insensitive substring); a mismatch drops the paper. Never trust an id that failed this check.
+- arxiv: "2205.10869"
+  expect_title: "CMB power spectra and cosmological parameters from Planck PR4 with CamSpec"
+  why: same Planck data family, different likelihood (CamSpec vs Plik)
+  status: VERIFY
+- arxiv: "2309.10034"
+  expect_title: "Cosmological parameters derived from the final Planck data release (PR4)"
+  why: HiLLiPoP/LoLLiPoP likelihood on PR4
+  status: VERIFY
+- arxiv: "2202.04077"
+  expect_title: "The Pantheon+ Analysis: Cosmological Constraints"
+  why: with and without SH0ES calibration, same SN sample
+  status: VERIFY
+- arxiv: "2408.07175"
+  expect_title: "Evolving Dark Energy or Supernovae Systematics?"
+  why: DES-SN5YR low-z offset, same SN data different treatment
+  status: VERIFY

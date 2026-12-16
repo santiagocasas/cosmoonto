@@ -1,0 +1,139 @@
+task: W1
+item: act-dr6-ede
+w1_input: cae07b90daf368813fcd518ae1f137b1a11afc34446de9cb1b84d31910d96831
+stage: batch
+issues:
+- 'constraints.H0.value: check verbatim quote/length'
+- 'constraints.H0.err_plus: check verbatim quote/length'
+- 'constraints.H0.err_minus: check verbatim quote/length'
+- 'cl: check verbatim quote/length'
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: QUOTE_NOT_FOUND'
+- 'to_verify.dataset combination for the EDE fit: BAD_FIELD'
+- 'to_verify.EDE priors: null'
+- 'to_verify.codes: check agreement'
+- 'to_verify.codes: BAD_FIELD'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:15:33.354316+00:00'
+claims:
+- field: constraints.H0.value
+  value: 69.9
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy), Eq. 14
+  quote: H_0 &=& 69.9^{+0.8}_{-1.5} \quad (68\%, \pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: constraints.H0.err_plus
+  value: 0.8
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy), Eq. 14
+  quote: H_0 &=& 69.9^{+0.8}_{-1.5} \quad (68\%, \pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: constraints.H0.err_minus
+  value: 1.5
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy), Eq. 14
+  quote: H_0 &=& 69.9^{+0.8}_{-1.5} \quad (68\%, \pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy), Eq. 14
+  quote: H_0 &=& 69.9^{+0.8}_{-1.5} \quad (68\%, \pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: null
+- field: statistic
+  value: posterior
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 4 (Analysis methodology)
+  quote: Marginalized confidence intervals (for two-tailed limits) are calculated
+    with the standard credible-interval approach, i.e., the interval between the two
+    points with highest equal marginalized probability density.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper defines the reported intervals as marginalized credible intervals
+    (posterior).
+- field: datasets
+  value:
+  - ACT DR6 TT/TE/EE
+  - Planck large-scale TT/TE/EE
+  - Planck Sroll2 (tau)
+  - ACT DR6 CMB lensing
+  - Planck CMB lensing
+  - DESI DR1 BAO
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 3 (Data) and Section 5.2 (Early Dark Energy)
+  quote: labeled \pactlb... include ACT and \Planck\ CMB lensing data and baryon acoustic
+    oscillation data from DESI Year-1
+  confidence: high
+  agrees_with_yaml: true
+  note: The label \pactlb corresponds to the combination of ACT DR6, Planck legacy,
+    CMB lensing (ACT+Planck), and DESI BAO.
+- field: to_verify.dataset combination for the EDE fit
+  question: dataset combination for the EDE fit
+  value: \pactlb
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy)
+  quote: When we also include CMB lensing and BAO data, we obtain... H_0 &=& 69.9^{+0.8}_{-1.5}
+    \quad (68\%, \pactlb)
+  confidence: high
+  agrees_with_yaml: true
+  note: The specific fit yielding H0=69.9 uses the \pactlb dataset combination.
+- field: to_verify.EDE priors
+  question: EDE priors
+  value: null
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 5.2 (Early Dark Energy)
+  quote: not stated
+  confidence: low
+  agrees_with_yaml: true
+  note: The provided excerpts do not explicitly list the prior ranges for EDE parameters
+    (e.g., f_EDE, z_c) in the text, though they are likely in the full paper or appendices.
+    The YAML lists external_priors as empty, which is consistent with the text not
+    mentioning external priors for the base EDE fit (only for S8 variants).
+- field: to_verify.codes
+  question: codes
+  value:
+    sampler: Cobaya
+    boltzmann: camb or class
+    likelihood: MFLike or ACT-lite
+  source:
+    arxiv: '2503.14454'
+    version: v2
+  loc: Section 4 (Analysis methodology)
+  quote: coupled to \href{https://cobaya.readthedocs.io/en/latest/}{\texttt{Cobaya}}...
+    coupled to the Einstein-Boltzmann codes... \texttt{camb}... or... \texttt{class}...
+    likelihood, \texttt{MFLike}, and a CMB-only... likelihood, \texttt{ACT-lite}
+  confidence: high
+  agrees_with_yaml: false
+  note: 'The YAML has empty codes, but the paper explicitly states Cobaya, camb/class,
+    and MFLike/ACT-lite are used. The YAML field ''codes'' is empty, so agrees_with_yaml
+    is false if we consider the presence of codes in the paper vs empty in YAML, but
+    the instruction says ''agrees_with_yaml: true|false'' for the field. Since the
+    YAML has `codes: {}`, and the paper has codes, this is a discrepancy. However,
+    usually ''agrees'' means the value in the claim matches the YAML. The YAML is
+    empty. The paper has values. So `agrees_with_yaml` should be false.'

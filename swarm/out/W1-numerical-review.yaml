@@ -1,0 +1,88 @@
+# Review proposals only. Lines are 1-based in swarm/corpus/<arxiv>/text.txt.
+# Each evidence pair is [line, literal substring]. H0 units: km/s/Mpc.
+# Keep outside W1/ so the validator never consumes this as another analysis.
+status: accepted
+scope: Numerical resolutions only; outstanding metadata checks remain open.
+items:
+  gwtc4-sirens:
+    source: {arxiv: "2509.04348", version: v1}
+    action: fill-placeholder
+    proposed: {parameter: H0, value: 76.6, err_plus: 13.0, err_minus: 9.5, statistic: median, credible_percent: 68.3}
+    reason: >-
+      GLADE+ and FullPop-4.0, 141 dark sirens plus GW170817. The first macro
+      is the combined 68.3% result. Do not substitute the parenthetical 90%
+      interval or the dark-only median (81.6). Replace the placeholder note
+      if accepted. The H0 prior is outside this numerical review.
+    evidence:
+      - [1038, 'the GLADE+ all-sky galaxy catalog, we estimate $H_0 = \HzeroCatFullpopCombinedsixty']
+      - [1038, 'median with 68.3\% (90\%) symmetric credible interval']
+      - [1038, 'GW170817 and its electromagnetic counterpart']
+      - [967, '\textsc{FullPop}-4.0 & 141 (142) &  $\HzeroCatFullpopsixty$ $(\HzeroCatFullpopninety)$ & $\HzeroCatFullpopCombinedsixty$']
+      - [2214, '\newcommand{\HzeroCatFullpopCombinedsixty}{\ensuremath{76.6}_{-9.5}^{+13.0}}']
+  sh0es-r22:
+    source: {arxiv: "2112.04510", version: v3}
+    action: keep
+    proposed: {parameter: H0, value: 73.04, err_plus: 1.04, err_minus: 1.04}
+    reason: 'Follow the abstract macro including systematics. The separate \hbase macro gives 1.01.'
+    evidence:
+      - [184, 'H$_0$ = \hsbase, which includes systematic uncertainties']
+      - [48, '\newcommand{\hsbase}{$ 73.04 \pm  1.04  $ km s$^{-1}$ Mpc$^{-1}$}']
+      - [47, '\newcommand{\hbase}{$ 73.04 \pm 1.01 $ km s$^{-1}$ Mpc$^{-1}$}']
+  des-y6-all-cmb-lcdm:
+    source: {arxiv: "2601.14559", version: v1}
+    action: keep
+    proposed: {parameter: H0, value: 68.3, err_plus: 0.3, err_minus: 0.2}
+    reason: >-
+      Replace the incorrect h = 0.684 ± 0.006 evidence with the joint fit.
+      Multiply h and both error magnitudes by 100. The nearby 95% limit
+      applies to the neutrino mass, not to h.
+    evidence:
+      - [336, 'A joint fit of Y6 3$\times$2pt, CMB, and those low-$z$ datasets']
+      - [336, '$h = 0.683^{+0.003}_{-0.002}$']
+      - [925, '3$\times$2pt + All Ext.']
+      - [925, '$ 0.683^{+0.003}_{-0.002} $']
+  desi-dr2-cmb-pantheonplus-w0wa:
+    source: {arxiv: "2503.14738", version: v3}
+    action: keep
+    proposed: {parameter: w0, value: -0.838, err_plus: 0.055, err_minus: 0.055}
+    reason: >-
+      Keep the fixed 0.06 eV fit with wa = -0.62 (+0.22, -0.19).
+      Exclude the verifier's duplicate w0 = -0.845 from this row: it belongs
+      to the varying mass extension with wa = -0.57 (+0.23, -0.19).
+    evidence:
+      - [729, 'when it is not varied, it is fixed to a default value of 0.06 eV']
+      - [776, 'DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm 0.055$ & $-0.62^{+0.22}_{-0.19}$']
+      - [1029, '$\bm{w_0w_a}$\textbf{CDM+}$\bm{\sum m_\nu}$']
+      - [1031, '$< 0.117$ & $-0.845\pm 0.055$ & $-0.57^{+0.23}_{-0.19}$']
+  planck2018-base:
+    source: {arxiv: "1807.06209", version: v4}
+    action: prefer-table-precision
+    proposed: {parameter: H0, value: 67.36, err_plus: 0.54, err_minus: 0.54, loc: 'Table 2, TT,TE,EE+lowE+lensing'}
+    reason: 'The current abstract value 67.4 ± 0.5 is consistent. Change the locator together with the precision.'
+    evidence:
+      - [1243, '$H_0 = (67.4\pm 0.5)\Hunit$']
+      - [2296, '\shortall+\lensing\hfil']
+      - [2307, '67.27\pm 0.60&67.36\pm 0.54&67.66\pm 0.42']
+      - [2396, 'H_0=(67.36 \pm 0.54)\Hunit}{\shortall\dataplus\lensing}']
+  cchp-2025-jwst-trgb:
+    source: {arxiv: "2408.06153", version: v3}
+    action: keep
+    proposed: {parameter: H0, value: 68.81, err_stat: 1.79, err_sys: 1.32}
+    reason: >-
+      Retain the cited abstract's symmetric statistical uncertainty.
+      The summary table prints 1.80 and the detailed fit gives +1.80/-1.77.
+      Preserve the distinction rather than silently adopting the upper error.
+    evidence:
+      - [99, '68.81 $\pm$  1.79 (stat) $\pm$ 1.32 (sys) for the TRGB']
+      - [632, '68.81 $\pm$ 1.79 \hounits for the TRGB']
+      - [667, '68.81 $\pm$ 1.80']
+      - [701, '68.81      &       +1.80 -1.77']
+  act-dr6-ede:
+    source: {arxiv: "2503.14454", version: v2}
+    action: keep
+    proposed: {parameter: H0, value: 69.9, err_plus: 0.8, err_minus: 1.5}
+    reason: 'The verifier-style quote joined two lines. Use the abstract or the two literal lines for P-ACT-LB.'
+    evidence:
+      - [85, '$H_0 = 69.9^{+0.8}_{-1.5}$']
+      - [466, 'H_0 &=& 69.9^{+0.8}_{-1.5}']
+      - [467, '\quad (68\%, \pactlb) \label{eq.ede_h0_pactlb}']

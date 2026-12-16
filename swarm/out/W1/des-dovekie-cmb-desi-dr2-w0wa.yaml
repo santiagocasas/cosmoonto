@@ -1,0 +1,263 @@
+task: W1
+item: des-dovekie-cmb-desi-dr2-w0wa
+w1_input: 090727bb4c8e32842330d608fa30003bf4f94227860c29f311a2e87a055d66c6
+stage: verify
+issues:
+- 'datasets: check agreement'
+- 'codes.boltzmann: null'
+- 'neutrinos.sum_mnu: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.likelihood: VALUE_NOT_IN_QUOTE'
+- 'statistic: first pass reported [''posterior'']; compare attempts'
+- 'datasets: first pass reported [''DES-Dovekie+Planck+ACT+SPT+DESI DR2'']; compare
+  attempts'
+- 'cl: first pass reported [68]; compare attempts'
+- 'codes.likelihood: first pass reported [None]; compare attempts'
+- 'model: first pass reported [''flat-w0waCDM'']; compare attempts'
+- 'to_verify.neutrinos: omitted by verifier; compare attempts'
+- 'to_verify.exact CMB likelihood combination: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T04:10:20.372688+00:00'
+claims:
+- field: statistic
+  value: medians of the marginalised posterior
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology} caption
+  quote: \caption{Results for our different cosmological models, sorted into sections
+    of different combinations of probes. We present the medians of the marginalised
+    posterior with 68.27\% integrated uncertainties. }
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted parameter constraints are posterior medians, not MAP values. MAP
+    values are used separately for the frequentist model-preference calculation.
+- field: cl
+  value: 68.27
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology} caption; confidence level in percent
+  quote: We present the medians of the marginalised posterior with 68.27\% integrated
+    uncertainties.
+  confidence: high
+  agrees_with_yaml: true
+  note: The body text equivalently describes the error bars as the 16\% and 84\% percentiles.
+    The YAML does not separately record a confidence-level field.
+- field: datasets
+  value:
+  - DES-Dovekie
+  - CMB
+  - BAO
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, section heading for the quoted full-combination
+    row
+  quote: \multicolumn{6}{l|}{\textbf{DES-Dovekie} + CMB + BAO} \\
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: For this row, CMB means Planck, ACT and SPT TTTEEE plus lensing reconstruction,
+    while BAO means DESI DR2. The YAML records the TTTEEE components and DESI DR2
+    but omits ACT+Planck and SPT-3G lensing, so it is not the exact full data combination.
+- field: constraints.w0.value
+  value: -0.803
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Main-table value and precision. The abstract and Section \ref{sec:Cosmo:subsec:w0waCDM}
+    report the same numbers; no conflicting value for this model and data combination
+    was found.
+- field: constraints.w0.err_plus
+  value: 0.054
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive
+    magnitude of symmetric uncertainty
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Published as the symmetric uncertainty $\pm 0.054$; the abstract reports the
+    same digits.
+- field: constraints.w0.err_minus
+  value: 0.054
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive
+    magnitude of symmetric uncertainty
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude taken directly from the published symmetric $\pm 0.054$
+    uncertainty; the abstract reports the same digits.
+- field: constraints.wa.value
+  value: -0.72
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Main-table value and precision, matching the abstract and the main-text full-combination
+    result. Other $w_a$ values in the paper belong to different data combinations
+    or DES-SN5YR tests.
+- field: constraints.wa.err_plus
+  value: 0.21
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive
+    magnitude of symmetric uncertainty
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Published as the symmetric uncertainty $\pm 0.21$; the abstract reports the
+    same digits.
+- field: constraints.wa.err_minus
+  value: 0.21
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Table \ref{tab:cosmology}, DES-Dovekie + CMB + BAO, Flat-$w_0w_a$CDM row; positive
+    magnitude of symmetric uncertainty
+  quote: Flat-$w_0w_a$CDM  & $0.313 \pm 0.005$ & $67.47 \pm 0.55$ & - & $-0.803 \pm
+    0.054$ & $-0.72 \pm 0.21$ & 2230.5 & -1153.9 \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive magnitude taken directly from the published symmetric $\pm 0.21$
+    uncertainty; the abstract reports the same digits.
+- field: model
+  value: Flat $w_0w_a$CDM
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:Cosmo:subsec:w0waCDM}
+  quote: Finally, we present our cosmological fits to Flat $w_0w_a$CDM cosmology.
+  confidence: high
+  agrees_with_yaml: true
+  note: This is the paper’s flat linear $w(a)=w_0+w_a(1-a)$ model, corresponding to
+    the YAML flat-w0waCDM label.
+- field: codes.sampler
+  value: Nautilus
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, nominal cosmology sampling
+  quote: For our nominal cosmology, we use the \texttt{Cosmosis}\footnote{\url{https://github.com/joezuntz/cosmosis}}
+    package from \cite{zuntz} with the \texttt{Nautilus}\footnote{\url{https://github.com/johannesulf/nautilus}}
+    nested sampler \citep{nautilus}.
+  confidence: high
+  agrees_with_yaml: true
+  note: Nautilus is explicitly identified as the nested sampler used with Cosmosis.
+- field: codes.boltzmann
+  value: null
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}; nominal cosmology software description
+  quote: For our nominal cosmology, we use the \texttt{Cosmosis}\footnote{\url{https://github.com/joezuntz/cosmosis}}
+    package from \cite{zuntz} with the \texttt{Nautilus}
+  confidence: medium
+  agrees_with_yaml: true
+  note: not stated
+- field: neutrinos.sum_mnu
+  value: 0.06
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, CMB assumptions; fixed value in eV, not a sampled
+    Gaussian-prior mean
+  quote: For the CMB, we adopt $\Omega_{\rm b} \in (0.03,0.07)$, $\tau \in (0.01,0.2)$,
+    $10^9 A_s \in (0.5,5.0)$ and we fix the sum of neutrino masses at $\Sigma m_{\nu}
+    = 0.06$ eV.
+  confidence: high
+  agrees_with_yaml: false
+  question: neutrinos
+  note: The sum of neutrino masses is fixed at 0.06 eV, not sampled. No prior sigma
+    is stated. This assumption is absent from the YAML.
+- field: codes.likelihood
+  value: Planck simall + Commander for $\ell < 30$; Plik-lite via Planck-py for $\ell
+    < 1000, 600$ (TT, and TE, EE respectively)
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, CMB likelihoods; $\ell$ values are angular
+    multipole cutoffs
+  quote: Specifically, we combine the \texttt{simall} and \texttt{Commander} likelihoods
+    for $\ell < 30$, with the \texttt{Plik-lite} likelihood for $\ell < 1000, 600$
+    (TT, and TE, EE respectively) as wrapped in the Python implementation \texttt{Planck-py}
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: Detailed Planck likelihood combination is not recorded in the YAML.
+- field: codes.likelihood
+  value: ACT-DR6-Lite
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, ACT TTTEEE likelihood
+  quote: To this we add TTTEEE data implemented in the \texttt{ACT-DR6-Lite}\footnote{\url{https://github.com/ACTCollaboration/DR6-ACT-lite}}
+    likelihood \citep{ActDr6maps, ActDr6like}
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: ACT TTTEEE enters through ACT-DR6-Lite; this likelihood implementation is
+    not recorded in the YAML.
+- field: codes.likelihood
+  value: SPT-3G via candl
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, SPT-3G power-spectrum likelihood
+  quote: and SPT-3G data \citep{Camphuis2025} as wrapped in the \texttt{candl} likelihood
+    \citep{Balkenhol2024}
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: SPT-3G data are wrapped in candl; this implementation detail is not recorded
+    in the YAML.
+- field: codes.likelihood
+  value: actplanck-baseline
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, combined ACT and Planck lensing likelihood
+  quote: Our lensing likelihoods are the \texttt{actplanck-baseline}
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: The actplanck-baseline option uses combined ACT and Planck lensing reconstruction
+    maps. Neither this likelihood nor its lensing dataset is recorded in the YAML.
+- field: codes.likelihood
+  value: SPT-3G lensing via candl
+  source:
+    arxiv: '2511.07517'
+    version: v2
+  loc: Section \ref{sec:CosmoMethods}, SPT-3G lensing likelihood
+  quote: together with SPT-3G lensing \citep{Pan2023} again implemented in \texttt{candl}
+  confidence: high
+  agrees_with_yaml: false
+  question: exact CMB likelihood combination
+  note: The exact CMB combination also includes SPT-3G lensing through candl, which
+    is absent from the YAML dataset and likelihood descriptions.

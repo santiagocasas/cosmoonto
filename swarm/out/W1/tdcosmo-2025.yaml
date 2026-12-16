@@ -1,0 +1,198 @@
+task: W1
+item: tdcosmo-2025
+w1_input: 96ed6d6e53cdf48470fd88e78f135a72a9b2883fffcfcbcde0dd91d9108a3177
+stage: verify
+issues:
+- 'cl: VALUE_NOT_IN_QUOTE'
+- 'codes.sampler: check agreement'
+- 'codes.likelihood: check agreement'
+- 'codes.boltzmann: null'
+- 'codes.lens_model: check agreement'
+- 'codes.kinematics: check agreement'
+- 'codes.kinematics: VALUE_NOT_IN_QUOTE'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T02:30:50.131784+00:00'
+claims:
+- field: statistic
+  value: medians
+  question: statistic
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, table footnote; Section 4.1
+  quote: \tablefoot{Reported values are medians, with errors corresponding to the
+    16th and 84th percentiles.}
+  confidence: high
+  agrees_with_yaml: true
+  note: The uncertainty interval is defined on the posterior distribution; Section
+    4.1 explicitly calls these the median and percentiles of the posterior distributions.
+    This supports the YAML posterior-median classification.
+- field: datasets
+  value:
+  - TDCOSMO-2025
+  - Pantheon+
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row
+  quote: $\Lambda$CDM1a & TDCOSMO + Pantheon+ & TDCOSMO-2025 & $71.6^{+3.9}_{-3.3}$
+    & $0.332^{+0.018}_{-0.018}$ & $0.97^{+0.06}_{-0.05}$  \\
+  confidence: high
+  agrees_with_yaml: true
+  note: This H0 result belongs to the eight-lens TDCOSMO-2025 sample combined with
+    Pantheon+, without SLACS or SL2S.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, table footnote
+  quote: \tablefoot{Reported values are medians, with errors corresponding to the
+    16th and 84th percentiles.}
+  confidence: high
+  agrees_with_yaml: true
+  note: The central interval percentage is 84-16 = 68 percent, directly from the explicitly
+    stated posterior quantiles, not from an assumed Gaussian confidence-level convention.
+- field: constraints.H0.value
+  value: 71.6
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; H0 in km s$^{-1}$ Mpc$^{-1}$
+  quote: $\Lambda$CDM1a & TDCOSMO + Pantheon+ & TDCOSMO-2025 & $71.6^{+3.9}_{-3.3}$
+    & $0.332^{+0.018}_{-0.018}$ & $0.97^{+0.06}_{-0.05}$  \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The abstract, Section 4.2.1, and conclusions use the same published value
+    through \hnotflcdmonea, defined as 71.6^{+3.9}_{-3.3}, so there is no table-versus-abstract
+    discrepancy. The separate 72.1 and 74.3 results elsewhere in the paper belong
+    to combinations with SL2S and SLACS+SL2S, respectively, not to this dataset combination.
+- field: constraints.H0.err_plus
+  value: 3.9
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; positive magnitude in km
+    s$^{-1}$ Mpc$^{-1}$
+  quote: $\Lambda$CDM1a & TDCOSMO + Pantheon+ & TDCOSMO-2025 & $71.6^{+3.9}_{-3.3}$
+    & $0.332^{+0.018}_{-0.018}$ & $0.97^{+0.06}_{-0.05}$  \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Published table precision retained; the error is the 84th-percentile posterior
+    uncertainty.
+- field: constraints.H0.err_minus
+  value: 3.3
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:results_LCDM}, $\Lambda$CDM1a row; positive magnitude in km
+    s$^{-1}$ Mpc$^{-1}$
+  quote: $\Lambda$CDM1a & TDCOSMO + Pantheon+ & TDCOSMO-2025 & $71.6^{+3.9}_{-3.3}$
+    & $0.332^{+0.018}_{-0.018}$ & $0.97^{+0.06}_{-0.05}$  \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Published table precision retained; the error is the 16th-percentile posterior
+    uncertainty.
+- field: model
+  value: Flat \lcdm
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Table \ref{tab:cosmo_model_LCDM}, $\Lambda$CDM1a model block; Table \ref{tab:results_LCDM}
+    caption
+  quote: Cosmological parameters in flat \lcdm.
+  confidence: high
+  agrees_with_yaml: true
+  note: The model-block table identifies $\Lambda$CDM1a as Flat \lcdm with TDCOSMO
+    + Pantheon+ and no external lenses.
+- field: external_priors.Omega_m.mean
+  value: 0.334
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Section 4.2.1 Pantheon+ methods; native dimensionless $\Omega_{\mathrm{m}}$
+    scale, unscaled
+  quote: Pantheon+ effectively provided a prior on $\Omega_{\mathrm{m}}$ (i.e., $\Omega_{\mathrm{m}}
+    = 0.334 \pm 0.018$), while the absolute SNe Ia distances were anchored to our
+    sample of time-delay lenses.
+  confidence: high
+  agrees_with_yaml: true
+  note: Supports the YAML external-dataset prior from Pantheon+. The numerical mean
+    is not separately recorded in the YAML entry.
+- field: external_priors.Omega_m.sigma
+  value: 0.018
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Section 4.2.1 Pantheon+ methods; native dimensionless $\Omega_{\mathrm{m}}$
+    scale, unscaled
+  quote: Pantheon+ effectively provided a prior on $\Omega_{\mathrm{m}}$ (i.e., $\Omega_{\mathrm{m}}
+    = 0.334 \pm 0.018$), while the absolute SNe Ia distances were anchored to our
+    sample of time-delay lenses.
+  confidence: high
+  agrees_with_yaml: true
+  note: Positive sigma magnitude on the same dimensionless parameter scale as the
+    mean; the numerical sigma is not separately recorded in the YAML entry.
+- field: codes.sampler
+  value: emcee
+  question: codes
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Acknowledgements, Software
+  quote: \textsc{emcee}, a \textsc{python} implementation of an affine invariant MCMC
+    ensemble sampler \citep{Foreman2013}
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper explicitly names emcee as the MCMC ensemble sampler; the YAML codes
+    mapping is empty, so this is an omission rather than a conflicting code name.
+- field: codes.likelihood
+  value: hierArc version 1.2.0
+  question: codes
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Acknowledgements, Software
+  quote: \textsc{hierArc} version 1.2.0, a package to hierarchically sample cosmological
+    and lens population parameters \citep{TDCOSMOIV}
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper names hierArc 1.2.0 as the package for hierarchical sampling of
+    cosmological and lens-population parameters. The YAML codes mapping is empty.
+- field: codes.boltzmann
+  value: null
+  question: codes
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Methods and Acknowledgements, Software; full-text code search
+  quote: \textsc{hierArc} version 1.2.0, a package to hierarchically sample cosmological
+    and lens population parameters \citep{TDCOSMOIV}
+  confidence: high
+  agrees_with_yaml: true
+  note: not stated
+- field: codes.lens_model
+  value: lenstronomy version 1.13.1
+  question: codes
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Acknowledgements, Software
+  quote: \textsc{lenstronomy} version 1.13.1 \citep{Birrer2018, Birrer2021lenstronomy}
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper states the lenstronomy version; the YAML codes mapping is empty.
+- field: codes.kinematics
+  value: squirrel pipeline using pPXF
+  question: codes
+  source:
+    arxiv: '2506.03023'
+    version: v4
+  loc: Acknowledgements, Software
+  quote: \textsc{squirrel} pipeline \citep{Shajib25b} to streamline kinematic measurements
+    using \textsc{pPXF} \citep{Cappellari04}
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper states the kinematics software; the YAML codes mapping is empty.

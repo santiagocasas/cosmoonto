@@ -1,0 +1,199 @@
+task: W1
+item: desi-dr2-cmb-pantheonplus-w0wa
+w1_input: 81f4c54bd25c9be6da7420997efbcea61893f12deb665915c1e2c7f1c40db8f3
+stage: verify
+issues:
+- 'preference_over_lcdm_sigma: BAD_FIELD'
+- 'external_priors.w0: check agreement'
+- 'external_priors.wa: check agreement'
+- 'constraints.w0.value: check agreement'
+- 'w0, wa prior ranges: omitted by verifier; compare attempts'
+agent:
+  name: verify
+  model: blablador/alias-kimi-k3-1m
+  started: '2026-12-15T03:12:01.318747+00:00'
+claims:
+- field: statistic
+  value: marginalized posterior means
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption, tab:cosmo_constraints, line 791
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible,
+    or the 68\% upper limits when only one-sided constraints are possible.
+  confidence: high
+  agrees_with_yaml: true
+  note: The quoted parameter values are marginalized posterior means, not best-fit
+    or MAP values. The methods further specify mean and standard deviation for symmetric
+    distributions and the 68% minimal credible interval otherwise. The separate preference
+    significance is derived from Delta chi-square at the MAP points.
+- field: datasets
+  value:
+  - DESI
+  - CMB
+  - Pantheon+
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper names the combination DESI+CMB+Pantheon+. DESI denotes DESI DR2
+    BAO. The methods define baseline CMB as Planck TT, TE and EE using simall, Commander
+    and CamSpec, plus Planck+ACT DR6 lensing, agreeing with the expanded YAML dataset
+    list.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption, tab:cosmo_constraints, line 791
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible,
+    or the 68\% upper limits when only one-sided constraints are possible.
+  confidence: high
+  agrees_with_yaml: true
+  note: The two-sided w0 and wa uncertainties are 68% credible intervals. The abstract
+    and conclusions likewise refer to 68% credible regions.
+- field: constraints.w0.value
+  value: -0.838
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The main-results equation labelled eq:w0wa_DESI_CMB_P+ repeats -0.838 exactly.
+    The abstract does not quote a w0 point estimate, so there is no abstract/table
+    digit discrepancy.
+- field: constraints.w0.err_plus
+  value: 0.055
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The published symmetric plus-or-minus uncertainty is stored as a positive
+    error magnitude; the same value appears in eq:w0wa_DESI_CMB_P+.
+- field: constraints.w0.err_minus
+  value: 0.055
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The printed \pm 0.055 supplies the symmetric lower error; its magnitude is
+    0.055. The same value appears in eq:w0wa_DESI_CMB_P+.
+- field: constraints.wa.value
+  value: -0.62
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The main-results equation labelled eq:w0wa_DESI_CMB_P+ repeats -0.62 exactly.
+    The abstract does not quote a wa point estimate.
+- field: constraints.wa.err_plus
+  value: 0.22
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: Upper member of the published asymmetric 68% credible interval; also repeated
+    in eq:w0wa_DESI_CMB_P+.
+- field: constraints.wa.err_minus
+  value: 0.19
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, flat w0waCDM block, DESI+CMB+Pantheon+ row, line 776
+  quote: DESI+CMB+Pantheon+ & $0.3114\pm 0.0057$ & $67.51\pm 0.59$ & --- & $-0.838\pm
+    0.055$ & $-0.62^{+0.22}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: true
+  note: The published subscript is -0.19; per the requested convention, err_minus
+    is recorded as the positive magnitude 0.19. The same interval appears in eq:w0wa_DESI_CMB_P+.
+- field: preference_over_lcdm_sigma
+  value: 2.8
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: tab:dchisq, DESI+CMB+Pantheon+ row, line 914
+  quote: DESI+CMB+Pantheon+ & $-10.7$ & $2.8\sigma$  & $-6.8$ \\
+  confidence: high
+  agrees_with_yaml: true
+  question: preference_over_lcdm_sigma
+  note: This is the frequentist significance obtained from Delta chi-square MAP =
+    -10.7 with two extra free parameters, not a posterior credible level. The abstract
+    gives only the 2.8-4.2 sigma range across SNe samples; the conclusions and Figure
+    w0wa_SN caption explicitly assign 2.8 sigma to Pantheon+, with no conflict.
+- field: external_priors.w0
+  value:
+  - -3
+  - 1
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Dark Energy section, uniform parameter-prior statement, line 858; unscaled
+    w0 limits
+  quote: We therefore adopt wide uniform priors on the parameters, $w_0\in\mathcal{U}[-3,
+    1]$ and $\wa\in\mathcal{U}[-3, 2]$, together with imposing the condition $w_0+\wa<0$
+    to enforce early matter domination.
+  confidence: high
+  agrees_with_yaml: false
+  question: w0, wa prior ranges
+  note: The paper states a uniform w0 prior on [-3, 1], with no additional scaling.
+    It also imposes w0+wa<0. The YAML external_priors list is empty and does not record
+    these model-parameter priors.
+- field: external_priors.wa
+  value:
+  - -3
+  - 2
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Dark Energy section, uniform parameter-prior statement, line 858; unscaled
+    wa limits
+  quote: We therefore adopt wide uniform priors on the parameters, $w_0\in\mathcal{U}[-3,
+    1]$ and $\wa\in\mathcal{U}[-3, 2]$, together with imposing the condition $w_0+\wa<0$
+    to enforce early matter domination.
+  confidence: high
+  agrees_with_yaml: false
+  question: w0, wa prior ranges
+  note: The paper states a uniform wa prior on [-3, 2], with no additional scaling,
+    jointly with w0+wa<0. The YAML external_priors list is empty and does not record
+    these model-parameter priors.
+- field: constraints.w0.value
+  value: -0.845
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Neutrino-constraints table, w0waCDM+sum_mnu block, DESI BAO+CMB+Pantheon+ row,
+    line 1031
+  quote: DESI BAO+CMB+Pantheon+ & $0.3109\pm 0.0057$ & $67.54\pm 0.59$ & $99.62\pm
+    0.86$ & $< 0.117$ & $-0.845\pm 0.055$ & $-0.57^{+0.23}_{-0.19}$ \\
+  confidence: high
+  agrees_with_yaml: false
+  note: 'Different-number alert, not a contradiction of the target result: this row
+    allows the neutrino mass to vary, unlike the fiducial fixed-0.06-eV Table V analysis.
+    It gives w0=-0.845+/-0.055 and wa=-0.57(+0.23,-0.19). Table V separately gives
+    w0=-0.853+/-0.057 and wa=-0.54+/-0.22 when curvature is varied; those values also
+    belong to a different model.'

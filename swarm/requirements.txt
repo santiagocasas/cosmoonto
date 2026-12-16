@@ -1,0 +1,7 @@
+pyyaml
+rdflib
+owlrl
+pyshacl
+openai
+anthropic
+pytest

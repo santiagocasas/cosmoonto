@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Which Hubble constraints use CMB information?</title>
+  <desc id="desc">DESI DR2 BAO in flat Lambda CDM. BBN gives 68.51 plus or minus 0.58. Adding a Planck acoustic-scale prior gives 68.45 plus or minus 0.47. Full CMB instead gives 68.17 plus or minus 0.28. These are correlated results.</desc>
+  <rect width="1600" height="900" fill="#fafaf7"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#142d40">
+    <text x="80" y="82" font-size="25" letter-spacing="3" fill="#176c71">DESI DR2 BAO   /   FLAT ΛCDM</text>
+    <text x="78" y="163" font-size="58" font-weight="bold">Which H₀ constraints use CMB information?</text>
+    <text x="80" y="224" font-size="30">One BAO sample, three analyses. The second uses CMB information through a prior.</text>
+    <g stroke="#d4dfe2" stroke-width="2">
+      <path d="M600 276V590 M800 276V590 M1000 276V590 M1200 276V590"/>
+    </g>
+    <g font-size="26" text-anchor="middle">
+      <text x="600" y="628">67.5</text><text x="800" y="628">68.0</text>
+      <text x="1000" y="628">68.5</text><text x="1200" y="628">69.0</text>
+      <text x="900" y="671">H₀  [km s⁻¹ Mpc⁻¹]</text>
+    </g>
+    <g font-size="33" font-weight="bold">
+      <text x="80" y="337">BAO + BBN</text>
+      <text x="80" y="447" fill="#007269">BAO + BBN + θ*</text>
+      <text x="80" y="557">BAO + full CMB</text>
+    </g>
+    <g stroke="#305370" stroke-width="7" fill="#305370">
+      <path d="M772 326H1236 M772 312V340 M1236 312V340"/>
+      <circle cx="1004" cy="326" r="11"/>
+      <g stroke="#007269" fill="#007269">
+        <path d="M792 436H1168 M792 422V450 M1168 422V450"/>
+        <circle cx="980" cy="436" r="11"/>
+      </g>
+      <path d="M756 546H980 M756 532V560 M980 532V560"/>
+      <circle cx="868" cy="546" r="11"/>
+    </g>
+    <g font-size="31" text-anchor="end">
+      <text x="1515" y="337">68.51 ± 0.58</text>
+      <text x="1515" y="447" fill="#007269">68.45 ± 0.47</text>
+      <text x="1515" y="557">68.17 ± 0.28</text>
+    </g>
+    <rect x="76" y="707" width="1448" height="82" rx="12" fill="#d9efea"/>
+    <text x="105" y="760" font-size="33" font-weight="bold" fill="#005a55">Adding the θ* prior shifts H₀ by −0.06 and narrows the interval by 19%.</text>
+    <text x="80" y="850" font-size="24">DESI Collaboration · arXiv:2503.14738v3 · Table V · Marginalized posterior means and 68% credible intervals</text>
+  </g>
+</svg>

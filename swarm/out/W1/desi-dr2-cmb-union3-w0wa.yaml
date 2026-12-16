@@ -1,0 +1,147 @@
+task: W1
+item: desi-dr2-cmb-union3-w0wa
+w1_input: 6fc6a19c2a4c563cd58429ba1e8b8cde6c6c7fe262d6541903435421f5064d17
+stage: batch
+issues:
+- 'statistic: VALUE_NOT_IN_QUOTE'
+- 'datasets: VALUE_NOT_IN_QUOTE'
+- 'preference_over_lcdm_sigma: BAD_FIELD'
+- 'w0, wa prior ranges: null'
+agent:
+  name: batch
+  model: blablador:02 - Qwen3.8-Flash-Next-NVFP4, general purpose large model
+  started: '2026-12-15T00:10:10.234423+00:00'
+claims:
+- field: statistic
+  value: posterior-mean
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section IV, paragraph 2
+  quote: For 1D marginalized posterior results we quote the mean and standard deviation
+    when the distributions are symmetric and the 68\% minimal credible interval when
+    they are not.
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper states it quotes the mean. The YAML specifies 'posterior-mean'.
+- field: datasets
+  value:
+  - DESI DR2 BAO
+  - CMB
+  - Union3
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3'
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: The paper labels the combination 'DESI+CMB+Union3'. The YAML lists specific
+    components (desi-dr2-bao, planck-camspec-ttteee, planck-simall, planck-commander,
+    planck-act-dr6-lensing, union3) which constitute the 'CMB' and 'DESI' and 'Union3'
+    labels in the paper.
+- field: cl
+  value: 68
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V caption
+  quote: Results quoted for all parameters are the marginalized posterior means and
+    68\% credible intervals in each case where two-sided constraints are possible
+  confidence: high
+  agrees_with_yaml: true
+  note: The YAML does not explicitly state CL in the constraints block, but the values
+    match the 68% intervals.
+- field: constraints.w0.value
+  value: -0.667
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column w0
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: constraints.w0.err_plus
+  value: 0.088
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column w0
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: constraints.w0.err_minus
+  value: 0.088
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column w0
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: constraints.wa.value
+  value: -1.09
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column wa
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: constraints.wa.err_plus
+  value: 0.31
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column wa
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: constraints.wa.err_minus
+  value: 0.27
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Table V, row 'DESI+CMB+Union3', column wa
+  quote: DESI+CMB+Union3 & $0.3275\pm 0.0086$ & $65.91\pm 0.84$ & --- & $-0.667\pm
+    0.088$ & $-1.09^{+0.31}_{-0.27}$
+  confidence: high
+  agrees_with_yaml: true
+  note: Matches Table V.
+- field: preference_over_lcdm_sigma
+  question: preference_over_lcdm_sigma
+  value: 3.8
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section IV, paragraph 4
+  quote: The $\dchisq$ values are $-10.7$, $-17.4$, and $-21.0$, corresponding to
+    preferences for the \wowacdm\ model over \lcdm\ at the $2.8\sigma$, $3.8\sigma$,
+    and $4.2\sigma$ levels, for combination with Pantheon+, Union3 and DESY5 respectively.
+  confidence: high
+  agrees_with_yaml: true
+  note: The text explicitly states 3.8 sigma for Union3.
+- field: w0, wa prior ranges
+  question: w0, wa prior ranges
+  value: null
+  source:
+    arxiv: '2503.14738'
+    version: v3
+  loc: Section III, paragraph 3
+  quote: Prior ranges on all sampled parameters match those given in Table 2 of \cite{DESI2024.VI.KP7A}.
+  confidence: high
+  agrees_with_yaml: false
+  note: The paper does not state the numerical prior ranges in the text, only referencing
+    an external paper. The YAML does not specify prior ranges, so this is a verification
+    of the 'to_verify' item. Since the value is not in the text, it is null.

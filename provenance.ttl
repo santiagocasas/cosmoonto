@@ -611,3 +611,18 @@ agent:openai-astra-fast a aiprov:AIAgent ;
         "docs/explorer/export_data.py", "docs/explorer/template.html", "docs/explorer/index.html",
         "santiagocasas.github.io/cosmoonto/H0graph/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:h0-evidence-2026-12-15> .
+
+<urn:cosmoonto:direction:graph-slides-2026-12-15> a prov:Entity ;
+    rdfs:label "Visualize the graph at class and instance levels for the talk."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:graph-slides-2026-12-15> a aiprov:AuthoringPass ;
+    rdfs:label "Rendered a selected class map, its DESI DR2 instance and a Planck overlap example, checking depicted paths against the compiled graph."@en ;
+    prov:used <urn:cosmoonto:direction:graph-slides-2026-12-15> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-15"^^xsd:date .
+
+<urn:cosmoonto:files:graph-slides-2026-12-15> a aiprov:Artefact ;
+    aiprov:filePath "docs/figures/graph_slides.py", "docs/figures/graph-classes.svg", "docs/figures/graph-desi.svg",
+        "docs/figures/graph-overlap.svg", "docs/figures/graph-slides.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:graph-slides-2026-12-15> .

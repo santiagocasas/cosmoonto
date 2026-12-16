@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="DejaVu Sans">
+<title>Different products can share observations</title><rect width="1600" height="900" fill="#fafaf7"/>
+<text x="64" y="62" text-anchor="start" font-size="25" font-weight="bold" fill="#007269">COSMOONTO    /    OBSERVATIONAL OVERLAP</text>
+<text x="1536" y="62" text-anchor="end" font-size="24" font-weight="normal" fill="#456074">03   /   03</text>
+<text x="60" y="137" text-anchor="start" font-size="53" font-weight="bold" fill="#142d40">Different products can share observations</text>
+<rect x="115.0" y="182" width="510" height="106" rx="18" fill="#007269"/>
+<text x="370" y="232" text-anchor="middle" font-size="34" font-weight="bold" fill="white">67.36 ± 0.54</text>
+<text x="370" y="267" text-anchor="middle" font-size="22" font-weight="normal" fill="white">H₀  ·  km s⁻¹ Mpc⁻¹</text>
+<path d="M370 288l0 90" stroke="#456074" stroke-width="4"/>
+<path transform="translate(370 378) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="364" y="317.0" width="12" height="32" fill="#fafaf7"/>
+<text x="370" y="341.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">wasGeneratedBy</text>
+<rect x="115.0" y="378" width="510" height="106" rx="18" fill="#142d40"/>
+<text x="370" y="428" text-anchor="middle" font-size="31" font-weight="bold" fill="white">Planck 2018</text>
+<text x="370" y="463" text-anchor="middle" font-size="22" font-weight="normal" fill="white">Flat ΛCDM</text>
+<path d="M370 484l0 90" stroke="#456074" stroke-width="4"/>
+<path transform="translate(370 574) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="364" y="513.0" width="12" height="32" fill="#fafaf7"/>
+<text x="370" y="537.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">used</text>
+<rect x="115.0" y="574" width="510" height="106" rx="18" fill="#a4401d"/>
+<text x="370" y="624" text-anchor="middle" font-size="31" font-weight="bold" fill="white">Planck PR3</text>
+<text x="370" y="659" text-anchor="middle" font-size="22" font-weight="normal" fill="white">TT, TE, EE</text>
+<rect x="975.0" y="182" width="510" height="106" rx="18" fill="#007269"/>
+<text x="1230" y="232" text-anchor="middle" font-size="34" font-weight="bold" fill="white">68.17 ± 0.28</text>
+<text x="1230" y="267" text-anchor="middle" font-size="22" font-weight="normal" fill="white">H₀  ·  km s⁻¹ Mpc⁻¹</text>
+<path d="M1230 288l0 90" stroke="#456074" stroke-width="4"/>
+<path transform="translate(1230 378) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="1224" y="317.0" width="12" height="32" fill="#fafaf7"/>
+<text x="1230" y="341.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">wasGeneratedBy</text>
+<rect x="975.0" y="378" width="510" height="106" rx="18" fill="#142d40"/>
+<text x="1230" y="428" text-anchor="middle" font-size="31" font-weight="bold" fill="white">DESI DR2 BAO + CMB</text>
+<text x="1230" y="463" text-anchor="middle" font-size="22" font-weight="normal" fill="white">Flat ΛCDM</text>
+<path d="M1230 484l0 90" stroke="#456074" stroke-width="4"/>
+<path transform="translate(1230 574) rotate(90)" d="M0 0L-17 -9V9Z" fill="#456074"/>
+<rect x="1224" y="513.0" width="12" height="32" fill="#fafaf7"/>
+<text x="1230" y="537.0" text-anchor="middle" font-size="23" font-weight="normal" fill="#456074">used</text>
+<rect x="975.0" y="574" width="510" height="106" rx="18" fill="#a4401d"/>
+<text x="1230" y="624" text-anchor="middle" font-size="31" font-weight="bold" fill="white">Planck PR4 · CamSpec</text>
+<text x="1230" y="659" text-anchor="middle" font-size="22" font-weight="normal" fill="white">TT, TE, EE</text>
+<path d="M625 627l350 0" stroke="#a4401d" stroke-width="4"/>
+<path transform="translate(975 627) rotate(0)" d="M0 0L-17 -9V9Z" fill="#a4401d"/>
+<path transform="translate(625 627) rotate(180)" d="M0 0L-17 -9V9Z" fill="#a4401d"/>
+<text x="800.0" y="611" text-anchor="middle" font-size="22" font-weight="normal" fill="#a4401d">overlapsObservationsWith</text>
+<text x="800" y="408" text-anchor="middle" font-size="24" font-weight="normal" fill="#456074">Identical product IDs</text>
+<text x="800" y="450" text-anchor="middle" font-size="31" font-weight="bold" fill="#142d40">0 shared</text>
+<text x="800" y="732" text-anchor="middle" font-size="31" font-weight="bold" fill="#a4401d">ΔH₀ / √(σ₁² + σ₂²) = 1.33   assumes zero covariance.</text>
+<path d="M64 760H1536" stroke="#bacacc" stroke-width="2"/>
+<text x="64" y="813" text-anchor="start" font-size="29" font-weight="bold" fill="#142d40">The graph flags shared observations. Quantifying the tension needs their covariance.</text>
+<text x="64" y="861" text-anchor="start" font-size="23" font-weight="normal" fill="#456074">Planck · arXiv:1807.06209v4, Table 2     /     DESI · arXiv:2503.14738v3, Table V     /     Selected inputs shown.</text>
+</svg>

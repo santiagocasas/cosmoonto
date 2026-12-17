@@ -1,0 +1,333 @@
+pdf_page,section,heading,before_post,importance_sampled_tags,best_fit_column
+10,2.1,base plikHM TT lowl lowE,base plikHM TT lowl lowE,,True
+11,2.2,base plikHM TT lowl lowE post BAO,base plikHM TT lowl lowE,BAO,True
+12,2.3,base plikHM TT lowl lowE post zre6p5,base plikHM TT lowl lowE,zre6p5,False
+13,2.4,base plikHM TT lowl lowE post BAO zre6p5,base plikHM TT lowl lowE,BAO zre6p5,False
+14,2.5,base plikHM TTTEEE lowl lowE,base plikHM TTTEEE lowl lowE,,True
+15,2.6,base plikHM TTTEEE lowl lowE post BAO,base plikHM TTTEEE lowl lowE,BAO,True
+16,2.7,base plikHM TTTEEE lowl lowE post zre6p5,base plikHM TTTEEE lowl lowE,zre6p5,False
+17,2.8,base plikHM TTTEEE lowl lowE post BAO zre6p5,base plikHM TTTEEE lowl lowE,BAO zre6p5,False
+18,2.9,base plikHM TT lowl lowE lensing,base plikHM TT lowl lowE lensing,,True
+19,2.10,base plikHM TT lowl lowE lensing post BAO,base plikHM TT lowl lowE lensing,BAO,True
+20,2.11,base plikHM TT lowl lowE lensing post Pantheon18,base plikHM TT lowl lowE lensing,Pantheon18,True
+21,2.12,base plikHM TT lowl lowE lensing post BAO Pantheon18,base plikHM TT lowl lowE lensing,BAO Pantheon18,True
+22,2.13,base plikHM TT lowl lowE lensing post zre6p5,base plikHM TT lowl lowE lensing,zre6p5,False
+23,2.14,base plikHM TT lowl lowE lensing post BAO zre6p5,base plikHM TT lowl lowE lensing,BAO zre6p5,False
+24,2.15,base plikHM TT lowl lowE lensing post Pantheon18 zre6p5,base plikHM TT lowl lowE lensing,Pantheon18 zre6p5,False
+25,2.16,base plikHM TT lowl lowE lensing post BAO Pantheon18 zre6p5,base plikHM TT lowl lowE lensing,BAO Pantheon18 zre6p5,False
+26,2.17,base plikHM TTTEEE lowl lowE lensing,base plikHM TTTEEE lowl lowE lensing,,True
+27,2.18,base plikHM TTTEEE lowl lowE lensing post BAO,base plikHM TTTEEE lowl lowE lensing,BAO,True
+28,2.19,base plikHM TTTEEE lowl lowE lensing post Pantheon18,base plikHM TTTEEE lowl lowE lensing,Pantheon18,True
+29,2.20,base plikHM TTTEEE lowl lowE lensing post BAO Pantheon18,base plikHM TTTEEE lowl lowE lensing,BAO Pantheon18,True
+30,2.21,base plikHM TTTEEE lowl lowE lensing post zre6p5,base plikHM TTTEEE lowl lowE lensing,zre6p5,False
+31,2.22,base plikHM TTTEEE lowl lowE lensing post BAO zre6p5,base plikHM TTTEEE lowl lowE lensing,BAO zre6p5,False
+32,2.23,base plikHM TTTEEE lowl lowE lensing post Pantheon18 zre6p5,base plikHM TTTEEE lowl lowE lensing,Pantheon18 zre6p5,False
+33,2.24,base plikHM TTTEEE lowl lowE lensing post BAO Pantheon18 zre6p5,base plikHM TTTEEE lowl lowE lensing,BAO Pantheon18 zre6p5,False
+34,2.25,base plikHM TTTEEE lowl lowE DES,base plikHM TTTEEE lowl lowE DES,,True
+35,2.26,base plikHM TTTEEE lowl lowE DES post BAO,base plikHM TTTEEE lowl lowE DES,BAO,True
+36,2.27,base plikHM TTTEEE lowl lowE DES post lensing,base plikHM TTTEEE lowl lowE DES,lensing,True
+37,2.28,base plikHM TTTEEE lowl lowE DES post BAO lensing,base plikHM TTTEEE lowl lowE DES,BAO lensing,True
+38,2.29,base plikHM TTTEEE lowl lowE DES post zre6p5,base plikHM TTTEEE lowl lowE DES,zre6p5,False
+39,2.30,base plikHM TTTEEE lowl lowE DES post BAO zre6p5,base plikHM TTTEEE lowl lowE DES,BAO zre6p5,False
+40,2.31,base plikHM TTTEEE lowl lowE DES post lensing zre6p5,base plikHM TTTEEE lowl lowE DES,lensing zre6p5,False
+41,2.32,base plikHM TTTEEE lowl lowE DES post BAO lensing zre6p5,base plikHM TTTEEE lowl lowE DES,BAO lensing zre6p5,False
+42,2.33,base plikHM TTTEEE lowl lowE DESlens,base plikHM TTTEEE lowl lowE DESlens,,True
+43,2.34,base plikHM TTTEEE lowl lowE DESlens post BAO,base plikHM TTTEEE lowl lowE DESlens,BAO,True
+44,2.35,base plikHM TTTEEE lowl lowE DESlens post lensing,base plikHM TTTEEE lowl lowE DESlens,lensing,True
+45,2.36,base plikHM TTTEEE lowl lowE DESlens post BAO lensing,base plikHM TTTEEE lowl lowE DESlens,BAO lensing,True
+46,2.37,base plikHM TTTEEE lowl lowE DESlens post zre6p5,base plikHM TTTEEE lowl lowE DESlens,zre6p5,False
+47,2.38,base plikHM TTTEEE lowl lowE DESlens post BAO zre6p5,base plikHM TTTEEE lowl lowE DESlens,BAO zre6p5,False
+48,2.39,base plikHM TTTEEE lowl lowE DESlens post lensing zre6p5,base plikHM TTTEEE lowl lowE DESlens,lensing zre6p5,False
+49,2.40,base plikHM TTTEEE lowl lowE DESlens post BAO lensing zre6p5,base plikHM TTTEEE lowl lowE DESlens,BAO lensing zre6p5,False
+50,3.1,base Alens plikHM TT lowl lowE,base Alens plikHM TT lowl lowE,,True
+51,3.2,base Alens plikHM TT lowl lowE post BAO,base Alens plikHM TT lowl lowE,BAO,True
+52,3.3,base Alens plikHM TT lowl lowE post zre6p5,base Alens plikHM TT lowl lowE,zre6p5,False
+53,3.4,base Alens plikHM TT lowl lowE post BAO zre6p5,base Alens plikHM TT lowl lowE,BAO zre6p5,False
+54,3.5,base Alens plikHM TTTEEE lowl lowE,base Alens plikHM TTTEEE lowl lowE,,True
+55,3.6,base Alens plikHM TTTEEE lowl lowE post BAO,base Alens plikHM TTTEEE lowl lowE,BAO,True
+56,3.7,base Alens plikHM TTTEEE lowl lowE post zre6p5,base Alens plikHM TTTEEE lowl lowE,zre6p5,False
+57,3.8,base Alens plikHM TTTEEE lowl lowE post BAO zre6p5,base Alens plikHM TTTEEE lowl lowE,BAO zre6p5,False
+58,3.9,base Alens plikHM TT lowl lowE lensing,base Alens plikHM TT lowl lowE lensing,,True
+59,3.10,base Alens plikHM TT lowl lowE lensing post BAO,base Alens plikHM TT lowl lowE lensing,BAO,True
+60,3.11,base Alens plikHM TT lowl lowE lensing post zre6p5,base Alens plikHM TT lowl lowE lensing,zre6p5,False
+61,3.12,base Alens plikHM TT lowl lowE lensing post BAO zre6p5,base Alens plikHM TT lowl lowE lensing,BAO zre6p5,False
+62,3.13,base Alens plikHM TTTEEE lowl lowE lensing,base Alens plikHM TTTEEE lowl lowE lensing,,True
+63,3.14,base Alens plikHM TTTEEE lowl lowE lensing post BAO,base Alens plikHM TTTEEE lowl lowE lensing,BAO,True
+64,3.15,base Alens plikHM TTTEEE lowl lowE lensing post zre6p5,base Alens plikHM TTTEEE lowl lowE lensing,zre6p5,False
+65,3.16,base Alens plikHM TTTEEE lowl lowE lensing post BAO zre6p5,base Alens plikHM TTTEEE lowl lowE lensing,BAO zre6p5,False
+66,4.1,base Aphiphi plikHM TT lowl lowE lensing,base Aphiphi plikHM TT lowl lowE lensing,,True
+67,4.2,base Aphiphi plikHM TT lowl lowE lensing post zre6p5,base Aphiphi plikHM TT lowl lowE lensing,zre6p5,False
+68,4.3,base Aphiphi plikHM TTTEEE lowl lowE lensing,base Aphiphi plikHM TTTEEE lowl lowE lensing,,True
+69,4.4,base Aphiphi plikHM TTTEEE lowl lowE lensing post zre6p5,base Aphiphi plikHM TTTEEE lowl lowE lensing,zre6p5,False
+70,5.1,base alpha1 plikHM TT lowl lowE,base alpha1 plikHM TT lowl lowE,,True
+71,5.2,base alpha1 plikHM TT lowl lowE post BAO,base alpha1 plikHM TT lowl lowE,BAO,True
+72,5.3,base alpha1 plikHM TT lowl lowE post lensing,base alpha1 plikHM TT lowl lowE,lensing,True
+73,5.4,base alpha1 plikHM TT lowl lowE post BAO lensing,base alpha1 plikHM TT lowl lowE,BAO lensing,True
+74,5.5,base alpha1 plikHM TT lowl lowE post zre6p5,base alpha1 plikHM TT lowl lowE,zre6p5,False
+75,5.6,base alpha1 plikHM TT lowl lowE post BAO zre6p5,base alpha1 plikHM TT lowl lowE,BAO zre6p5,False
+76,5.7,base alpha1 plikHM TT lowl lowE post lensing zre6p5,base alpha1 plikHM TT lowl lowE,lensing zre6p5,False
+77,5.8,base alpha1 plikHM TT lowl lowE post BAO lensing zre6p5,base alpha1 plikHM TT lowl lowE,BAO lensing zre6p5,False
+78,5.9,base alpha1 plikHM TTTEEE lowl lowE,base alpha1 plikHM TTTEEE lowl lowE,,True
+79,5.10,base alpha1 plikHM TTTEEE lowl lowE post BAO,base alpha1 plikHM TTTEEE lowl lowE,BAO,True
+80,5.11,base alpha1 plikHM TTTEEE lowl lowE post lensing,base alpha1 plikHM TTTEEE lowl lowE,lensing,True
+81,5.12,base alpha1 plikHM TTTEEE lowl lowE post BAO lensing,base alpha1 plikHM TTTEEE lowl lowE,BAO lensing,True
+82,5.13,base alpha1 plikHM TTTEEE lowl lowE post zre6p5,base alpha1 plikHM TTTEEE lowl lowE,zre6p5,False
+83,5.14,base alpha1 plikHM TTTEEE lowl lowE post BAO zre6p5,base alpha1 plikHM TTTEEE lowl lowE,BAO zre6p5,False
+84,5.15,base alpha1 plikHM TTTEEE lowl lowE post lensing zre6p5,base alpha1 plikHM TTTEEE lowl lowE,lensing zre6p5,False
+85,5.16,base alpha1 plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base alpha1 plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False
+86,6.1,base mnu plikHM TT lowl lowE,base mnu plikHM TT lowl lowE,,True
+87,6.2,base mnu plikHM TT lowl lowE post zre6p5,base mnu plikHM TT lowl lowE,zre6p5,False
+88,6.3,base mnu plikHM TTTEEE lowl lowE,base mnu plikHM TTTEEE lowl lowE,,True
+89,6.4,base mnu plikHM TTTEEE lowl lowE post zre6p5,base mnu plikHM TTTEEE lowl lowE,zre6p5,False
+90,6.5,base mnu plikHM TT lowl lowE lensing,base mnu plikHM TT lowl lowE lensing,,True
+91,6.6,base mnu plikHM TT lowl lowE lensing post zre6p5,base mnu plikHM TT lowl lowE lensing,zre6p5,False
+92,6.7,base mnu plikHM TTTEEE lowl lowE lensing,base mnu plikHM TTTEEE lowl lowE lensing,,True
+93,6.8,base mnu plikHM TTTEEE lowl lowE lensing post zre6p5,base mnu plikHM TTTEEE lowl lowE lensing,zre6p5,False
+94,6.9,base mnu plikHM TT lowl lowE BAO,base mnu plikHM TT lowl lowE BAO,,True
+95,6.10,base mnu plikHM TT lowl lowE BAO post Pantheon18,base mnu plikHM TT lowl lowE BAO,Pantheon18,True
+96,6.11,base mnu plikHM TT lowl lowE BAO post zre6p5,base mnu plikHM TT lowl lowE BAO,zre6p5,False
+97,6.12,base mnu plikHM TT lowl lowE BAO post Pantheon18 zre6p5,base mnu plikHM TT lowl lowE BAO,Pantheon18 zre6p5,False
+98,6.13,base mnu plikHM TTTEEE lowl lowE BAO,base mnu plikHM TTTEEE lowl lowE BAO,,True
+99,6.14,base mnu plikHM TTTEEE lowl lowE BAO post Pantheon18,base mnu plikHM TTTEEE lowl lowE BAO,Pantheon18,True
+100,6.15,base mnu plikHM TTTEEE lowl lowE BAO post zre6p5,base mnu plikHM TTTEEE lowl lowE BAO,zre6p5,False
+101,6.16,base mnu plikHM TTTEEE lowl lowE BAO post Pantheon18 zre6p5,base mnu plikHM TTTEEE lowl lowE BAO,Pantheon18 zre6p5,False
+102,6.17,base mnu plikHM TT lowl lowE lensing BAO,base mnu plikHM TT lowl lowE lensing BAO,,True
+103,6.18,base mnu plikHM TT lowl lowE lensing BAO post Pantheon18,base mnu plikHM TT lowl lowE lensing BAO,Pantheon18,True
+104,6.19,base mnu plikHM TT lowl lowE lensing BAO post zre6p5,base mnu plikHM TT lowl lowE lensing BAO,zre6p5,False
+105,6.20,base mnu plikHM TT lowl lowE lensing BAO post Pantheon18 zre6p5,base mnu plikHM TT lowl lowE lensing BAO,Pantheon18 zre6p5,False
+106,6.21,base mnu plikHM TTTEEE lowl lowE lensing BAO,base mnu plikHM TTTEEE lowl lowE lensing BAO,,True
+107,6.22,base mnu plikHM TTTEEE lowl lowE lensing BAO post Pantheon18,base mnu plikHM TTTEEE lowl lowE lensing BAO,Pantheon18,True
+108,6.23,base mnu plikHM TTTEEE lowl lowE lensing BAO post zre6p5,base mnu plikHM TTTEEE lowl lowE lensing BAO,zre6p5,False
+109,6.24,base mnu plikHM TTTEEE lowl lowE lensing BAO post Pantheon18 zre6p5,base mnu plikHM TTTEEE lowl lowE lensing BAO,Pantheon18 zre6p5,False
+110,6.25,base mnu plikHM TTTEEE lowl lowE DES,base mnu plikHM TTTEEE lowl lowE DES,,True
+111,6.26,base mnu plikHM TTTEEE lowl lowE DES post BAO,base mnu plikHM TTTEEE lowl lowE DES,BAO,True
+112,6.27,base mnu plikHM TTTEEE lowl lowE DES post lensing,base mnu plikHM TTTEEE lowl lowE DES,lensing,True
+113,6.28,base mnu plikHM TTTEEE lowl lowE DES post BAO lensing,base mnu plikHM TTTEEE lowl lowE DES,BAO lensing,True
+114,6.29,base mnu plikHM TTTEEE lowl lowE DES post zre6p5,base mnu plikHM TTTEEE lowl lowE DES,zre6p5,False
+115,6.30,base mnu plikHM TTTEEE lowl lowE DES post BAO zre6p5,base mnu plikHM TTTEEE lowl lowE DES,BAO zre6p5,False
+116,6.31,base mnu plikHM TTTEEE lowl lowE DES post lensing zre6p5,base mnu plikHM TTTEEE lowl lowE DES,lensing zre6p5,False
+117,6.32,base mnu plikHM TTTEEE lowl lowE DES post BAO lensing zre6p5,base mnu plikHM TTTEEE lowl lowE DES,BAO lensing zre6p5,False
+118,6.33,base mnu plikHM TTTEEE lowl lowE DESlens,base mnu plikHM TTTEEE lowl lowE DESlens,,True
+119,6.34,base mnu plikHM TTTEEE lowl lowE DESlens post BAO,base mnu plikHM TTTEEE lowl lowE DESlens,BAO,True
+120,6.35,base mnu plikHM TTTEEE lowl lowE DESlens post lensing,base mnu plikHM TTTEEE lowl lowE DESlens,lensing,True
+121,6.36,base mnu plikHM TTTEEE lowl lowE DESlens post BAO lensing,base mnu plikHM TTTEEE lowl lowE DESlens,BAO lensing,True
+122,6.37,base mnu plikHM TTTEEE lowl lowE DESlens post zre6p5,base mnu plikHM TTTEEE lowl lowE DESlens,zre6p5,False
+123,6.38,base mnu plikHM TTTEEE lowl lowE DESlens post BAO zre6p5,base mnu plikHM TTTEEE lowl lowE DESlens,BAO zre6p5,False
+124,6.39,base mnu plikHM TTTEEE lowl lowE DESlens post lensing zre6p5,base mnu plikHM TTTEEE lowl lowE DESlens,lensing zre6p5,False
+125,6.40,base mnu plikHM TTTEEE lowl lowE DESlens post BAO lensing zre6p5,base mnu plikHM TTTEEE lowl lowE DESlens,BAO lensing zre6p5,False
+126,7.1,base nnu plikHM TT lowl lowE,base nnu plikHM TT lowl lowE,,True
+127,7.2,base nnu plikHM TT lowl lowE post lensing,base nnu plikHM TT lowl lowE,lensing,True
+128,7.3,base nnu plikHM TT lowl lowE post zre6p5,base nnu plikHM TT lowl lowE,zre6p5,False
+129,7.4,base nnu plikHM TT lowl lowE post lensing zre6p5,base nnu plikHM TT lowl lowE,lensing zre6p5,False
+130,7.5,base nnu plikHM TTTEEE lowl lowE,base nnu plikHM TTTEEE lowl lowE,,True
+131,7.6,base nnu plikHM TTTEEE lowl lowE post lensing,base nnu plikHM TTTEEE lowl lowE,lensing,True
+132,7.7,base nnu plikHM TTTEEE lowl lowE post zre6p5,base nnu plikHM TTTEEE lowl lowE,zre6p5,False
+133,7.8,base nnu plikHM TTTEEE lowl lowE post lensing zre6p5,base nnu plikHM TTTEEE lowl lowE,lensing zre6p5,False
+134,7.9,base nnu plikHM TT lowl lowE BAO,base nnu plikHM TT lowl lowE BAO,,True
+135,7.10,base nnu plikHM TT lowl lowE BAO post lensing Pantheon18,base nnu plikHM TT lowl lowE BAO,lensing Pantheon18,True
+136,7.11,base nnu plikHM TT lowl lowE BAO post lensing,base nnu plikHM TT lowl lowE BAO,lensing,True
+137,7.12,base nnu plikHM TT lowl lowE BAO post zre6p5,base nnu plikHM TT lowl lowE BAO,zre6p5,False
+138,7.13,base nnu plikHM TT lowl lowE BAO post lensing Pantheon18 zre6p5,base nnu plikHM TT lowl lowE BAO,lensing Pantheon18 zre6p5,False
+139,7.14,base nnu plikHM TT lowl lowE BAO post lensing zre6p5,base nnu plikHM TT lowl lowE BAO,lensing zre6p5,False
+140,7.15,base nnu plikHM TTTEEE lowl lowE BAO,base nnu plikHM TTTEEE lowl lowE BAO,,True
+141,7.16,base nnu plikHM TTTEEE lowl lowE BAO post lensing Pantheon18,base nnu plikHM TTTEEE lowl lowE BAO,lensing Pantheon18,True
+142,7.17,base nnu plikHM TTTEEE lowl lowE BAO post lensing,base nnu plikHM TTTEEE lowl lowE BAO,lensing,True
+143,7.18,base nnu plikHM TTTEEE lowl lowE BAO post zre6p5,base nnu plikHM TTTEEE lowl lowE BAO,zre6p5,False
+144,7.19,base nnu plikHM TTTEEE lowl lowE BAO post lensing Pantheon18 zre6p5,base nnu plikHM TTTEEE lowl lowE BAO,lensing Pantheon18 zre6p5,False
+145,7.20,base nnu plikHM TTTEEE lowl lowE BAO post lensing zre6p5,base nnu plikHM TTTEEE lowl lowE BAO,lensing zre6p5,False
+146,8.1,base nnu meffsterile plikHM TT lowl lowE,base nnu meffsterile plikHM TT lowl lowE,,True
+147,8.2,base nnu meffsterile plikHM TT lowl lowE post lensing,base nnu meffsterile plikHM TT lowl lowE,lensing,True
+148,8.3,base nnu meffsterile plikHM TT lowl lowE post zre6p5,base nnu meffsterile plikHM TT lowl lowE,zre6p5,False
+149,8.4,base nnu meffsterile plikHM TT lowl lowE post lensing zre6p5,base nnu meffsterile plikHM TT lowl lowE,lensing zre6p5,False
+150,8.5,base nnu meffsterile plikHM TTTEEE lowl lowE,base nnu meffsterile plikHM TTTEEE lowl lowE,,True
+151,8.6,base nnu meffsterile plikHM TTTEEE lowl lowE post lensing,base nnu meffsterile plikHM TTTEEE lowl lowE,lensing,True
+152,8.7,base nnu meffsterile plikHM TTTEEE lowl lowE post zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE,zre6p5,False
+153,8.8,base nnu meffsterile plikHM TTTEEE lowl lowE post lensing zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE,lensing zre6p5,False
+154,8.9,base nnu meffsterile plikHM TT lowl lowE BAO,base nnu meffsterile plikHM TT lowl lowE BAO,,True
+155,8.10,base nnu meffsterile plikHM TT lowl lowE BAO post Pantheon18,base nnu meffsterile plikHM TT lowl lowE BAO,Pantheon18,True
+156,8.11,base nnu meffsterile plikHM TT lowl lowE BAO post zre6p5,base nnu meffsterile plikHM TT lowl lowE BAO,zre6p5,False
+157,8.12,base nnu meffsterile plikHM TT lowl lowE BAO post Pantheon18 zre6p5,base nnu meffsterile plikHM TT lowl lowE BAO,Pantheon18 zre6p5,False
+158,8.13,base nnu meffsterile plikHM TTTEEE lowl lowE BAO,base nnu meffsterile plikHM TTTEEE lowl lowE BAO,,True
+159,8.14,base nnu meffsterile plikHM TTTEEE lowl lowE BAO post Pantheon18,base nnu meffsterile plikHM TTTEEE lowl lowE BAO,Pantheon18,True
+160,8.15,base nnu meffsterile plikHM TTTEEE lowl lowE BAO post zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE BAO,zre6p5,False
+161,8.16,base nnu meffsterile plikHM TTTEEE lowl lowE BAO post Pantheon18 zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE BAO,Pantheon18 zre6p5,False
+162,8.17,base nnu meffsterile plikHM TT lowl lowE lensing BAO,base nnu meffsterile plikHM TT lowl lowE lensing BAO,,True
+163,8.18,base nnu meffsterile plikHM TT lowl lowE lensing BAO post Pantheon18,base nnu meffsterile plikHM TT lowl lowE lensing BAO,Pantheon18,True
+164,8.19,base nnu meffsterile plikHM TT lowl lowE lensing BAO post zre6p5,base nnu meffsterile plikHM TT lowl lowE lensing BAO,zre6p5,False
+165,8.20,base nnu meffsterile plikHM TT lowl lowE lensing BAO post Pantheon18 zre6p5,base nnu meffsterile plikHM TT lowl lowE lensing BAO,Pantheon18 zre6p5,False
+166,8.21,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO,,True
+167,8.22,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO post Pantheon18,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO,Pantheon18,False
+168,8.23,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO post zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO,zre6p5,False
+169,8.24,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO post Pantheon18 zre6p5,base nnu meffsterile plikHM TTTEEE lowl lowE lensing BAO,Pantheon18 zre6p5,False
+170,9.1,base nnu mnu plikHM TT lowl lowE,base nnu mnu plikHM TT lowl lowE,,True
+171,9.2,base nnu mnu plikHM TT lowl lowE post lensing,base nnu mnu plikHM TT lowl lowE,lensing,True
+172,9.3,base nnu mnu plikHM TTTEEE lowl lowE,base nnu mnu plikHM TTTEEE lowl lowE,,True
+173,9.4,base nnu mnu plikHM TTTEEE lowl lowE post lensing,base nnu mnu plikHM TTTEEE lowl lowE,lensing,True
+174,9.5,base nnu mnu plikHM TT lowl lowE BAO,base nnu mnu plikHM TT lowl lowE BAO,,True
+175,9.6,base nnu mnu plikHM TT lowl lowE BAO post Pantheon18,base nnu mnu plikHM TT lowl lowE BAO,Pantheon18,True
+176,9.7,base nnu mnu plikHM TT lowl lowE BAO post Pantheon18 zre6p5,base nnu mnu plikHM TT lowl lowE BAO,Pantheon18 zre6p5,False
+177,9.8,base nnu mnu plikHM TTTEEE lowl lowE BAO,base nnu mnu plikHM TTTEEE lowl lowE BAO,,True
+178,9.9,base nnu mnu plikHM TTTEEE lowl lowE BAO post Pantheon18,base nnu mnu plikHM TTTEEE lowl lowE BAO,Pantheon18,True
+179,9.10,base nnu mnu plikHM TTTEEE lowl lowE BAO post Pantheon18 zre6p5,base nnu mnu plikHM TTTEEE lowl lowE BAO,Pantheon18 zre6p5,False
+180,9.11,base nnu mnu plikHM TT lowl lowE lensing BAO,base nnu mnu plikHM TT lowl lowE lensing BAO,,True
+181,9.12,base nnu mnu plikHM TT lowl lowE lensing BAO post Pantheon18,base nnu mnu plikHM TT lowl lowE lensing BAO,Pantheon18,True
+182,9.13,base nnu mnu plikHM TT lowl lowE lensing BAO post Pantheon18 zre6p5,base nnu mnu plikHM TT lowl lowE lensing BAO,Pantheon18 zre6p5,False
+183,9.14,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO,,True
+184,9.15,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO post Pantheon18,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO,Pantheon18,True
+185,9.16,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO post Pantheon18 zre6p5,base nnu mnu plikHM TTTEEE lowl lowE lensing BAO,Pantheon18 zre6p5,False
+186,10.1,base nnu nrun plikHM TTTEEE lowl lowE,base nnu nrun plikHM TTTEEE lowl lowE,,True
+187,10.2,base nnu nrun plikHM TTTEEE lowl lowE post BAO,base nnu nrun plikHM TTTEEE lowl lowE,BAO,True
+188,10.3,base nnu nrun plikHM TTTEEE lowl lowE post lensing,base nnu nrun plikHM TTTEEE lowl lowE,lensing,True
+189,10.4,base nnu nrun plikHM TTTEEE lowl lowE post BAO lensing,base nnu nrun plikHM TTTEEE lowl lowE,BAO lensing,False
+190,10.5,base nnu nrun plikHM TTTEEE lowl lowE post zre6p5,base nnu nrun plikHM TTTEEE lowl lowE,zre6p5,False
+191,10.6,base nnu nrun plikHM TTTEEE lowl lowE post BAO zre6p5,base nnu nrun plikHM TTTEEE lowl lowE,BAO zre6p5,False
+192,10.7,base nnu nrun plikHM TTTEEE lowl lowE post lensing zre6p5,base nnu nrun plikHM TTTEEE lowl lowE,lensing zre6p5,False
+193,10.8,base nnu nrun plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base nnu nrun plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False
+194,11.1,base nnu yhe plikHM TT lowl lowE,base nnu yhe plikHM TT lowl lowE,,True
+195,11.2,base nnu yhe plikHM TT lowl lowE post BAO,base nnu yhe plikHM TT lowl lowE,BAO,True
+196,11.3,base nnu yhe plikHM TT lowl lowE post lensing,base nnu yhe plikHM TT lowl lowE,lensing,True
+197,11.4,base nnu yhe plikHM TT lowl lowE post BAO lensing,base nnu yhe plikHM TT lowl lowE,BAO lensing,True
+198,11.5,base nnu yhe plikHM TT lowl lowE post zre6p5,base nnu yhe plikHM TT lowl lowE,zre6p5,False
+199,11.6,base nnu yhe plikHM TT lowl lowE post BAO zre6p5,base nnu yhe plikHM TT lowl lowE,BAO zre6p5,False
+200,11.7,base nnu yhe plikHM TT lowl lowE post lensing zre6p5,base nnu yhe plikHM TT lowl lowE,lensing zre6p5,False
+201,11.8,base nnu yhe plikHM TT lowl lowE post BAO lensing zre6p5,base nnu yhe plikHM TT lowl lowE,BAO lensing zre6p5,False
+202,11.9,base nnu yhe plikHM TTTEEE lowl lowE,base nnu yhe plikHM TTTEEE lowl lowE,,True
+203,11.10,base nnu yhe plikHM TTTEEE lowl lowE post BAO,base nnu yhe plikHM TTTEEE lowl lowE,BAO,True
+204,11.11,base nnu yhe plikHM TTTEEE lowl lowE post lensing,base nnu yhe plikHM TTTEEE lowl lowE,lensing,True
+205,11.12,base nnu yhe plikHM TTTEEE lowl lowE post BAO lensing,base nnu yhe plikHM TTTEEE lowl lowE,BAO lensing,True
+206,11.13,base nnu yhe plikHM TTTEEE lowl lowE post zre6p5,base nnu yhe plikHM TTTEEE lowl lowE,zre6p5,False
+207,11.14,base nnu yhe plikHM TTTEEE lowl lowE post BAO zre6p5,base nnu yhe plikHM TTTEEE lowl lowE,BAO zre6p5,False
+208,11.15,base nnu yhe plikHM TTTEEE lowl lowE post lensing zre6p5,base nnu yhe plikHM TTTEEE lowl lowE,lensing zre6p5,False
+209,11.16,base nnu yhe plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base nnu yhe plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False
+210,12.1,base nrun plikHM TT lowl lowE,base nrun plikHM TT lowl lowE,,True
+211,12.2,base nrun plikHM TT lowl lowE post BAO,base nrun plikHM TT lowl lowE,BAO,True
+212,12.3,base nrun plikHM TT lowl lowE post lensing,base nrun plikHM TT lowl lowE,lensing,True
+213,12.4,base nrun plikHM TT lowl lowE post BAO lensing,base nrun plikHM TT lowl lowE,BAO lensing,True
+214,12.5,base nrun plikHM TT lowl lowE post zre6p5,base nrun plikHM TT lowl lowE,zre6p5,False
+215,12.6,base nrun plikHM TT lowl lowE post BAO zre6p5,base nrun plikHM TT lowl lowE,BAO zre6p5,False
+216,12.7,base nrun plikHM TT lowl lowE post lensing zre6p5,base nrun plikHM TT lowl lowE,lensing zre6p5,False
+217,12.8,base nrun plikHM TT lowl lowE post BAO lensing zre6p5,base nrun plikHM TT lowl lowE,BAO lensing zre6p5,False
+218,12.9,base nrun plikHM TTTEEE lowl lowE,base nrun plikHM TTTEEE lowl lowE,,True
+219,12.10,base nrun plikHM TTTEEE lowl lowE post BAO,base nrun plikHM TTTEEE lowl lowE,BAO,True
+220,12.11,base nrun plikHM TTTEEE lowl lowE post lensing,base nrun plikHM TTTEEE lowl lowE,lensing,True
+221,12.12,base nrun plikHM TTTEEE lowl lowE post BAO lensing,base nrun plikHM TTTEEE lowl lowE,BAO lensing,True
+222,12.13,base nrun plikHM TTTEEE lowl lowE post zre6p5,base nrun plikHM TTTEEE lowl lowE,zre6p5,False
+223,12.14,base nrun plikHM TTTEEE lowl lowE post BAO zre6p5,base nrun plikHM TTTEEE lowl lowE,BAO zre6p5,False
+224,12.15,base nrun plikHM TTTEEE lowl lowE post lensing zre6p5,base nrun plikHM TTTEEE lowl lowE,lensing zre6p5,False
+225,12.16,base nrun plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base nrun plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False
+226,13.1,base nrun nrunrun plikHM TTTEEE lowl lowE,base nrun nrunrun plikHM TTTEEE lowl lowE,,True
+227,13.2,base nrun nrunrun plikHM TTTEEE lowl lowE post BAO,base nrun nrunrun plikHM TTTEEE lowl lowE,BAO,True
+228,13.3,base nrun nrunrun plikHM TTTEEE lowl lowE post lensing,base nrun nrunrun plikHM TTTEEE lowl lowE,lensing,True
+229,13.4,base nrun nrunrun plikHM TTTEEE lowl lowE post BAO lensing,base nrun nrunrun plikHM TTTEEE lowl lowE,BAO lensing,False
+230,13.5,base nrun nrunrun plikHM TTTEEE lowl lowE post zre6p5,base nrun nrunrun plikHM TTTEEE lowl lowE,zre6p5,False
+231,13.6,base nrun nrunrun plikHM TTTEEE lowl lowE post BAO zre6p5,base nrun nrunrun plikHM TTTEEE lowl lowE,BAO zre6p5,False
+232,13.7,base nrun nrunrun plikHM TTTEEE lowl lowE post lensing zre6p5,base nrun nrunrun plikHM TTTEEE lowl lowE,lensing zre6p5,False
+233,13.8,base nrun nrunrun plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base nrun nrunrun plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False
+234,14.1,base nrun r plikHM TT lowl lowE,base nrun r plikHM TT lowl lowE,,True
+235,14.2,base nrun r plikHM TT lowl lowE post BAO,base nrun r plikHM TT lowl lowE,BAO,True
+236,14.3,base nrun r plikHM TT lowl lowE post zre6p5,base nrun r plikHM TT lowl lowE,zre6p5,False
+237,14.4,base nrun r plikHM TT lowl lowE post BAO zre6p5,base nrun r plikHM TT lowl lowE,BAO zre6p5,False
+238,14.5,base nrun r plikHM TTTEEE lowl lowE,base nrun r plikHM TTTEEE lowl lowE,,True
+239,14.6,base nrun r plikHM TTTEEE lowl lowE post BAO,base nrun r plikHM TTTEEE lowl lowE,BAO,True
+240,14.7,base nrun r plikHM TTTEEE lowl lowE post zre6p5,base nrun r plikHM TTTEEE lowl lowE,zre6p5,False
+241,14.8,base nrun r plikHM TTTEEE lowl lowE post BAO zre6p5,base nrun r plikHM TTTEEE lowl lowE,BAO zre6p5,False
+242,14.9,base nrun r plikHM TT lowl lowE lensing,base nrun r plikHM TT lowl lowE lensing,,True
+243,14.10,base nrun r plikHM TT lowl lowE lensing post BAO,base nrun r plikHM TT lowl lowE lensing,BAO,True
+244,14.11,base nrun r plikHM TT lowl lowE lensing post zre6p5,base nrun r plikHM TT lowl lowE lensing,zre6p5,False
+245,14.12,base nrun r plikHM TT lowl lowE lensing post BAO zre6p5,base nrun r plikHM TT lowl lowE lensing,BAO zre6p5,False
+246,14.13,base nrun r plikHM TTTEEE lowl lowE lensing,base nrun r plikHM TTTEEE lowl lowE lensing,,True
+247,14.14,base nrun r plikHM TTTEEE lowl lowE lensing post BAO,base nrun r plikHM TTTEEE lowl lowE lensing,BAO,True
+248,14.15,base nrun r plikHM TTTEEE lowl lowE lensing post zre6p5,base nrun r plikHM TTTEEE lowl lowE lensing,zre6p5,False
+249,14.16,base nrun r plikHM TTTEEE lowl lowE lensing post BAO zre6p5,base nrun r plikHM TTTEEE lowl lowE lensing,BAO zre6p5,False
+250,15.1,base omegak plikHM TT lowl lowE,base omegak plikHM TT lowl lowE,,True
+251,15.2,base omegak plikHM TT lowl lowE post zre6p5,base omegak plikHM TT lowl lowE,zre6p5,False
+252,15.3,base omegak plikHM TTTEEE lowl lowE,base omegak plikHM TTTEEE lowl lowE,,True
+253,15.4,base omegak plikHM TTTEEE lowl lowE post zre6p5,base omegak plikHM TTTEEE lowl lowE,zre6p5,False
+254,15.5,base omegak plikHM TT lowl lowE BAO,base omegak plikHM TT lowl lowE BAO,,True
+255,15.6,base omegak plikHM TT lowl lowE BAO post lensing,base omegak plikHM TT lowl lowE BAO,lensing,True
+256,15.7,base omegak plikHM TT lowl lowE BAO post lensing Pantheon18,base omegak plikHM TT lowl lowE BAO,lensing Pantheon18,False
+257,15.8,base omegak plikHM TT lowl lowE BAO post zre6p5,base omegak plikHM TT lowl lowE BAO,zre6p5,False
+258,15.9,base omegak plikHM TT lowl lowE BAO post lensing zre6p5,base omegak plikHM TT lowl lowE BAO,lensing zre6p5,False
+259,15.10,base omegak plikHM TT lowl lowE BAO post lensing Pantheon18 zre6p5,base omegak plikHM TT lowl lowE BAO,lensing Pantheon18 zre6p5,False
+260,15.11,base omegak plikHM TTTEEE lowl lowE BAO,base omegak plikHM TTTEEE lowl lowE BAO,,True
+261,15.12,base omegak plikHM TTTEEE lowl lowE BAO post lensing,base omegak plikHM TTTEEE lowl lowE BAO,lensing,True
+262,15.13,base omegak plikHM TTTEEE lowl lowE BAO post lensing Pantheon18,base omegak plikHM TTTEEE lowl lowE BAO,lensing Pantheon18,True
+263,15.14,base omegak plikHM TTTEEE lowl lowE BAO post zre6p5,base omegak plikHM TTTEEE lowl lowE BAO,zre6p5,False
+264,15.15,base omegak plikHM TTTEEE lowl lowE BAO post lensing zre6p5,base omegak plikHM TTTEEE lowl lowE BAO,lensing zre6p5,False
+265,15.16,base omegak plikHM TTTEEE lowl lowE BAO post lensing Pantheon18 zre6p5,base omegak plikHM TTTEEE lowl lowE BAO,lensing Pantheon18 zre6p5,False
+266,15.17,base omegak plikHM TT lowl lowE lensing,base omegak plikHM TT lowl lowE lensing,,True
+267,15.18,base omegak plikHM TT lowl lowE lensing post zre6p5,base omegak plikHM TT lowl lowE lensing,zre6p5,False
+268,15.19,base omegak plikHM TTTEEE lowl lowE lensing,base omegak plikHM TTTEEE lowl lowE lensing,,True
+269,15.20,base omegak plikHM TTTEEE lowl lowE lensing post zre6p5,base omegak plikHM TTTEEE lowl lowE lensing,zre6p5,False
+270,16.1,base r plikHM TT lowl lowE,base r plikHM TT lowl lowE,,True
+271,16.2,base r plikHM TT lowl lowE post BAO,base r plikHM TT lowl lowE,BAO,True
+272,16.3,base r plikHM TT lowl lowE post zre6p5,base r plikHM TT lowl lowE,zre6p5,False
+273,16.4,base r plikHM TT lowl lowE post BAO zre6p5,base r plikHM TT lowl lowE,BAO zre6p5,False
+274,16.5,base r plikHM TTTEEE lowl lowE,base r plikHM TTTEEE lowl lowE,,True
+275,16.6,base r plikHM TTTEEE lowl lowE post BAO,base r plikHM TTTEEE lowl lowE,BAO,True
+276,16.7,base r plikHM TTTEEE lowl lowE post zre6p5,base r plikHM TTTEEE lowl lowE,zre6p5,False
+277,16.8,base r plikHM TTTEEE lowl lowE post BAO zre6p5,base r plikHM TTTEEE lowl lowE,BAO zre6p5,False
+278,16.9,base r plikHM TT lowl lowE lensing,base r plikHM TT lowl lowE lensing,,True
+279,16.10,base r plikHM TT lowl lowE lensing post BAO,base r plikHM TT lowl lowE lensing,BAO,True
+280,16.11,base r plikHM TT lowl lowE lensing post zre6p5,base r plikHM TT lowl lowE lensing,zre6p5,False
+281,16.12,base r plikHM TT lowl lowE lensing post BAO zre6p5,base r plikHM TT lowl lowE lensing,BAO zre6p5,False
+282,16.13,base r plikHM TTTEEE lowl lowE lensing,base r plikHM TTTEEE lowl lowE lensing,,True
+283,16.14,base r plikHM TTTEEE lowl lowE lensing post BAO,base r plikHM TTTEEE lowl lowE lensing,BAO,True
+284,16.15,base r plikHM TTTEEE lowl lowE lensing post zre6p5,base r plikHM TTTEEE lowl lowE lensing,zre6p5,False
+285,16.16,base r plikHM TTTEEE lowl lowE lensing post BAO zre6p5,base r plikHM TTTEEE lowl lowE lensing,BAO zre6p5,False
+286,17.1,base w plikHM TT lowl lowE,base w plikHM TT lowl lowE,,True
+287,17.2,base w plikHM TT lowl lowE post lensing,base w plikHM TT lowl lowE,lensing,True
+288,17.3,base w plikHM TT lowl lowE post zre6p5,base w plikHM TT lowl lowE,zre6p5,False
+289,17.4,base w plikHM TT lowl lowE post lensing zre6p5,base w plikHM TT lowl lowE,lensing zre6p5,False
+290,17.5,base w plikHM TTTEEE lowl lowE,base w plikHM TTTEEE lowl lowE,,True
+291,17.6,base w plikHM TTTEEE lowl lowE post lensing,base w plikHM TTTEEE lowl lowE,lensing,True
+292,17.7,base w plikHM TTTEEE lowl lowE post zre6p5,base w plikHM TTTEEE lowl lowE,zre6p5,False
+293,17.8,base w plikHM TTTEEE lowl lowE post lensing zre6p5,base w plikHM TTTEEE lowl lowE,lensing zre6p5,False
+294,17.9,base w plikHM TT lowl lowE BAO,base w plikHM TT lowl lowE BAO,,True
+295,17.10,base w plikHM TT lowl lowE BAO post lensing,base w plikHM TT lowl lowE BAO,lensing,True
+296,17.11,base w plikHM TT lowl lowE BAO post zre6p5,base w plikHM TT lowl lowE BAO,zre6p5,False
+297,17.12,base w plikHM TT lowl lowE BAO post lensing zre6p5,base w plikHM TT lowl lowE BAO,lensing zre6p5,False
+298,17.13,base w plikHM TTTEEE lowl lowE BAO,base w plikHM TTTEEE lowl lowE BAO,,True
+299,17.14,base w plikHM TTTEEE lowl lowE BAO post lensing,base w plikHM TTTEEE lowl lowE BAO,lensing,True
+300,17.15,base w plikHM TTTEEE lowl lowE BAO post zre6p5,base w plikHM TTTEEE lowl lowE BAO,zre6p5,False
+301,17.16,base w plikHM TTTEEE lowl lowE BAO post lensing zre6p5,base w plikHM TTTEEE lowl lowE BAO,lensing zre6p5,False
+302,17.17,base w plikHM TT lowl lowE BAO Pantheon18,base w plikHM TT lowl lowE BAO Pantheon18,,True
+303,17.18,base w plikHM TT lowl lowE BAO Pantheon18 post lensing,base w plikHM TT lowl lowE BAO Pantheon18,lensing,True
+304,17.19,base w plikHM TT lowl lowE BAO Pantheon18 post zre6p5,base w plikHM TT lowl lowE BAO Pantheon18,zre6p5,False
+305,17.20,base w plikHM TT lowl lowE BAO Pantheon18 post lensing zre6p5,base w plikHM TT lowl lowE BAO Pantheon18,lensing zre6p5,False
+306,17.21,base w plikHM TTTEEE lowl lowE BAO Pantheon18,base w plikHM TTTEEE lowl lowE BAO Pantheon18,,True
+307,17.22,base w plikHM TTTEEE lowl lowE BAO Pantheon18 post lensing,base w plikHM TTTEEE lowl lowE BAO Pantheon18,lensing,True
+308,17.23,base w plikHM TTTEEE lowl lowE BAO Pantheon18 post zre6p5,base w plikHM TTTEEE lowl lowE BAO Pantheon18,zre6p5,False
+309,17.24,base w plikHM TTTEEE lowl lowE BAO Pantheon18 post lensing zre6p5,base w plikHM TTTEEE lowl lowE BAO Pantheon18,lensing zre6p5,False
+310,18.1,base w wa plikHM TT lowl lowE BAO,base w wa plikHM TT lowl lowE BAO,,True
+311,18.2,base w wa plikHM TT lowl lowE BAO post lensing,base w wa plikHM TT lowl lowE BAO,lensing,True
+312,18.3,base w wa plikHM TT lowl lowE BAO post zre6p5,base w wa plikHM TT lowl lowE BAO,zre6p5,False
+313,18.4,base w wa plikHM TT lowl lowE BAO post lensing zre6p5,base w wa plikHM TT lowl lowE BAO,lensing zre6p5,False
+314,18.5,base w wa plikHM TTTEEE lowl lowE BAO,base w wa plikHM TTTEEE lowl lowE BAO,,True
+315,18.6,base w wa plikHM TTTEEE lowl lowE BAO post lensing,base w wa plikHM TTTEEE lowl lowE BAO,lensing,True
+316,18.7,base w wa plikHM TTTEEE lowl lowE BAO post zre6p5,base w wa plikHM TTTEEE lowl lowE BAO,zre6p5,False
+317,18.8,base w wa plikHM TTTEEE lowl lowE BAO post lensing zre6p5,base w wa plikHM TTTEEE lowl lowE BAO,lensing zre6p5,False
+318,18.9,base w wa plikHM TT lowl lowE BAO Pantheon18,base w wa plikHM TT lowl lowE BAO Pantheon18,,True
+319,18.10,base w wa plikHM TT lowl lowE BAO Pantheon18 post lensing,base w wa plikHM TT lowl lowE BAO Pantheon18,lensing,True
+320,18.11,base w wa plikHM TT lowl lowE BAO Pantheon18 post zre6p5,base w wa plikHM TT lowl lowE BAO Pantheon18,zre6p5,False
+321,18.12,base w wa plikHM TT lowl lowE BAO Pantheon18 post lensing zre6p5,base w wa plikHM TT lowl lowE BAO Pantheon18,lensing zre6p5,False
+322,18.13,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18,,True
+323,18.14,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18 post lensing,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18,lensing,True
+324,18.15,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18 post zre6p5,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18,zre6p5,False
+325,18.16,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18 post lensing zre6p5,base w wa plikHM TTTEEE lowl lowE BAO Pantheon18,lensing zre6p5,False
+326,19.1,base yhe plikHM TT lowl lowE,base yhe plikHM TT lowl lowE,,True
+327,19.2,base yhe plikHM TT lowl lowE post BAO,base yhe plikHM TT lowl lowE,BAO,True
+328,19.3,base yhe plikHM TT lowl lowE post lensing,base yhe plikHM TT lowl lowE,lensing,True
+329,19.4,base yhe plikHM TT lowl lowE post BAO lensing,base yhe plikHM TT lowl lowE,BAO lensing,True
+330,19.5,base yhe plikHM TT lowl lowE post zre6p5,base yhe plikHM TT lowl lowE,zre6p5,False
+331,19.6,base yhe plikHM TT lowl lowE post BAO zre6p5,base yhe plikHM TT lowl lowE,BAO zre6p5,False
+332,19.7,base yhe plikHM TT lowl lowE post lensing zre6p5,base yhe plikHM TT lowl lowE,lensing zre6p5,False
+333,19.8,base yhe plikHM TT lowl lowE post BAO lensing zre6p5,base yhe plikHM TT lowl lowE,BAO lensing zre6p5,False
+334,19.9,base yhe plikHM TTTEEE lowl lowE,base yhe plikHM TTTEEE lowl lowE,,True
+335,19.10,base yhe plikHM TTTEEE lowl lowE post BAO,base yhe plikHM TTTEEE lowl lowE,BAO,True
+336,19.11,base yhe plikHM TTTEEE lowl lowE post lensing,base yhe plikHM TTTEEE lowl lowE,lensing,True
+337,19.12,base yhe plikHM TTTEEE lowl lowE post BAO lensing,base yhe plikHM TTTEEE lowl lowE,BAO lensing,True
+338,19.13,base yhe plikHM TTTEEE lowl lowE post zre6p5,base yhe plikHM TTTEEE lowl lowE,zre6p5,False
+339,19.14,base yhe plikHM TTTEEE lowl lowE post BAO zre6p5,base yhe plikHM TTTEEE lowl lowE,BAO zre6p5,False
+340,19.15,base yhe plikHM TTTEEE lowl lowE post lensing zre6p5,base yhe plikHM TTTEEE lowl lowE,lensing zre6p5,False
+341,19.16,base yhe plikHM TTTEEE lowl lowE post BAO lensing zre6p5,base yhe plikHM TTTEEE lowl lowE,BAO lensing zre6p5,False

@@ -19,10 +19,69 @@ python kg/pla/build_pla.py      # writes pla-2018.ttl and results/shared-data.md
 python -m pytest tests/test_pla.py
 ```
 
-Sources: the tag definitions are copied verbatim from the PLA table. Everything else comes from
-the CosmoMC script that generates the grid,
-[`python/planck/settings_planck_2018.py`](https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py),
-and the `batch3/*.ini` files it uses. Text written by CosmoOnto carries a `skos:editorialNote`.
+The 20 definitions match [PLA revision 14657](https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657)
+after normalising typography. The component mapping interprets
+[the CosmoMC grid](https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py)
+and its configuration references. These are not verified per-run settings. In particular,
+the three `nonclik_v10_7` names come from the script, not files in the pinned `batch3`
+directory, and JLA post-processing can use `JLA_marge.ini` rather than `JLA.ini`.
+
+## Explore the published baseline tables
+
+Open [the standalone explorer](results/index.html) locally. Start with **Same data ·
+Different models**, then select **Same chain · Different updates** to inspect eight related
+tables for the default reference (p. 27). **All 332 analyses** covers pp. 10–341 of the [68% v2 PDF](https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf).
+The 16 examples in `pla-2018.ttl` illustrate the grammar. Use `ex:pdfPage` to restrict
+`results/baseline.ttl` to the 332 published headings (18 models, 72 primary and 260
+post-processed). Parent links are inferred from the headings.
+
+```bash
+uv run -q kg/pla/baseline.py
+```
+
+This rebuilds the graph and HTML from `analyses.csv` and `results/tables.jsonl.gz`
+without a network request for data. The compressed records preserve 31,807 rows,
+tokens and coordinates. To refresh, supply `--cache PATH` to a complete directory of
+worker tables, optionally adding `--pdf PATH` for missing pages. The build checks
+the recorded PDF hash, headings and stage split. The numerical graph uses 27 exact
+symbol mappings in `annotations.py` (4,187 intervals and 296 separate one-sided
+limits). Unparsed cells remain in the archive.
+
+**Parameters** compares any two pages or shows one profile. Try pp. 26 and 27
+(reweighting) versus 92 and 106 (separate fits). Pages 27 and 106 finish with
+the same data tags, but only the second varies Σmν. Follow `cosmo:assumesModel`
+to `ex:sampledParameter`, `ex:determinedByBBN` or `ex:fixedSetting`
+(`ex:parameter` and `ex:baselineValue`). Fixed values are glossary defaults,
+not measurements. `ex:reportsDerivedParameter` describes mapped results on
+a run. Nuisance labels use boldface and known symbol families in the viewer.
+Unknown settings are not evidence of agreement.
+
+**Parameters → Provenance & validation** compares `results/annotations.jsonl.gz` against the table
+hashes, row IDs and model basis. Refresh with `--annotations PATH` pointing to a
+complete worker cache. AI proposals never determine the plotted values or RDF.
+At p. 245 (§14.12), compare the eight sampled cosmological parameters in cells
+1.1–1.8 with the six derived tensor summaries in 3.15–3.20 (column.row).
+See the glossary on pp. 2–3. In particular `AT` denotes the linear scaled amplitude,
+not its logarithm. A correct count alone does not establish a correct mapping.
+
+**Font conflicts** compares sampled/derived proposals with the independent
+[GetDist `types.py` rule](https://github.com/cmbant/getdist/blob/adeb561a091af49728ce8279131e493ffd14a3b7/getdist/types.py#L374-L375):
+`bold=not param.isDerived`. This is evidence for the convention, not a claim
+that this exact commit generated the PDF. Bold includes nuisance parameters.
+The test excludes AI nuisance and diagnostic categories. `results/label-fonts.jsonl.gz`
+stores label weights and font names by page and cell (first token only for 26
+unparsed rows). **Helium example** compares both occurrences of YP on p. 195.
+Refresh the evidence and [source figure](../../docs/figures/getdist-types.svg) with:
+
+```bash
+uv run -q kg/pla/baseline.py --fonts ../Baseline_params_table_2018_68pc_v2.pdf
+uv run -q docs/figures/getdist_fonts.py ../Baseline_params_table_2018_68pc_v2.pdf
+```
+
+Run [page27.rq](page27.rq) against `results/baseline.ttl` to match the exact
+encoded final components across models. Of 17 matches, four add BAO to a primary
+fit already containing lensing. The explorer uses tag equality for this preset.
+Neither match establishes identical implicit priors or independent measurements.
 
 ## How the tags map
 
@@ -60,7 +119,7 @@ pla:combination/...  a cosmo:DataCombination ;
 
 ## New ontology terms (minimal)
 
-`DataCombination`, `hasComponent`, `addedByImportanceSampling`, `usesDataCombination`, `priorOn`,
+`DataCombination`, `hasComponent`, `addedByImportanceSampling`, `appliedByFiltering`, `usesDataCombination`, `priorOn`,
 `hasTag` (subproperty of `dcterms:subject`, points at the SKOS tag), `subsetOf` (transitive,
 implies `overlapsObservationsWith`) and `spectraSelection`. Shapes in `kg/shapes/pla-shapes.ttl`.
 
@@ -75,8 +134,8 @@ implies `overlapsObservationsWith`) and `spectraSelection`. Shapes in `kg/shapes
    range; the per-spectrum and per-frequency cuts live in the likelihood files.
 5. **Priors and data share one namespace.** `theta`, `lenspriors` and `DESpriors` sit in the
    data part of chain names; `lenspriors` also fixes τ = 0.055.
-6. **Sampled versus reweighted.** Everything after `_post_` was importance sampled. That is
-   recorded in the name but in no metadata a machine can query.
+6. **Reweighting versus filtering.** `_post_` can introduce likelihoods, the `zre6p5`
+   cut (CosmoMC keeps `zrei >= 6.5`), or both. The cut is not another observation.
 7. **Shared data is nowhere in the table.** plik, CamSpec and cleaned CamSpec use the same
    half-mission maps; DESlens and DESwt are subsets of DES and share source galaxies; Pantheon
    contains most of JLA; BK15 uses Planck and WMAP maps. See `results/shared-data.md`.
@@ -84,6 +143,5 @@ implies `overlapsObservationsWith`) and `spectraSelection`. Shapes in `kg/shapes
    CMB sky; Planck lensing and DES see the same large-scale structure. `overlapsObservationsWith`
    correctly does not link them, and CosmoOnto has nothing else to say about them yet.
 
-Open items for the author: re-check the definitions against the live wiki page (the sandbox
-cannot reach it), confirm the overlap judgements in `overlap_groups`, decide on the
+Open items for the author: confirm the overlap judgements in `overlap_groups`, decide on the
 `not_asserted` pairs (Riess18 vs Pantheon in particular), and decide whether item 8 needs a term.

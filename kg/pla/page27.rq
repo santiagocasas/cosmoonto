@@ -1,0 +1,25 @@
+# Exact final component set, regardless of stage. Works on asserted triples.
+PREFIX c: <https://w3id.org/cosmo-onto#>
+PREFIX ex: <https://example.org/cosmo-onto/kg/>
+PREFIX p: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?page ?model ?postBAO ?postLens ?h ?parentPage ?parentH WHERE {
+  ?ref ex:pdfPage 27 ; c:usesDataCombination ?target .
+  ?run ex:pdfPage ?page ; c:assumesModel/rdfs:label ?model ; c:usesDataCombination ?combo .
+  FILTER NOT EXISTS {
+    ?target (c:hasComponent|c:addedByImportanceSampling|c:appliedByFiltering) ?missing .
+    FILTER NOT EXISTS { ?combo (c:hasComponent|c:addedByImportanceSampling|c:appliedByFiltering) ?missing }
+  }
+  FILTER NOT EXISTS {
+    ?combo (c:hasComponent|c:addedByImportanceSampling|c:appliedByFiltering) ?extra .
+    FILTER NOT EXISTS { ?target (c:hasComponent|c:addedByImportanceSampling|c:appliedByFiltering) ?extra }
+  }
+  BIND(EXISTS { ?combo c:addedByImportanceSampling <https://example.org/cosmo-onto/kg/pla/likelihood/BAO_DR12> } AS ?postBAO)
+  BIND(EXISTS { ?combo c:addedByImportanceSampling <https://example.org/cosmo-onto/kg/pla/likelihood/lensing> } AS ?postLens)
+  ?result p:wasGeneratedBy ?run ; c:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ; c:centralValue ?h .
+  OPTIONAL {
+    ?run p:wasInformedBy ?parent .
+    ?parent ex:pdfPage ?parentPage .
+    ?previous p:wasGeneratedBy ?parent ; c:constrains <https://example.org/cosmo-onto/kg/parameter/h0> ; c:centralValue ?parentH .
+  }
+} ORDER BY ?page

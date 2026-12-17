@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planck 2018 · CosmoOnto</title>
+<style>
+body{margin:0 auto;padding:3vw;max-width:1220px;font:16px/1.45 system-ui;color:#172d47;background:#f4f7fa}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:8px 0}
+nav,section,article{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+nav{margin:24px 0}section,article{padding:16px;background:white;border-radius:12px;margin:6px 0}
+article{align-items:center;display:grid;grid-template-columns:1fr 1.3fr 1fr}
+label,small{display:block;font-size:14px;color:#425875}
+button,select,input{font:inherit;padding:9px;border:1px solid #b2c4d5;background:white;border-radius:6px;color:#00549f;max-width:100%}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#00549f}
+code{overflow-wrap:anywhere}a,b{color:#00549f}strong{color:#006e64}
+article div{min-width:0}svg{width:100%;display:block}footer{margin-top:24px}
+@media(max-width:720px){article{grid-template-columns:1fr}nav>*{max-width:100%}input{box-sizing:border-box}}
+[hidden]{display:none!important}
+nav{margin:14px 0}
+summary{cursor:pointer}
+.matrix{overflow:auto;background:white;border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:5px;border-bottom:1px solid #e3ebf1}
+th:first-child{text-align:left;padding-left:14px}
+td button{background:#d7f3ea;color:#005649;border:0;width:100%;padding:5px}
+td:empty{background:#edf1f5}
+.delta{font-size:20px;font-variant-numeric:tabular-nums}
+#anchor{flex:1 1 540px;min-width:0}
+#anchor select{width:100%}
+article.selected{box-shadow:inset 4px 0 #006e64;background:#edf9f5}
+.pick{font-size:14px;padding:4px 9px;margin-top:6px}
+section label{min-width:0}
+.review{background:#fff1df}
+.review td, .audit td{text-align:left;padding:9px}
+.audit{min-width:720px}
+#basis{margin:12px 0}
+#parameters label{flex:1 1 400px}
+#parameters select{width:100%}
+#parameters details{margin:16px 0}
+#parameters td{text-align:left;overflow-wrap:anywhere;vertical-align:top}
+#parameters table{table-layout:fixed}
+#parameters th:first-child{width:21%;overflow-wrap:anywhere}
+#parameters .changed{background:#e2f5ef}
+#parameters .group{background:#dae6f3}
+#parameters h2{margin-bottom:6px}
+@media(max-width:600px){#parameters table{font-size:13px}#parameters th:first-child{padding-left:4px}}
+</style>
+<header><b>COSMOONTO &nbsp; / &nbsp; PLANCK 2018</b><h1>Planck Analysis Explorer</h1>
+332 published tables · 72 primary headings · 68% limits · <a href="%%PDF%%">ESA source PDF</a></header>
+<nav id="views"><button id="explore">Explore</button><button id="compare">Compare</button><button id="coverage">Coverage</button><button id="audit">Parameters</button></nav>
+<div id="parameters" hidden>
+<section><label>Analysis A<select id="left"></select></label>
+<label>Compare with B<select id="right"><option value="">Single analysis</option></select></label></section>
+<button id="mass">Same final data · pp. 27 &amp; 106</button>
+<button id="update">Add BAO · pp. 26 &amp; 27</button>
+<button id="refit">Separate fits · pp. 92 &amp; 106</button>
+<button id="yp">Helium · p. 195</button>
+<div id="difference" aria-live="polite"></div>
+<h2>How does the role change across models?</h2>
+<section><label>Parameter<select id="track"></select></label><div id="variation"></div></section>
+<div id="inventory"></div>
+<details><summary>How do we know?</summary>
+<p><a href="%%PDF%%#page=1">Planck pp. 1–3</a> define the six baseline parameters, extension tags and glossary. The heading gives the sampled model, inputs and post-processing. Fixed entries are baseline assumptions, not measured intervals. In particular Σmν defaults to 0.06 eV; sterile effective mass is separate.</p>
+<p>With <code>yhe</code>, Yₚ varies independently. Otherwise BBN consistency determines it. An additional reported Yₚ row does not add a free parameter. <a href="%%GETDIST%%">GetDist’s boldface convention</a> distinguishes non-derived rows, including nuisance terms. We identify nuisance terms by known calibration, foreground and DES labels plus bold type.</p>
+<p>Results use selected exact PDF symbols, with cell IDs given as column.row. A missing result may be unmapped. Neither matching tags nor matching roles establish identical priors, code versions or numerical settings.</p>
+</details>
+<details><summary>Provenance &amp; validation · inspect AI proposals</summary>
+<section id="auditControls">
+<label>Table<select id="auditPage"></select></label>
+<label>Rows<select id="show"><option value="basis">Proposed sampled parameters</option><option value="font">Font conflicts</option><option value="helium">Helium labels</option><option value="check">Mapping notes or AI flags</option><option value="all">All rows</option></select></label>
+<button id="tensor">Tensor example · p. 245</button>
+<button id="helium">Helium example · p. 195</button>
+</section>
+<p id="auditCount"></p><div id="auditBounds"></div><div id="auditRows"></div>
+</details></div>
+<section id="referenceBar"><label id="anchor">Reference analysis<select id="reference"></select></label></section>
+<nav id="presets"><button id="same">Same data · Different models</button><button id="family">Same chain · Different updates</button><button id="all">All 332 analyses</button></nav>
+<p id="context"></p>
+<section>
+<label>Parameter<select id="param"></select></label>
+<label hidden>Change<select id="change"><option value="BAO">Add BAO</option><option value="lensing">Add CMB lensing</option><option value="Pantheon18">Add Pantheon</option><option value="zre6p5">Apply zᵣₑ ≥ 6.5</option></select></label>
+<label hidden>Starting point<select id="scope"><option value="primary"></option><option value="any">All matched starting points</option></select></label>
+<label>Model<select id="model"><option value="">All models</option></select></label>
+<label>After sampling<select id="stage"><option value="">Any route</option><option value="none">No post step</option><option value="weight">Reweight only</option><option value="cut">Filter only</option><option value="both">Reweight + filter</option></select></label>
+<label>Chain contains<input id="search" type="search" placeholder="e.g. lowE_lensing"></label>
+<button id="download" hidden>Export chain pairs · CSV</button>
+</section>
+<p id="method" hidden>Each pair shares a model and primary chain. Only one post-processing tag differs. These are correlated results; shifts use rounded central values, not significance. Matching tags alone cannot verify all settings.</p>
+<details id="basis"><summary></summary><div></div></details>
+<p id="count" aria-live="polite"></p><div id="bounds"></div><main></main>
+<footer>Source: Planck 2018 baseline parameter tables, 68% v2. Intervals transcribed by a deterministic parser; only selected symbols with two-sided limits are plotted. Click a page for the original table. Shared inputs imply these rows are not independent measurements. A matching tag set does not establish identical priors or pipelines.</footer>
+<script>
+const data=/*DATA*/[], $=id=>document.getElementById(id);
+const glossary=/*GLOSSARY*/{};
+const labels=Object.fromEntries(Object.entries(glossary).map(([k,v])=>[k,v[1]]));
+const roleLabels={...labels,.../*EXTRA*/{}};
+for(const [key,label] of Object.entries(labels)) $('param').add(new Option(label,key));
+for(const m of [...new Set(data.map(d=>d.model))]) $('model').add(new Option(m,m));
+let mode='same', view='explore';
+const signature=d=>[...d.primary,...d.post].sort().join('|');
+const pages=new Map(data.map(d=>[d.page,d]));
+for(const d of data) $('reference').add(new Option(`p. ${d.page} · ${d.chain}`,d.page));
+$('reference').value='27';
+const selectedPage=()=>pages.get(+$('reference').value);
+function selectReference(page){
+  $('reference').value=page;
+  $('scope').value='primary';
+  const ref=selectedPage();
+  const updates=pairs.filter(({a})=>a.page===ref.parent).map(r=>r.op);
+  if(!updates.length) $('scope').value='any';
+  else if(!updates.includes($('change').value)) $('change').value=updates[0];
+  $(mode==='all'?'same':mode).click();
+}
+$('reference').onchange=()=>selectReference($('reference').value);
+for(const results of [document.querySelector('main'),$('bounds')]) results.onclick=e=>{
+  if(!e.target.dataset.page)return;
+  selectReference(e.target.dataset.page);
+  $('reference').focus();
+  $('views').scrollIntoView();
+};
+const operations=[...$('change').options];
+const key=(parent,tags)=>parent+':'+[...tags].sort().join('|');
+const lookup=new Map(data.map(d=>[key(d.parent,d.post),d]));
+const pairs=operations.flatMap(({value:op})=>data.filter(b=>b.post.includes(op)).map(b=>{
+  const a=lookup.get(key(b.parent,b.post.filter(t=>t!==op)));
+  return {a,b,op};
+}).filter(pair=>pair.a));
+const link=d=>`<a href="%%PDF%%#page=${d.page}" target="_blank" rel="noopener">p. ${d.page}</a>`;
+const mismatch=d=>JSON.stringify([...d.audit.proposed].sort())!==JSON.stringify(d.audit.expected);
+const suspect=data.filter(mismatch);
+for(const d of data)for(const id of ['left','right'])
+  $(id).add(new Option(`p. ${d.page} · ${d.chain}`,d.page));
+for(const [k,v] of Object.entries(roleLabels))$('track').add(new Option(v,k));
+$('track').value='mnu';
+$('right').value='106';
+const roleNames={baseline:'Sampled · baseline',extension:'Sampled · extension',BBN:'Determined by BBN',derived:'Derived',fixed:'Fixed'};
+function role(d,k){
+  const r=d.roles[k];
+  return r==='fixed'?`Fixed at ${glossary[k][4]}`:roleNames[r]||'Not mapped';
+}
+function result(d,k){
+  const v=k==='yhe'?d.helium[d.roles.yhe==='extension'?'bold':'regular']:d.values[k], b=d.bounds[k];
+  if(b)return `${b[0]==='<'?'&lt;':'&gt;'} ${b[1]} · ${b[2]}`;
+  if(!v)return '';
+  return `${v[0]} ${v[1]===v[2]?'± '+v[1]:'+'+v[1]+' −'+v[2]} · ${v[3]}`;
+}
+function variation(){
+  const k=$('track').value, groups=new Map();
+  for(const d of data){
+    const r=role(d,k);
+    if(!groups.has(r))groups.set(r,new Set());
+    groups.get(r).add(d.model);
+  }
+  $('variation').innerHTML=[...groups].map(([r,models])=>
+    `<b>${r}</b> · ${models.size} model${models.size===1?'':'s'}: <code>${[...models].join(', ')}</code>`).join('<br>');
+}
+function nuisance(d){
+  return d.audit.rows.filter(r=>r[6]==='bold'&&/^(ycal|ACIB|ξtSZ|AtSZ|APS|AkSZ|Adust|c100|c217|.*DES$)/.test(r[8])).map(r=>r[8]);
+}
+function parameters(){
+  const a=pages.get(+$('left').value), b=pages.get(+$('right').value);
+  const ds=b?[a,b]:[a];
+  const head=`<thead><tr><th>Analysis</th>${ds.map(d=>`<th>${link(d)} · ${d.model}</th>`).join('')}</tr></thead>`;
+  const row=(name,fn,changed=b&&fn(a)!==fn(b))=>`<tr class="${changed?'changed':''}"><th>${name}</th>${ds.map(d=>`<td>${fn(d)}</td>`).join('')}</tr>`;
+  const tags=arr=>arr.join(' + ')||'None';
+  const common=b&&a.parent===b.parent;
+  const delta=b?[...new Set([...a.post,...b.post])].filter(t=>a.post.includes(t)!==b.post.includes(t)):[];
+  const summary=!b?'Analysis profile':a===b?'Same table':common&&delta.length===1?
+    `Same parent · ${b.post.includes(delta[0])?'add':'remove'} ${delta[0]}`:
+    `${signature(a)===signature(b)?'Same final tags':'Different final tags'} · ${common?'same':'different'} parent chains`;
+  const changes=Object.keys(roleLabels).filter(k=>b&&a.roles[k]&&b.roles[k]&&a.roles[k]!==b.roles[k]);
+  $('difference').innerHTML=`<h2>${summary}</h2>
+    ${changes.map(k=>`<b>${roleLabels[k]}</b>: ${role(a,k)} → ${role(b,k)}`).join('<br>')}
+    <p>${b?'Green marks recorded differences. ':''}Priors and software settings may also differ.</p>
+    <div class="matrix"><table>${head}<tbody>${row('Model',d=>d.model)}
+    ${row('Primary inputs',d=>tags(d.primary))}${row('Reweight',d=>tags(d.post.filter(t=>t!=='zre6p5')))}
+    ${row('Filter',d=>d.post.includes('zre6p5')?'zᵣₑ ≥ 6.5':'None')}
+    ${row('Parent',d=>link(pages.get(d.parent)))}${row('H₀',d=>result(d,'H0')||'Not mapped')}</tbody></table></div>`;
+  let html='';
+  for(const [group,title] of [['baseline','Baseline sampled'],['extension','Additional sampled parameters'],['BBN','BBN consistency'],['fixed','Fixed assumptions'],['derived','Derived results · selected symbols']]){
+    const keys=Object.keys(roleLabels).filter(k=>ds.some(d=>d.roles[k]===group)&&
+      (group==='extension'||!ds.some(d=>d.roles[k]==='extension')));
+    if(!keys.length)continue;
+    html+=`<tr class="group"><th colspan="${ds.length+1}">${title}</th></tr>`;
+    for(const k of keys)html+=row(roleLabels[k],d=>`${role(d,k)}<small>${result(d,k)}</small>`,b&&a.roles[k]!==b.roles[k]);
+  }
+  $('inventory').innerHTML=`<h2>Parameter roles and 68% limits</h2><p>Green highlights a role change. Cell IDs are column.row.</p>
+    <div class="matrix"><table>${head}<tbody>${html}</tbody></table></div>
+    <details><summary>Nuisance parameters · ${ds.map(d=>nuisance(d).length).join(' / ')}</summary>
+    ${ds.map(d=>`<p>${link(d)} · ${nuisance(d).join(', ')}</p>`).join('')}</details>`;
+  variation();
+  $('auditPage').value=a.page;
+  review();
+}
+function profile(a,b,k){
+  $('left').value=a;$('right').value=b;$('track').value=k;parameters();
+}
+$('mass').onclick=()=>profile(27,106,'mnu');
+$('update').onclick=()=>profile(26,27,'H0');
+$('refit').onclick=()=>profile(92,106,'mnu');
+$('yp').onclick=()=>profile(195,'','yhe');
+$('left').onchange=$('right').onchange=parameters;
+$('track').onchange=variation;
+for(const d of [...suspect,...data.filter(d=>!mismatch(d))]){
+  $('auditPage').add(new Option(`${mismatch(d)?'Review · ':''}p. ${d.page} · ${d.model}`,d.page));
+}
+$('auditPage').value='245';
+$('auditControls').oninput=review;
+$('tensor').onclick=()=>{$('auditPage').value='245';$('show').value='basis';review()};
+$('helium').onclick=()=>{$('auditPage').value='195';$('show').value='helium';review()};
+const fontConflict=([,,,role,,,style])=>
+  (role==='sampled'&&style==='regular')||(role==='derived'&&style==='bold');
+const conflicts=data.reduce((n,d)=>n+d.audit.rows.filter(fontConflict).length,0);
+function review(){
+  const d=pages.get(+$('auditPage').value), a=d.audit;
+  $('auditCount').textContent=`DeepSeek candidates · ${data.reduce((s,d)=>s+d.rows,0).toLocaleString('en-US')} rows · ${suspect.length} tables with a sampled-tag mismatch (${suspect.filter(d=>d.audit.expected.length!==d.audit.proposed.length).length} with a count mismatch).`;
+  $('auditBounds').innerHTML=`<section><div>${link(d)} · <code>${d.chain}</code>
+    <h2>${a.expected.length} expected cosmological parameters · ${a.proposed.length} labelled sampled by AI</h2>
+    <b>Model basis:</b> ${a.expected.join(', ')} · ${a.flags} AI flags across this table.
+    <p>Six baseline parameters plus the extensions in the heading. Nuisance parameters are excluded from this count. Matching counts do not guarantee correct tags.</p>
+    ${d.page===245?'<p><b>One tensor degree of freedom.</b> Row 1.8 varies r at 0.05 Mpc⁻¹. Rows 3.15–3.20 report other pivots, a temperature ratio and amplitude transformations. They do not add six free parameters.</p>':''}
+    <p><a href="%%GETDIST%%" target="_blank" rel="noopener">GetDist types.py: <code>bold=not param.isDerived</code></a>. Bold also includes non-derived nuisance parameters. Across all tables, ${conflicts} AI sampled/derived labels disagree with the font. Nuisance and diagnostic roles are excluded from this test.</p>
+    <a href="%%PDF%%#page=2" target="_blank" rel="noopener">Planck glossary · pp. 2–3</a> · Row IDs are column.row. Orange marks mapping notes, not necessarily errors. For unparsed rows the font is from the first token.</div></section>`;
+  const main=$('auditRows');
+  main.innerHTML='<div class="matrix"><table class="audit"><thead><tr><th>Cell</th><th>PDF tokens</th><th>Label font</th><th>AI proposal</th><th>Rule / glossary note</th><th>AI flag</th></tr></thead><tbody></tbody></table></div>';
+  const body=main.querySelector('tbody');
+  for(const entry of a.rows){
+    const [id,raw,tag,role,note,flag,style,fonts]=entry;
+    const helium=raw.startsWith('YP ');
+    const explanation=helium?(style==='bold'?'yhe · varied helium fraction':'yheused · reported helium fraction'):note;
+    if($('show').value==='font'&&!fontConflict(entry))continue;
+    if($('show').value==='helium'&&!helium)continue;
+    if($('show').value==='basis'&&role!=='sampled'&&!note.endsWith('· sampled'))continue;
+    if($('show').value==='check'&&!note&&!flag)continue;
+    const row=body.insertRow();
+    if(note||fontConflict(entry))row.className='review';
+    for(const text of [id,raw,style,`${tag??'—'} · ${role}`,explanation,flag||''])row.insertCell().textContent=text;
+    row.cells[2].title=fonts.join(', ');
+    if(style==='bold')row.cells[2].style.fontWeight='bold';
+  }
+  if(!body.rows.length)main.textContent='No rows match this filter on this page.';
+}
+function describe(p){
+  const [,label,tag,rule,fixed]=glossary[p];
+  const models=[...new Set(data.map(d=>d.model))];
+  const varied=models.filter(m=>rule==='sampled'||m.split('_').includes(rule));
+  const summary=rule==='derived'?'Derived quantity':`Sampled in ${varied.length} of ${models.length} models`;
+  $('basis').querySelector('summary').textContent=`${label} · ${summary} · chain tag ${tag}`;
+  $('basis').querySelector('div').textContent=rule==='derived'
+    ? 'Reported as a derived quantity where available. Missing rows do not imply a fixed value.'
+    : `Sampled: ${varied.join(', ')}.`+(fixed!==null?` Baseline ${fixed} in other models: ${models.filter(m=>!varied.includes(m)).join(', ')}.`:'');
+}
+function comparisons(p){
+  const matrix=view==='coverage';
+  const reference=selectedPage().primary.join('|');
+  const matches=pairs.filter(({a,b})=>a.values[p] && b.values[p] &&
+    ($('scope').value==='any'||(!a.post.length && a.primary.join('|')===reference)));
+  $('bounds').innerHTML='';
+  const main=document.querySelector('main');
+  if(matrix){
+    $('count').textContent=`${labels[p]} · ${matches.length} matched pairs. Click a count to inspect. Grey = no pair with two plotted intervals in these tables, not evidence a run is missing.`;
+    main.innerHTML='<div class="matrix"><table><thead><tr><th>Model</th>'+operations.map(o=>`<th>${o.text}</th>`).join('')+'</tr></thead><tbody>'+
+      [...new Set(data.map(d=>d.model))].map(m=>`<tr><th>${m}</th>`+operations.map(({value:op})=>{
+        const n=matches.filter(r=>r.a.model===m&&r.op===op).length;
+        return `<td>${n?`<button data-model="${m}" data-op="${op}">${n}</button>`:''}</td>`;
+      }).join('')+'</tr>').join('')+'</tbody></table></div>';
+    for(const cell of main.querySelectorAll('button')) cell.onclick=()=>{
+      $('model').value=cell.dataset.model;$('change').value=cell.dataset.op;setView('compare');
+    };
+    return;
+  }
+  const selected=matches.filter(({a,op})=>op===$('change').value && (!$('model').value||a.model===$('model').value));
+  const delta=({a,b})=>Number((b.values[p][0]-a.values[p][0]).toPrecision(8));
+  selected.sort((x,y)=>Math.abs(delta(y))-Math.abs(delta(x)));
+  const max=Math.max(...selected.map(r=>Math.abs(delta(r))))||1;
+  $('count').textContent=`${selected.length} matched pairs · Δ${labels[p]} · after − before`+
+    (selected.length?` · common scale ±${max} · largest absolute shift first`:' · Try all starting points or another parameter.');
+  $('download').disabled=!selected.length;
+  $('download').onclick=()=>{
+    const rows=[['operation','parameter','before_chain','after_chain','before_page','after_page','before','after','delta'],
+      ...selected.map(r=>[r.op,p,r.a.chain,r.b.chain,r.a.page,r.b.page,r.a.values[p][0],r.b.values[p][0],delta(r)])];
+    const url=URL.createObjectURL(new Blob([rows.map(row=>row.join(',')).join('\n')],{type:'text/csv'}));
+    const a=document.createElement('a');a.href=url;a.download=`planck-${p}-${$('change').value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  main.innerHTML=selected.map(r=>{
+    const {a,b}=r,v=delta(r),x=150+138*v/max,color=v<0?'#a64e2f':'#006e64';
+    return `<article><div><b>${a.model}</b> · ${link(a)} → ${link(b)}
+      <small>Primary p. ${a.parent}: ${a.primary.join(' + ')}</small>
+      ${a.post.length?`<small>Also held fixed: ${a.post.join(' + ')}</small>`:''}</div>
+      <div><svg viewBox="0 0 300 30" aria-hidden="true"><path stroke="#cedbe6" d="M8 15H292M150 0V30"/>
+      <path stroke="${color}" stroke-width="6" d="M150 15H${x}"/><circle fill="${color}" cx="${x}" cy="15" r="5"/></svg></div>
+      <div><b class="delta" style="color:${color}">${v>0?'+':''}${v}</b> &nbsp; ${a.values[p][0]} → ${b.values[p][0]}
+      <details><summary>Chain names</summary><code>${a.chain}</code><br><code>${b.chain}</code></details></div></article>`;
+  }).join('');
+}
+function setView(next){
+  view=next;
+  for(const b of $('views').children)b.setAttribute('aria-pressed',b.id===view);
+  $('presets').hidden=view!=='explore';
+  $('referenceBar').hidden=view!=='explore';
+  $('context').hidden=view!=='explore';
+  $('method').hidden=view==='explore'||view==='audit';
+  $('parameters').hidden=view!=='audit';
+  for(const node of [$('count'),$('bounds'),document.querySelector('main')])node.hidden=view==='audit';
+  if(view==='audit')$('left').value=$('reference').value;
+  $('param').closest('section').hidden=view==='audit';
+  $('basis').hidden=view==='audit';
+  $('download').hidden=view!=='compare';
+  for(const id of ['stage','search']) $(id).parentElement.hidden=view!=='explore';
+  $('change').parentElement.hidden=view!=='compare';
+  $('scope').parentElement.hidden=view==='explore';
+  $('model').parentElement.hidden=view==='coverage';
+  if(view==='coverage') $('model').value='';
+  render();
+}
+for(const b of $('views').children)b.onclick=()=>{
+  if(view==='explore'&&b.id==='compare') $('model').value='';
+  if(b.id==='coverage') $('scope').value='any';
+  setView(b.id);
+};
+function route(d){
+ const cut=d.post.includes('zre6p5'), weight=d.post.some(t=>t!=='zre6p5');
+ return cut?(weight?'both':'cut'):(weight?'weight':'none');
+}
+function render(){
+  if(view==='audit')return parameters();
+  const p=$('param').value, q=$('search').value.trim().toLowerCase();
+  describe(p);
+  const ref=selectedPage(), target=signature(ref);
+  $('scope').options[0].textContent=`${ref.primary.join(' + ')} (primary, as on p. ${ref.parent})`;
+  if(view!=='explore')return comparisons(p);
+  $('context').textContent=mode==='same'
+    ? `Match the final inputs on p. ${ref.page}: ${[...ref.primary,...ref.post].join(' + ')}. Inputs may enter at different stages.`
+    : mode==='family'
+    ? `Start from ${ref.model} on p. ${ref.parent} (${ref.primary.join(' + ')}). See the original chain and every published update.`
+    : 'Choose “Use as reference” on any result to explore its matches.';
+  const rows=data.filter(d=>(mode==='all'||(mode==='family'?d.parent===ref.parent:signature(d)===target))
+    && (!$('model').value||$('model').value===d.model) && (!$('stage').value||$('stage').value===route(d))
+    && d.chain.toLowerCase().includes(q));
+ const values=rows.filter(d=>d.values[p]);
+ const bounds=rows.filter(d=>d.bounds[p]);
+ $('bounds').innerHTML=bounds.length?`<section>One-sided ${labels[p]} limits (outside plot): `+bounds.map(d=>{
+    const [sign,v]=d.bounds[p];return `<div>${d.model} · <a href="%%PDF%%#page=${d.page}" target="_blank" rel="noopener">p. ${d.page}: ${sign==='>'?'&gt;':'&lt;'} ${v}</a> ${pick(d)}</div>`;
+ }).join(' · ')+'</section>':'';
+ const lo=Math.min(...values.map(d=>+d.values[p][0]-d.values[p][2]));
+ const hi=Math.max(...values.map(d=>+d.values[p][0]+ +d.values[p][1]));
+ const x=v=>8+284*(v-lo)/(hi-lo);
+ $('count').textContent=`${values.length} intervals / ${rows.length} matching pages`+(values.length?` · common axis ${+lo.toPrecision(5)} to ${+hi.toPrecision(5)} · ${labels[p]}`:' · Try another parameter or selection.');
+ document.querySelector('main').innerHTML=values.map(d=>{
+   const [v,u,l,id]=d.values[p], add=d.post.filter(t=>t!=='zre6p5');
+    return `<article class="${d===ref?'selected':''}"><div><b>${d.model}</b> · ${link(d)}<small>Sampled: ${d.primary.join(' + ')}</small>
+   <strong>${add.length?'Reweight: '+add.join(' + '):''}${d.post.includes('zre6p5')?' · filter zre6p5':''}</strong></div>
+   <div><svg viewBox="0 0 300 24" aria-hidden="true"><path stroke="#d4dfe8" d="M8 12H292"/><path stroke="#00549f" stroke-width="3" d="M${x(v-l)} 12H${x(+v+ +u)}"/><circle fill="#006e64" cx="${x(v)}" cy="12" r="6"/></svg></div>
+    <div><b>${v} ${u===l?'± '+u:'+'+u+' / −'+l}</b><small>Cell ${id} · primary p. ${d.parent}</small><details><summary>Chain</summary><code>${d.chain}</code></details>${pick(d)}</div></article>`;
+  }).join('');
+}
+function pick(d){
+  return d===selectedPage()?'<strong>Reference analysis</strong>':`<button class="pick" data-page="${d.page}">Use as reference</button>`;
+}
+for(const id of ['same','family','all']) $(id).onclick=()=>{
+  mode=id;for(const b of $('presets').children) b.setAttribute('aria-pressed',b.id===id);
+ for(const i of ['model','stage','search']) $(i).value='';
+ render();
+};
+$('param').closest('section').oninput=render;
+$('same').click();
+setView('explore');
+</script></html>

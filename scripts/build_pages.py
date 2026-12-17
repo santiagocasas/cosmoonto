@@ -19,9 +19,8 @@ def main():
     copyfile(ROOT / "docs/pages/index.html", site / "index.html")
     home = '<a href="../index.html" style="display:inline-block;padding:12px 16px">← CosmoOnto</a>'
     reference = site / "ontology/index.html"
-    reference.parent.mkdir(exist_ok=True)
-    subprocess.run([sys.executable, "-m", "pylode", "ontology/cosmo-onto.ttl",
-                    "-o", reference, "-p", "ontpub", "-c", "true"], cwd=ROOT, check=True)
+    subprocess.run(["bash", "publish/build_site.sh", "--out", reference.parent,
+                    "--python", sys.executable], cwd=ROOT, check=True)
     html = reference.read_text(encoding="utf-8")
     content = '<div id="content">'
     if content not in html:

@@ -26,10 +26,6 @@
       "@id": "cosmo:constrains",
       "@type": "@id"
     },
-    "quantifies": {
-      "@id": "cosmo:quantifies",
-      "@type": "@id"
-    },
     "assumesModel": {
       "@id": "cosmo:assumesModel",
       "@type": "@id"

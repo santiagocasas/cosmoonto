@@ -1,0 +1,26 @@
+# Draft entry for an OLS-based terminology service (EBI OLS4 or TIB Terminology Service).
+# Not submitted. ontology_purl only works once the w3id.org redirect is registered.
+id: cosmoonto
+preferredPrefix: COSMO
+title: CosmoOnto
+uri: https://w3id.org/cosmo-onto#
+ontology_purl: https://w3id.org/cosmo-onto/cosmo-onto.ttl
+description: >-
+  An OWL 2 ontology for cosmological inference: surveys and data products,
+  likelihoods, models and parameters, theory codes, samplers, priors,
+  posterior summaries and tension metrics, aligned with W3C PROV-O.
+homepage: https://github.com/santiagocasas/cosmoonto
+tracker: https://github.com/santiagocasas/cosmoonto/issues
+license:
+  label: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+base_uri:
+  - https://w3id.org/cosmo-onto#
+label_property: http://www.w3.org/2000/01/rdf-schema#label
+definition_property:
+  - http://www.w3.org/2004/02/skos/core#definition
+synonym_property:
+  - http://www.w3.org/2004/02/skos/core#altLabel
+hierarchical_property: []
+reasoner: OWL2
+oboSlims: false

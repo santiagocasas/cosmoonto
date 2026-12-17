@@ -16,10 +16,6 @@
         "@id": "cosmo:constrains",
         "@type": "@id"
       },
-      "quantifies": {
-        "@id": "cosmo:quantifies",
-        "@type": "@id"
-      },
       "assumesModel": {
         "@id": "cosmo:assumesModel",
         "@type": "@id"
@@ -200,7 +196,7 @@
       "@type": "DefinedTerm",
       "name": "Demo posterior constraint on S_8",
       "description": "Numerical posterior constraint from the demo run: S_8 = 0.831 +/- 0.015 at 68% confidence.",
-      "quantifies": {
+      "constrains": {
         "@id": "#s8"
       },
       "centralValue": 0.831,

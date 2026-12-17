@@ -64,7 +64,7 @@ ex:des-y3-analysis a cosmo:InferenceProcess ;
 
 ex:planck-h0 a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 H0 constraint" ;
-  cosmo:quantifies ex:h0 ;
+  cosmo:constrains ex:h0 ;
   cosmo:centralValue 67.36 ;
   cosmo:uncertaintyPlus 0.54 ;
   cosmo:uncertaintyMinus 0.54 ;
@@ -74,7 +74,7 @@ ex:planck-h0 a cosmo:ParameterConstraint ;
 
 ex:planck-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 Omega_m constraint" ;
-  cosmo:quantifies ex:omega-m ;
+  cosmo:constrains ex:omega-m ;
   cosmo:centralValue 0.3153 ;
   cosmo:uncertaintyPlus 0.0073 ;
   cosmo:uncertaintyMinus 0.0073 ;
@@ -84,7 +84,7 @@ ex:planck-omega-m a cosmo:ParameterConstraint ;
 
 ex:planck-sigma8 a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 sigma_8 constraint" ;
-  cosmo:quantifies ex:sigma8 ;
+  cosmo:constrains ex:sigma8 ;
   cosmo:centralValue 0.8111 ;
   cosmo:uncertaintyPlus 0.0060 ;
   cosmo:uncertaintyMinus 0.0060 ;
@@ -94,7 +94,7 @@ ex:planck-sigma8 a cosmo:ParameterConstraint ;
 
 ex:planck-s8 a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 S_8 constraint" ;
-  cosmo:quantifies ex:s8 ;
+  cosmo:constrains ex:s8 ;
   cosmo:centralValue 0.832 ;
   cosmo:uncertaintyPlus 0.013 ;
   cosmo:uncertaintyMinus 0.013 ;
@@ -104,7 +104,7 @@ ex:planck-s8 a cosmo:ParameterConstraint ;
 
 ex:planck-ns a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 n_s constraint" ;
-  cosmo:quantifies ex:ns ;
+  cosmo:constrains ex:ns ;
   cosmo:centralValue 0.9649 ;
   cosmo:uncertaintyPlus 0.0042 ;
   cosmo:uncertaintyMinus 0.0042 ;
@@ -114,7 +114,7 @@ ex:planck-ns a cosmo:ParameterConstraint ;
 
 ex:planck-omega-b a cosmo:ParameterConstraint ;
   rdfs:label "Planck 2018 Omega_b constraint" ;
-  cosmo:quantifies ex:omega-b ;
+  cosmo:constrains ex:omega-b ;
   cosmo:centralValue 0.0493 ;
   cosmo:uncertaintyPlus 0.0003 ;
   cosmo:uncertaintyMinus 0.0003 ;
@@ -124,7 +124,7 @@ ex:planck-omega-b a cosmo:ParameterConstraint ;
 
 ex:desi-h0 a cosmo:ParameterConstraint ;
   rdfs:label "DESI DR1 H0 constraint" ;
-  cosmo:quantifies ex:h0 ;
+  cosmo:constrains ex:h0 ;
   cosmo:centralValue 68.52 ;
   cosmo:uncertaintyPlus 0.62 ;
   cosmo:uncertaintyMinus 0.62 ;
@@ -134,7 +134,7 @@ ex:desi-h0 a cosmo:ParameterConstraint ;
 
 ex:desi-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "DESI DR1 Omega_m constraint" ;
-  cosmo:quantifies ex:omega-m ;
+  cosmo:constrains ex:omega-m ;
   cosmo:centralValue 0.295 ;
   cosmo:uncertaintyPlus 0.015 ;
   cosmo:uncertaintyMinus 0.015 ;
@@ -144,7 +144,7 @@ ex:desi-omega-m a cosmo:ParameterConstraint ;
 
 ex:kids-s8 a cosmo:ParameterConstraint ;
   rdfs:label "KiDS-1000 S_8 constraint" ;
-  cosmo:quantifies ex:s8 ;
+  cosmo:constrains ex:s8 ;
   cosmo:centralValue 0.759 ;
   cosmo:uncertaintyPlus 0.024 ;
   cosmo:uncertaintyMinus 0.021 ;
@@ -154,7 +154,7 @@ ex:kids-s8 a cosmo:ParameterConstraint ;
 
 ex:kids-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "KiDS-1000 Omega_m constraint" ;
-  cosmo:quantifies ex:omega-m ;
+  cosmo:constrains ex:omega-m ;
   cosmo:centralValue 0.27 ;
   cosmo:uncertaintyPlus 0.04 ;
   cosmo:uncertaintyMinus 0.04 ;
@@ -164,7 +164,7 @@ ex:kids-omega-m a cosmo:ParameterConstraint ;
 
 ex:kids-sigma8 a cosmo:ParameterConstraint ;
   rdfs:label "KiDS-1000 sigma_8 constraint" ;
-  cosmo:quantifies ex:sigma8 ;
+  cosmo:constrains ex:sigma8 ;
   cosmo:centralValue 0.76 ;
   cosmo:uncertaintyPlus 0.04 ;
   cosmo:uncertaintyMinus 0.04 ;
@@ -174,7 +174,7 @@ ex:kids-sigma8 a cosmo:ParameterConstraint ;
 
 ex:des-y3-s8 a cosmo:ParameterConstraint ;
   rdfs:label "DES Y3 S_8 constraint" ;
-  cosmo:quantifies ex:s8 ;
+  cosmo:constrains ex:s8 ;
   cosmo:centralValue 0.776 ;
   cosmo:uncertaintyPlus 0.017 ;
   cosmo:uncertaintyMinus 0.017 ;
@@ -184,7 +184,7 @@ ex:des-y3-s8 a cosmo:ParameterConstraint ;
 
 ex:des-y3-omega-m a cosmo:ParameterConstraint ;
   rdfs:label "DES Y3 Omega_m constraint" ;
-  cosmo:quantifies ex:omega-m ;
+  cosmo:constrains ex:omega-m ;
   cosmo:centralValue 0.339 ;
   cosmo:uncertaintyPlus 0.032 ;
   cosmo:uncertaintyMinus 0.031 ;
@@ -194,7 +194,7 @@ ex:des-y3-omega-m a cosmo:ParameterConstraint ;
 
 ex:des-y3-sigma8 a cosmo:ParameterConstraint ;
   rdfs:label "DES Y3 sigma_8 constraint" ;
-  cosmo:quantifies ex:sigma8 ;
+  cosmo:constrains ex:sigma8 ;
   cosmo:centralValue 0.733 ;
   cosmo:uncertaintyPlus 0.039 ;
   cosmo:uncertaintyMinus 0.049 ;

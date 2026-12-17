@@ -398,10 +398,14 @@
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-09-11"
+        "@value": "2026-12-17"
       }
     ],
     "https://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "CosmoOnto describes how cosmological parameter constraints are produced: surveys and their data products, likelihoods, cosmological models and parameters, theory codes, samplers, priors, inference runs, posterior summaries, and the tension metrics that compare constraints. Classes specialise W3C PROV-O so that every constraint carries a provenance chain back to its data and assumptions."
+      },
       {
         "@value": "An OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate."
       }
@@ -460,7 +464,7 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-09-11</p></dd>
+            <dd><p>2026-12-17</p></dd>
           </div>
           <div>
             <dt>
@@ -475,14 +479,22 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://w3id.org/cosmo-onto/0.3">https://w3id.org/cosmo-onto/0.3</a>
+              <a href="https://w3id.org/cosmo-onto/0.4">https://w3id.org/cosmo-onto/0.4</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>0.3</p></dd>
+            <dd><p>0.4</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
+            </dt>
+            <dd>
+              <a href="https://w3id.org/cosmo-onto/0.3">https://w3id.org/cosmo-onto/0.3</a>
+            </dd>
           </div>
           <div>
             <dt>
@@ -500,9 +512,30 @@
           </div>
           <div>
             <dt>
+              <a class="hover_property" href="http://purl.org/dc/terms/source" title="A related resource from which the described resource is derived. Defined in DCMI Metadata Terms">Source</a>
+            </dt>
+            <dd>
+              <a href="https://github.com/santiagocasas/cosmoonto">https://github.com/santiagocasas/cosmoonto</a>
+            </dd>
+          </div>
+          <div>
+            <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
             </dt>
-            <dd><p>An OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate.</p></dd>
+            <dd>
+              <ul class="pylodelitlist">
+                <li><p>CosmoOnto describes how cosmological parameter constraints are produced: surveys and their data products, likelihoods, cosmological models and parameters, theory codes, samplers, priors, inference runs, posterior summaries, and the tension metrics that compare constraints. Classes specialise W3C PROV-O so that every constraint carries a provenance chain back to its data and assumptions.</p></li>
+                <li><p>An OWL 2 ontology for describing cosmological inference research objects, aligned with W3C PROV-O and RO-Crate.</p></li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#seeAlso" title="Further information about the subject resource. Defined in The RDF Schema vocabulary (RDFS)">See Also</a>
+            </dt>
+            <dd>
+              <a href="https://github.com/santiagocasas/cosmoonto">https://github.com/santiagocasas/cosmoonto</a>
+            </dd>
           </div>
         </dl>
       </div>
@@ -512,7 +545,52 @@
         <div class="hierarchy">
           <ul class="hierarchy">
             <li>
-              <a href="#CosmologicalModel">Cosmological model</a>
+              <a href="#Activity">activity</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#InferenceProcess">Inference process</a>
+                  <ul class="hierarchy">
+                    <li>
+                      <a href="#ForecastProcess">Forecast process</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#TensionEstimation">Tension estimation</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#Agent">agent</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#Organization">organization</a>
+                  <ul class="hierarchy">
+                    <li>
+                      <a href="#Survey">Survey</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#SoftwareAgent">software agent</a>
+                  <ul class="hierarchy">
+                    <li>
+                      <a href="#Sampler">Sampler</a>
+                    </li>
+                    <li>
+                      <a href="#TheoryCode">Theory code</a>
+                      <ul class="hierarchy">
+                        <li>
+                          <a href="#BoltzmannCode">Boltzmann code</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#Concept">concept</a>
             </li>
             <li>
               <a href="#CosmologicalParameter">Cosmological parameter</a>
@@ -523,77 +601,383 @@
               </ul>
             </li>
             <li>
-              <a href="#DataRelease">Data release</a>
-            </li>
-            <li>
-              <a href="#InferenceProcess">Inference process</a>
+              <a href="#Entity">entity</a>
               <ul class="hierarchy">
                 <li>
-                  <a href="#ForecastProcess">Forecast process</a>
+                  <a href="#CosmologicalModel">Cosmological model</a>
+                </li>
+                <li>
+                  <a href="#DataCombination">Data combination</a>
+                </li>
+                <li>
+                  <a href="#DataRelease">Data release</a>
+                </li>
+                <li>
+                  <a href="#Likelihood">Likelihood</a>
+                </li>
+                <li>
+                  <a href="#ParameterConstraint">Parameter constraint</a>
+                </li>
+                <li>
+                  <a href="#ParameterCorrelation">Parameter correlation</a>
+                </li>
+                <li>
+                  <a href="#PosteriorSample">Posterior sample</a>
+                </li>
+                <li>
+                  <a href="#PosteriorSummary">Posterior summary</a>
+                  <ul class="hierarchy">
+                    <li>
+                      <a href="#FisherMatrix">Fisher matrix</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#PriorSpecification">Prior specification</a>
+                </li>
+                <li>
+                  <a href="#SamplerConfiguration">Sampler configuration</a>
+                </li>
+                <li>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                </li>
+                <li>
+                  <a href="#TensionMetric">Tension metric</a>
+                </li>
+                <li>
+                  <a href="#TheoryConfiguration">Theory configuration</a>
                 </li>
               </ul>
-            </li>
-            <li>
-              <a href="#Likelihood">Likelihood</a>
             </li>
             <li>
               <a href="#Observable">Observable</a>
             </li>
             <li>
-              <a href="#ParameterConstraint">Parameter constraint</a>
-            </li>
-            <li>
-              <a href="#ParameterCorrelation">Parameter correlation</a>
-            </li>
-            <li>
-              <a href="#PosteriorSample">Posterior sample</a>
-            </li>
-            <li>
-              <a href="#PosteriorSummary">Posterior summary</a>
-              <ul class="hierarchy">
-                <li>
-                  <a href="#FisherMatrix">Fisher matrix</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#PriorSpecification">Prior specification</a>
-            </li>
-            <li>
-              <a href="#Sampler">Sampler</a>
-            </li>
-            <li>
-              <a href="#SamplerConfiguration">Sampler configuration</a>
-            </li>
-            <li>
-              <a href="#Survey">Survey</a>
-            </li>
-            <li>
-              <a href="#SurveyDataProduct">Survey data product</a>
-            </li>
-            <li>
-              <a href="#TensionEstimation">Tension estimation</a>
-            </li>
-            <li>
               <a href="#TensionMethod">Tension method</a>
-            </li>
-            <li>
-              <a href="#TensionMetric">Tension metric</a>
-            </li>
-            <li>
-              <a href="#TheoryCode">Theory code</a>
-              <ul class="hierarchy">
-                <li>
-                  <a href="#BoltzmannCode">Boltzmann code</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#TheoryConfiguration">Theory configuration</a>
             </li>
           </ul>
         </div>
         <h3 id="class-definitions">Class Definitions</h3>
+        <div class="property entity" id="Concept">
+          <h3>concept
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#Concept</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/2004/02/skos/core#">skos:</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#hasTag">has tag</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Activity">
+          <h3>activity
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#Activity</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#InferenceProcess">Inference process</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#TensionEstimation">Tension estimation</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Agent">
+          <h3>agent
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#Agent</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="http://www.w3.org/ns/prov#Organization">Organization</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="http://www.w3.org/ns/prov#SoftwareAgent">Software Agent</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Entity">
+          <h3>entity
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#Entity</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#CosmologicalModel">Cosmological model</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#DataCombination">Data combination</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#DataRelease">Data release</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#Likelihood">Likelihood</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#ParameterConstraint">Parameter constraint</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#ParameterCorrelation">Parameter correlation</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#PosteriorSample">Posterior sample</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#PosteriorSummary">Posterior summary</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#PriorSpecification">Prior specification</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#SamplerConfiguration">Sampler configuration</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#SurveyDataProduct">Survey data product</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#TensionMetric">Tension metric</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#TheoryConfiguration">Theory configuration</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Organization">
+          <h3>organization
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#Organization</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Agent">Agent</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Survey">Survey</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="SoftwareAgent">
+          <h3>software agent
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#SoftwareAgent</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Agent">Agent</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#Sampler">Sampler</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#TheoryCode">Theory code</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="BoltzmannCode">
           <h3>Boltzmann code
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
@@ -609,7 +993,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A theory code that solves the cosmological Boltzmann and Einstein equations.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A theory code that solves the cosmological Boltzmann and Einstein equations.</p></li>
+                  <li><p>A theory code that solves the cosmological Boltzmann and Einstein equations.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -645,7 +1034,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>An information entity representing assumptions about cosmological dynamics, contents, and parameters.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>An information entity representing assumptions about cosmological dynamics, contents, and parameters.</p></li>
+                  <li><p>An information entity representing assumptions about cosmological dynamics, contents, and parameters.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -697,7 +1091,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A parameter appearing in a cosmological model or inference context.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A parameter appearing in a cosmological model or inference context.</p></li>
+                  <li><p>A parameter appearing in a cosmological model or inference context.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -752,7 +1151,7 @@
                   </li>
                   <li>
                     <span>
-                      <a href="#quantifies">quantifies</a>
+                      <a href="#priorOn">prior on</a>
                       <sup class="sup-op" title="OWL Object Property">op</sup>
                     </span>
                   </li>
@@ -767,6 +1166,79 @@
                 <span>
                   <a href="#DerivedCosmologicalParameter">Derived cosmological parameter</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="DataCombination">
+          <h3>Data combination
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#DataCombination</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The set of likelihoods and priors that one inference run combines, e.g. what the Planck chain name plikHM_TTTEEE_lowl_lowE_lensing stands for. Components added afterwards by importance sampling are marked with addedByImportanceSampling.</p></li>
+                  <li><p>A set of likelihoods and priors used together in an inference.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Entity">Entity</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#addedByImportanceSampling">added by importance sampling</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#appliedByFiltering">applied by filtering</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#hasComponent">has component</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#usesDataCombination">uses data combination</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
               </td>
             </tr>
@@ -787,7 +1259,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A published data release from a survey collaboration, identified by version or DOI.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A published data release from a survey collaboration, identified by version or DOI.</p></li>
+                  <li><p>A published data release from a survey collaboration, identified by version or DOI.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -797,6 +1274,17 @@
                 <span>
                   <a href="http://www.w3.org/ns/prov#Entity">Entity</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#fromRelease">from release</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
               </td>
             </tr>
@@ -817,7 +1305,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A cosmological parameter derived from one or more base parameters, e.g. S8 = sigma8 * sqrt(Omega_m / 0.3).</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A cosmological parameter derived from one or more base parameters, e.g. S8 = sigma8 * sqrt(Omega_m / 0.3).</p></li>
+                  <li><p>A cosmological parameter derived from one or more base parameters, e.g. S8 = sigma8 * sqrt(Omega_m / 0.3).</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -847,7 +1340,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A Fisher information matrix summarising expected constraints from a forecast.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A Fisher information matrix summarising expected constraints from a forecast.</p></li>
+                  <li><p>A Fisher information matrix summarising expected constraints from a forecast.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -877,7 +1375,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A posterior inference run using Fisher-matrix or Monte Carlo forecast methods rather than real data.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A posterior inference run using Fisher-matrix or Monte Carlo forecast methods rather than real data.</p></li>
+                  <li><p>A posterior inference run using Fisher-matrix or Monte Carlo forecast methods rather than real data.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -907,7 +1410,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A computational or statistical process that estimates cosmological parameters from data.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A computational or statistical process that estimates cosmological parameters from data.</p></li>
+                  <li><p>A computational or statistical process that estimates cosmological parameters from data.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -935,6 +1443,12 @@
                   <li>
                     <span>
                       <a href="#employsLikelihood">employs likelihood</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#usesDataCombination">uses data combination</a>
                       <sup class="sup-op" title="OWL Object Property">op</sup>
                     </span>
                   </li>
@@ -987,7 +1501,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A statistical likelihood used to compare cosmological model predictions with data.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A statistical likelihood used to compare cosmological model predictions with data.</p></li>
+                  <li><p>A statistical likelihood used to compare cosmological model predictions with data.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1005,10 +1524,20 @@
                 <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
               </th>
               <td>
-                <span>
-                  <a href="#employsLikelihood">employs likelihood</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#employsLikelihood">employs likelihood</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#productLikelihood">product likelihood</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1028,7 +1557,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A measurable or inferred quantity used to connect cosmological models with data.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A measurable or inferred quantity used to connect cosmological models with data.</p></li>
+                  <li><p>A measurable or inferred quantity used to connect cosmological models with data.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1058,7 +1592,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A numerical constraint on a cosmological parameter, expressed as a central value with confidence limits.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A numerical constraint on a cosmological parameter, expressed as a central value with confidence limits.</p></li>
+                  <li><p>A numerical constraint on a cosmological parameter, expressed as a central value with confidence limits.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1097,7 +1636,7 @@
                   </li>
                   <li>
                     <span>
-                      <a href="#quantifies">quantifies</a>
+                      <a href="#inTensionWith">in tension with</a>
                       <sup class="sup-op" title="OWL Object Property">op</sup>
                     </span>
                   </li>
@@ -1121,10 +1660,20 @@
                 <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
               </th>
               <td>
-                <span>
-                  <a href="#comparesConstraint">compares constraint</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#comparesConstraint">compares constraint</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#inTensionWith">in tension with</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1144,7 +1693,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A reified representation of the correlation between two parameters, with a correlation coefficient.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A reified representation of the correlation between two parameters, with a correlation coefficient.</p></li>
+                  <li><p>A reified representation of the correlation between two parameters, with a correlation coefficient.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1195,7 +1749,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A set of samples from a posterior distribution, typically stored as an HDF5 chain file.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A set of samples from a posterior distribution, typically stored as an HDF5 chain file.</p></li>
+                  <li><p>A set of samples from a posterior distribution, typically stored as an HDF5 chain file.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1225,7 +1784,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A data product summarising posterior constraints, e.g. marginalised means and confidence intervals.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A data product summarising posterior constraints, e.g. marginalised means and confidence intervals.</p></li>
+                  <li><p>A data product summarising posterior constraints, e.g. marginalised means and confidence intervals.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1266,7 +1830,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A specification of prior distributions used in an inference process.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A specification of prior distributions used in an inference process.</p></li>
+                  <li><p>A specification of prior distributions used in an inference process.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1281,13 +1850,34 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
               </th>
               <td>
                 <span>
-                  <a href="#usesPrior">uses prior</a>
+                  <a href="#priorOn">prior on</a>
                   <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#appliedByFiltering">applied by filtering</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#usesPrior">uses prior</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1307,7 +1897,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Software used to sample or explore a posterior distribution, e.g. MultiNest, emcee, or polystat.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Software used to sample or explore a posterior distribution, e.g. MultiNest, emcee, or polystat.</p></li>
+                  <li><p>Software used to sample or explore a posterior distribution, e.g. MultiNest, emcee, or polystat.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1348,7 +1943,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Configuration for a sampler used in an inference process, e.g. number of live points or burn-in.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Configuration for a sampler used in an inference process, e.g. number of live points or burn-in.</p></li>
+                  <li><p>Configuration for a sampler used in an inference process, e.g. number of live points or burn-in.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1378,7 +1978,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A cosmological or astronomical observing programme that produces data products.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A cosmological or astronomical observing programme that produces data products.</p></li>
+                  <li><p>A cosmological or astronomical observing programme that produces data products.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1414,7 +2019,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A data product produced by or associated with a survey.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A data product produced by or associated with a survey.</p></li>
+                  <li><p>A data product produced by or associated with a survey.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1432,10 +2042,71 @@
                 <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
               </th>
               <td>
-                <span>
-                  <a href="#measures">measures</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#fromRelease">from release</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#measures">measures</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#multipoleSelection">multipole selection</a>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#overlapsObservationsWith">overlaps observations with</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#productLikelihood">product likelihood</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#spectraSelection">spectra selection</a>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#subsetOf">subset of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#overlapsObservationsWith">overlaps observations with</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#subsetOf">subset of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1455,7 +2126,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A computation that estimates the tension between two constraints using a specified method.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A computation that estimates the tension between two constraints using a specified method.</p></li>
+                  <li><p>A computation that estimates the tension between two constraints using a specified method.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1485,7 +2161,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A named method for computing tension between constraints, e.g. a Gaussian parameter-difference test.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A named method for computing tension between constraints, e.g. a Gaussian parameter-difference test.</p></li>
+                  <li><p>A named method for computing tension between constraints, e.g. a Gaussian parameter-difference test.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1530,7 +2211,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A numerical metric quantifying statistical tension between two constraints or experiments.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A numerical metric quantifying statistical tension between two constraints or experiments.</p></li>
+                  <li><p>A numerical metric quantifying statistical tension between two constraints or experiments.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1598,7 +2284,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Software used to compute cosmological theory predictions, e.g. CAMB or CLASS.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Software used to compute cosmological theory predictions, e.g. CAMB or CLASS.</p></li>
+                  <li><p>Software used to compute cosmological theory predictions, e.g. CAMB or CLASS.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1650,7 +2341,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Configuration for a cosmological theory code, including parameter grids and accuracy settings.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Configuration for a cosmological theory code, including parameter grids and accuracy settings.</p></li>
+                  <li><p>Configuration for a cosmological theory code, including parameter grids and accuracy settings.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1672,15 +2368,7 @@
         <div class="hierarchy">
           <ul class="hierarchy">
             <li>
-              <a href="#assumesModel">assumes model</a>
-            </li>
-            <li>
               <a href="#comparesConstraint">compares constraint</a>
-              <ul class="hierarchy">
-                <li>
-                  <a href="#inTensionWith">in tension with</a>
-                </li>
-              </ul>
             </li>
             <li>
               <a href="#constrains">constrains</a>
@@ -1692,44 +2380,414 @@
               <a href="#degenerateWith">degenerate with</a>
             </li>
             <li>
-              <a href="#derivedFrom">derived from</a>
+              <a href="#fromRelease">from release</a>
             </li>
             <li>
-              <a href="#employsLikelihood">employs likelihood</a>
+              <a href="#hasComponent">has component</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#addedByImportanceSampling">added by importance sampling</a>
+                </li>
+                <li>
+                  <a href="#appliedByFiltering">applied by filtering</a>
+                </li>
+              </ul>
             </li>
             <li>
               <a href="#hasParameter">has parameter</a>
             </li>
             <li>
+              <a href="#inTensionWith">in tension with</a>
+            </li>
+            <li>
               <a href="#measures">measures</a>
             </li>
             <li>
-              <a href="#producedBy">produced by</a>
+              <a href="#quantifies">obsolete quantifies</a>
             </li>
             <li>
-              <a href="#quantifies">quantifies</a>
+              <a href="#overlapsObservationsWith">overlaps observations with</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#subsetOf">subset of</a>
+                </li>
+              </ul>
             </li>
             <li>
-              <a href="#summarisedBy">summarised by</a>
+              <a href="#priorOn">prior on</a>
+            </li>
+            <li>
+              <a href="#productLikelihood">product likelihood</a>
+            </li>
+            <li>
+              <a href="#subject">subject</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#hasTag">has tag</a>
+                </li>
+              </ul>
             </li>
             <li>
               <a href="#tensionQuantifiedBy">tension quantified by</a>
             </li>
             <li>
-              <a href="#usesPrior">uses prior</a>
-            </li>
-            <li>
-              <a href="#usesSampler">uses sampler</a>
+              <a href="#used">used</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#assumesModel">assumes model</a>
+                </li>
+                <li>
+                  <a href="#employsLikelihood">employs likelihood</a>
+                </li>
+                <li>
+                  <a href="#usesDataCombination">uses data combination</a>
+                </li>
+                <li>
+                  <a href="#usesPrior">uses prior</a>
+                </li>
+              </ul>
             </li>
             <li>
               <a href="#usesTensionMethod">uses tension method</a>
             </li>
             <li>
-              <a href="#usesTheoryCode">uses theory code</a>
+              <a href="#wasAssociatedWith">was associated with</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#usesSampler">uses sampler</a>
+                </li>
+                <li>
+                  <a href="#usesTheoryCode">uses theory code</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#wasAttributedTo">was attributed to</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#producedBy">produced by</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#wasDerivedFrom">was derived from</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#derivedFrom">derived from</a>
+                </li>
+                <li>
+                  <a href="#summarisedBy">summarised by</a>
+                </li>
+              </ul>
             </li>
           </ul>
         </div>
         <h3 id="object-property-definitions">Object Property Definitions</h3>
+        <div class="property entity" id="subject">
+          <h3>subject
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/subject</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://purl.org/dc/terms/">DCMI Metadata Terms</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#hasTag">has tag</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="used">
+          <h3>used
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#used</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#assumesModel">assumes model</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#employsLikelihood">employs likelihood</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#usesDataCombination">uses data combination</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#usesPrior">uses prior</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="wasAssociatedWith">
+          <h3>was associated with
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#wasAssociatedWith</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#usesSampler">uses sampler</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#usesTheoryCode">uses theory code</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="wasAttributedTo">
+          <h3>was attributed to
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#wasAttributedTo</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#producedBy">produced by</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="wasDerivedFrom">
+          <h3>was derived from
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/ns/prov#wasDerivedFrom</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/ns/prov-o#">W3C PROVenance Interchange Ontology (PROV-O)</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#derivedFrom">derived from</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#summarisedBy">summarised by</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="addedByImportanceSampling">
+          <h3>added by importance sampling
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#addedByImportanceSampling</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A component added by likelihood reweighting after sampling. A separate property records hard sample filters.</p></li>
+                  <li><p>Identifies a component incorporated by reweighting existing samples.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#hasComponent">has component</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DataCombination">Data combination</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="appliedByFiltering">
+          <h3>applied by filtering
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#appliedByFiltering</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Hard selection on existing samples, such as the Planck zre6p5 cut.</p></li>
+                  <li><p>Identifies a prior applied by retaining only samples satisfying a hard selection.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#hasComponent">has component</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DataCombination">Data combination</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#PriorSpecification">Prior specification</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="assumesModel">
           <h3>assumes model
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -1745,7 +2803,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates an inference process to the cosmological model assumed in that process.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the cosmological model assumed in that process.</p></li>
+                  <li><p>Relates an inference process to the cosmological model assumed in that process.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1797,17 +2860,11 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a tension metric to one of the parameter constraints it compares.</p></td>
-            </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
-              </th>
               <td>
-                <span>
-                  <a href="#inTensionWith">in tension with</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a tension metric to one of the parameter constraints it compares.</p></li>
+                  <li><p>Relates a tension metric to one of the parameter constraints it compares.</p></li>
+                </ul>
               </td>
             </tr>
             <tr>
@@ -1832,12 +2889,6 @@
                 </span>
               </td>
             </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="http://www.w3.org/2002/07/owl#propertyChainAxiom" title="The property that determines the n-tuple of properties that build a sub property chain of a given property. Defined in None">Property Chain Axiom</a>
-              </th>
-              <td></td>
-            </tr>
           </table>
         </div>
         <div class="property entity" id="constrains">
@@ -1855,7 +2906,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a parameter constraint to the cosmological parameter it constrains.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a parameter constraint to the cosmological parameter it constrains.</p></li>
+                  <li><p>Relates a parameter constraint to the cosmological parameter it constrains.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1896,7 +2952,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a parameter correlation to one of the two parameters it connects.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a parameter correlation to one of the two parameters it connects.</p></li>
+                  <li><p>Relates a parameter correlation to one of the two parameters it connects.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1937,7 +2998,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates two parameters whose effects on observables are partially confounded in an inference context.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates two distinct parameters whose effects on observables are partially confounded within a given inference context (data, likelihood and model). Symmetric, but neither transitive nor reflexive: H0 degenerate with Omega_m in the CMB and Omega_m degenerate with sigma8 in weak lensing says nothing about H0 and sigma8.</p></li>
+                  <li><p>Relates two distinct parameters whose effects on observables are partially confounded within a given inference context (data, likelihood and model). Symmetric, but neither transitive nor reflexive: H0 degenerate with Omega_m in the CMB and Omega_m degenerate with sigma8 in weak lensing says nothing about H0 and sigma8.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1961,12 +3027,6 @@
                 </span>
               </td>
             </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="http://www.w3.org/2002/07/owl#propertyChainAxiom" title="The property that determines the n-tuple of properties that build a sub property chain of a given property. Defined in None">Property Chain Axiom</a>
-              </th>
-              <td></td>
-            </tr>
           </table>
         </div>
         <div class="property entity" id="derivedFrom">
@@ -1984,7 +3044,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a derived parameter, constraint, or data product to the entity from which it was derived.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a derived parameter, constraint, or data product to the entity from which it was derived.</p></li>
+                  <li><p>Relates a derived parameter, constraint, or data product to the entity from which it was derived.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2014,7 +3079,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates an inference process to the likelihood it employs.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the likelihood it employs.</p></li>
+                  <li><p>Relates an inference process to the likelihood it employs.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2051,6 +3121,108 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="fromRelease">
+          <h3>from release
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#fromRelease</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Identifies a survey release contributing to the selected product.</p></li>
+                  <li><p>Identifies a survey release contributing to the selected product.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DataRelease">Data release</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="hasComponent">
+          <h3>has component
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#hasComponent</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A likelihood or prior specification that is part of a data combination.</p></li>
+                  <li><p>Links a data combination to a constituent likelihood or prior.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#addedByImportanceSampling">added by importance sampling</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#appliedByFiltering">applied by filtering</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DataCombination">Data combination</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="hasParameter">
           <h3>has parameter
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2066,7 +3238,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a cosmological model to one of its parameters.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a cosmological model to one of its parameters.</p></li>
+                  <li><p>Relates a cosmological model to one of its parameters.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2092,6 +3269,52 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="hasTag">
+          <h3>has tag
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#hasTag</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Links a resource to the community short name (a SKOS concept in a glossary scheme) that people use for it, e.g. a likelihood to the PLA tag plikHM. One tag can stand for more than one resource, depending on context.</p></li>
+                  <li><p>Links a resource to a concept representing its community shorthand.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://purl.org/dc/terms/subject">subject</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#Concept">Concept</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="inTensionWith">
           <h3>in tension with
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2107,27 +3330,32 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates constraints or experiments whose reported values are in statistical tension.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates two parameter constraints whose computed tension metric reaches a declared threshold. Never asserted by hand: it is derived by the rule in kg/rules/in-tension.rq from cosmo:TensionMetric facts, because the threshold is arithmetic that OWL cannot express. Symmetric but deliberately not transitive: A in tension with B and B in tension with C says nothing about A and C.</p></li>
+                  <li><p>Relates two parameter constraints whose computed tension metric reaches a declared threshold. Never asserted by hand: it is derived by the rule in kg/rules/in-tension.rq from cosmo:TensionMetric facts, because the threshold is arithmetic that OWL cannot express. Symmetric but deliberately not transitive: A in tension with B and B in tension with C says nothing about A and C.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
               </th>
               <td>
                 <span>
-                  <a href="#comparesConstraint">compares constraint</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <a href="#ParameterConstraint">Parameter constraint</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
               </th>
               <td>
                 <span>
-                  <a href="#tensionQuantifiedBy">tension quantified by</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <a href="#ParameterConstraint">Parameter constraint</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
             </tr>
@@ -2148,7 +3376,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a data product to the observable it measures.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a data product to the observable it measures.</p></li>
+                  <li><p>Relates a data product to the observable it measures.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2174,6 +3407,109 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="overlapsObservationsWith">
+          <h3>overlaps observations with
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#overlapsObservationsWith</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Distinct products reuse at least some observations. Not transitive; implies neither product identity nor a known covariance. Missing links do not establish independence.</p></li>
+                  <li><p>Distinct products reuse at least some observations. Not transitive; implies neither product identity nor a known covariance. Missing links do not establish independence.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#subsetOf">subset of</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="priorOn">
+          <h3>prior on
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#priorOn</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A parameter that a prior specification restricts, bounds or fixes.</p></li>
+                  <li><p>Links a prior specification to a parameter it restricts.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#PriorSpecification">Prior specification</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#CosmologicalParameter">Cosmological parameter</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="producedBy">
           <h3>produced by
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2189,7 +3525,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a data product or constraint to the survey, collaboration, or agent that produced it.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a data product or constraint to the survey, collaboration, or agent that produced it.</p></li>
+                  <li><p>Relates a data product or constraint to the survey, collaboration, or agent that produced it.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2204,8 +3545,54 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="productLikelihood">
+          <h3>product likelihood
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#productLikelihood</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Likelihood associated with this specific data selection, not with the entire release.</p></li>
+                  <li><p>Likelihood associated with this specific data selection, not with the entire release.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Likelihood">Likelihood</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="quantifies">
-          <h3>quantifies
+          <h3>obsolete quantifies
             <sup class="sup-op" title="OWL Object Property">op</sup>
           </h3>
           <table>
@@ -2219,7 +3606,59 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a parameter constraint to the cosmological parameter it quantifies (alias for constrains).</p></td>
+              <td><p>Deprecated in 0.4: merged into cosmo:constrains, which has the same meaning. The IRI is kept so that it still resolves; use cosmo:constrains instead.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/isReplacedBy" title="A related resource that supplants, displaces, or supersedes the described resource. Defined in None">Is Replaced By</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#constrains">constrains</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2002/07/owl#deprecated" title="The annotation property that indicates that a given entity has been deprecated. Defined in None">Deprecated</a>
+              </th>
+              <td><p>true</p></td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="subsetOf">
+          <h3>subset of
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#subsetOf</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Every observation in this product is also in the other one, e.g. a cosmic-shear-only data vector taken from a 3x2pt data vector. A subset always overlaps.</p></li>
+                  <li><p>Relates a data product to another containing all its observations.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#overlapsObservationsWith">overlaps observations with</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2227,7 +3666,7 @@
               </th>
               <td>
                 <span>
-                  <a href="#ParameterConstraint">Parameter constraint</a>
+                  <a href="#SurveyDataProduct">Survey data product</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2238,7 +3677,7 @@
               </th>
               <td>
                 <span>
-                  <a href="#CosmologicalParameter">Cosmological parameter</a>
+                  <a href="#SurveyDataProduct">Survey data product</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2260,7 +3699,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a posterior sample or result set to a summary derived from it.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a posterior sample or result set to a summary derived from it.</p></li>
+                  <li><p>Relates a posterior sample or result set to a summary derived from it.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2290,17 +3734,11 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a tension relation to the metric that quantifies it.</p></td>
-            </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
-              </th>
               <td>
-                <span>
-                  <a href="#inTensionWith">in tension with</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a parameter constraint to a tension metric that compares it with another constraint. The domain is left open on purpose until the modelling of tension relations is settled (an earlier version wrongly used the property cosmo:inTensionWith as the domain).</p></li>
+                  <li><p>Relates a parameter constraint to a tension metric that compares it with another constraint. The domain is left open on purpose until the modelling of tension relations is settled (an earlier version wrongly used the property cosmo:inTensionWith as the domain).</p></li>
+                </ul>
               </td>
             </tr>
             <tr>
@@ -2310,6 +3748,63 @@
               <td>
                 <span>
                   <a href="#TensionMetric">Tension metric</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="usesDataCombination">
+          <h3>uses data combination
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#usesDataCombination</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the data combination it samples.</p></li>
+                  <li><p>Links an inference process to the combination of likelihoods and priors it uses.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#used">used</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#InferenceProcess">Inference process</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DataCombination">Data combination</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2331,7 +3826,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates an inference process to the prior specification it uses.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the prior specification it uses.</p></li>
+                  <li><p>Relates an inference process to the prior specification it uses.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2383,7 +3883,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates an inference process to the sampler used to explore posterior distributions.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the sampler used to explore posterior distributions.</p></li>
+                  <li><p>Relates an inference process to the sampler used to explore posterior distributions.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2435,7 +3940,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates a tension metric to the method used to compute it.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates a tension metric to the method used to compute it.</p></li>
+                  <li><p>Relates a tension metric to the method used to compute it.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2476,7 +3986,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Relates an inference process to the theory code used to compute model predictions.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Relates an inference process to the theory code used to compute model predictions.</p></li>
+                  <li><p>Relates an inference process to the theory code used to compute model predictions.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2514,8 +4029,6 @@
           </table>
         </div>
       </div>
-      <span class="cardinality">,</span>
-      <span class="cardinality">,</span>
       <div class="section" id="datatypeproperties">
         <h2>Datatype Properties</h2>
         <div class="property entity" id="centralValue">
@@ -2533,7 +4046,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The central value of a parameter constraint, e.g. the marginalised mean or median.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The central value of a parameter constraint, e.g. the marginalised mean or median.</p></li>
+                  <li><p>The central value of a parameter constraint, e.g. the marginalised mean or median.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2571,7 +4089,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The confidence level of the constraint interval, e.g. 0.68 for 68%.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The confidence level of the constraint interval, e.g. 0.68 for 68%.</p></li>
+                  <li><p>The confidence level of the constraint interval, e.g. 0.68 for 68%.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2609,7 +4132,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The Pearson correlation coefficient between two parameters (range -1 to 1).</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The Pearson correlation coefficient between two parameters (range -1 to 1).</p></li>
+                  <li><p>The Pearson correlation coefficient between two parameters (range -1 to 1).</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2647,7 +4175,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A fiducial or reference value for a cosmological parameter used in forecast or likelihood calculations.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A fiducial or reference value for a cosmological parameter used in forecast or likelihood calculations.</p></li>
+                  <li><p>A fiducial or reference value for a cosmological parameter used in forecast or likelihood calculations.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2670,6 +4203,49 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="multipoleSelection">
+          <h3>multipole selection
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#multipoleSelection</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Reported angular multipole cuts for the selected spectra.</p></li>
+                  <li><p>Reported angular multipole cuts for the selected spectra.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="parameterunit">
           <h3>parameter unit
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
@@ -2685,7 +4261,55 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The physical unit of a cosmological parameter, e.g. km/s/Mpc for H0.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The physical unit of a cosmological parameter, e.g. km/s/Mpc for H0.</p></li>
+                  <li><p>The physical unit of a cosmological parameter, e.g. km/s/Mpc for H0.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="spectraSelection">
+          <h3>spectra selection
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/cosmo-onto#spectraSelection</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Which CMB power spectra are used, in the usual shorthand, e.g. TT or TTTEEE.</p></li>
+                  <li><p>The CMB power spectra selected for a survey data product.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#SurveyDataProduct">Survey data product</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2712,7 +4336,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The estimated tension in units of Gaussian standard deviations.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The estimated tension in units of Gaussian standard deviations.</p></li>
+                  <li><p>The estimated tension in units of Gaussian standard deviations.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2750,7 +4379,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The lower symmetric uncertainty on a parameter constraint (equal to uncertaintyPlus for symmetric errors).</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The lower symmetric uncertainty on a parameter constraint (equal to uncertaintyPlus for symmetric errors).</p></li>
+                  <li><p>The lower symmetric uncertainty on a parameter constraint (equal to uncertaintyPlus for symmetric errors).</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2788,7 +4422,12 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The upper symmetric or onesided uncertainty on a parameter constraint.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>The upper symmetric or onesided uncertainty on a parameter constraint.</p></li>
+                  <li><p>The upper symmetric or onesided uncertainty on a parameter constraint.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2807,6 +4446,165 @@
               </th>
               <td>
                 <a href="http://www.w3.org/2001/XMLSchema#decimal">xsd:decimal</a>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div class="section" id="annotationproperties">
+        <h2>Annotation Properties</h2>
+        <div class="property entity" id="created">
+          <h3>Created
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/created</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="creator">
+          <h3>Creator
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/creator</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="description">
+          <h3>Description
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/description</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="isReplacedBy">
+          <h3>Is Replaced By
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/isReplacedBy</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="license">
+          <h3>License
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/license</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="modified">
+          <h3>Modified
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/modified</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="source">
+          <h3>Source
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/source</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="title">
+          <h3>Title
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/title</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="preferredNamespacePrefix">
+          <h3>Preferred Namespace Prefix
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/vocab/vann/preferredNamespacePrefix</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="preferredNamespaceUri">
+          <h3>Preferred Namespace Uri
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/vocab/vann/preferredNamespaceUri</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="altLabel">
+          <h3>Alt Label
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#altLabel</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="definition">
+          <h3>Definition
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#definition</code>
               </td>
             </tr>
           </table>
@@ -2874,6 +4672,12 @@
             </td>
             <td>Datatype Properties</td>
           </tr>
+          <tr>
+            <td>
+              <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+            </td>
+            <td>Annotation Properties</td>
+          </tr>
         </table>
       </div>
     </div>
@@ -2884,7 +4688,7 @@
           <span id="y">y</span>
           <span>LODE</span>
         </a>
-        <a href="https://github.com/rdflib/pyLODE/release/3.6.0" id="version">3.6.0</a>
+        <a href="https://github.com/rdflib/pyLODE/release/3.6.1" id="version">3.6.1</a>
         <span> with the </span>
         <a href="https://linked.data.gov.au/def/ontpub" id="profile">OntPub</a>
         <span>profile</span>
@@ -2910,7 +4714,16 @@
           </h5>
           <ul class="second">
             <li style="margin-left:10px;">
+              <a href="#Activity">activity</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Agent">agent</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#BoltzmannCode">Boltzmann code</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Concept">concept</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#CosmologicalModel">Cosmological model</a>
@@ -2919,10 +4732,16 @@
               <a href="#CosmologicalParameter">Cosmological parameter</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#DataCombination">Data combination</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#DataRelease">Data release</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#DerivedCosmologicalParameter">Derived cosmological parameter</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Entity">entity</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#FisherMatrix">Fisher matrix</a>
@@ -2938,6 +4757,9 @@
             </li>
             <li style="margin-left:10px;">
               <a href="#Observable">Observable</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Organization">organization</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#ParameterConstraint">Parameter constraint</a>
@@ -2959,6 +4781,9 @@
             </li>
             <li style="margin-left:10px;">
               <a href="#SamplerConfiguration">Sampler configuration</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#SoftwareAgent">software agent</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Survey">Survey</a>
@@ -2995,6 +4820,12 @@
           </h5>
           <ul class="second">
             <li style="margin-left:10px;">
+              <a href="#addedByImportanceSampling">added by importance sampling</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#appliedByFiltering">applied by filtering</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#assumesModel">assumes model</a>
             </li>
             <li style="margin-left:10px;">
@@ -3016,7 +4847,16 @@
               <a href="#employsLikelihood">employs likelihood</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#fromRelease">from release</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#hasComponent">has component</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#hasParameter">has parameter</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#hasTag">has tag</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#inTensionWith">in tension with</a>
@@ -3025,16 +4865,37 @@
               <a href="#measures">measures</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#overlapsObservationsWith">overlaps observations with</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#priorOn">prior on</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#producedBy">produced by</a>
             </li>
             <li style="margin-left:10px;">
-              <a href="#quantifies">quantifies</a>
+              <a href="#productLikelihood">product likelihood</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#quantifies">obsolete quantifies</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#subject">subject</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#subsetOf">subset of</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#summarisedBy">summarised by</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#tensionQuantifiedBy">tension quantified by</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#used">used</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#usesDataCombination">uses data combination</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#usesPrior">uses prior</a>
@@ -3047,6 +4908,15 @@
             </li>
             <li style="margin-left:10px;">
               <a href="#usesTheoryCode">uses theory code</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#wasAssociatedWith">was associated with</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#wasAttributedTo">was attributed to</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#wasDerivedFrom">was derived from</a>
             </li>
           </ul>
         </li>
@@ -3068,7 +4938,13 @@
               <a href="#fiducialValue">fiducial value</a>
             </li>
             <li>
+              <a href="#multipoleSelection">multipole selection</a>
+            </li>
+            <li>
               <a href="#parameterunit">parameter unit</a>
+            </li>
+            <li>
+              <a href="#spectraSelection">spectra selection</a>
             </li>
             <li>
               <a href="#tensionSigma">tension sigma</a>
@@ -3078,6 +4954,49 @@
             </li>
             <li>
               <a href="#uncertaintyPlus">upper uncertainty</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h4>
+            <a href="#annotationproperties">Annotation Properties</a>
+          </h4>
+          <ul class="second">
+            <li>
+              <a href="#altLabel">Alt Label</a>
+            </li>
+            <li>
+              <a href="#created">Created</a>
+            </li>
+            <li>
+              <a href="#creator">Creator</a>
+            </li>
+            <li>
+              <a href="#definition">Definition</a>
+            </li>
+            <li>
+              <a href="#description">Description</a>
+            </li>
+            <li>
+              <a href="#isReplacedBy">Is Replaced By</a>
+            </li>
+            <li>
+              <a href="#license">License</a>
+            </li>
+            <li>
+              <a href="#modified">Modified</a>
+            </li>
+            <li>
+              <a href="#preferredNamespacePrefix">Preferred Namespace Prefix</a>
+            </li>
+            <li>
+              <a href="#preferredNamespaceUri">Preferred Namespace Uri</a>
+            </li>
+            <li>
+              <a href="#source">Source</a>
+            </li>
+            <li>
+              <a href="#title">Title</a>
             </li>
           </ul>
         </li>

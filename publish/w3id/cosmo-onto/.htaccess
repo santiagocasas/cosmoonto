@@ -1,0 +1,36 @@
+# CosmoOnto, an OWL 2 ontology of cosmological inference
+# Namespace: https://w3id.org/cosmo-onto#
+# Source:    https://github.com/santiagocasas/cosmoonto
+# Contact:   Santiago Casas (GitHub: @santiagocasas)
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# Current version at the namespace IRI, by content negotiation
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^$ https://santiagocasas.github.io/cosmoonto/ontology/cosmo-onto.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://santiagocasas.github.io/cosmoonto/ontology/cosmo-onto.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://santiagocasas.github.io/cosmoonto/ontology/cosmo-onto.jsonld [R=303,L]
+
+RewriteRule ^$ https://santiagocasas.github.io/cosmoonto/ontology/ [R=303,L]
+
+# Version IRIs, e.g. https://w3id.org/cosmo-onto/0.4
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://santiagocasas.github.io/cosmoonto/ontology/$1/cosmo-onto.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://santiagocasas.github.io/cosmoonto/ontology/$1/cosmo-onto.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://santiagocasas.github.io/cosmoonto/ontology/$1/cosmo-onto.jsonld [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://santiagocasas.github.io/cosmoonto/ontology/$1/ [R=303,L]
+
+# Direct file names, e.g. https://w3id.org/cosmo-onto/cosmo-onto.ttl
+RewriteRule ^(([0-9]+\.[0-9]+/)?cosmo-onto\.(ttl|owl|jsonld))$ https://santiagocasas.github.io/cosmoonto/ontology/$1 [R=302,L]

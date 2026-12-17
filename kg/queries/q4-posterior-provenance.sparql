@@ -5,7 +5,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?constraint ?constraintLabel ?parameter ?parameterLabel ?process ?processLabel ?survey ?surveyLabel
 WHERE {
   ?constraint a cosmo:ParameterConstraint ;
-    cosmo:quantifies ?parameter ;
+    cosmo:constrains ?parameter ;
     prov:wasGeneratedBy ?process .
   OPTIONAL { ?constraint cosmo:producedBy ?survey . }
   OPTIONAL { ?process prov:wasAssociatedWith ?survey . }

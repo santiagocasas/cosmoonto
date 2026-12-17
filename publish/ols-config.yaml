@@ -18,7 +18,7 @@ base_uri:
   - https://w3id.org/cosmo-onto#
 label_property: http://www.w3.org/2000/01/rdf-schema#label
 definition_property:
-  - http://www.w3.org/2000/01/rdf-schema#comment
+  - http://www.w3.org/2004/02/skos/core#definition
 synonym_property:
   - http://www.w3.org/2004/02/skos/core#altLabel
 hierarchical_property: []

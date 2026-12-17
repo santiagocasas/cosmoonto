@@ -20,10 +20,6 @@
         "@id": "cosmo:constrains",
         "@type": "@id"
       },
-      "quantifies": {
-        "@id": "cosmo:quantifies",
-        "@type": "@id"
-      },
       "assumesModel": {
         "@id": "cosmo:assumesModel",
         "@type": "@id"
@@ -483,7 +479,7 @@
       "@type": "DefinedTerm",
       "name": "Demo posterior constraint on Omega_m",
       "description": "Numerical posterior constraint from the demo run: Omega_m = 0.315 +/- 0.012 at 68% confidence.",
-      "quantifies": {
+      "constrains": {
         "@id": "#omega-m"
       },
       "centralValue": 0.315,
@@ -505,7 +501,7 @@
       "@type": "DefinedTerm",
       "name": "Demo posterior constraint on sigma_8",
       "description": "Numerical posterior constraint from the demo run: sigma_8 = 0.811 +/- 0.018 at 68% confidence.",
-      "quantifies": {
+      "constrains": {
         "@id": "#sigma8"
       },
       "centralValue": 0.811,
@@ -527,7 +523,7 @@
       "@type": "DefinedTerm",
       "name": "Demo posterior constraint on S_8",
       "description": "Numerical posterior constraint from the demo run: S_8 = 0.831 +/- 0.015 at 68% confidence.",
-      "quantifies": {
+      "constrains": {
         "@id": "#s8"
       },
       "centralValue": 0.831,

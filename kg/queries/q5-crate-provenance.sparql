@@ -4,7 +4,7 @@ PREFIX schema: <http://schema.org/>
 
 SELECT ?constraint ?constraintName ?parameter ?parameterName ?centralValue ?uncertaintyPlus ?uncertaintyMinus ?run ?runName ?source ?sourceName
 WHERE {
-  ?constraint cosmo:quantifies ?parameter ;
+  ?constraint cosmo:constrains ?parameter ;
     cosmo:centralValue ?centralValue ;
     cosmo:uncertaintyPlus ?uncertaintyPlus ;
     cosmo:uncertaintyMinus ?uncertaintyMinus ;

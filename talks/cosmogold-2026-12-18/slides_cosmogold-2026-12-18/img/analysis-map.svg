@@ -1,0 +1,1236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="482" viewBox="0 0 1160 482"><g transform="translate(12 474) scale(.348 .264)"><g xmlns="http://www.w3.org/2000/svg" id="edge1" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1255.89,-511.73C1247.98,-516.3 1240.24,-521.74 1233.9,-528.07 1216.02,-545.94 1224.49,-559.82 1207.28,-578.34 1199.18,-587.06 1188.81,-594.66 1178.75,-600.85" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge8" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1232.04,-491.29C1180.53,-488.85 1107.72,-484.01 1044.47,-474.66 1039.9,-473.99 1035.23,-473.22 1030.53,-472.38" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge20" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1355.6,-511.69C1362.21,-516.04 1368.09,-521.43 1372.3,-528.07 1430.45,-619.66 1364.73,-758.4 1337.74,-807.68" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge25" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1281.51,-475.4C1267.25,-461.38 1246.1,-442.27 1224.87,-429.26 1179.28,-401.33 1122.53,-379.28 1080.61,-365.07" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge32" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1246.7,-511.67C1221.77,-520.25 1192.03,-530.49 1167.09,-539.07" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge39" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1231.73,-476.57C1225.17,-474.91 1218.47,-473.21 1211.83,-471.52" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge9" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-act--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1145.58,-224.78C1153.67,-256.74 1165.42,-324 1135.9,-368.2 1120.8,-390.81 1057.63,-416.2 1008.35,-433.22" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge40" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-act--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1139.93,-224.73C1138.89,-269.54 1136.21,-385.64 1135.13,-432.21" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge10" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M980.41,-187.97C959.48,-215.85 921.68,-271.39 907.5,-325.8 897.49,-364.21 918.55,-408.36 933.45,-433.2" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge26" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M997.63,-187.94C1002.78,-222.02 1013.8,-294.78 1018.94,-328.79" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge41" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1020.23,-187.82C1054.14,-213.89 1112.68,-265.45 1135.9,-325.8 1149.58,-361.37 1144.1,-406.87 1139.18,-432.37" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge2" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1288.04,-397.28C1269.6,-414.73 1243.38,-442.72 1228.87,-472.44 1207.8,-515.61 1234.62,-538.85 1207.28,-578.34 1201.04,-587.37 1192.06,-594.8 1182.78,-600.72" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge11" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1253.16,-388.76C1199.57,-398.37 1116.27,-413.8 1044.47,-429.26 1038.49,-430.55 1032.31,-431.93 1026.1,-433.35" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge27" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1253.06,-372.79C1218.9,-368.99 1173.96,-363.98 1132.78,-359.38" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge33" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1294.63,-397.29C1278.73,-417.33 1251.62,-449.91 1224.87,-474.66 1198.55,-499.02 1165.21,-523.15 1142.11,-538.96" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge42" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1265.72,-397.04C1240.14,-407.76 1207.69,-421.36 1181.48,-432.34" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge48" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/boss-dr12-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1335.65,-397.2C1382.44,-428.85 1478.23,-493.65 1524.83,-525.17" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge50" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss--https://example.org/cosmo-onto/kg/data/eboss-dr16-lrg-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1319.59,-360.71C1344.08,-319.38 1403.44,-219.21 1427.81,-178.08" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge3" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1261.4,-567.37C1237.65,-577.68 1207.99,-590.55 1184.27,-600.85" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge12" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1236.87,-531.36C1174.94,-514.61 1082.67,-489.67 1018.85,-472.41" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge21" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1304.69,-567.41C1309.06,-617.53 1321.27,-757.43 1325.65,-807.62" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge28" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1246.1,-531.15C1239.36,-526.81 1233.31,-521.45 1228.87,-514.84 1207.63,-483.24 1246.88,-460.33 1224.87,-429.26 1201.77,-396.66 1163.44,-376.96 1126.26,-365.07" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge34" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1236.9,-552.03C1226.29,-552.48 1215.16,-552.94 1204.12,-553.4" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge43" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1261.31,-531.26C1250.57,-526.26 1239.15,-520.61 1228.87,-514.84 1205.38,-501.66 1180.05,-484.58 1161.58,-471.55" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge4" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M802.38,-440.38C816.47,-451.14 835.03,-464.73 852.34,-475.56 894.28,-501.8 908.61,-501.69 950.71,-527.67 983.76,-548.07 987.28,-560.72 1021.88,-578.34 1039.24,-587.18 1058.95,-594.73 1077.34,-600.84" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge13" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M845.4,-434.31C848.68,-434.92 852.01,-435.53 855.35,-436.14" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge29" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M837.36,-404.19C875.46,-392.37 925.1,-376.97 963.27,-365.13" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge35" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M800.13,-440.3C814.12,-451.71 833.4,-466.03 852.34,-475.56 909.83,-504.5 979.62,-525.6 1032.74,-539.09" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge44" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M845.4,-420.62C898.42,-420.21 974.65,-421.57 1040.74,-430.16 1045.63,-430.79 1050.65,-431.57 1055.69,-432.45" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge51" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M755.46,-440.37C706.87,-477.4 596.75,-561.32 546.64,-599.51" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge14" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M981.95,-646.92C974.73,-607.34 957.57,-513.33 950.11,-472.43" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge30" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M990.32,-646.59C997.25,-621.5 1010.18,-575.23 1021.88,-535.94 1029.91,-509 1036.5,-503.35 1040.74,-475.56 1043.78,-455.61 1043,-450.21 1040.74,-430.16 1038.17,-407.49 1031.81,-382 1027.14,-365.29" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge71" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M947.99,-683.38C943.18,-687.06 938.76,-691.31 935.36,-696.15 925.93,-709.58 934.85,-717.51 927.63,-732.24 901.33,-785.9 890.57,-801.72 840.96,-835.03 808.16,-857.04 779.63,-830.38 756.38,-862.31 743.68,-879.76 751.21,-904.99 759.23,-922.34" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge79" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M914.73,-657C882.49,-653.33 843.84,-648.94 809.21,-645.01" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge86" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa--https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M947.99,-683.38C943.18,-687.06 938.76,-691.31 935.36,-696.15 925.93,-709.58 933.86,-717.07 927.63,-732.24 906.33,-784.12 867.25,-837.83 845.92,-865.15" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge15" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M702.9,-389.55C745.95,-387.6 801.09,-388.69 848.5,-401 873.47,-407.48 899.16,-421.38 917.98,-433.17" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge31" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M703.1,-387.11C761.47,-379.76 844.14,-369.35 910.65,-360.98" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge52" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M619.02,-418.5C597.72,-462.08 550.71,-558.24 530.5,-599.57" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge80" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M637.92,-418.72C654.77,-465.59 693.49,-573.24 708.94,-616.18" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge91" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M625.08,-374.05C619.76,-349.29 611.28,-309.77 606.34,-286.74" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge96" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/des-y6-3x2pt</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M608.36,-374.17C588.28,-353.08 557.86,-320.14 533.71,-289.65 514.08,-264.85 493.64,-234.43 481.28,-215.43" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge100" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M606.91,-418.37C552.74,-470.4 417.78,-600.02 368.1,-647.74" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge106" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm--https://example.org/cosmo-onto/kg/data/spt-clusters</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M641.16,-374.14C651.25,-353.03 665.29,-320.07 671.11,-289.65 683.68,-223.91 678.27,-143.72 674.88,-108.49" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge22" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar--https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1532.65,-801.94C1490.68,-806.83 1437.38,-813.02 1395.59,-817.89" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge53" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M307.05,-589.15C344.73,-594.42 392.77,-601.14 433.77,-606.88" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge54" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn-thetastar--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M228.1,-662.04C241.23,-655.47 256.8,-648.65 271.66,-644.54 324.28,-629.96 385.22,-623.56 433.68,-620.82" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge55" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M393.59,-816.12C400.71,-802.42 410.95,-783.31 420.82,-767.06 449.49,-719.87 486.7,-666.76 506.72,-638.78" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge72" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M449.5,-836.62C503.8,-840.09 582.5,-848.91 647.67,-871.31 682.69,-883.34 718.98,-905.72 742.86,-922.05" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge101" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M380.56,-816.35C373.85,-783.98 359.85,-716.38 353.13,-683.91" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge107" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M366.77,-852.74C360.1,-860.3 352.77,-869.38 347.16,-878.36 318.59,-924.09 295.95,-983.96 285.59,-1013.65" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge112" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M449.38,-829.99C487.22,-827.42 536.24,-824.1 581.53,-821.02" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge49" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/boss-dr12-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1518.78,-827.96C1524.95,-774.23 1543.17,-615.63 1549.39,-561.53" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge124" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/6dfgs-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1579.93,-840.91C1609.64,-836.71 1644.88,-829.05 1674.17,-815.08 1713.82,-796.17 1751.16,-760.17 1771.58,-738.36" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge125" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/planck-2018-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1529.79,-864.32C1558.31,-904.27 1625.76,-998.77 1654.15,-1038.54" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge127" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/planck-2018-lowe</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1552.86,-864.2C1589.04,-882.43 1644.36,-910.29 1680.45,-928.47" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge129" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1453.58,-851.48C1413.65,-854.95 1361.22,-859.51 1316.07,-863.43" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge134" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede--https://example.org/cosmo-onto/kg/data/sdss-dr7-mgs-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1522.15,-864.25C1538.69,-919.79 1588.31,-1086.35 1604.88,-1141.96" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge126" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/planck2018-base--https://example.org/cosmo-onto/kg/data/planck-2018-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1493.29,-1070.89C1525.95,-1068.22 1565.25,-1065 1598.21,-1062.31" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge128" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/planck2018-base--https://example.org/cosmo-onto/kg/data/planck-2018-lowe</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1466.9,-1058.29C1522.1,-1033.57 1620.66,-989.4 1675.92,-964.65" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge130" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/planck2018-base--https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1408.2,-1058.2C1368.81,-1019.39 1276.77,-928.74 1237.42,-889.97" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge81" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/spt3g-d1--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M623.3,-992.09C622.14,-983.72 620.94,-973.65 620.37,-964.54 619.74,-954.48 613.97,-926.94 620.37,-919.14 628.21,-909.58 639.82,-923.27 647.67,-913.71 659.62,-899.14 657.41,-887.44 647.67,-871.31 629.72,-841.62 596.5,-864.71 578.56,-835.03 568.12,-817.76 571.43,-808.5 578.56,-789.63 601.11,-729.95 658.22,-678.38 691.11,-652.37" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge87" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/spt3g-d1--https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M623.3,-992.09C622.14,-983.72 620.94,-973.65 620.37,-964.54 619.74,-954.48 613.85,-926.85 620.37,-919.14 621.53,-917.77 698.78,-904.96 759.4,-895.09" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge135" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025--https://example.org/cosmo-onto/kg/data/pantheon-plus</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M516.13,-1327.59C540.57,-1278.66 607.04,-1145.59 631.35,-1096.93" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge138" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025--https://example.org/cosmo-onto/kg/data/tdcosmo-2025-lenses</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M497.06,-1364.2C474.33,-1406.11 418.6,-1508.88 395.91,-1550.74" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge5" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M940.68,-618.41C973.21,-618.48 1014.15,-618.57 1050.67,-618.66" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge16" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M928.03,-600.24C937.09,-594.55 945.4,-587.27 950.71,-578.07 969.76,-545.12 960.81,-498.7 953.25,-472.63" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge36" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M940.5,-602.69C972.54,-594.31 1012.22,-583.93 1045.6,-575.19" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge45" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M913.56,-600.18C925.38,-593.44 938.76,-585.6 950.71,-578.07 1007.57,-542.28 1071.85,-497.08 1107.38,-471.66" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge56" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M821.32,-613.57C818.23,-613.41 815.17,-613.27 812.18,-613.16 726.28,-609.97 704.7,-610.56 618.78,-613.16 615.29,-613.26 611.74,-613.39 608.15,-613.53" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge82" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M821.2,-624.08C817.22,-624.47 813.17,-624.86 809.07,-625.26" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge88" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M884.37,-636.34C888.28,-651.87 896.22,-673.69 911.55,-686.21 917.23,-690.84 923.06,-684.12 927.63,-689.84 939.39,-704.56 932.91,-714.15 927.63,-732.24 912,-785.78 871.02,-838.41 847.79,-865.22" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge113" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M852.86,-636.49C833.6,-649.83 808.2,-669.15 789.23,-689.84 759.43,-722.36 733.43,-767.26 719.82,-792.68" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge139" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao--https://example.org/cosmo-onto/kg/data/planck-camspec-cut-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M884.37,-636.34C888.28,-651.87 896.22,-673.69 911.55,-686.21 917.23,-690.84 922.62,-684.5 927.63,-689.84 942.62,-705.84 928.17,-717.84 935.36,-738.55 957.28,-801.76 1000.93,-868.57 1022.73,-899.8" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge6" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1035.33,-699.19C1043.35,-695.24 1051.55,-690.84 1058.95,-686.21 1082.37,-671.55 1106.73,-651.33 1123.11,-636.88" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge17" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1046.44,-699.25C1051.36,-695.64 1055.7,-691.34 1058.95,-686.21 1069.04,-670.29 1070,-659.08 1058.95,-643.81 1055.83,-639.5 1051.66,-643.48 1047.58,-640.06 992.64,-594.07 962.94,-510.27 951.78,-472.39" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge37" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1046.44,-699.25C1051.36,-695.64 1055.7,-691.34 1058.95,-686.21 1069.04,-670.29 1070,-659.08 1058.95,-643.81 1055.83,-639.5 1050.7,-644.38 1047.58,-640.06 1036.53,-624.79 1038.32,-614.08 1047.58,-597.66 1052.78,-588.43 1061.04,-581.06 1070,-575.27" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge46" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1046.44,-699.25C1051.36,-695.64 1055.7,-691.34 1058.95,-686.21 1069.04,-670.29 1070,-659.08 1058.95,-643.81 1055.83,-639.5 1051.48,-643.68 1047.58,-640.06 1025.78,-619.87 1027.71,-607.48 1021.88,-578.34 1018.19,-559.86 1013.43,-552.78 1021.88,-535.94 1036.4,-507.04 1066.1,-485.56 1091.39,-471.56" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge83" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M953.34,-699.34C944.95,-695.91 936.08,-692.55 927.63,-689.84 920.65,-687.61 918.67,-687.95 911.55,-686.21 868.12,-675.56 819.53,-662.72 781.58,-652.48" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge89" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M975.41,-735.45C944.26,-767.42 879.84,-833.49 848.7,-865.44" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge114" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M939.1,-735.44C890.3,-751.8 818.6,-775.84 768.39,-792.67" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge140" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb--https://example.org/cosmo-onto/kg/data/planck-camspec-cut-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M996.92,-735.5C1005.02,-773.58 1023.72,-861.45 1031.85,-899.62" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge7" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M924.65,-697.74C928.27,-697.17 931.85,-696.63 935.36,-696.15 962.66,-692.43 1033.35,-696.39 1058.95,-686.21 1085.84,-675.52 1110.9,-653.08 1126.48,-637.05" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge18" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M867.53,-692.93C876.47,-677.18 891.65,-655.16 911.55,-643.81 924.05,-636.68 933.56,-649.75 943.64,-639.47 987.65,-594.59 966.62,-510.56 953.85,-472.5" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge38" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M867.53,-692.93C876.47,-677.18 891.65,-655.16 911.55,-643.81 924.05,-636.68 929.86,-643.61 943.64,-639.47 995.54,-623.9 1051.32,-594.34 1084.57,-575.21" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge47" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M867.53,-692.93C876.47,-677.18 891.65,-655.16 911.55,-643.81 924.05,-636.68 931.22,-646.74 943.64,-639.47 993.43,-610.37 980.95,-576.58 1021.88,-535.94 1047,-511 1079.85,-487.37 1103.61,-471.57" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge57" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M792.22,-698.12C743.76,-688.08 676.65,-672.97 618.78,-655.56 602.64,-650.7 585.31,-644.56 569.8,-638.71" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge84" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M824.55,-692.87C801.76,-680.65 771.85,-664.6 749.11,-652.4" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge90" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M856.23,-729.17C853.21,-753.37 847.41,-797.54 840.96,-835.03 839.24,-845.02 837,-856.1 835.1,-865.14" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge115" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M831.85,-729.15C805.54,-747.07 765.39,-774.43 738.39,-792.82" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge136" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/pantheon-plus</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M866.04,-729.26C880.44,-764.92 910.99,-846.79 919.77,-919.14 920.98,-929.16 925.39,-956.17 919.77,-964.54 871.86,-1035.89 770.69,-1062.71 704.16,-1072.77" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge141" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn--https://example.org/cosmo-onto/kg/data/planck-camspec-cut-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M874.16,-729.4C907.89,-768.75 986.81,-860.81 1020.29,-899.85" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge58" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M344.86,-425.8C383.37,-468.07 466.51,-559.33 503.08,-599.46" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge92" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M369.84,-381.53C424.27,-355.07 514.61,-311.14 565.19,-286.55" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge97" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-3x2pt</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M340.11,-381.46C368.98,-340.4 430.41,-253.04 456.97,-215.26" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge143" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/cmb-primary</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M253.88,-396.74C200.16,-391.57 128.11,-384.63 83.26,-380.32" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge144" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M313.46,-381.32C291.74,-337.9 244.02,-242.54 224.02,-202.57" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge59" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M480.74,-416.84C489.48,-460.78 508.76,-557.73 517.05,-599.41" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge93" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M498.56,-372.24C522.88,-347.93 561.4,-309.43 584.06,-286.78" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge98" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-3x2pt</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M475.55,-372.24C474.22,-332.84 471.48,-251.55 470.26,-215.33" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge145" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M448.82,-372.39C396.92,-330.67 285.38,-241.01 237.5,-202.52" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge94" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-w0wa--https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M460.46,-36.01C488.61,-82.11 563.04,-203.97 591.31,-250.26" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge99" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-3x2pt</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M451.5,-36.17C455.37,-70.52 463.72,-144.62 467.6,-179" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge146" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-w0wa--https://example.org/cosmo-onto/kg/data/des-y6-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M423.91,-36.12C378.79,-68.12 285.52,-134.28 240.43,-166.27" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge19" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M894,-530.68C905.73,-513.3 921.9,-489.34 933.19,-472.62" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge60" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M810.4,-565.56C752.83,-576.21 670.28,-591.47 608.05,-602.98" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge85" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M834.76,-574.92C808.75,-587.89 776.27,-604.07 751.77,-616.28" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge95" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M819.03,-530.74C780.81,-513.25 734.13,-484.81 710.1,-443.4 702.03,-429.48 712.66,-385.79 706.06,-371.13 689.84,-335.09 654.9,-304.85 630.08,-286.71" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge131" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa--https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M917.34,-574.93C950.97,-593.74 1001.56,-620.73 1047.58,-640.06 1052.48,-642.12 1054.68,-640.64 1058.95,-643.81 1137.61,-702.19 1192,-810.91 1211.29,-853.8" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge23" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1133.1,-1013.33C1192.75,-993.98 1275.79,-957.03 1319.24,-893.07 1329.01,-878.68 1330.16,-858.45 1329.39,-843.95" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge73" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1004.56,-1013.36C955.17,-998.29 884.85,-976.85 834.11,-961.38" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge132" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1081.44,-1013.07C1111.42,-982.3 1171.58,-920.57 1201.42,-889.95" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge147" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/des-sn5yr</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1025.63,-1049.5C969.46,-1076.32 864.84,-1126.26 808.71,-1153.06" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge24" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1131.81,-1059.45C1183.86,-1031.68 1277.23,-973.23 1319.24,-893.07 1327.2,-877.87 1328.69,-858.14 1328.49,-843.99" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge74" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1024.9,-1063.65C1012.59,-1060.49 1000.01,-1056.8 988.41,-1052.56 919.54,-1027.44 844.34,-985.9 802.62,-961.48" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge133" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1131.34,-1059.43C1134.04,-1057.32 1136.58,-1055.03 1138.81,-1052.56 1183.37,-1003.31 1206.41,-925.28 1215,-890.11" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge149" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/union3</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1061.01,-1095.55C1012.67,-1121.2 924.86,-1167.78 879.57,-1191.8" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge61" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M570.93,-874.12C568.71,-849.58 564.12,-804.83 557.22,-767.06 548.77,-720.74 534.54,-667.3 526.65,-639.03" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge75" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M644.64,-910.53C659.97,-914.36 676.22,-918.41 691.76,-922.29" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge102" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M551.6,-874.25C528.9,-855.52 490.72,-827.19 452.5,-813.2 439.19,-808.33 432.41,-817.62 420.82,-809.46 377.76,-779.13 359.33,-715.25 352.64,-683.89" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge108" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M526.16,-910.62C515.56,-914.34 504.26,-917.96 493.56,-920.76 483.38,-923.42 480.14,-921.2 470.23,-924.7 406.99,-947.06 340.27,-989.59 304.92,-1013.84" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge116" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M603.62,-874.31C625.3,-861.65 654.17,-844.79 676.33,-831.85" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge148" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa--https://example.org/cosmo-onto/kg/data/des-sn5yr</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M604.66,-910.77C609.36,-914.77 613.62,-919.42 616.63,-924.7 621.02,-932.43 614.72,-957.67 620.37,-964.54 644.63,-994.09 674.88,-962.99 702.82,-989.09 751.02,-1034.12 765.24,-1116.56 769.27,-1153.01" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge62" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M437.67,-881.36C443.57,-873.96 449.45,-864.95 452.5,-855.6 458.35,-837.69 465.02,-827.29 452.5,-813.2 443.08,-802.61 430.24,-820.05 420.82,-809.46 408.31,-795.37 415.3,-785.07 420.82,-767.06 436.64,-715.45 477.22,-665.64 501.59,-639.02" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge76" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M490.73,-912.77C492.93,-913.1 495.11,-913.41 497.27,-913.71 550.04,-920.98 563.63,-919.3 616.63,-924.7 618.89,-924.93 621.18,-925.17 623.48,-925.41" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge103" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M436.86,-881.37C452.05,-862.38 469.82,-832.69 452.5,-813.2 447.79,-807.91 426.62,-813.54 420.82,-809.46 377.76,-779.13 359.33,-715.25 352.64,-683.89" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge109" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M401.06,-917.7C374.23,-942.91 325.91,-988.32 298.96,-1013.65" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge117" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M467.74,-881.47C477.46,-877.95 487.65,-874.4 497.27,-871.31 542.09,-856.88 592.9,-842.7 633.59,-831.86" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge137" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa--https://example.org/cosmo-onto/kg/data/pantheon-plus</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M431.93,-917.73C441.38,-931.9 455.53,-951.71 470.23,-967.1 501.55,-999.92 511.5,-1006.59 549.42,-1031.49 565.79,-1042.24 584.89,-1052.48 601.36,-1060.67" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge63" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M508.91,-927.71C504.22,-923.74 500.07,-919.08 497.27,-913.71 492.91,-905.35 493.73,-880.04 497.27,-871.31 511.64,-835.82 542.85,-844.94 557.22,-809.46 581.23,-750.21 549.62,-674.04 531.73,-638.71" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge77" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M613.58,-944.65C616.83,-944.59 620.14,-944.53 623.49,-944.47" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge104" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M509.84,-927.83C504.92,-923.8 500.44,-919.09 497.27,-913.71 489.24,-900.1 498.73,-893.29 493.56,-878.36 482.36,-846.02 481.44,-831.48 452.5,-813.2 440.51,-805.64 432.41,-817.62 420.82,-809.46 377.76,-779.13 359.33,-715.25 352.64,-683.89" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge110" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M488.09,-963.95C443.03,-978.64 379.75,-999.28 334.71,-1013.97" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge118" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M591.95,-927.89C601.31,-924.74 611.09,-921.67 620.37,-919.14 632.3,-915.9 637.52,-920.78 647.67,-913.71 676.45,-893.64 694.39,-855.52 703.19,-832.17" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge150" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa--https://example.org/cosmo-onto/kg/data/union3</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M613.5,-963.73C654.44,-974.34 698.87,-986.27 702.82,-989.09 777.87,-1042.59 826.49,-1146.89 843.8,-1188.88" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge64" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<path fill="none" stroke="#b64b21" stroke-width="4.4" d="M492.44,-770.15C498.49,-738.1 511.03,-671.65 517.27,-638.61" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge78" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M523.68,-806.36C568.52,-829.78 641.66,-868 647.67,-871.31 678.19,-888.08 712.51,-907.95 737.02,-922.32" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge105" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M468.42,-770.18C442.01,-747.01 396.5,-707.09 370.05,-683.89" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge111" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M483.95,-806.26C478.65,-821.73 468.78,-843.4 452.5,-855.6 414.18,-884.34 384.28,-848.09 347.16,-878.36 304.13,-913.46 287.65,-981.39 282.03,-1013.86" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge119" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa--https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M554.06,-795.35C562.83,-796.3 572.07,-797.31 581.49,-798.34" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node1" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1354.07,-511.64C1354.07,-511.64 1244.07,-511.64 1244.07,-511.64 1238.07,-511.64 1232.07,-505.64 1232.07,-499.64 1232.07,-499.64 1232.07,-487.64 1232.07,-487.64 1232.07,-481.64 1238.07,-475.64 1244.07,-475.64 1244.07,-475.64 1354.07,-475.64 1354.07,-475.64 1360.07,-475.64 1366.07,-481.64 1366.07,-487.64 1366.07,-487.64 1366.07,-499.64 1366.07,-499.64 1366.07,-505.64 1360.07,-511.64 1354.07,-511.64" />
+<text text-anchor="middle" x="1299.07" y="-496.84" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">P-ACT + lensing + DESI</text>
+<text text-anchor="middle" x="1299.07" y="-484.84" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DR1 BAO</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node37" class="node">
+<title>https://example.org/cosmo-onto/kg/data/act-dr6-lensing</title>
+<text text-anchor="middle" x="1142.78" y="-612.86" font-family="Helvetica,sans-Serif" font-size="25.00" fill="#52514e">act-dr6-lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node38" class="node">
+<title>https://example.org/cosmo-onto/kg/data/act-dr6-ttteee</title>
+<text text-anchor="middle" x="946.54" y="-445.96" font-family="Helvetica,sans-Serif" font-size="28.00" fill="#52514e">act-dr6-ttteee</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node39" class="node">
+<title>https://example.org/cosmo-onto/kg/data/desi-dr1-bao</title>
+<text text-anchor="middle" x="1327.24" y="-820.54" font-family="Helvetica,sans-Serif" font-size="21.00" fill="#52514e">desi-dr1-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node40" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-large-scale</title>
+<text text-anchor="middle" x="1021.7" y="-341" font-family="Helvetica,sans-Serif" font-size="25.00" fill="#52514e">planck-large-scale</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node41" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-lensing</title>
+<text text-anchor="middle" x="1114.58" y="-551.14" font-family="Helvetica,sans-Serif" font-size="25.00" fill="#52514e">planck-lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node42" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-sroll2</title>
+<text text-anchor="middle" x="1134.67" y="-445.06" font-family="Helvetica,sans-Serif" font-size="28.00" fill="#52514e">planck-sroll2</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node2" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-act</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1195.84,-224.7C1195.84,-224.7 1084.84,-224.7 1084.84,-224.7 1078.84,-224.7 1072.84,-218.7 1072.84,-212.7 1072.84,-212.7 1072.84,-200.7 1072.84,-200.7 1072.84,-194.7 1078.84,-188.7 1084.84,-188.7 1084.84,-188.7 1195.84,-188.7 1195.84,-188.7 1201.84,-188.7 1207.84,-194.7 1207.84,-200.7 1207.84,-200.7 1207.84,-212.7 1207.84,-212.7 1207.84,-218.7 1201.84,-224.7 1195.84,-224.7" />
+<text text-anchor="middle" x="1140.34" y="-209.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">ACT DR6 + Planck low-ℓ</text>
+<text text-anchor="middle" x="1140.34" y="-197.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">EE (Sroll2)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node3" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1043.85,-187.63C1043.85,-187.63 945.85,-187.63 945.85,-187.63 939.85,-187.63 933.85,-181.63 933.85,-175.63 933.85,-175.63 933.85,-163.63 933.85,-163.63 933.85,-157.63 939.85,-151.63 945.85,-151.63 945.85,-151.63 1043.85,-151.63 1043.85,-151.63 1049.85,-151.63 1055.85,-157.63 1055.85,-163.63 1055.85,-163.63 1055.85,-175.63 1055.85,-175.63 1055.85,-181.63 1049.85,-187.63 1043.85,-187.63" />
+<text text-anchor="middle" x="994.85" y="-172.83" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">P-ACT (Planck + ACT</text>
+<text text-anchor="middle" x="994.85" y="-160.83" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DR6)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node4" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-ede-pact-lb-boss</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1352.25,-397C1352.25,-397 1265.25,-397 1265.25,-397 1259.25,-397 1253.25,-391 1253.25,-385 1253.25,-385 1253.25,-373 1253.25,-373 1253.25,-367 1259.25,-361 1265.25,-361 1265.25,-361 1352.25,-361 1352.25,-361 1358.25,-361 1364.25,-367 1364.25,-373 1364.25,-373 1364.25,-385 1364.25,-385 1364.25,-391 1358.25,-397 1352.25,-397" />
+<text text-anchor="middle" x="1308.75" y="-382.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">P-ACT + lensing +</text>
+<text text-anchor="middle" x="1308.75" y="-370.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">BOSS/eBOSS BAO</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node43" class="node">
+<title>https://example.org/cosmo-onto/kg/data/boss-dr12-bao</title>
+<text text-anchor="middle" x="1551.49" y="-539.51" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">boss-dr12-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node44" class="node">
+<title>https://example.org/cosmo-onto/kg/data/eboss-dr16-lrg-bao</title>
+<text text-anchor="middle" x="1438.53" y="-156.89" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">eboss-dr16-lrg-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node5" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M1357.1,-567.27C1357.1,-567.27 1249.1,-567.27 1249.1,-567.27 1243.1,-567.27 1237.1,-561.27 1237.1,-555.27 1237.1,-555.27 1237.1,-543.27 1237.1,-543.27 1237.1,-537.27 1243.1,-531.27 1249.1,-531.27 1249.1,-531.27 1357.1,-531.27 1357.1,-531.27 1363.1,-531.27 1369.1,-537.27 1369.1,-543.27 1369.1,-543.27 1369.1,-555.27 1369.1,-555.27 1369.1,-561.27 1363.1,-567.27 1357.1,-567.27" />
+<text text-anchor="middle" x="1303.1" y="-552.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">P-ACT + CMB lensing +</text>
+<text text-anchor="middle" x="1303.1" y="-540.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR1 BAO</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node6" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/act-dr6-pact-lb2</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M833.3,-440.2C833.3,-440.2 725.3,-440.2 725.3,-440.2 719.3,-440.2 713.3,-434.2 713.3,-428.2 713.3,-428.2 713.3,-416.2 713.3,-416.2 713.3,-410.2 719.3,-404.2 725.3,-404.2 725.3,-404.2 833.3,-404.2 833.3,-404.2 839.3,-404.2 845.3,-410.2 845.3,-416.2 845.3,-416.2 845.3,-428.2 845.3,-428.2 845.3,-434.2 839.3,-440.2 833.3,-440.2" />
+<text text-anchor="middle" x="779.3" y="-425.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">P-ACT + CMB lensing +</text>
+<text text-anchor="middle" x="779.3" y="-413.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO</text>
+</g>
+
+<rect x="408" y="-650" width="224" height="58" fill="#a64e2f" rx="10"/><g xmlns="http://www.w3.org/2000/svg" id="node45" class="node">
+<title>https://example.org/cosmo-onto/kg/data/desi-dr2-bao</title>
+<text text-anchor="middle" x="520.96" y="-612.18" font-family="Helvetica,sans-Serif" font-size="29" fill="#ffffff" font-weight="bold">DESI DR2 BAO</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node9" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/cmb-spa</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M1043.75,-683.01C1043.75,-683.01 926.75,-683.01 926.75,-683.01 920.75,-683.01 914.75,-677.01 914.75,-671.01 914.75,-671.01 914.75,-659.01 914.75,-659.01 914.75,-653.01 920.75,-647.01 926.75,-647.01 926.75,-647.01 1043.75,-647.01 1043.75,-647.01 1049.75,-647.01 1055.75,-653.01 1055.75,-659.01 1055.75,-659.01 1055.75,-671.01 1055.75,-671.01 1055.75,-677.01 1049.75,-683.01 1043.75,-683.01" />
+<text text-anchor="middle" x="985.25" y="-668.21" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">SPT-3G D1 + ACT DR6 +</text>
+<text text-anchor="middle" x="985.25" y="-656.21" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Planck (CMB-SPA)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node49" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-act-dr6-lensing</title>
+<text text-anchor="middle" x="770.07" y="-934.94" font-family="Helvetica,sans-Serif" font-size="28.00" fill="#52514e">planck-act-dr6-lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node50" class="node">
+<title>https://example.org/cosmo-onto/kg/data/spt3g-d1-ttteee</title>
+<text text-anchor="middle" x="715.48" y="-628.36" font-family="Helvetica,sans-Serif" font-size="25.00" fill="#52514e">spt3g-d1-ttteee</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node51" class="node">
+<title>https://example.org/cosmo-onto/kg/data/spt3g-lensing</title>
+<text text-anchor="middle" x="831.08" y="-878.21" font-family="Helvetica,sans-Serif" font-size="21.00" fill="#52514e">spt3g-lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node10" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/des-y6-all-cmb-lcdm</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M690.86,-418.33C690.86,-418.33 568.86,-418.33 568.86,-418.33 562.86,-418.33 556.86,-412.33 556.86,-406.33 556.86,-406.33 556.86,-386.33 556.86,-386.33 556.86,-380.33 562.86,-374.33 568.86,-374.33 568.86,-374.33 690.86,-374.33 690.86,-374.33 696.86,-374.33 702.86,-380.33 702.86,-386.33 702.86,-386.33 702.86,-406.33 702.86,-406.33 702.86,-412.33 696.86,-418.33 690.86,-418.33" />
+<text text-anchor="middle" x="629.86" y="-405.53" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES Y6 3x2pt + low-z</text>
+<text text-anchor="middle" x="629.86" y="-393.53" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(DESI DR2, DES SN, SPT</text>
+<text text-anchor="middle" x="629.86" y="-381.53" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">clusters) + CMB</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node52" class="node">
+<title>https://example.org/cosmo-onto/kg/data/des-dovekie</title>
+<text text-anchor="middle" x="602.41" y="-263.15" font-family="Helvetica,sans-Serif" font-size="21.00" fill="#52514e">des-dovekie</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node53" class="node">
+<title>https://example.org/cosmo-onto/kg/data/des-y6-3x2pt</title>
+<text text-anchor="middle" x="469.65" y="-192.52" font-family="Helvetica,sans-Serif" font-size="19.00" fill="#52514e">des-y6-3x2pt</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node54" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-simall</title>
+<text text-anchor="middle" x="349.36" y="-659.84" font-family="Helvetica,sans-Serif" font-size="23.00" fill="#52514e">planck-simall</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node55" class="node">
+<title>https://example.org/cosmo-onto/kg/data/spt-clusters</title>
+<text text-anchor="middle" x="672.9" y="-87.32" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">spt-clusters</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node11" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-bbn-thetastar</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M1658.97,-811.88C1658.97,-811.88 1544.97,-811.88 1544.97,-811.88 1538.97,-811.88 1532.97,-805.88 1532.97,-799.88 1532.97,-799.88 1532.97,-787.88 1532.97,-787.88 1532.97,-781.88 1538.97,-775.88 1544.97,-775.88 1544.97,-775.88 1658.97,-775.88 1658.97,-775.88 1664.97,-775.88 1670.97,-781.88 1670.97,-787.88 1670.97,-787.88 1670.97,-799.88 1670.97,-799.88 1670.97,-805.88 1664.97,-811.88 1658.97,-811.88" />
+<text text-anchor="middle" x="1601.97" y="-797.08" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR1 BAO + BBN +</text>
+<text text-anchor="middle" x="1601.97" y="-785.08" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">theta*</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node12" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M294.95,-598.11C294.95,-598.11 189.95,-598.11 189.95,-598.11 183.95,-598.11 177.95,-592.11 177.95,-586.11 177.95,-586.11 177.95,-574.11 177.95,-574.11 177.95,-568.11 183.95,-562.11 189.95,-562.11 189.95,-562.11 294.95,-562.11 294.95,-562.11 300.95,-562.11 306.95,-568.11 306.95,-574.11 306.95,-574.11 306.95,-586.11 306.95,-586.11 306.95,-592.11 300.95,-598.11 294.95,-598.11" />
+<text text-anchor="middle" x="242.45" y="-577.31" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + BBN</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node13" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-bbn-thetastar</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M252.78,-698.14C252.78,-698.14 138.78,-698.14 138.78,-698.14 132.78,-698.14 126.78,-692.14 126.78,-686.14 126.78,-686.14 126.78,-674.14 126.78,-674.14 126.78,-668.14 132.78,-662.14 138.78,-662.14 138.78,-662.14 252.78,-662.14 252.78,-662.14 258.78,-662.14 264.78,-668.14 264.78,-674.14 264.78,-674.14 264.78,-686.14 264.78,-686.14 264.78,-692.14 258.78,-698.14 252.78,-698.14" />
+<text text-anchor="middle" x="195.78" y="-683.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + BBN +</text>
+<text text-anchor="middle" x="195.78" y="-671.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">theta*</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node14" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-lcdm</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M437.3,-852.4C437.3,-852.4 331.3,-852.4 331.3,-852.4 325.3,-852.4 319.3,-846.4 319.3,-840.4 319.3,-840.4 319.3,-828.4 319.3,-828.4 319.3,-822.4 325.3,-816.4 331.3,-816.4 331.3,-816.4 437.3,-816.4 437.3,-816.4 443.3,-816.4 449.3,-822.4 449.3,-828.4 449.3,-828.4 449.3,-840.4 449.3,-840.4 449.3,-846.4 443.3,-852.4 437.3,-852.4" />
+<text text-anchor="middle" x="384.3" y="-837.6" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + CMB</text>
+<text text-anchor="middle" x="384.3" y="-825.6" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(LCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node56" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-camspec-ttteee</title>
+<text text-anchor="middle" x="279.45" y="-1026.69" font-family="Helvetica,sans-Serif" font-size="21.00" fill="#52514e">planck-camspec-ttteee</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node57" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-commander</title>
+<text text-anchor="middle" x="709.76" y="-805.43" font-family="Helvetica,sans-Serif" font-size="28.00" fill="#52514e">planck-commander</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node17" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/olympics-ede</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1567.71,-863.99C1567.71,-863.99 1465.71,-863.99 1465.71,-863.99 1459.71,-863.99 1453.71,-857.99 1453.71,-851.99 1453.71,-851.99 1453.71,-839.99 1453.71,-839.99 1453.71,-833.99 1459.71,-827.99 1465.71,-827.99 1465.71,-827.99 1567.71,-827.99 1567.71,-827.99 1573.71,-827.99 1579.71,-833.99 1579.71,-839.99 1579.71,-839.99 1579.71,-851.99 1579.71,-851.99 1579.71,-857.99 1573.71,-863.99 1567.71,-863.99" />
+<text text-anchor="middle" x="1516.71" y="-849.19" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Olympics · Planck 2018</text>
+<text text-anchor="middle" x="1516.71" y="-837.19" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">+ lensing + BAO</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node62" class="node">
+<title>https://example.org/cosmo-onto/kg/data/6dfgs-bao</title>
+<text text-anchor="middle" x="1787.7" y="-717.07" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">6dfgs-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node63" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-2018-lensing</title>
+<text text-anchor="middle" x="1667.1" y="-1052.97" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">planck-2018-lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node64" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-2018-lowe</title>
+<text text-anchor="middle" x="1716.33" y="-942.84" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">planck-2018-lowE</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node65" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-2018-ttteee</title>
+<text text-anchor="middle" x="1219.04" y="-866.57" font-family="Helvetica,sans-Serif" font-size="21.00" fill="#52514e">planck-2018-ttteee</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node66" class="node">
+<title>https://example.org/cosmo-onto/kg/data/sdss-dr7-mgs-bao</title>
+<text text-anchor="middle" x="1610.33" y="-1157.17" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">sdss-dr7-mgs-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node18" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/planck2018-base</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M1481.12,-1094.34C1481.12,-1094.34 1372.12,-1094.34 1372.12,-1094.34 1366.12,-1094.34 1360.12,-1088.34 1360.12,-1082.34 1360.12,-1082.34 1360.12,-1070.34 1360.12,-1070.34 1360.12,-1064.34 1366.12,-1058.34 1372.12,-1058.34 1372.12,-1058.34 1481.12,-1058.34 1481.12,-1058.34 1487.12,-1058.34 1493.12,-1064.34 1493.12,-1070.34 1493.12,-1070.34 1493.12,-1082.34 1493.12,-1082.34 1493.12,-1088.34 1487.12,-1094.34 1481.12,-1094.34" />
+<text text-anchor="middle" x="1426.62" y="-1079.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Planck 2018</text>
+<text text-anchor="middle" x="1426.62" y="-1067.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">TT,TE,EE+lowE+lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node19" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/spt3g-d1</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M687.62,-1028.29C687.62,-1028.29 564.62,-1028.29 564.62,-1028.29 558.62,-1028.29 552.62,-1022.29 552.62,-1016.29 552.62,-1016.29 552.62,-1004.29 552.62,-1004.29 552.62,-998.29 558.62,-992.29 564.62,-992.29 564.62,-992.29 687.62,-992.29 687.62,-992.29 693.62,-992.29 699.62,-998.29 699.62,-1004.29 699.62,-1004.29 699.62,-1016.29 699.62,-1016.29 699.62,-1022.29 693.62,-1028.29 687.62,-1028.29" />
+<text text-anchor="middle" x="626.12" y="-1013.49" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">SPT-3G D1 T&amp;E + SPT-3G</text>
+<text text-anchor="middle" x="626.12" y="-1001.49" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">lensing</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node20" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/tdcosmo-2025</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M555.46,-1363.95C555.46,-1363.95 458.46,-1363.95 458.46,-1363.95 452.46,-1363.95 446.46,-1357.95 446.46,-1351.95 446.46,-1351.95 446.46,-1339.95 446.46,-1339.95 446.46,-1333.95 452.46,-1327.95 458.46,-1327.95 458.46,-1327.95 555.46,-1327.95 555.46,-1327.95 561.46,-1327.95 567.46,-1333.95 567.46,-1339.95 567.46,-1339.95 567.46,-1351.95 567.46,-1351.95 567.46,-1357.95 561.46,-1363.95 555.46,-1363.95" />
+<text text-anchor="middle" x="506.96" y="-1349.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">TDCOSMO 2025 +</text>
+<text text-anchor="middle" x="506.96" y="-1337.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Pantheon+ Omega_m</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node67" class="node">
+<title>https://example.org/cosmo-onto/kg/data/pantheon-plus</title>
+<text text-anchor="middle" x="640.41" y="-1074.69" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#52514e">pantheon-plus</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node68" class="node">
+<title>https://example.org/cosmo-onto/kg/data/tdcosmo-2025-lenses</title>
+<text text-anchor="middle" x="386.05" y="-1565.83" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">tdcosmo-2025-lenses</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node21" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-bao</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M928.44,-636.27C928.44,-636.27 833.44,-636.27 833.44,-636.27 827.44,-636.27 821.44,-630.27 821.44,-624.27 821.44,-624.27 821.44,-612.27 821.44,-612.27 821.44,-606.27 827.44,-600.27 833.44,-600.27 833.44,-600.27 928.44,-600.27 928.44,-600.27 934.44,-600.27 940.44,-606.27 940.44,-612.27 940.44,-612.27 940.44,-624.27 940.44,-624.27 940.44,-630.27 934.44,-636.27 928.44,-636.27" />
+<text text-anchor="middle" x="880.94" y="-621.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">World Cup II · CMB +</text>
+<text text-anchor="middle" x="880.94" y="-609.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node69" class="node">
+<title>https://example.org/cosmo-onto/kg/data/planck-camspec-cut-ttteee</title>
+<text text-anchor="middle" x="1035.73" y="-913.77" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#52514e">planck-camspec-cut-ttteee</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node22" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-cmb</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M1035.56,-735.35C1035.56,-735.35 950.56,-735.35 950.56,-735.35 944.56,-735.35 938.56,-729.35 938.56,-723.35 938.56,-723.35 938.56,-711.35 938.56,-711.35 938.56,-705.35 944.56,-699.35 950.56,-699.35 950.56,-699.35 1035.56,-699.35 1035.56,-699.35 1041.56,-699.35 1047.56,-705.35 1047.56,-711.35 1047.56,-711.35 1047.56,-723.35 1047.56,-723.35 1047.56,-729.35 1041.56,-735.35 1035.56,-735.35" />
+<text text-anchor="middle" x="993.06" y="-714.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">World Cup II · CMB</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node23" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/world-cup-ii-ede-sn</title>
+<path fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="3" d="M912.43,-729.04C912.43,-729.04 804.43,-729.04 804.43,-729.04 798.43,-729.04 792.43,-723.04 792.43,-717.04 792.43,-717.04 792.43,-705.04 792.43,-705.04 792.43,-699.04 798.43,-693.04 804.43,-693.04 804.43,-693.04 912.43,-693.04 912.43,-693.04 918.43,-693.04 924.43,-699.04 924.43,-705.04 924.43,-705.04 924.43,-717.04 924.43,-717.04 924.43,-723.04 918.43,-729.04 912.43,-729.04" />
+<text text-anchor="middle" x="858.43" y="-714.24" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">World Cup II · CMB +</text>
+<text text-anchor="middle" x="858.43" y="-702.24" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 + Pantheon+</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node25" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-cmb-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M383.08,-425.54C383.08,-425.54 266.08,-425.54 266.08,-425.54 260.08,-425.54 254.08,-419.54 254.08,-413.54 254.08,-413.54 254.08,-393.54 254.08,-393.54 254.08,-387.54 260.08,-381.54 266.08,-381.54 266.08,-381.54 383.08,-381.54 383.08,-381.54 389.08,-381.54 395.08,-387.54 395.08,-393.54 395.08,-393.54 395.08,-413.54 395.08,-413.54 395.08,-419.54 389.08,-425.54 383.08,-425.54" />
+<text text-anchor="middle" x="324.58" y="-412.74" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES SN + BAO + 3x2pt +</text>
+<text text-anchor="middle" x="324.58" y="-400.74" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 + CMB</text>
+<text text-anchor="middle" x="324.58" y="-388.74" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node71" class="node">
+<title>https://example.org/cosmo-onto/kg/data/cmb-primary</title>
+<text text-anchor="middle" x="41.5" y="-373.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">cmb-primary</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node72" class="node">
+<title>https://example.org/cosmo-onto/kg/data/des-y6-bao</title>
+<text text-anchor="middle" x="214.91" y="-180.27" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#52514e">des-y6-bao</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node26" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-desi-dr2-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M534.8,-416.48C534.8,-416.48 417.8,-416.48 417.8,-416.48 411.8,-416.48 405.8,-410.48 405.8,-404.48 405.8,-404.48 405.8,-384.48 405.8,-384.48 405.8,-378.48 411.8,-372.48 417.8,-372.48 417.8,-372.48 534.8,-372.48 534.8,-372.48 540.8,-372.48 546.8,-378.48 546.8,-384.48 546.8,-384.48 546.8,-404.48 546.8,-404.48 546.8,-410.48 540.8,-416.48 534.8,-416.48" />
+<text text-anchor="middle" x="476.3" y="-403.68" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES SN + BAO + 3x2pt +</text>
+<text text-anchor="middle" x="476.3" y="-391.68" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2, no CMB</text>
+<text text-anchor="middle" x="476.3" y="-379.68" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node27" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/des-all-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M501.46,-36C501.46,-36 397.46,-36 397.46,-36 391.46,-36 385.46,-30 385.46,-24 385.46,-24 385.46,-12 385.46,-12 385.46,-6 391.46,0 397.46,0 397.46,0 501.46,0 501.46,0 507.46,0 513.46,-6 513.46,-12 513.46,-12 513.46,-24 513.46,-24 513.46,-30 507.46,-36 501.46,-36" />
+<text text-anchor="middle" x="449.46" y="-21.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES only, SN + BAO +</text>
+<text text-anchor="middle" x="449.46" y="-9.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">3x2pt (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node28" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/des-dovekie-cmb-desi-dr2-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M935.51,-574.87C935.51,-574.87 822.51,-574.87 822.51,-574.87 816.51,-574.87 810.51,-568.87 810.51,-562.87 810.51,-562.87 810.51,-542.87 810.51,-542.87 810.51,-536.87 816.51,-530.87 822.51,-530.87 822.51,-530.87 935.51,-530.87 935.51,-530.87 941.51,-530.87 947.51,-536.87 947.51,-542.87 947.51,-542.87 947.51,-562.87 947.51,-562.87 947.51,-568.87 941.51,-574.87 935.51,-574.87" />
+<text text-anchor="middle" x="879.01" y="-562.07" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES-Dovekie SN + CMB</text>
+<text text-anchor="middle" x="879.01" y="-550.07" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(Planck, ACT, SPT) +</text>
+<text text-anchor="middle" x="879.01" y="-538.07" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node29" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-desy5-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M1123.61,-1049.36C1123.61,-1049.36 1003.61,-1049.36 1003.61,-1049.36 997.61,-1049.36 991.61,-1043.36 991.61,-1037.36 991.61,-1037.36 991.61,-1025.36 991.61,-1025.36 991.61,-1019.36 997.61,-1013.36 1003.61,-1013.36 1003.61,-1013.36 1123.61,-1013.36 1123.61,-1013.36 1129.61,-1013.36 1135.61,-1019.36 1135.61,-1025.36 1135.61,-1025.36 1135.61,-1037.36 1135.61,-1037.36 1135.61,-1043.36 1129.61,-1049.36 1123.61,-1049.36" />
+<text text-anchor="middle" x="1063.61" y="-1034.56" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR1 BAO + CMB +</text>
+<text text-anchor="middle" x="1063.61" y="-1022.56" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES-SN5YR (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node73" class="node">
+<title>https://example.org/cosmo-onto/kg/data/des-sn5yr</title>
+<text text-anchor="middle" x="770.79" y="-1167.47" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">des-sn5yr</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node30" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr1-cmb-union3-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M1152.95,-1095.55C1152.95,-1095.55 1036.95,-1095.55 1036.95,-1095.55 1030.95,-1095.55 1024.95,-1089.55 1024.95,-1083.55 1024.95,-1083.55 1024.95,-1071.55 1024.95,-1071.55 1024.95,-1065.55 1030.95,-1059.55 1036.95,-1059.55 1036.95,-1059.55 1152.95,-1059.55 1152.95,-1059.55 1158.95,-1059.55 1164.95,-1065.55 1164.95,-1071.55 1164.95,-1071.55 1164.95,-1083.55 1164.95,-1083.55 1164.95,-1089.55 1158.95,-1095.55 1152.95,-1095.55" />
+<text text-anchor="middle" x="1094.95" y="-1080.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR1 BAO + CMB +</text>
+<text text-anchor="middle" x="1094.95" y="-1068.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Union3 (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node74" class="node">
+<title>https://example.org/cosmo-onto/kg/data/union3</title>
+<text text-anchor="middle" x="850.86" y="-1203.33" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">union3</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node31" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-desy5-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M632.47,-910.51C632.47,-910.51 512.47,-910.51 512.47,-910.51 506.47,-910.51 500.47,-904.51 500.47,-898.51 500.47,-898.51 500.47,-886.51 500.47,-886.51 500.47,-880.51 506.47,-874.51 512.47,-874.51 512.47,-874.51 632.47,-874.51 632.47,-874.51 638.47,-874.51 644.47,-880.51 644.47,-886.51 644.47,-886.51 644.47,-898.51 644.47,-898.51 644.47,-904.51 638.47,-910.51 632.47,-910.51" />
+<text text-anchor="middle" x="572.47" y="-895.71" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + CMB +</text>
+<text text-anchor="middle" x="572.47" y="-883.71" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DES-SN5YR (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node32" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-pantheonplus-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M478.36,-917.56C478.36,-917.56 362.36,-917.56 362.36,-917.56 356.36,-917.56 350.36,-911.56 350.36,-905.56 350.36,-905.56 350.36,-893.56 350.36,-893.56 350.36,-887.56 356.36,-881.56 362.36,-881.56 362.36,-881.56 478.36,-881.56 478.36,-881.56 484.36,-881.56 490.36,-887.56 490.36,-893.56 490.36,-893.56 490.36,-905.56 490.36,-905.56 490.36,-911.56 484.36,-917.56 478.36,-917.56" />
+<text text-anchor="middle" x="420.36" y="-902.76" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + CMB +</text>
+<text text-anchor="middle" x="420.36" y="-890.76" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Pantheon+ (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node33" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-union3-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M601.43,-963.9C601.43,-963.9 485.43,-963.9 485.43,-963.9 479.43,-963.9 473.43,-957.9 473.43,-951.9 473.43,-951.9 473.43,-939.9 473.43,-939.9 473.43,-933.9 479.43,-927.9 485.43,-927.9 485.43,-927.9 601.43,-927.9 601.43,-927.9 607.43,-927.9 613.43,-933.9 613.43,-939.9 613.43,-939.9 613.43,-951.9 613.43,-951.9 613.43,-957.9 607.43,-963.9 601.43,-963.9" />
+<text text-anchor="middle" x="543.43" y="-949.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + CMB +</text>
+<text text-anchor="middle" x="543.43" y="-937.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Union3 (w0waCDM)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node34" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/desi-dr2-cmb-w0wa</title>
+<path fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="3" d="M542.02,-806.26C542.02,-806.26 436.02,-806.26 436.02,-806.26 430.02,-806.26 424.02,-800.26 424.02,-794.26 424.02,-794.26 424.02,-782.26 424.02,-782.26 424.02,-776.26 430.02,-770.26 436.02,-770.26 436.02,-770.26 542.02,-770.26 542.02,-770.26 548.02,-770.26 554.02,-776.26 554.02,-782.26 554.02,-782.26 554.02,-794.26 554.02,-794.26 554.02,-800.26 548.02,-806.26 542.02,-806.26" />
+<text text-anchor="middle" x="489.02" y="-791.46" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">DESI DR2 BAO + CMB</text>
+<text text-anchor="middle" x="489.02" y="-779.46" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">(w0waCDM)</text>
+</g>
+
+</g><g transform="translate(203 744) scale(.352)"><g xmlns="http://www.w3.org/2000/svg" id="edge65" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb--https://example.org/cosmo-onto/kg/data/jwst-jagb</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1550.76,-1441.52C1532.42,-1432.85 1510.67,-1422.57 1493.12,-1414.28" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge66" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb--https://example.org/cosmo-onto/kg/data/sn-ia-calibrators</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1657.55,-1468.67C1660.75,-1469.1 1663.95,-1469.52 1667.15,-1469.95" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge67" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb--https://example.org/cosmo-onto/kg/data/sn-ia-calibrators</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1773.58,-1345.07C1765.69,-1374.38 1750.2,-1431.95 1742.32,-1461.25" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge69" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb--https://example.org/cosmo-onto/kg/data/jwst-trgb</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1805.65,-1345.11C1824.61,-1357.72 1849.79,-1374.47 1868.71,-1387.06" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge154" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/h0dn-2025--https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" stroke-dasharray="5,2" d="M1918.71,-1697C1909.94,-1666.28 1892.34,-1604.64 1883.61,-1574.06" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge155" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/h0dn-2025--https://example.org/cosmo-onto/kg/analysis/mcp-2020</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" stroke-dasharray="5,2" d="M1903.89,-1733.35C1882.54,-1752.61 1848.93,-1782.94 1827.52,-1802.24" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge156" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/h0dn-2025--https://example.org/cosmo-onto/kg/analysis/sh0es-r22</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" stroke-dasharray="5,2" d="M1940.83,-1733.33C1961.75,-1755.68 1997.17,-1793.52 2018.16,-1815.94" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge123" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/h0dn-2025--https://example.org/cosmo-onto/kg/data/distance-network</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1982.31,-1697.18C1992.06,-1694.16 2002.13,-1691.03 2011.75,-1688.05" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge68" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb--https://example.org/cosmo-onto/kg/data/sn-ia-calibrators</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1845.04,-1537.82C1822.57,-1525.59 1793.06,-1509.54 1770.64,-1497.34" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge70" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb--https://example.org/cosmo-onto/kg/data/jwst-trgb</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1880.55,-1537.79C1883.88,-1508.78 1890.35,-1452.39 1893.68,-1423.34" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge142" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb--https://example.org/cosmo-onto/kg/data/hst-trgb</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1909.28,-1537.83C1933.52,-1523.54 1967,-1503.8 1990.57,-1489.9" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge151" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/mcp-2020--https://example.org/cosmo-onto/kg/data/mcp-masers</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1792.05,-1838.68C1774.26,-1859.87 1745.1,-1894.61 1727.33,-1915.78" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge152" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/sh0es-r22--https://example.org/cosmo-onto/kg/data/hst-cepheids</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M2106.09,-1842.05C2120.34,-1843.64 2134.89,-1845.25 2147.82,-1846.69" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge153" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/sh0es-r22--https://example.org/cosmo-onto/kg/data/pantheon-plus-calibrators</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M2036.46,-1852.41C2038.41,-1880.97 2042.15,-1935.91 2044.1,-1964.56" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="node7" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-jagb</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M1645.45,-1477.56C1645.45,-1477.56 1532.45,-1477.56 1532.45,-1477.56 1526.45,-1477.56 1520.45,-1471.56 1520.45,-1465.56 1520.45,-1465.56 1520.45,-1453.56 1520.45,-1453.56 1520.45,-1447.56 1526.45,-1441.56 1532.45,-1441.56 1532.45,-1441.56 1645.45,-1441.56 1645.45,-1441.56 1651.45,-1441.56 1657.45,-1447.56 1657.45,-1453.56 1657.45,-1453.56 1657.45,-1465.56 1657.45,-1465.56 1657.45,-1471.56 1651.45,-1477.56 1645.45,-1477.56" />
+<text text-anchor="middle" x="1588.95" y="-1456.76" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">CCHP JAGB, JWST only</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node46" class="node">
+<title>https://example.org/cosmo-onto/kg/data/jwst-jagb</title>
+<text text-anchor="middle" x="1460.5" y="-1395.77" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">jwst-jagb</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node47" class="node">
+<title>https://example.org/cosmo-onto/kg/data/sn-ia-calibrators</title>
+<text text-anchor="middle" x="1737.46" y="-1475.19" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#52514e">sn-ia-calibrators</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node8" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-jwst-trgb</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M1835.94,-1345C1835.94,-1345 1720.94,-1345 1720.94,-1345 1714.94,-1345 1708.94,-1339 1708.94,-1333 1708.94,-1333 1708.94,-1321 1708.94,-1321 1708.94,-1315 1714.94,-1309 1720.94,-1309 1720.94,-1309 1835.94,-1309 1835.94,-1309 1841.94,-1309 1847.94,-1315 1847.94,-1321 1847.94,-1321 1847.94,-1333 1847.94,-1333 1847.94,-1339 1841.94,-1345 1835.94,-1345" />
+<text text-anchor="middle" x="1778.44" y="-1324.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">CCHP TRGB, JWST only</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node48" class="node">
+<title>https://example.org/cosmo-onto/kg/data/jwst-trgb</title>
+<text text-anchor="middle" x="1895.78" y="-1401.36" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#52514e">jwst-trgb</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node16" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/h0dn-2025</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M1976.43,-1733.27C1976.43,-1733.27 1871.43,-1733.27 1871.43,-1733.27 1865.43,-1733.27 1859.43,-1727.27 1859.43,-1721.27 1859.43,-1721.27 1859.43,-1709.27 1859.43,-1709.27 1859.43,-1703.27 1865.43,-1697.27 1871.43,-1697.27 1871.43,-1697.27 1976.43,-1697.27 1976.43,-1697.27 1982.43,-1697.27 1988.43,-1703.27 1988.43,-1709.27 1988.43,-1709.27 1988.43,-1721.27 1988.43,-1721.27 1988.43,-1727.27 1982.43,-1733.27 1976.43,-1733.27" />
+<text text-anchor="middle" x="1923.93" y="-1718.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Local Distance Network</text>
+<text text-anchor="middle" x="1923.93" y="-1706.47" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">consensus (H0DN)</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node24" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/cchp-2025-trgb</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M1939.46,-1574C1939.46,-1574 1817.46,-1574 1817.46,-1574 1811.46,-1574 1805.46,-1568 1805.46,-1562 1805.46,-1562 1805.46,-1550 1805.46,-1550 1805.46,-1544 1811.46,-1538 1817.46,-1538 1817.46,-1538 1939.46,-1538 1939.46,-1538 1945.46,-1538 1951.46,-1544 1951.46,-1550 1951.46,-1550 1951.46,-1562 1951.46,-1562 1951.46,-1568 1945.46,-1574 1939.46,-1574" />
+<text text-anchor="middle" x="1878.46" y="-1553.2" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">CCHP TRGB, HST+JWST</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node35" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/mcp-2020</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M1859.86,-1838.44C1859.86,-1838.44 1754.86,-1838.44 1754.86,-1838.44 1748.86,-1838.44 1742.86,-1832.44 1742.86,-1826.44 1742.86,-1826.44 1742.86,-1814.44 1742.86,-1814.44 1742.86,-1808.44 1748.86,-1802.44 1754.86,-1802.44 1754.86,-1802.44 1859.86,-1802.44 1859.86,-1802.44 1865.86,-1802.44 1871.86,-1808.44 1871.86,-1814.44 1871.86,-1814.44 1871.86,-1826.44 1871.86,-1826.44 1871.86,-1832.44 1865.86,-1838.44 1859.86,-1838.44" />
+<text text-anchor="middle" x="1807.36" y="-1823.64" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Megamaser Cosmology</text>
+<text text-anchor="middle" x="1807.36" y="-1811.64" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Project</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node36" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/sh0es-r22</title>
+<path fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="3" d="M2093.72,-1852.17C2093.72,-1852.17 1976.72,-1852.17 1976.72,-1852.17 1970.72,-1852.17 1964.72,-1846.17 1964.72,-1840.17 1964.72,-1840.17 1964.72,-1828.17 1964.72,-1828.17 1964.72,-1822.17 1970.72,-1816.17 1976.72,-1816.17 1976.72,-1816.17 2093.72,-1816.17 2093.72,-1816.17 2099.72,-1816.17 2105.72,-1822.17 2105.72,-1828.17 2105.72,-1828.17 2105.72,-1840.17 2105.72,-1840.17 2105.72,-1846.17 2099.72,-1852.17 2093.72,-1852.17" />
+<text text-anchor="middle" x="2035.22" y="-1837.37" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">SH0ES 2022 Cepheid-SN</text>
+<text text-anchor="middle" x="2035.22" y="-1825.37" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">Ia baseline</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node61" class="node">
+<title>https://example.org/cosmo-onto/kg/data/distance-network</title>
+<text text-anchor="middle" x="2065.46" y="-1668.31" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">distance-network</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node70" class="node">
+<title>https://example.org/cosmo-onto/kg/data/hst-trgb</title>
+<text text-anchor="middle" x="2018.94" y="-1470.08" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">hst-trgb</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node75" class="node">
+<title>https://example.org/cosmo-onto/kg/data/mcp-masers</title>
+<text text-anchor="middle" x="1712.06" y="-1930.87" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">mcp-masers</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node76" class="node">
+<title>https://example.org/cosmo-onto/kg/data/hst-cepheids</title>
+<text text-anchor="middle" x="2190.6" y="-1848.35" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">hst-cepheids</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node77" class="node">
+<title>https://example.org/cosmo-onto/kg/data/pantheon-plus-calibrators</title>
+<text text-anchor="middle" x="2045.35" y="-1979.85" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">pantheon-plus-calibrators</text>
+</g>
+
+</g><g transform="translate(215 1313) scale(.59)"><g xmlns="http://www.w3.org/2000/svg" id="edge120" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens--https://example.org/cosmo-onto/kg/data/glade-plus</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1239.09,-1562.59C1242.44,-1563.11 1245.74,-1563.62 1248.95,-1564.12" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge121" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens--https://example.org/cosmo-onto/kg/data/gw170817</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1166.11,-1534.29C1158.65,-1514.74 1146.8,-1483.71 1139.32,-1464.13" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="edge122" class="edge">
+<title>https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens--https://example.org/cosmo-onto/kg/data/gwtc-4-0</title>
+<path fill="none" stroke="#8d918f" stroke-width="2.6" d="M1158.29,-1570.76C1146.02,-1586.13 1128.64,-1607.9 1116.45,-1623.17" />
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node15" class="node">
+<title>https://example.org/cosmo-onto/kg/analysis/gwtc4-sirens</title>
+<path fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="3" d="M1227,-1570.33C1227,-1570.33 1119,-1570.33 1119,-1570.33 1113,-1570.33 1107,-1564.33 1107,-1558.33 1107,-1558.33 1107,-1546.33 1107,-1546.33 1107,-1540.33 1113,-1534.33 1119,-1534.33 1119,-1534.33 1227,-1534.33 1227,-1534.33 1233,-1534.33 1239,-1540.33 1239,-1546.33 1239,-1546.33 1239,-1558.33 1239,-1558.33 1239,-1564.33 1233,-1570.33 1227,-1570.33" />
+<text text-anchor="middle" x="1173" y="-1555.53" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">GWTC-4.0 dark sirens +</text>
+<text text-anchor="middle" x="1173" y="-1543.53" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#0b0b0b">GW170817</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node58" class="node">
+<title>https://example.org/cosmo-onto/kg/data/glade-plus</title>
+<text text-anchor="middle" x="1285.51" y="-1566.69" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">glade-plus</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node59" class="node">
+<title>https://example.org/cosmo-onto/kg/data/gw170817</title>
+<text text-anchor="middle" x="1132.4" y="-1442.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">gw170817</text>
+</g>
+
+<g xmlns="http://www.w3.org/2000/svg" id="node60" class="node">
+<title>https://example.org/cosmo-onto/kg/data/gwtc-4-0</title>
+<text text-anchor="middle" x="1102" y="-1638.18" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#52514e">gwtc-4.0</text>
+</g>
+
+</g></svg>

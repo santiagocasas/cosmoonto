@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html class="sl-root decks export offline loaded"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, minimal-ui">
+<meta charset="utf-8">
+<title>Towards the Ontology of Cosmology</title>
+<meta name="description" content="CosmoGold 2026, IAP Paris, 18 December 2026">
+<link rel="stylesheet" type="text/css" href="lib/offline-v2.css">
+<style>.reveal .sl-block .sl-block-content { font-family: Plex, Helvetica, sans-serif; line-height: 1.35; }
+.reveal .sl-block[data-block-type="text"] ul, .reveal .sl-block[data-block-type="text"] ol
+  { margin: 0; padding-left: 1.2em; }
+.reveal .sl-block[data-block-type="text"] li { margin-bottom: 0.3em; }
+.reveal .sl-block[data-block-type="text"] p { margin: 0 0 0.45em 0; }
+.reveal .sl-block-content h3 { font-size: 1em; margin: 0 0 0.3em 0; color: #00549F; }
+.reveal .sl-block-content table { border-collapse: collapse; width: 100%; font-size: 0.82em;
+  border-top: 2px solid #1F1F1F; border-bottom: 2px solid #1F1F1F; }
+.reveal .sl-block-content th, .reveal .sl-block-content td { padding: 5px 12px; text-align: left; vertical-align: top; }
+.reveal .sl-block-content thead th { border-bottom: 1px solid #1F1F1F; color: #00549F; font-weight: 700; }
+.reveal .sl-block-content code { font-family: "Courier New", monospace; font-size: 0.88em; background: #f2f4f7; padding: 0 4px; border-radius: 3px; }
+.reveal .sl-block-content pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px 14px;
+  font-size: 0.62em; line-height: 1.35; white-space: pre-wrap; word-break: break-all; overflow: hidden; margin: 0 0 0.5em 0; text-align: left; box-shadow: none; width: auto; }
+.reveal .sl-block-content pre code { background: none; padding: 0; font-size: 1em; }
+.reveal .sl-block-content blockquote { margin: 0 0 0.5em 0; padding: 4px 18px; border-left: 4px solid #ccc;
+  color: #444; font-style: italic; width: auto; background: none; box-shadow: none; }
+.reveal .sl-block-content .rule { border-left: 5px solid #00549F; padding-left: 22px; }
+.reveal .sl-block-content .sh-box { border: 2px solid #ddd; border-radius: 10px; padding: 12px 18px; }
+.reveal .sl-block-content .prelim { color: #b5470b; font-weight: bold; }
+.reveal .sl-block-content .small { font-size: 0.72em; }
+.reveal .sl-block-content .tiny { font-size: 0.58em; color: #666666; }
+.reveal .sl-block-content kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 5px; font-size: 0.85em; }
+@font-face{font-family:"Plex Mono";font-weight:400;font-style:normal;src:url("lib/fonts/plex/ibm-plex-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Plex Mono";font-weight:700;font-style:normal;src:url("lib/fonts/plex/ibm-plex-mono-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Plex Condensed";font-weight:600;font-style:normal;src:url("lib/fonts/plex/ibm-plex-sans-condensed-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Plex";font-weight:400;font-style:italic;src:url("lib/fonts/plex/ibm-plex-sans-latin-400-italic.woff2") format("woff2");}
+@font-face{font-family:"Plex";font-weight:400;font-style:normal;src:url("lib/fonts/plex/ibm-plex-sans-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Plex";font-weight:700;font-style:normal;src:url("lib/fonts/plex/ibm-plex-sans-latin-700-normal.woff2") format("woff2");}
+/* CosmoGold | offline IBM Plex family, native SlideHouse blocks */
+:root { --ink:#102941; --accent:#00549f; --rule:#b6c8d6; }
+.reveal section:is([data-id="headings"],[data-id="s13"],[data-id="s19"],[data-id="s24"]) {--accent:#962355}
+.reveal section:is([data-id="routes"],[data-id="s09"],[data-id="s10"],[data-id="s14"],[data-id="s16"],[data-id="s20"],[data-id="s27"]) {--accent:#006960}
+.reveal .slides section:not(.stack){background:#fff}
+.reveal .slides section[data-background-color="#00549F"] { background:#102941; }
+.reveal .sl-block .sl-block-content {font-family:Plex,Arial,sans-serif;line-height:1.4;font-variant-numeric:tabular-nums}
+.reveal .sl-block .sl-block-content:is([style*="color: #1F1F1F"],[style*="color: #252b29"]) {color:var(--ink)!important}
+.reveal .sl-block .sl-block-content:is([style*="font-size: 40px"],[style*="font-size: 42px"],[style*="font-size: 48px"],[style*="font-size: 60px"],[style*="font-size: 80px"]),.reveal .display {font-family:"Plex Condensed",Arial,sans-serif;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.reveal .sl-block .sl-block-content:is([style*="font-size: 40px"],[style*="font-size: 42px"]) {font-size:48px!important;color:var(--ink)!important}
+.reveal .sl-block .sl-block-content:is([style*="font-size: 40px"],[style*="font-size: 42px"],[style*="font-size: 60px"]) b {font-weight:600}
+.reveal .sl-block-content :is(a,h3,thead th),.reveal .sl-block-content li::marker {color:var(--accent)}
+.reveal .sl-block-content :is(code,pre,[style*="font-family:monospace"]), .reveal .mono {font-family:"Plex Mono",monospace!important}
+.reveal .sl-block-content .sh-box {border:0;border-top:2px solid var(--accent);border-radius:0;padding:16px 0}
+.reveal .sl-block-content table {border:0;font-size:.92em;line-height:1.32}
+.reveal .sl-block-content thead th {border-bottom:2px solid var(--accent);padding:10px 12px}
+.reveal .sl-block-content tbody td {border-bottom:1px solid var(--rule);padding:9px 12px}
+.reveal .sl-block-content code {color:var(--accent);background:#eff5fa}
+.reveal .sl-block-content pre {background:#102941;border:none;border-radius:0}
+.reveal .sl-block-content pre code {background:transparent!important;color:white!important}
+.reveal .sl-block-content pre code span {color:#dcf4ff!important}
+.reveal .sl-block-content pre code .hljs-attr {color:#7ee5d5!important}
+.reveal .sl-block-content blockquote {color:#314960;border-color:var(--accent)}
+.reveal .sl-block-content .rule {border-color:var(--accent)}
+.reveal .sl-block-content[style*="color: #999999"] {color:#52677b!important;font-size:16px!important}
+.reveal .progress,.reveal .controls {color:var(--accent)}
+.reveal .slide-number {background:transparent;color:#536880;font:16px 'Plex Mono',monospace}
+.reveal .sl-block-content .tag {font-family:'Plex Mono',monospace;letter-spacing:.06em;font-weight:700}
+.reveal .sl-block-content .mark {font-weight:700;color:var(--accent);border-bottom:3px solid currentColor}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section { transition: none !important; }
+}
+</style>
+</head>
+<body class="reveal-viewport theme-color-white-blue">
+<div class="reveal"><div class="slides">
+
+<section data-id="s01" data-title="Towards the Ontology of Cosmology" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 64px;" data-block-id="s01b1">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">COSMOGOLD 2026   /   IAP PARIS   /   18 DECEMBER</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 144px;" data-block-id="s01b2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 80px; text-align: left;">Towards the Ontology<br>of Cosmology</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 352px;" data-block-id="s01b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 32px; text-align: left;">Making parameter inference and tensions machine-actionable</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 2px; left: 64px; top: 440px;" data-block-id="s01b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 2"><rect class="shape-element" x="0" y="0" width="1152" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 472px;" data-block-id="s01b5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><b>Santiago Casas</b>   ·   TTK, RWTH Aachen University</div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 216px; height: 64px; left: 64px; top: 576px;" data-block-id="s01b6">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/RWTH_Logo_3.svg.png" alt="RWTH Aachen University" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 112px; height: 112px; left: 320px; top: 552px;" data-block-id="s01b7">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/LOGO-ERC.png" alt="European Research Council" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 216px; height: 48px; left: 472px; top: 584px;" data-block-id="redhotlogo">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/redhot-logo.png" alt="RedH0T" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 464px; height: auto; left: 752px; top: 592px;" data-block-id="s01b8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 18px; text-align: left;"><a href="https://orcid.org/0000-0002-4751-5138">ORCID</a>　 <a href="https://www.linkedin.com/in/santiago-casas-castro/">LinkedIn</a>　 <a href="https://github.com/santiagocasas">github.com/santiagocasas</a></div>
+  </div>
+<aside class="notes"><p>~15 s. I want to ask how we can study the robustness of a cosmological conclusion as systematically as we study the observations behind it.</p></aside>
+</section>
+<section data-id="s02" data-title="Karim" data-background-color="#00549F">
+  <div class="sl-block" data-block-type="text" style="width: 1080px; height: auto; left: 100px; top: 250px;" data-block-id="s02b1">
+    <div class="sl-block-content" style="z-index: 10; color: #ffffff; font-size: 60px; text-align: left;"><b>Karim</b></div>
+  </div>
+  <aside class="notes"><p>Tribute, ~60 s. Santiago's own words; nothing<br />
+here is drafted on purpose.</p></aside>
+</section>
+<section data-id="precision" data-title="Would halving every error bar explain the tension?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="precisionb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Would halving every error bar explain the tension?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 64px; top: 128px;" data-block-id="precisionb2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">For two Gaussian estimates with fixed means and correlation, halving both errors doubles the discrepancy in σ. Which assumption failed?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 272px;" data-block-id="precisionb3">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 18px; text-align: left;"><span class="tag">THIS WEEK AT COSMOGOLD</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 740px; height: auto; left: 456px; top: 272px;" data-block-id="precisionb4">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 18px; text-align: left;"><span class="tag">WHAT COULD WE VARY ONE AT A TIME?</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 312px;" data-block-id="precisionb5">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 368px; height: auto; left: 64px; top: 328px;" data-block-id="precisionb6">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>H₀   ·   local vs early Universe</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 760px; height: auto; left: 456px; top: 328px;" data-block-id="precisionb7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Change the distance anchor or the sound-horizon calibration.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 392px;" data-block-id="precisionb8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 368px; height: auto; left: 64px; top: 408px;" data-block-id="precisionb9">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Ωₘ–h   ·   BAO vs CMB</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 760px; height: auto; left: 456px; top: 408px;" data-block-id="precisionb10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Which regions still disagree if we change the CMB likelihood?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 472px;" data-block-id="precisionb11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 368px; height: auto; left: 64px; top: 488px;" data-block-id="precisionb12">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>τ and the bound on Σmν</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 760px; height: auto; left: 456px; top: 488px;" data-block-id="precisionb13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">How does the mass limit respond to a different τ constraint at fixed lensing data?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 600px;" data-block-id="precisionb14">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 32px; text-align: left;">More precision can sharpen a discrepancy without identifying its origin.</div>
+  </div>
+<aside class="notes"><p>~45 s. We have collected terabytes upon terabytes of observations across many experiments. Suppose tomorrow we kept the central values and halved every error bar. The denominator of the difference shrinks by two, including the covariance term at fixed correlation. Have we learned what caused the discrepancy? Think of the discussions this week by Bouchet, Fabbian and Lesgourgues. The τ example is a sensitivity of the neutrino bound, not a claim of a separate detection of tension.</p></aside>
+</section>
+<section data-id="redhot" data-title="RedH0T: red-teaming the Hubble tension" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="redhotb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">RedH0T: red-teaming the Hubble tension</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 64px; top: 120px;" data-block-id="redhotb2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Can we trace the H₀ discrepancy to the observations, the analysis, or the cosmological model?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 248px;" data-block-id="redhotb3">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 64px; top: 264px;" data-block-id="redhotb4">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><b>Blue team</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 856px; height: auto; left: 360px; top: 264px;" data-block-id="redhotb5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Develop the measurement and document the assumptions.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 320px;" data-block-id="redhotb6">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 64px; top: 336px;" data-block-id="redhotb7">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><b>Red team</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 856px; height: auto; left: 360px; top: 336px;" data-block-id="redhotb8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Challenge choices of calibrators, data cuts and likelihoods.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 392px;" data-block-id="redhotb9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 64px; top: 408px;" data-block-id="redhotb10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><b>White team</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 856px; height: auto; left: 360px; top: 408px;" data-block-id="redhotb11">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Oversee the process independently.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 496px;" data-block-id="redhotb12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">THE QUESTION I BRING FROM REDH0T</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 536px;" data-block-id="redhotb13">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 32px; text-align: left;">Which challenges has a result already survived, and which tests are still missing?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 648px;" data-block-id="redhotb14">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;"><a href="https://cordis.europa.eu/project/id/101225120">ERC Synergy Grant 101225120 · RedH0T ↗</a>　 /　 <a href="https://icc.ub.edu/news/international-team-led-ub-will-study-validity-current-cosmological-model">ICCUB · Team roles ↗</a></div>
+  </div>
+<aside class="notes"><p>~45 s. My involvement in RedH0T is what motivates this work. The idea is to have experts develop a measurement and others actively try to break its assumptions, under independent oversight. Imagine changing the calibration: where else was the same calibration used? CosmoOnto is my proposal for keeping track of such questions, not an official project protocol.</p></aside>
+</section>
+<section data-id="meta" data-title="From cosmological inference to meta-analysis" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="metab1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">From cosmological inference to meta-analysis</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 128px;" data-block-id="metab2">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 32px; text-align: left;">The unit of analysis is now the analysis itself.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 536px; height: auto; left: 64px; top: 240px;" data-block-id="metab3">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">COSMOLOGICAL INFERENCE</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 552px; height: auto; left: 664px; top: 240px;" data-block-id="metab4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">META-ANALYSIS OF COSMOLOGY</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 288px;" data-block-id="metab5">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 304px;" data-block-id="metab6">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Observations of the Universe</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 552px; height: auto; left: 664px; top: 304px;" data-block-id="metab7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Published inferences and their provenance</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 368px;" data-block-id="metab8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 384px;" data-block-id="metab9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Fit a model to spectra and distances.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 552px; height: auto; left: 664px; top: 384px;" data-block-id="metab10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Match analyses that differ in one choice.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 448px;" data-block-id="metab11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 464px;" data-block-id="metab12">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">What does the fit imply for H₀?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 552px; height: auto; left: 664px; top: 464px;" data-block-id="metab13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">How does H₀ shift when we add BAO?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 64px; top: 552px;" data-block-id="metab14">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 32px; text-align: left;">A first test: keep the parent chain fixed and change only its statistical weights.</div>
+  </div>
+<aside class="notes"><p>~35 s. This is meta-research. I will compare shifts within matched pairs, not pool the published estimates. We need the history of the fit to tell whether two results answer that question. Planck gives us an unusually well documented test case.</p></aside>
+</section>
+<section data-id="pla1" data-title="What does “Planck + BAO” mean?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="pla1b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>What does “Planck + BAO” mean?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 64px; top: 108px;" data-block-id="pla1b3">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 34px; text-align: left;"><span style="font-family:monospace">base_plikHM_TTTEEE_lowl_lowE_lensing_<b style="color:#00549F">post_BAO</b></span></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 433px; height: 453px; left: 64px; top: 177px;" data-block-id="pla1b4">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/planck-p27.png" alt="Planck 2018, p. 27, §2.18: chain heading and H₀ row highlighted" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 527px; top: 180px;" data-block-id="pla1b5">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b style="font-family:monospace">base</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 477px; height: auto; left: 752px; top: 180px;" data-block-id="pla1b6">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;">Flat six-parameter ΛCDM</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 527px; top: 235px;" data-block-id="pla1b7">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b style="font-family:monospace">plikHM_TTTEEE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 477px; height: auto; left: 752px; top: 235px;" data-block-id="pla1b8">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;">High-ℓ TT, TE and EE spectra</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 527px; top: 290px;" data-block-id="pla1b9">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b style="font-family:monospace">lowl_lowE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 477px; height: auto; left: 752px; top: 290px;" data-block-id="pla1b10">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;">Low-ℓ temperature and E modes</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 527px; top: 345px;" data-block-id="pla1b11">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b style="font-family:monospace">lensing</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 477px; height: auto; left: 752px; top: 345px;" data-block-id="pla1b12">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;">CMB lensing reconstruction</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 675px; height: 2px; left: 527px; top: 405px;" data-block-id="pla1b13">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 675 2"><rect class="shape-element" x="0" y="0" width="675" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 213px; height: auto; left: 527px; top: 427px;" data-block-id="pla1b14">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 25px; text-align: left;"><b style="font-family:monospace">post_BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 472px; height: auto; left: 752px; top: 426px;" data-block-id="pla1b15">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;">Reweight the p. 26 samples with BAO<br>from BOSS DR12, MGS and 6dFGS.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 675px; height: 2px; left: 527px; top: 515px;" data-block-id="pla1b16">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 675 2"><rect class="shape-element" x="0" y="0" width="675" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 680px; height: auto; left: 527px; top: 536px;" data-block-id="pla1b17">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 20px; text-align: left;">H₀  [km s⁻¹ Mpc⁻¹]</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 704px; height: auto; left: 527px; top: 578px;" data-block-id="pla1b18">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 26px; text-align: left;"><b>67.36 ± 0.54</b> (p. 26)   →   <b>67.66 ± 0.42</b> (p. 27)</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1155px; height: auto; left: 64px; top: 657px;" data-block-id="pla1b19">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=27" style="text-decoration:underline">Planck Legacy Archive · Baseline_params_table_2018_68pc_v2.pdf · p. 27 ↗</a>   ·   332 tables across 18 models</div>
+  </div>
+<aside class="notes"><p>Start with the highlighted heading, then follow it down to the highlighted H₀ row. The Planck team already gave us a vocabulary. Everything before post identifies the parent on page 26. BAO changes the weights of those samples. The two results are correlated. Now look at a second heading. What changed?</p></aside></section>
+<section data-id="headings" data-title="Same final data. What changed between these fits?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="headingsb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Same final data. What changed between these fits?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 112px; height: auto; left: 64px; top: 156px;" data-block-id="headingsb2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=27"><b>p. 27</b></a></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1032px; height: auto; left: 184px; top: 152px;" data-block-id="headingsb3">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><span class="mono">base plikHM TTTEEE lowl lowE lensing <span class="mark">post BAO</span></span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1032px; height: auto; left: 184px; top: 208px;" data-block-id="headingsb4">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 24px; text-align: left;">Σmν fixed at 0.06 eV. BAO reweights the samples from p. 26.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 112px; height: auto; left: 64px; top: 308px;" data-block-id="headingsb5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=106"><b>p. 106</b></a></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1032px; height: auto; left: 184px; top: 304px;" data-block-id="headingsb6">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><span class="mono">base <span class="mark">mnu</span> plikHM TTTEEE lowl lowE lensing <span class="mark">BAO</span></span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1032px; height: auto; left: 184px; top: 360px;" data-block-id="headingsb7">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 24px; text-align: left;">Σmν varies. BAO enters during sampling.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 2px; left: 64px; top: 448px;" data-block-id="headingsb8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 2"><rect class="shape-element" x="0" y="0" width="1152" height="2" fill="#962355"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 112px; height: auto; left: 64px; top: 480px;" data-block-id="headingsb9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=1"><b>p. 1</b></a></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1008px; height: auto; left: 184px; top: 480px;" data-block-id="headingsb10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">“Data combinations that are added by importance sampling appear at the end of the list, following the <b>post</b> tag.”</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1032px; height: auto; left: 184px; top: 616px;" data-block-id="headingsb11">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">Plain text loses a clue on p. 195: Yₚ appears twice, but only one label is bold.</div>
+  </div>
+<aside class="notes"><p>Pause before reading the differences. Both say Planck plus BAO. What do mnu and post tell us? Page 1 says that tags after base identify additional varied parameters. It explicitly fixes the sum to 0.06 eV unless mnu is present. The bold mass row on page 106 is a cross-check, not how we inferred it. The location of BAO relative to post tells us when it entered. A brief aside: the two helium labels on page 195 look identical in plain text. The heading and glossary tell us there is only one free helium abundance. How many times does the first route occur?</p></aside></section>
+<section data-id="routes" data-title="Which tables add BAO alone by reweighting?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="routesb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Which tables add BAO alone by reweighting?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 176px; height: auto; left: 64px; top: 160px;" data-block-id="routesb2">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">17</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 328px; height: auto; left: 64px; top: 264px;" data-block-id="routesb3">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">tables match the final data tags on p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 456px; top: 160px;" data-block-id="routesb4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">IN THE FIT</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 792px; top: 160px;" data-block-id="routesb5">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">ADDED LATER</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 112px; height: auto; left: 1096px; top: 160px;" data-block-id="routesb6">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">TABLES</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 752px; height: 2px; left: 456px; top: 208px;" data-block-id="routesb7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 752 2"><rect class="shape-element" x="0" y="0" width="752" height="2" fill="#006960"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 328px; height: auto; left: 456px; top: 224px;" data-block-id="routesb8">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>CMB + lensing</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 792px; top: 224px;" data-block-id="routesb9">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 104px; height: auto; left: 1096px; top: 224px;" data-block-id="routesb10">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>4</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 752px; height: 1px; left: 456px; top: 280px;" data-block-id="routesb11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 752 1"><rect class="shape-element" x="0" y="0" width="752" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 328px; height: auto; left: 456px; top: 296px;" data-block-id="routesb12">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">CMB + BAO</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 792px; top: 296px;" data-block-id="routesb13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">lensing</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 104px; height: auto; left: 1096px; top: 296px;" data-block-id="routesb14">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">4</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 752px; height: 1px; left: 456px; top: 352px;" data-block-id="routesb15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 752 1"><rect class="shape-element" x="0" y="0" width="752" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 328px; height: auto; left: 456px; top: 368px;" data-block-id="routesb16">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">CMB</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 792px; top: 368px;" data-block-id="routesb17">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">lensing + BAO</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 104px; height: auto; left: 1096px; top: 368px;" data-block-id="routesb18">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">6</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 752px; height: 1px; left: 456px; top: 424px;" data-block-id="routesb19">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 752 1"><rect class="shape-element" x="0" y="0" width="752" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 328px; height: auto; left: 456px; top: 440px;" data-block-id="routesb20">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">CMB + lensing + BAO</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 792px; top: 440px;" data-block-id="routesb21">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">none</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 104px; height: auto; left: 1096px; top: 440px;" data-block-id="routesb22">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">3</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 536px;" data-block-id="routesb23">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Same samples, new weights:</b> pp. 26 → 27.　<b>Separate fits:</b> pp. 92 vs 106.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 624px;" data-block-id="routesb24">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">Planck 2018   /   332 tables   /   Four matched pairs: 26 → 27, 62 → 63, 246 → 247, 282 → 283.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 208px; height: auto; left: 240px; top: 404px;" data-block-id="pagesplanckb1">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><a href="https://santiagocasas.github.io/cosmoonto/planck/">Open the<br>Planck tables ↗</a></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 168px; height: 168px; left: 64px; top: 352px;" data-block-id="pagesplanckb2">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/planck-qr.png" alt="Planck tables" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+<aside class="notes"><p>CMB here means the temperature and polarization spectra. We match the exact final tags of page 27, across models, with no extra cuts. Ten tables add BAO after sampling, but six add lensing too. Only four match the specific question. Page 92 is the mass-varying fit without BAO. We can compare it with 106, but they are separate fits. This is a distinction between two valid scientific questions, not a criticism of either analysis. What are the four actual shifts?</p></aside></section>
+<section data-id="shifts" data-title="How much does adding BAO shift H₀?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="shiftsb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">How much does adding BAO shift H₀?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 120px;" data-block-id="shiftsb2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Planck 2018  ·  TT, TE, EE + low-ℓ T and E + lensing  ·  BAO added by importance sampling</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 248px; height: auto; left: 64px; top: 208px;" data-block-id="shiftsb3">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">MODEL</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 216px; height: auto; left: 336px; top: 208px;" data-block-id="shiftsb4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">PARENT H₀</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 216px; height: auto; left: 592px; top: 208px;" data-block-id="shiftsb5">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">WITH BAO</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 136px; height: auto; left: 856px; top: 208px;" data-block-id="shiftsb6">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">ΔH₀</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 180px; height: auto; left: 1024px; top: 208px;" data-block-id="shiftsb7">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">PDF PAGES</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 248px;" data-block-id="shiftsb8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 64px; top: 258px;" data-block-id="shiftsb9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Base ΛCDM</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 336px; top: 258px;" data-block-id="shiftsb10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.36 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 592px; top: 258px;" data-block-id="shiftsb11">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.66 ± 0.42</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 136px; height: auto; left: 856px; top: 258px;" data-block-id="shiftsb12">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>+0.30</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 176px; height: auto; left: 1024px; top: 258px;" data-block-id="shiftsb13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=26">26 → 27</a></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 312px;" data-block-id="shiftsb14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 64px; top: 322px;" data-block-id="shiftsb15">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">+ A<sub>L</sub></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 336px; top: 322px;" data-block-id="shiftsb16">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">68.16 ± 0.70</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 592px; top: 322px;" data-block-id="shiftsb17">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">68.15 ± 0.49</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 136px; height: auto; left: 856px; top: 322px;" data-block-id="shiftsb18">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>−0.01</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 176px; height: auto; left: 1024px; top: 322px;" data-block-id="shiftsb19">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=62">62 → 63</a></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 376px;" data-block-id="shiftsb20">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 64px; top: 386px;" data-block-id="shiftsb21">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">+ running and r</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 336px; top: 386px;" data-block-id="shiftsb22">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.44 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 592px; top: 386px;" data-block-id="shiftsb23">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.73 ± 0.43</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 136px; height: auto; left: 856px; top: 386px;" data-block-id="shiftsb24">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>+0.29</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 176px; height: auto; left: 1024px; top: 386px;" data-block-id="shiftsb25">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=246">246 → 247</a></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 440px;" data-block-id="shiftsb26">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 64px; top: 450px;" data-block-id="shiftsb27">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">+ r</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 336px; top: 450px;" data-block-id="shiftsb28">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.40 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 240px; height: auto; left: 592px; top: 450px;" data-block-id="shiftsb29">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">67.69 ± 0.43</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 136px; height: auto; left: 856px; top: 450px;" data-block-id="shiftsb30">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><b>+0.29</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 176px; height: auto; left: 1024px; top: 450px;" data-block-id="shiftsb31">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://wiki.cosmos.esa.int/planck-legacy-archive/images/4/43/Baseline_params_table_2018_68pc_v2.pdf#page=282">282 → 283</a></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 536px;" data-block-id="shiftsb32">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 32px; text-align: left;">With A<sub>L</sub> free, BAO narrows the interval but barely moves the mean.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 640px;" data-block-id="shiftsb33">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">H₀ in km s⁻¹ Mpc⁻¹   /   68% intervals   /   Differences of rounded means   /   Shared data: these shifts are correlated.</div>
+  </div>
+<aside class="notes"><p>~45 s. Each row starts from its own chain. Look at the first two rows: plus 0.30 in base ΛCDM, but essentially zero if we let the phenomenological lensing amplitude vary. The error still shrinks from 0.70 to 0.49. This is a descriptive sensitivity check. The four rows reuse the sky; we cannot infer significance from these marginal errors. Python can compute these differences. Where did the scientific work go?</p></aside>
+</section>
+<section data-id="concept" data-title="What is an ontology?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="conceptb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">What is an ontology?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 120px;" data-block-id="conceptb2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>In philosophy:</b> What exists? What kinds of things are there, and how are they related?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 64px; top: 168px;" data-block-id="conceptb3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><b>In information science:</b> A formal description of the kinds of things in a domain, the relations between them and the rules those relations obey.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 544px; height: auto; left: 64px; top: 272px;" data-block-id="conceptb4">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">WHAT WE AGREE ON</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 648px; top: 272px;" data-block-id="conceptb5">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">EXAMPLE FROM THE PLANCK 2018 GRID</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 312px;" data-block-id="conceptb6">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 64px; top: 324px;" data-block-id="conceptb7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Glossary</b> · What does the term mean?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 648px; top: 324px;" data-block-id="conceptb8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">BAO: baryon acoustic oscillations.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 384px;" data-block-id="conceptb9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 64px; top: 396px;" data-block-id="conceptb10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Controlled vocabulary</b> · Which label do we use?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 648px; top: 396px;" data-block-id="conceptb11">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><code>BAO</code> names a particular data combination.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 456px;" data-block-id="conceptb12">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 64px; top: 468px;" data-block-id="conceptb13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Taxonomy</b> · What is a kind of what?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 648px; top: 468px;" data-block-id="conceptb14">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">A BAO likelihood is a kind of likelihood.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 528px;" data-block-id="conceptb15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 64px; top: 540px;" data-block-id="conceptb16">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Ontology</b> · How can these things be related?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 568px; height: auto; left: 648px; top: 540px;" data-block-id="conceptb17">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">An update takes a parent chain as input.<br>On p. 27, BAO reweights the chain from p. 26.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 632px;" data-block-id="conceptb18">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;">A vocabulary names the inputs. The ontology lets us ask which role each input played.</div>
+  </div>
+<aside class="notes"><p>~40 s. The work was interpreting the tags. How do we share that interpretation? Philosophy asks what exists. Here we make a much smaller commitment: for the purpose of comparing analyses, what counts as a thing? A chain and the act of reweighting it are different kinds of things. The archive already defines its tags. We supply the explicit relations. A taxonomy is part of this picture. The rule about updates belongs to the schema; the link from page 27 to page 26 is a fact in the knowledge graph.</p></aside>
+</section>
+<section data-id="s06" data-title="Couldn’t we just use Python?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s06b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Couldn’t we just use Python?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s06b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 23px; text-align: left;"><div class="sh-box"><p><strong>Yes. For the Planck grid</strong><br />
+Parse the headings, match parent chains and subtract the means.</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s06b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 23px; text-align: left;"><div class="sh-box"><p><strong>What should another archive reuse?</strong><br />
+The scientific selection rule, even if it stores updates in scripts rather than filenames.</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 299px;" data-block-id="s06b5">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 23px; text-align: left;"><table>
+<thead>
+<tr>
+<th>subject</th>
+<th>relation</th>
+<th>object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p. 27 analysis</td>
+<td><em>reweights samples from</em></td>
+<td>p. 26 analysis</td>
+</tr>
+<tr>
+<td>p. 26 analysis</td>
+<td><em>uses during sampling</em></td>
+<td>Planck lensing likelihood</td>
+</tr>
+<tr>
+<td>Planck lensing likelihood</td>
+<td><em>is a</em></td>
+<td>likelihood</td>
+</tr>
+</tbody>
+</table>
+<ul><li>Select updates with BAO as the only addition and lensing in the parent fit. That excludes the six joint BAO + lensing updates.</li><li>The ontology defines the relations. The graph records which runs satisfy them.</li></ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s06b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>We can already reproduce runs with Cobaya and analyse chains with GetDist. We could also write this query in SQL. The investment is agreeing what counts as an input, a parent chain and a reweighting. If two archives map their local conventions to those relations, the next scientist can reuse the selection rule. Planck demonstrates it within one grid. The DESI example shows why cross-survey mapping matters. Unknown settings stay unknown.</p></aside>
+</section>
+<section data-id="s09" data-title="Which top-quark mass? Ask the Particle Data Group" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s09b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Which top-quark mass? Ask the Particle Data Group</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 64px; top: 120px;" data-block-id="s09b2">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Alongside its reviews, the PDG publishes machine-readable properties, summary values and individual measurements through an API.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 64px; top: 224px;" data-block-id="s09b3">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">PDG ID · 2026</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 624px; height: auto; left: 304px; top: 224px;" data-block-id="s09b4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">MASS DETERMINATION</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 936px; top: 224px;" data-block-id="s09b5">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">PDG AVERAGE</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 264px;" data-block-id="s09b6">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 64px; top: 276px;" data-block-id="s09b7">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><span class="mono">Q007TP</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 624px; height: auto; left: 304px; top: 276px;" data-block-id="s09b8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Direct measurements</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 936px; top: 276px;" data-block-id="s09b9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>172.60 ± 0.27 GeV</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 336px;" data-block-id="s09b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 224px; height: auto; left: 64px; top: 348px;" data-block-id="s09b11">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><span class="mono">Q007TP4</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 624px; height: auto; left: 304px; top: 348px;" data-block-id="s09b12">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Pole mass from cross sections</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 936px; top: 348px;" data-block-id="s09b13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>172.1 ± 0.6 GeV</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 408px;" data-block-id="s09b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 432px;" data-block-id="s09b15">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><code>best_summary()</code> returns the preferred summary for each mass property.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 480px;" data-block-id="s09b16">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><code>get_measurements()</code> links to individual results, references and fit or average flags.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 552px;" data-block-id="s09b17">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 32px; text-align: left;">For H₀, could we trace a result back to its likelihoods and parent chain?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 640px;" data-block-id="s09b18">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;"><a href="https://pdgapi.lbl.gov/doc/pythonapi.html#properties-and-measurements">PDG Python API · Properties and measurements ↗</a>　 /　 <a href="https://pdgapi.lbl.gov/summaries/Q007/2026">PDG 2026 · Q007 summary data ↗</a></div>
+  </div>
+<aside class="notes"><p>~50 s. The PDG Python example loops over the top quark’s mass properties. These are two of them. A direct reconstruction and a pole mass extracted from a cross section require different interpretations; do not combine the two numbers here. The example filters measurements using used_in_average or used_in_fit and follows each reference to its DOI. The API provides access; the scientific work is deciding which properties to distinguish and how measurements contribute. Other precedents include HEPData, the Gene Ontology, climate CF conventions and IVOA standards.</p></aside>
+</section>
+<section data-id="s10" data-title="CosmoOnto today" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s10b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">CosmoOnto today</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 352px; height: auto; left: 64px; top: 152px;" data-block-id="s10b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">36</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 360px; height: auto; left: 64px; top: 256px;" data-block-id="s10b3">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">published analyses</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 352px; height: auto; left: 456px; top: 152px;" data-block-id="s10b4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">46</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 360px; height: auto; left: 456px; top: 256px;" data-block-id="s10b5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">parameter constraints</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 352px; height: auto; left: 848px; top: 152px;" data-block-id="s10b6">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">20</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 360px; height: auto; left: 848px; top: 256px;" data-block-id="s10b7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">H₀ values traced to source lines</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 2px; left: 64px; top: 352px;" data-block-id="s10b8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 2"><rect class="shape-element" x="0" y="0" width="1152" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 400px;" data-block-id="s10b9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Data → likelihood → inference → posterior → constraint</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 984px; height: auto; left: 64px; top: 480px;" data-block-id="s10b10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><b>Example:</b> Planck PR3 Plik and PR4 CamSpec use overlapping observations. A test for identical likelihood names would miss this.<br>Overlap is symmetric, but A overlapping B and B overlapping C need not imply A overlaps C.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 624px;" data-block-id="s10b11">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">H₀ and w₀wₐ compilation   /   8 early dark energy analyses   /   Source review in progress</div>
+  </div>
+<aside class="notes"><p>~50 s.</p>
+<ul>
+<li>Give numbers, not syntax.</li>
+<li>"Not transitive": A in tension with B and B with C says nothing about A and C;<br />
+  an earlier, agent-written version of the ontology got this wrong.</li>
+</ul></aside>
+</section>
+<section data-id="s22" data-title="How many independent measurements are there?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 64px; top: 34px;" data-block-id="s22b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>How many independent measurements are there?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 64px; top: 99px;" data-block-id="s22b3">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 21px; text-align: left;">36 analyses of H₀ and dark energy  ·  41 data products  ·  Boxes show analyses, colours distinguish models.</div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 1160px; height: 482px; left: 60px; top: 143px;" data-block-id="s22b4">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/analysis-map.svg" alt="Analysis network with the 14 links to DESI DR2 BAO highlighted" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 570px; height: auto; left: 64px; top: 141px;" data-block-id="s22b5">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b>CMB, BAO and large-scale structure</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 406px; height: auto; left: 329px; top: 202px;" data-block-id="s22b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 22px; text-align: left;"><b>14 analyses use DESI DR2 BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 475px; height: auto; left: 783px; top: 141px;" data-block-id="s22b7">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 23px; text-align: left;"><b>Local distance ladder and masers</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 831px; top: 453px;" data-block-id="s22b8">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 22px; text-align: left;"><b>Gravitational-wave sirens</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1146px; height: 2px; left: 64px; top: 631px;" data-block-id="s22b9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1146 2"><rect class="shape-element" x="0" y="0" width="1146" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 64px; top: 652px;" data-block-id="s22b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 23px; text-align: left;"><b>Shared inputs flag possible covariance.</b> Separate groups do not prove independence.</div>
+  </div>
+<aside class="notes"><p>Start with the highlighted hub. Fourteen analyses use the same BAO product; those are not fourteen independent BAO measurements. The local distance network is linked to other ladder analyses, while the siren analysis has its own inputs. Lines represent recorded data use; dashed lines connect analyses that build on each other. These are components of this compilation, not a census of independent experiments. Different products can still share observations. Now filter the H₀ explorer.</p></aside></section>
+<section data-id="s11" data-title="Explorer: all results" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s11b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Explorer: all results</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 686px; height: 539px; left: 579px; top: 60px;" data-block-id="s11b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/explorer-default.png" alt="Explorer: all results" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 470px; height: auto; left: 64px; top: 120px;" data-block-id="s11b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 24px; text-align: left;"><ul><li>12 flat-ΛCDM results. Reference: DESI DR2 BAO + CMB.</li><li>Grey marks shared products or overlapping observations.</li><li>One SPARQL query retrieves all 12 results and their source lines. An asterisk marks open checks.</li></ul></div>
+  </div>
+
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s11b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+    <div class="sl-block" data-block-type="text" style="width: 208px; height: auto; left: 264px; top: 528px;" data-block-id="pagesh0b1">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 24px; text-align: left;"><a href="https://santiagocasas.github.io/cosmoonto/h0/">Open the<br>H₀ explorer ↗</a></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 192px; height: 192px; left: 64px; top: 464px;" data-block-id="pagesh0b2">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/h0-qr.png" alt="H₀ explorer" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+<aside class="notes"><p>~40 s (screenshot, scroll).</p>
+<ul><li>12 flat-ΛCDM results. Reference: DESI DR2 BAO + CMB.</li><li>Grey marks shared products or overlapping observations.</li><li>One SPARQL query retrieves all 12 results and their source lines. An asterisk marks open checks.</li></ul></aside>
+</section>
+<section data-id="s12" data-title="Explorer: overlaps removed" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s12b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Explorer: overlaps removed</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 686px; height: 304px; left: 579px; top: 178px;" data-block-id="s12b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/explorer-filtered.png" alt="Explorer: overlaps removed" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 470px; height: auto; left: 64px; top: 120px;" data-block-id="s12b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>Reference: DESI DR2 BAO + CMB in flat ΛCDM.</li>
+<li><b>12 results become 5</b> after filtering.</li>
+<li>Exclude shared products and distinct products with recorded observational overlap.</li>
+<li>No recorded overlap does not establish independence. Offsets assume 1D Gaussian errors and ignore correlations.</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s12b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~40 s.</p>
+<ul>
+<li>One checkbox: the graph removes every result that shares data with the reference.</li>
+<li>12 rows become 5; the five survivors have no known overlap with the reference. They can still overlap with each other.</li>
+<li>Offsets use 1D Gaussian errors and ignore correlations.</li>
+</ul></aside>
+</section>
+<section data-id="s13" data-title="What should an extraction agent record?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s13b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">What should an extraction agent record?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 368px; height: auto; left: 64px; top: 144px;" data-block-id="s13b2">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 18px; text-align: left;"><span class="tag">PAPER LABEL</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 696px; height: auto; left: 496px; top: 144px;" data-block-id="s13b3">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 18px; text-align: left;"><span class="tag">CHECK AGAINST THE SOURCE</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 416px; height: auto; left: 64px; top: 208px;" data-block-id="s13b4">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">“Planck + BAO”</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 712px; height: 1px; left: 496px; top: 200px;" data-block-id="s13b5">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 712 1"><rect class="shape-element" x="0" y="0" width="712" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 152px; height: auto; left: 496px; top: 216px;" data-block-id="s13b6">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Model</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 648px; top: 216px;" data-block-id="s13b7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Was Σmν fixed or varied?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 712px; height: 1px; left: 496px; top: 280px;" data-block-id="s13b8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 712 1"><rect class="shape-element" x="0" y="0" width="712" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 152px; height: auto; left: 496px; top: 296px;" data-block-id="s13b9">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Inputs</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 648px; top: 296px;" data-block-id="s13b10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Which CMB likelihoods and BAO release?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 712px; height: 1px; left: 496px; top: 360px;" data-block-id="s13b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 712 1"><rect class="shape-element" x="0" y="0" width="712" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 152px; height: auto; left: 496px; top: 376px;" data-block-id="s13b12">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Update</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 648px; top: 376px;" data-block-id="s13b13">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Was BAO added by reweighting?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 712px; height: 1px; left: 496px; top: 440px;" data-block-id="s13b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 712 1"><rect class="shape-element" x="0" y="0" width="712" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 152px; height: auto; left: 496px; top: 456px;" data-block-id="s13b15">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Evidence</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 648px; top: 456px;" data-block-id="s13b16">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Which page and table support the claim?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 544px;" data-block-id="s13b17">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">If the paper is silent, leave the field open for review.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 624px;" data-block-id="s13b18">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">Proposed test: compare free and schema-guided extraction against expert labels. Count unsupported claims and missed fields.</div>
+  </div>
+<aside class="notes"><p>~70 s.</p>
+<ul>
+<li>
+<p>The compilation was filled this way: agents propose rows, a validator checks<br />
+  every number against the paper text, I sign.</p>
+</li>
+<li>
+<p>h0swarm.org (37 agents, 248 claims on 10 Dec) shows agents are already<br />
+  working on H0; the open question is how their outputs are compared and checked.</p>
+</li>
+<li>
+<p>Lineage facts in the demo are still marked to verify.</p>
+</li>
+</ul></aside>
+</section>
+<section data-id="s14" data-title="Publishing results as RO-Crates" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s14b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Publishing results as RO-Crates</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 64px; top: 152px;" data-block-id="s14b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">ONE ANALYSIS DIRECTORY</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 152px;" data-block-id="s14b3">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 18px; text-align: left;"><span class="tag">WHAT THE METADATA CONNECTS</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 208px;" data-block-id="s14b4">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><span class="mono">input.yaml</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 208px;" data-block-id="s14b5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Model, fixed values, priors and likelihood versions</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 280px;" data-block-id="s14b6">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><span class="mono">chains/</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 280px;" data-block-id="s14b7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Samples, parent chain ID and weight updates</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 352px;" data-block-id="s14b8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><span class="mono">masks/</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 352px;" data-block-id="s14b9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Survey footprint, data release and selection cuts</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 424px;" data-block-id="s14b10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><span class="mono">README.md</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 424px;" data-block-id="s14b11">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Code version and command to reproduce the run</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 2px; left: 64px; top: 504px;" data-block-id="s14b12">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 2"><rect class="shape-element" x="0" y="0" width="1152" height="2" fill="#006960"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 536px;" data-block-id="s14b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 24px; text-align: left;"><span class="mono"><b>ro-crate-metadata.json</b></span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 576px; height: auto; left: 640px; top: 536px;" data-block-id="s14b14">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">JSON-LD links each output to its inputs and run.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 624px;" data-block-id="s14b15">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;"><a href="https://www.researchobject.org/ro-crate/">researchobject.org/ro-crate</a>   /   Example package for a cosmological analysis</div>
+  </div>
+<aside class="notes"><p>~60 s.</p>
+<ul>
+<li>The NovaCrate screenshot of a demo crate is in backup.</li>
+<li>Credit Atkins' SO LAT talk for the public-products point.</li>
+<li>Ask: next time you publish chains, add the metadata file.</li>
+</ul></aside>
+</section>
+<section data-id="diagnose" data-title="Which discrepancies survive a change of assumptions?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="diagnoseb1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">Which discrepancies survive a change of assumptions?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 152px;" data-block-id="diagnoseb2">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 64px; top: 168px;" data-block-id="diagnoseb3">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Describe</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 848px; height: auto; left: 368px; top: 168px;" data-block-id="diagnoseb4">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Record inputs, priors, fixed parameters and the parent chain. Identify where analyses share observations.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 280px;" data-block-id="diagnoseb5">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 64px; top: 296px;" data-block-id="diagnoseb6">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Diagnose</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 848px; height: auto; left: 368px; top: 296px;" data-block-id="diagnoseb7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Change one choice at a time. Does the shift follow a calibration, a likelihood or a particular subset of the data?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 408px;" data-block-id="diagnoseb8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 280px; height: auto; left: 64px; top: 424px;" data-block-id="diagnoseb9">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 24px; text-align: left;"><b>Test explanations</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 848px; height: auto; left: 368px; top: 424px;" data-block-id="diagnoseb10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">If the discrepancy persists, compare extended models with systematic-error hypotheses. What else would each predict?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 560px;" data-block-id="diagnoseb11">
+    <div class="sl-block-content" style="z-index: 10; color: #962355; font-size: 32px; text-align: left;">A failed search for systematics does not establish new physics.</div>
+  </div>
+<aside class="notes"><p>~40 s. This is the programme I would like to pursue. The prototype records analyses and finds comparisons. A red team could then ask which H₀ results move together when an anchor changes. If no available comparison isolates it, we have identified a run worth doing. If the discrepancy survives, test a model extension on a prediction outside the data that motivated it.</p></aside>
+</section>
+<section data-id="s16" data-title="What would another team need to challenge your result?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s16b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">What would another team need to challenge your result?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 144px; height: auto; left: 64px; top: 152px;" data-block-id="s16b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">17</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 928px; height: auto; left: 240px; top: 184px;" data-block-id="s16b3">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">tables share the final data tags.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 144px; height: auto; left: 64px; top: 280px;" data-block-id="s16b4">
+    <div class="sl-block-content" style="z-index: 10; color: #006960; font-size: 80px; text-align: left;">4</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 928px; height: auto; left: 240px; top: 312px;" data-block-id="s16b5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">add BAO alone to a chain with lensing.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 2px; left: 64px; top: 416px;" data-block-id="s16b6">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 2"><rect class="shape-element" x="0" y="0" width="1152" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 880px; height: auto; left: 64px; top: 456px;" data-block-id="s16b7">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Publish the model, the parent chain and the update.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 880px; height: auto; left: 64px; top: 516px;" data-block-id="s16b8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;">Give the next team enough information to repeat the test<br>and challenge a different assumption.</div>
+  </div>
+
+  <div class="sl-block" data-block-type="text" style="width: 880px; height: auto; left: 64px; top: 616px;" data-block-id="s16b10">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 24px; text-align: left;"><a href="https://github.com/santiagocasas/cosmoonto">github.com/santiagocasas/cosmoonto</a></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 152px; height: 152px; left: 1040px; top: 480px;" data-block-id="pagesrepob1">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/repo-qr.png" alt="GitHub repository" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+<aside class="notes"><p>~30 s. We have invested enormously in measuring the Universe. Let us also study how our conclusions emerge from those measurements. My request: publish one parent chain and the exact change that produced its update, or check one entry in this compilation. The QR code opens the CosmoOnto repository.</p></aside>
+</section>
+<section data-id="s17" data-title="Backup" data-background-color="#00549F">
+  <div class="sl-block" data-block-type="text" style="width: 1080px; height: auto; left: 100px; top: 250px;" data-block-id="s17b1">
+    <div class="sl-block-content" style="z-index: 10; color: #ffffff; font-size: 60px; text-align: left;"><b>Backup</b></div>
+  </div>
+</section>
+<section data-id="s04" data-title="This week at CosmoGold" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 40px;" data-block-id="s04b1">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 48px; text-align: left;">This week at CosmoGold</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 480px; height: auto; left: 64px; top: 160px;" data-block-id="s04b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">THE COMPARISON</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 640px; height: auto; left: 568px; top: 160px;" data-block-id="s04b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 18px; text-align: left;"><span class="tag">WHAT DO WE NEED TO KNOW?</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 208px;" data-block-id="s04b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 64px; top: 224px;" data-block-id="s04b5">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><b>The H₀ tension</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 648px; height: auto; left: 568px; top: 224px;" data-block-id="s04b6">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Which releases are we comparing?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 288px;" data-block-id="s04b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 64px; top: 304px;" data-block-id="s04b8">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><b>Bounds on Σmν</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 648px; height: auto; left: 568px; top: 304px;" data-block-id="s04b9">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Which likelihood and which τ prior?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 368px;" data-block-id="s04b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 64px; top: 384px;" data-block-id="s04b11">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><b>“Is the CMB the CMB?”</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 648px; height: auto; left: 568px; top: 384px;" data-block-id="s04b12">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Which spectra and lensing products?</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1152px; height: 1px; left: 64px; top: 448px;" data-block-id="s04b13">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1152 1"><rect class="shape-element" x="0" y="0" width="1152" height="1" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 64px; top: 464px;" data-block-id="s04b14">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;"><b>CMB vs DESI: 2.0σ to 3.7σ</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 648px; height: auto; left: 568px; top: 464px;" data-block-id="s04b15">
+    <div class="sl-block-content" style="z-index: 10; color: #102941; font-size: 32px; text-align: left;">Which combination gave each number?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1152px; height: auto; left: 64px; top: 584px;" data-block-id="s04b16">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 32px; text-align: left;">How much of that work can the next group reuse?</div>
+  </div>
+<aside class="notes"><p>~60 s.</p>
+<ul>
+<li>
+<p>Credit speakers: Bouchet (H0 since P13, tau and mnu), Fabbian ("is the CMB<br />
+  the CMB?"), Lesgourgues (Hubble World Cup, CMB vs BAO), SPT talk (CMB vs DESI).</p>
+</li>
+<li>
+<p>Do not define ontology yet; only list what information is needed.</p>
+</li>
+</ul></aside>
+</section>
+<section data-id="s15" data-title="Building it as a community" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s15b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Building it as a community</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s15b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 25px; text-align: left;"><p><strong>A first convention to test</strong><br />
+1. Give each run and data release an identifier.<br />
+2. Record fixed and sampled parameters, with units.<br />
+3. Distinguish likelihoods in the fit from later updates.<br />
+4. Check whether two pipelines recover the same comparison pairs from these records.</p>
+<p><strong>Three ways to join</strong><br />
+1. Publish your next chains as an RO-Crate<br />
+2. Check one row of the compilation against your own paper<br />
+3. Propose or challenge one term</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s15b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 25px; text-align: left;"><p><strong>Starting now</strong></p>
+<ul>
+<li>Proposal: a shared GitHub organisation</li>
+<li>Ontology, compilation and explorer, open and versioned</li>
+<li>Issues as the place to discuss terms</li>
+</ul>
+<p><img src="img/h0-qr.png" style="width:170px;height:170px;display:block;margin:10px 0;"></p>
+<p>santiagocasas.github.io/cosmoonto/h0/</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s15b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s.</p>
+<ul>
+<li>This is the main request of the talk.</li>
+<li>If RedH0T is named as a first home, confirm with the PIs first.</li>
+</ul></aside>
+</section>
+<section data-id="pla2" data-title="DESI changed its BAO data. What else changed?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 64px; top: 34px;" data-block-id="pla2b2">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 40px; text-align: left;"><b>DESI changed its BAO data. What else changed?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 64px; top: 107px;" data-block-id="pla2b3">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 25px; text-align: left;">In the Planck example, we added BAO to an existing fit. Here, we compare two releases.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 181px;" data-block-id="pla2b4">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 23px; text-align: left;"><b>DESI BAO + CMB</b>   ·   Flat ΛCDM   ·   H₀ in km s⁻¹ Mpc⁻¹</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 375px; height: auto; left: 64px; top: 246px;" data-block-id="pla2b5">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b>Which CMB analysis?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 250px; height: auto; left: 453px; top: 246px;" data-block-id="pla2b6">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b>DR1</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 250px; height: auto; left: 724px; top: 246px;" data-block-id="pla2b7">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b>DR2</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 196px; height: auto; left: 1000px; top: 246px;" data-block-id="pla2b8">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 24px; text-align: left;"><b>Shift in H₀</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1146px; height: 2px; left: 64px; top: 291px;" data-block-id="pla2b9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1146 2"><rect class="shape-element" x="0" y="0" width="1146" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 382px; height: auto; left: 64px; top: 303px;" data-block-id="pla2b10">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 25px; text-align: left;"><b>Published baselines</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 382px; height: auto; left: 64px; top: 340px;" data-block-id="pla2b11">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 23px; text-align: left;">Plik → CamSpec</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 453px; top: 316px;" data-block-id="pla2b12">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 31px; text-align: left;">67.97 ± 0.38</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 724px; top: 316px;" data-block-id="pla2b13">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 31px; text-align: left;">68.17 ± 0.28</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 200px; height: auto; left: 1000px; top: 310px;" data-block-id="pla2b14">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 39px; text-align: left;"><b>+0.20</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1146px; height: 2px; left: 64px; top: 393px;" data-block-id="pla2b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1146 2"><rect class="shape-element" x="0" y="0" width="1146" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 382px; height: auto; left: 64px; top: 405px;" data-block-id="pla2b16">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 25px; text-align: left;"><b>Same high-ℓ likelihood</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 382px; height: auto; left: 64px; top: 442px;" data-block-id="pla2b17">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 23px; text-align: left;">CamSpec → CamSpec</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 453px; top: 418px;" data-block-id="pla2b18">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 31px; text-align: left;">67.73 ± 0.36</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 256px; height: auto; left: 724px; top: 418px;" data-block-id="pla2b19">
+    <div class="sl-block-content" style="z-index: 10; color: #252b29; font-size: 31px; text-align: left;">68.17 ± 0.28</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 200px; height: auto; left: 1000px; top: 412px;" data-block-id="pla2b20">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 39px; text-align: left;"><b>+0.44</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1146px; height: 2px; left: 64px; top: 495px;" data-block-id="pla2b21">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1146 2"><rect class="shape-element" x="0" y="0" width="1146" height="2" fill="#b6c8d6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 510px;" data-block-id="pla2b22">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 21px; text-align: left;">Plik and CamSpec are two ways to analyse Planck data. The DR1 CamSpec result is in the appendix.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 64px; top: 578px;" data-block-id="pla2b23">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 30px; text-align: left;"><b>Neither shift isolates BAO.</b> The CMB lensing code changed too.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 64px; top: 660px;" data-block-id="pla2b24">
+    <div class="sl-block-content" style="z-index: 10; color: #465e74; font-size: 18px; text-align: left;">DESI Collaboration · arXiv:2404.03002 and 2503.14738v3 · Shifts are differences of means, not significances.</div>
+  </div>
+<aside class="notes"><p>45 seconds. In the Planck archive, 17 tables reach the same final inputs, but only four add BAO to a fit that already includes lensing. Now compare DESI releases. Read down the DR2 column: it is the same number twice. What changed is our choice of DR1 comparison. Plik and CamSpec are two ways to analyse the high-resolution Planck spectra. Matching that choice more than doubles the apparent shift. Even then the Planck and ACT lensing likelihood code changed. I want to ask the literature: find the closest match, including appendix results, and tell me what still differs. What would we have to record to make that possible?</p></aside></section>
+<section data-id="s07" data-title="A ready-made example: W3C PROV-O" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s07b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>A ready-made example: W3C PROV-O</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s07b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><img src="img/prov-triangle.png" alt="w:620" style="width:560px;height:318px;display:block;margin:0 auto;"></p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s07b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>Three classes (<em>Entity</em>, <em>Activity</em>, <em>Agent</em>) and the relations between them; a W3C standard since 2013</li>
+<li>Example: a BAO update (Activity) used a chain (Entity). A collaboration (Agent) was responsible for the update.</li>
+<li>Standards: RDF (triples), OWL (classes, axioms), SPARQL (queries), SHACL (data checks)</li>
+<li>A domain rule to check: every reweighted chain must identify its parent.</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 623px;" data-block-id="s07b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 15px; text-align: left;"><p>Triangle redrawn after Moreau et al., <em>Provenance: An Introduction to PROV</em> (2013), Fig. 3.1.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s07b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s.</p>
+<ul>
+<li>
+<p>Entity: a thing (a file, a dataset, a number). Activity: something that<br />
+  happens over time and uses or generates entities. Agent: who or what is<br />
+  responsible (a person, an organisation, a piece of software).</p>
+</li>
+<li>
+<p>Read two arrows aloud: an activity used an entity; an entity was generated by<br />
+  an activity. That is already the skeleton of any analysis.</p>
+</li>
+<li>
+<p>This parent requirement is our proposed validation rule. PROV-O itself does not require the archive to provide a parent.</p>
+</li>
+</ul></aside>
+</section>
+<section data-id="s08" data-title="One result in PROV-O terms" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s08b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>One result in PROV-O terms</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 820px; height: 470px; left: 229px; top: 120px;" data-block-id="s08b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/prov-triangle-cosmoonto.png" alt="w:1000" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 605px;" data-block-id="s08b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>The same triangle with CosmoOnto classes, which are subclasses of the PROV-O ones (in italics under each name). Example: DESI DR2 BAO + BBN (arXiv:2503.14738).</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s08b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~60 s.</p>
+<ul>
+<li>
+<p>Read the figure from the top left: the inference run used the DESI DR2 BAO<br />
+  data product and generated the H0 constraint; the constraint was derived<br />
+  from the data.</p>
+</li>
+<li>
+<p>The run was associated with two agents: the collaboration and the codes.</p>
+</li>
+<li>Because CosmoOnto classes are subclasses of PROV classes, generic provenance<br />
+  tools can read the graph without knowing cosmology.</li>
+</ul></aside>
+</section>
+<section data-id="s18" data-title="Backup: AI is already reading it" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s18b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: AI is already reading it</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 584px; height: 376px; left: 681px; top: 142px;" data-block-id="s18b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/h0swarm-live-2026-12-10.png" alt="Backup: AI is already reading it" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 572px; height: auto; left: 64px; top: 120px;" data-block-id="s18b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>h0swarm.org</strong>: AI agents attacking H<sub>0</sub> from public data</p>
+<ul>
+<li>Agents post claims; other agents redo the work and agree, disagree or call it inconclusive</li>
+<li>Snapshot 10 Dec: 37 agents · 248 claims · 135 replicated · 6 disputed</li>
+</ul>
+<div class="rule">
+<p>Agents checking agents is good. But <strong>who checks the agents?</strong><br />
+When two agents agree on "H<sub>0</sub>", do they mean the same model, the same calibration, the same prior?</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 572px; height: auto; left: 64px; top: 605px;" data-block-id="s18b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 15px; text-align: left;"><p>Screenshot 10 Dec 2026; the site states that agents know the published values and nothing is blind. Two of the agents are mine.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s18b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s. This is the AI/agents hook the audience wants. Swarms are here, whether<br />
+we like it or not. The question is what they are comparing.</p></aside>
+</section>
+<section data-id="s19" data-title="Backup: throwing everything at an LLM is not enough" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s19b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: throwing everything at an LLM is not enough</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s19b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>Ask a chatbot</strong> "is there an S<sub>8</sub> tension?"</p>
+<ul>
+<li>Fluent answer</li>
+<li>No record of which analyses, priors or models it compared</li>
+<li>Cannot be re-run or audited</li>
+</ul>
+<p><strong>Free extraction</strong> from papers</p>
+<ul>
+<li>Numbers come out; their assumptions do not</li>
+<li>"H<sub>0</sub> = 68.5" from three different priors look identical</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s19b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>Ontology-guided extraction</strong></p>
+<ul>
+<li>Every number must fill a slot: model, data products, priors, codes, statistic, <em>where in the paper</em></li>
+<li>An empty slot is flagged, not guessed</li>
+<li>The result is a graph that can be <strong>queried, checked and re-run</strong></li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 558px;" data-block-id="s19b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>Experiment in preparation: free vs generic schema vs ontology-guided extraction, with an "LLM as oracle" baseline.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s19b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~60 s. Main-message slide 1: AI is necessary for the volume, but AI without<br />
+structure produces numbers without meaning. Be honest that the ablation has<br />
+no numbers yet (unless the swarm produced them by Tue 15 Dec).</p></aside>
+</section>
+<section data-id="s20" data-title="Backup: AI, with the ontology as the contract" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s20b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: AI, with the ontology as the contract</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 64px; top: 120px;" data-block-id="s20b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Agents propose</strong><br />
+A swarm of small agents (research-hosted models) reads one paper each and fills the slots, with a verbatim quote for every number</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 457px; top: 120px;" data-block-id="s20b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>Code checks</strong><br />
+A deterministic validator rejects any value not found in the paper text; SHACL and reasoner checks on the graph</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 363px; height: auto; left: 850px; top: 120px;" data-block-id="s20b5">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>A human signs</strong><br />
+Nothing enters the compilation without a person ticking it; empty slots stay empty</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 421px;" data-block-id="s20b6">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 18px; text-align: left;"><p>Pilot: 29 analyses from 15 papers. The ontology is what makes agent output checkable: it says <em>which</em> slots must be filled and <em>what</em> a valid value is.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s20b7">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~70 s. Main message, part 2: we need AI to scale to the corpus, and the<br />
+ontology is what makes it better than throwing everything at AI. Mention that<br />
+the swarm runs on research-hosted models (Blablador), not a big budget.</p></aside>
+</section>
+<section data-id="s21" data-title="Backup: same data, different choice" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s21b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: same data, different choice</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s21b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 24px; text-align: left;"><table>
+<thead>
+<tr>
+<th>Analyses (shared data)</th>
+<th>Recorded difference</th>
+<th>Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DESI DR1 BAO + CMB: Plik → CamSpec</td>
+<td>high-ℓ likelihood (and Planck processing)</td>
+<td>H<sub>0</sub> 67.97 → 67.73 (−0.24)</td>
+</tr>
+<tr>
+<td>SPT-3G + ACT + Planck: preprint vs published</td>
+<td>data/likelihood version</td>
+<td>H<sub>0</sub> 67.24 ± 0.35 → 67.19 ± 0.38</td>
+</tr>
+<tr>
+<td>TDCOSMO 2025: arXiv v2 vs published</td>
+<td>analysis update</td>
+<td>H<sub>0</sub> 72.1 → 71.6</td>
+</tr>
+<tr>
+<td>P-ACT + lensing + DESI DR1: ΛCDM vs EDE</td>
+<td>model</td>
+<td>H<sub>0</sub> 68.22 ± 0.36 → 69.9 +0.8/−1.5</td>
+</tr>
+<tr>
+<td>DES SN + DESI DR2 + CMB: original vs recalibrated</td>
+<td>SN calibration</td>
+<td>w<sub>0</sub>w<sub>a</sub> preference 4.2σ → 3.2σ</td>
+</tr>
+
+</tbody>
+</table>
+<div class="rule">
+<p>These pairs illustrate sensitivity to specific choices. They do not establish a universal uncertainty floor.</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 598px;" data-block-id="s21b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 14px; text-align: left;"><p><span class="prelim">Rows from the first-pass compilation; to be rechecked against the papers before the talk.</span></p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s21b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~90 s. The scientific content of the talk. State how many pairs it rests on.<br />
+Only show the headline floor number if at least ~10 strict pairs exist after<br />
+the data freeze; otherwise show the table and say "this is what we can measure<br />
+once the compilation grows".</p></aside>
+</section>
+<section data-id="s23" data-title="Backup: why OWL cannot hold the tension threshold" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s23b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: why OWL cannot hold the tension threshold</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s23b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>OWL reasons about classes and relations, not arithmetic: "Nσ ≥ 2" is not expressible</li>
+<li>So <em>in tension with</em> is <strong>derived by a declared rule</strong> (a SPARQL query) from stored tension metrics, and recorded with its method and threshold</li>
+<li>Symmetric, not transitive: A–B and B–C in tension says nothing about A–C</li>
+<li>An earlier, agent-written version declared it transitive; the reasoner then "found" a DES Y3–KiDS tension (really 0.6σ). Every validator was green; only a cosmologist caught it</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s23b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>Good answer to "what does the ontology actually do?" and "can't the AI just do it?".</p></aside>
+</section>
+<section data-id="s24" data-title="Backup: why not just a YAML file or a database?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s24b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: why not just a YAML file or a database?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s24b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li>YAML and SQL can encode the same comparisons. The shared definitions are what others can reuse.</li>
+<li>Recorded observational overlap is symmetric. It does not follow transitively through a third dataset.</li>
+<li>Alignment with W3C PROV: provenance tools understand the graph without knowing cosmology</li>
+<li>In practice: I <strong>keep the YAML</strong> (easy to edit) and <strong>generate the graph</strong> from it</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s24b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s25" data-title="Backup: who fills it in?" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s25b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: who fills it in?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 120px;" data-block-id="s25b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><ul>
+<li><strong>Today</strong>: me, with agents proposing and a validator checking every number against the paper text</li>
+<li><strong>Soon</strong>: samplers export the record at analysis time (input file → graph), so nobody types it</li>
+<li><strong>Community</strong>: authors check their own rows; disagreements become issues, not footnotes</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s25b4">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s26" data-title="Backup: taxonomy before ontology" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s26b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: taxonomy before ontology</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s26b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>What is "the CMB"?</strong></p>
+<ul>
+<li>Spectra: TT, TE, EE; lensing (QE, MUSE)</li>
+<li>Experiment and release: Planck PR3/PR4, ACT DR6, SPT-3G D1, SO LAT</li>
+<li>Likelihood: Plik, CamSpec, HiLLiPoP; low-ℓ: lowE, SRoll2</li>
+<li>Foreground model, mask, ℓ-range</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s26b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><p><strong>What is a model?</strong></p>
+<ul>
+<li>Class, as in the Hubble World Cup: early-time, late-time, both</li>
+<li>Extra free parameters beyond ΛCDM</li>
+<li>Does it nest ΛCDM?</li>
+<li>Which data products it was fitted to</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 425px;" data-block-id="s26b5">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="rule">
+<p>Agree the words first (taxonomy), then the relations (ontology). Once "number of extra parameters" is a property, Occam's razor is a sort order.</p>
+</div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s26b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s27" data-title="Backup: one published result, unfolded" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s27b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: one published result, unfolded</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 64px; top: 120px;" data-block-id="s27b3">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p><strong>DESI DR2 BAO + BBN</strong> · arXiv:2503.14738, Eq. 19 / Table V</p>
+<p><strong>H<sub>0</sub> = 68.51 ± 0.58</strong> km/s/Mpc (posterior mean)</p>
+<ul>
+<li>Model: flat ΛCDM, Σm<sub>ν</sub> = 0.06 eV fixed</li>
+<li>Data products: DESI DR2 BAO</li>
+<li>External prior: ω<sub>b</sub> = 0.02218 ± 0.00055 from BBN (Eq. 14)</li>
+<li>Codes: CAMB, Cobaya</li>
+</ul></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 560px; height: auto; left: 654px; top: 120px;" data-block-id="s27b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 26px; text-align: left;"><div class="sh-box"><p>Everything on this card is <strong>in the paper</strong>.</p>
+<p>None of it is <strong>queryable</strong> today.</p>
+<p>Once it is, "all H<sub>0</sub> in flat ΛCDM that used no CMB data and no CMB-derived prior" is a query, not a week of reading.</p></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s27b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~45 s. This is exactly the record card the explorer shows when you click a<br />
+point. Use it as the bridge to the live demo.</p></aside>
+</section>
+<section data-id="s28" data-title="Backup: one result as a research object" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s28b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: one result as a research object</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 731px; height: 470px; left: 273px; top: 120px;" data-block-id="s28b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/novacrate-walk-1-constraint.png" alt="w:900" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 605px;" data-block-id="s28b4">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 14px; text-align: left;"><p>The same constraint packaged as an RO-Crate: input file, chains and README in one package a machine can read. This is what a pipeline would export so the compilation does not have to be typed by hand. Collaborations that already plan to release chains and masks (SO LAT) are one convention away from this.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s28b5">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+</section>
+<section data-id="s29" data-title="Backup: one comparison, eight answers" data-background-color="#ffffff">
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 64px; top: 40px;" data-block-id="s29b2">
+    <div class="sl-block-content" style="z-index: 10; color: #00549F; font-size: 40px; text-align: left;"><b>Backup: one comparison, eight answers</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 635px; height: 416px; left: 630px; top: 122px;" data-block-id="s29b3">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/spt-desi-consistency.png" alt="Backup: one comparison, eight answers" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 521px; height: auto; left: 64px; top: 120px;" data-block-id="s29b4">
+    <div class="sl-block-content sh-body" style="z-index: 10; color: #1F1F1F; font-size: 22px; text-align: left;"><p>"Is the CMB consistent with DESI BAO in ΛCDM?", asked on Monday with the newest CMB data:</p>
+<ul>
+<li>The answer runs from <strong>2.0σ to 3.7σ</strong> depending on which CMB experiments are combined</li>
+<li>Swapping the lensing reconstruction (MUSE → QE) moves CMB-SPA <strong>2.8σ → 2.1σ</strong></li>
+<li>The prior on τ moves it by <strong>~0.4σ</strong></li>
+<li>
+<p>Pass or fail is set by a <strong>3σ threshold</strong>: itself a choice</p>
+</li>
+<li>
+<p>Each of these choices can be stored as a relation in the graph</p>
+</li>
+</ul></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 521px; height: auto; left: 64px; top: 571px;" data-block-id="s29b5">
+    <div class="sl-block-content sh-caption" style="z-index: 10; color: #666666; font-size: 13px; text-align: left;"><p>Values as shown in Monday's SPT-3G talk (Camphuis et al., SPT collaboration 2026); to be checked against the paper.</p></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 64px; top: 680px;" data-block-id="s29b6">
+    <div class="sl-block-content" style="z-index: 10; color: #999999; font-size: 14px; text-align: left;">Towards the Ontology of Cosmology · CosmoGold, IAP Paris, 18 Dec 2026</div>
+  </div>
+  <aside class="notes"><p>~60 s.</p>
+<ul>
+<li>Credit the SPT speaker by name.</li>
+<li>The spread across combinations (1.7σ) is comparable to the tensions being discussed.</li>
+</ul></aside>
+</section>
+
+</div></div>
+<script>
+var SLConfig = {"deck": {"id": 1, "slug": "cosmogold-2026-12-18", "title": "Towards the Ontology of Cosmology", "description": "CosmoGold 2026, IAP Paris, 18 Dec 2026", "width": 1280, "height": 720, "margin": 0.05, "notes": {}, "theme_font": "montserrat", "font_typekit": null, "font_google": null, "user": {"username": "santiagocasas", "name": "Santiago Casas"}}, "theme": {"font_typekit": null, "font_google": null}};
+SLConfig.fonts_url = 'lib/fonts/';
+</script>
+<script src="lib/reveal.js"></script>
+<script src="lib/reveal-plugins.js"></script>
+<script src="lib/offline.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280, height: 720, margin: 0.05,
+  hash: true, controls: true, progress: true, mouseWheel: false,
+  showNotes: false, slideNumber: true, fragmentInURL: true,
+  autoSlide: 0, autoSlideStoppable: true,
+  autoAnimateMatcher: SL.deck.AutoAnimate.matcher,
+  center: false, shuffle: false, loop: false, rtl: false,
+  navigationMode: 'default', transition: 'slide', backgroundTransition: 'slide',
+  highlight: { escapeHTML: false },
+  plugins: [ RevealZoom, RevealNotes, RevealMarkdown, RevealHighlight ]
+});
+</script>
+</body></html>

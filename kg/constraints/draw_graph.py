@@ -1,6 +1,7 @@
 """Draw the analysis-dataset structure of the knowledge graph.
 
     python kg/constraints/draw_graph.py     # writes docs/kg-h0-w0wa.png
+    python kg/constraints/draw_graph.py --output docs/figures/analysis-map.svg docs/figures/analysis-map.pdf
 
 Reads the Turtle produced by build_graph.py (not the YAML), so the picture is
 a picture of the graph. Analyses are boxes, coloured by assumed model; data
@@ -9,6 +10,7 @@ Layout by Graphviz neato.
 """
 from __future__ import annotations
 
+import argparse
 import pathlib
 import subprocess
 
@@ -52,6 +54,13 @@ def wrap(label: str, width: int = 22) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", nargs="+", type=pathlib.Path,
+                        default=[ROOT / "docs" / "kg-h0-w0wa.png"],
+                        help="Output paths ending in .png, .svg or .pdf")
+    args = parser.parse_args()
+    if any(path.suffix.lower() not in {".png", ".svg", ".pdf"} for path in args.output):
+        parser.error("Choose .png, .svg or .pdf for each output")
     g = Graph().parse(HERE / "h0_w0wa.ttl")
     use_count: dict = {}
     for _, _, ds in g.triples((None, PROV.used, None)):
@@ -101,12 +110,11 @@ def main() -> None:
     )
     out.append("}")
 
-    dot = HERE / "h0_w0wa.dot"
-    dot.write_text("\n".join(out))
-    png = ROOT / "docs" / "kg-h0-w0wa.png"
-    subprocess.run(["neato", "-Tpng", str(dot), "-o", str(png)], check=True)
-    dot.unlink()
-    print(png)
+    command = ["neato"]
+    for path in args.output:
+        command.extend(["-T" + path.suffix[1:].lower(), "-o", str(path)])
+    subprocess.run(command, input="\n".join(out), text=True, check=True)
+    print(*args.output, sep="\n")
 
 
 if __name__ == "__main__":

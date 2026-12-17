@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html class="sl-root decks export offline loaded"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, minimal-ui">
+<meta charset="utf-8">
+<title>Towards the Ontology of Cosmology</title>
+<meta name="description" content="CosmoGold · IAP Paris, 18 December 2026">
+<link rel="stylesheet" type="text/css" href="lib/offline-v2.css">
+<style>
+.reveal .sl-block .sl-block-content { font-family: Montserrat, Helvetica, sans-serif; line-height: 1.35; }
+.reveal .sl-block[data-block-type="text"] ul, .reveal .sl-block[data-block-type="text"] ol
+  { margin: 0; padding-left: 1.2em; }
+.reveal .sl-block[data-block-type="text"] li { margin-bottom: 0.3em; }
+.reveal .sl-block[data-block-type="text"] p { margin: 0 0 0.45em 0; }
+.reveal .sl-block-content h3 { font-size: 1em; margin: 0 0 0.3em 0; color: #00549f; }
+.reveal .sl-block-content table { border-collapse: collapse; width: 100%; font-size: 0.82em;
+  border-top: 2px solid #172d47; border-bottom: 2px solid #172d47; }
+.reveal .sl-block-content th, .reveal .sl-block-content td { padding: 5px 12px; text-align: left; vertical-align: top; }
+.reveal .sl-block-content thead th { border-bottom: 1px solid #172d47; color: #00549f; font-weight: 700; }
+.reveal .sl-block-content code { font-family: "Courier New", monospace; font-size: 0.88em; background: #f2f4f7; padding: 0 4px; border-radius: 3px; }
+.reveal .sl-block-content pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px 14px;
+  font-size: 0.62em; line-height: 1.35; white-space: pre-wrap; word-break: break-all; overflow: hidden; margin: 0 0 0.5em 0; text-align: left; box-shadow: none; width: auto; }
+.reveal .sl-block-content pre code { background: none; padding: 0; font-size: 1em; }
+.reveal .sl-block-content blockquote { margin: 0 0 0.5em 0; padding: 4px 18px; border-left: 4px solid #ccc;
+  color: #444; font-style: italic; width: auto; background: none; box-shadow: none; }
+.reveal .sl-block-content .rule { border-left: 5px solid #00549f; padding-left: 22px; }
+.reveal .sl-block-content .sh-box { border: 2px solid #ddd; border-radius: 10px; padding: 12px 18px; }
+.reveal .sl-block-content .prelim { color: #b5470b; font-weight: bold; }
+.reveal .sl-block-content .small { font-size: 0.72em; }
+.reveal .sl-block-content .tiny { font-size: 0.58em; color: #506981; }
+.reveal .sl-block-content kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 5px; font-size: 0.85em; }
+</style>
+</head>
+<body class="reveal-viewport theme-font-montserrat theme-color-white-blue">
+<div class="reveal"><div class="slides">
+
+<section data-id="cg01" data-title="Towards the Ontology of Cosmology" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg01b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg01b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>COSMOGOLD 2026    /    IAP PARIS    /    18 DECEMBER</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg01b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Towards the Ontology of Cosmology</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg01b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg01b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Santiago Casas   ·   TTK, RWTH Aachen University   ·   New numerical methods for cosmology</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg01b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>01</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 61px; top: 131px;" data-block-id="cg01b7">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 28px; text-align: left;">Making parameter inference and tensions machine-actionable</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 62px; top: 247px;" data-block-id="cg01b8">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 22px; text-align: left;">PLANCK LEGACY ARCHIVE   /   2018   /   p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 299px;" data-block-id="cg01b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 36px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_plikHM_TTTEEE_lowl_lowE_lensing_<b style="color:#006d65">post_BAO</b></span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 84px; height: 6px; left: 61px; top: 375px;" data-block-id="cg01b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 84 6"><rect class="shape-element" x="0" y="0" width="84" height="6" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 415px;" data-block-id="cg01b11">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 39px; text-align: left;"><b>What does the word “post” buy us?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 61px; top: 552px;" data-block-id="cg01b12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;">Santiago Casas   ·   RWTH Aachen University</div>
+  </div>
+<aside class="notes">Put the chain name on screen before introducing the software. Ask: if I ask you for Planck plus BAO, would you ask me where I put the word post? Give people a moment. We already have a remarkably good language for specifying analyses. What would it take to ask questions in that language across releases?</aside></section>
+<section data-id="cg02" data-title="Which one is “Planck + lensing + BAO”?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg02b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg02b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>01    /    THE ARCHIVE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg02b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Which one is “Planck + lensing + BAO”?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg02b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg02b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   pp. 27, 106, 261</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg02b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>02</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 62px; top: 162px;" data-block-id="cg02b7">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">All three use <span style="font-family:DejaVu Sans Mono,monospace">plikHM_TTTEEE_lowl_lowE</span>. What follows?</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 138px; height: auto; left: 71px; top: 246px;" data-block-id="cg02b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>PDF</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 268px; height: auto; left: 221px; top: 246px;" data-block-id="cg02b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Model tag</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 353px; height: auto; left: 501px; top: 246px;" data-block-id="cg02b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>In the sample</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 866px; top: 246px;" data-block-id="cg02b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>After sampling</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 290px;" data-block-id="cg02b12">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 138px; height: auto; left: 71px; top: 300px;" data-block-id="cg02b13">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 268px; height: auto; left: 221px; top: 300px;" data-block-id="cg02b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 353px; height: auto; left: 501px; top: 300px;" data-block-id="cg02b15">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">lensing</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 866px; top: 300px;" data-block-id="cg02b16">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b><span style="font-family:DejaVu Sans Mono,monospace">BAO</span></b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 365px;" data-block-id="cg02b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 138px; height: auto; left: 71px; top: 375px;" data-block-id="cg02b18">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">p. 106</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 268px; height: auto; left: 221px; top: 375px;" data-block-id="cg02b19">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_mnu</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 353px; height: auto; left: 501px; top: 375px;" data-block-id="cg02b20">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">lensing  BAO</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 866px; top: 375px;" data-block-id="cg02b21">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b><span style="font-family:DejaVu Sans Mono,monospace">—</span></b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 440px;" data-block-id="cg02b22">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 138px; height: auto; left: 71px; top: 450px;" data-block-id="cg02b23">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">p. 261</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 268px; height: auto; left: 221px; top: 450px;" data-block-id="cg02b24">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_omegak</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 353px; height: auto; left: 501px; top: 450px;" data-block-id="cg02b25">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">BAO</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 866px; top: 450px;" data-block-id="cg02b26">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b><span style="font-family:DejaVu Sans Mono,monospace">lensing</span></b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg02b27">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg02b28">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>The final data tags match. The model and the sampling history differ.</b></div>
+  </div>
+<aside class="notes">All three. These are real headings, with the shared CMB prefix factored out. Read the tags left to right. In the first row BAO comes after sampling. In the second both are sampled. In the third lensing comes last. The models differ too. These are not controlled reruns of one model. How would we retrieve the whole family without losing those distinctions?</aside></section>
+<section data-id="cg03" data-title="Planck already has a language" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg03b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg03b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>02    /    FROM CONVENTION TO ONTOLOGY</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg03b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Planck already has a language</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg03b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg03b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">ESA · Planck Legacy Archive, Cosmological Parameters, rev. 14657   ·   CosmoMC batch3/BAO.ini</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg03b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>03</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 12px; height: 91px; left: 60px; top: 162px;" data-block-id="cg03b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 12 91"><rect class="shape-element" x="0" y="0" width="12" height="91" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 245px; height: auto; left: 96px; top: 186px;" data-block-id="cg03b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 26px; text-align: left;"><b>Glossary</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 440px; height: auto; left: 345px; top: 183px;" data-block-id="cg03b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;"><b>BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 431px; height: auto; left: 789px; top: 187px;" data-block-id="cg03b10">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 21px; text-align: left;">Baryon acoustic oscillations</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 12px; height: 91px; left: 60px; top: 282px;" data-block-id="cg03b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 12 91"><rect class="shape-element" x="0" y="0" width="12" height="91" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 245px; height: auto; left: 96px; top: 306px;" data-block-id="cg03b12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 26px; text-align: left;"><b>Taxonomy</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 440px; height: auto; left: 345px; top: 303px;" data-block-id="cg03b13">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;"><b>BAO → distance probes</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 431px; height: auto; left: 789px; top: 307px;" data-block-id="cg03b14">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 21px; text-align: left;">Classify the observable</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 12px; height: 91px; left: 60px; top: 402px;" data-block-id="cg03b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 12 91"><rect class="shape-element" x="0" y="0" width="12" height="91" fill="#A44018"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 245px; height: auto; left: 96px; top: 426px;" data-block-id="cg03b16">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 26px; text-align: left;"><b>Ontology</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 440px; height: auto; left: 345px; top: 423px;" data-block-id="cg03b17">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;"><b>BAO → three likelihoods</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 431px; height: auto; left: 789px; top: 427px;" data-block-id="cg03b18">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 21px; text-align: left;">BOSS DR12 consensus, MGS, 6dFGS</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg03b19">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg03b20">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Ask which BOSS release a chain used, even when its name only says BAO.</b></div>
+  </div>
+<aside class="notes">Credit the Planck and CosmoMC teams. Start with the archive’s own 2018 vocabulary. Twenty short names are a glossary. A taxonomy groups BAO measurements as distance probes. For inference I also need the relationship between the tag, likelihoods, observations and release. BAO in the 2015 grid used DR11; in 2018 the BOSS component is DR12. The tag is stable; its referent changes.</aside></section>
+<section data-id="cg04" data-title="A constraint belongs to an analysis" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg04b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg04b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>03    /    COSMOONTO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg04b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>A constraint belongs to an analysis</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg04b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg04b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   p. 27, §2.18, H₀ row   ·   arrows show relationships</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg04b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>04</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 325px; height: 116px; left: 60px; top: 168px;" data-block-id="cg04b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 325 116"><rect class="shape-element" x="0" y="0" width="325" height="116" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 293px; height: auto; left: 77px; top: 185px;" data-block-id="cg04b8">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>H₀ constraint</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 293px; height: auto; left: 77px; top: 233px;" data-block-id="cg04b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">67.66 ± 0.42  ·  68%</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 310px; height: 116px; left: 482px; top: 168px;" data-block-id="cg04b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 310 116"><rect class="shape-element" x="0" y="0" width="310" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 278px; height: auto; left: 499px; top: 185px;" data-block-id="cg04b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>Inference run</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 278px; height: auto; left: 499px; top: 233px;" data-block-id="cg04b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">Planck 2018  ·  p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 328px; height: 116px; left: 892px; top: 168px;" data-block-id="cg04b13">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 328 116"><rect class="shape-element" x="0" y="0" width="328" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 296px; height: auto; left: 909px; top: 185px;" data-block-id="cg04b14">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>Model</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 296px; height: auto; left: 909px; top: 233px;" data-block-id="cg04b15">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">Flat ΛCDM</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 83px; height: auto; left: 393px; top: 196px;" data-block-id="cg04b16">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 39px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 83px; height: auto; left: 800px; top: 196px;" data-block-id="cg04b17">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 39px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 540px; height: auto; left: 365px; top: 293px;" data-block-id="cg04b18">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 23px; text-align: center;">↓   uses this data combination</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 153px; left: 60px; top: 350px;" data-block-id="cg04b19">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 153"><rect class="shape-element" x="0" y="0" width="1160" height="153" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 700px; height: auto; left: 83px; top: 370px;" data-block-id="cg04b20">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 22px; text-align: left;"><b>Sampled likelihoods</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 690px; height: auto; left: 83px; top: 419px;" data-block-id="cg04b21">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 25px; text-align: left;">Plik TTTEEE + Commander + SimAll + lensing</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 398px; height: auto; left: 790px; top: 370px;" data-block-id="cg04b22">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 22px; text-align: left;"><b>Added by reweighting</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 398px; height: auto; left: 790px; top: 419px;" data-block-id="cg04b23">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 25px; text-align: left;">DR12 + MGS + 6dFGS</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg04b24">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg04b25">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Trace the value back to a page, a model and the role of each input.</b></div>
+  </div>
+<aside class="notes">Start at the number and follow its provenance. A constraint has a parameter, statistic and interval. The inference process assumes a model and uses likelihoods, priors and data products. These are typed links, not a string search. We retain the paper coordinate. The graph records what was reported, not a rerun of the posterior.</aside></section>
+<section data-id="cg05" data-title="How many analyses are in the table?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg05b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg05b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>04    /    RECONSTRUCTING THE GRID</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg05b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>How many analyses are in the table?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg05b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg05b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   pp. 10–341   ·   counts from published headings, not chain files</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg05b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>05</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 745px; height: 390px; left: 60px; top: 143px;" data-block-id="cg05b7">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/grid.svg" alt="One square per table grouped by model" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 366px; height: auto; left: 846px; top: 145px;" data-block-id="cg05b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 48px; text-align: left;"><b>332 tables</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 355px; height: auto; left: 848px; top: 219px;" data-block-id="cg05b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 23px; text-align: left;">18 model configurations</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 23px; height: 23px; left: 850px; top: 305px;" data-block-id="cg05b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 23 23"><rect class="shape-element" x="0" y="0" width="23" height="23" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 887px; top: 300px;" data-block-id="cg05b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 23px; text-align: left;"><b>72</b> primary</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 23px; height: 23px; left: 850px; top: 363px;" data-block-id="cg05b12">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 23 23"><rect class="shape-element" x="0" y="0" width="23" height="23" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 887px; top: 358px;" data-block-id="cg05b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 23px; text-align: left;"><b>98</b> reweighted only</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 23px; height: 23px; left: 850px; top: 421px;" data-block-id="cg05b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 23 23"><rect class="shape-element" x="0" y="0" width="23" height="23" fill="#A44018"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 887px; top: 416px;" data-block-id="cg05b15">
+    <div class="sl-block-content" style="z-index: 10; color: #A44018; font-size: 23px; text-align: left;"><b>162</b> include a filter</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 365px; height: auto; left: 848px; top: 478px;" data-block-id="cg05b16">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 18px; text-align: left;">One square per published table</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg05b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg05b18">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Every one of the 260 post-processed tables links to a primary heading.</b></div>
+  </div>
+<aside class="notes">Each page is a table. Split at post. Every one of the 260 post-processed headings has a corresponding source heading in this PDF. There are 72 distinct primary headings, not 72 statistically independent experiments. Restrict the claim to this baseline PDF, not all Planck products. The many-to-one relation is useful for finding matched comparisons.</aside></section>
+<section data-id="cg06" data-title="The word “post” hides two operations" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg06b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg06b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>05    /    PROVENANCE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg06b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>The word “post” hides two operations</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg06b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg06b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   pp. 26, 27, 30, 31   ·   CosmoMC zre_importance.filter</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg06b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>06</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 123px; height: auto; left: 71px; top: 170px;" data-block-id="cg06b7">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Page</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 206px; top: 170px;" data-block-id="cg06b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Suffix</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 348px; height: auto; left: 561px; top: 170px;" data-block-id="cg06b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Operation</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 921px; top: 170px;" data-block-id="cg06b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>H₀  [km s⁻¹ Mpc⁻¹]</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 123px; height: auto; left: 71px; top: 234px;" data-block-id="cg06b11">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">26</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 206px; top: 234px;" data-block-id="cg06b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">—</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 348px; height: auto; left: 561px; top: 234px;" data-block-id="cg06b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Primary</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 921px; top: 234px;" data-block-id="cg06b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.36 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 123px; height: auto; left: 71px; top: 304px;" data-block-id="cg06b15">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 206px; top: 304px;" data-block-id="cg06b16">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">BAO</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 348px; height: auto; left: 561px; top: 304px;" data-block-id="cg06b17">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Reweight</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 921px; top: 304px;" data-block-id="cg06b18">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.66 ± 0.42</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 123px; height: auto; left: 71px; top: 374px;" data-block-id="cg06b19">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">30</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 206px; top: 374px;" data-block-id="cg06b20">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">zre6p5</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 348px; height: auto; left: 561px; top: 374px;" data-block-id="cg06b21">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Filter</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 921px; top: 374px;" data-block-id="cg06b22">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.38 ± 0.53</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 123px; height: auto; left: 71px; top: 444px;" data-block-id="cg06b23">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">31</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 343px; height: auto; left: 206px; top: 444px;" data-block-id="cg06b24">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">BAO_zre6p5</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 348px; height: auto; left: 561px; top: 444px;" data-block-id="cg06b25">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Reweight + filter</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 921px; top: 444px;" data-block-id="cg06b26">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.67 ± 0.41</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg06b27">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg06b28">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>162 tables include a redshift cut. A prior can look like a dataset tag.</b></div>
+  </div>
+<aside class="notes">The same primary heading has several descendants. A likelihood changes weights. A hard cut keeps samples above a threshold. A cut can be written as zero–one weighting, but it does not add a new observation. The grid applies zrei ≥ 6.5; the archive uses the shorthand greater than 6.5. Of 260 descendants, 66 have just the cut, 96 have both and 98 have only a reweighting step.</aside></section>
+<section data-id="cg07" data-title="One query finds four routes" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg07b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg07b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>06    /    QUERY THE GRAPH</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg07b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>One query finds four routes</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg07b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg07b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">CosmoOnto · kg/pla/page27.rq   ·   exact component-set equality, including explicit priors</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg07b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>07</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 61px; top: 151px;" data-block-id="cg07b7">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 25px; text-align: left;">Match the final components of p. 27, then ask when each entered.</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 63px; top: 225px;" data-block-id="cg07b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 24px; text-align: left;">Both in the primary fit</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 475px; top: 225px;" data-block-id="cg07b9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 558px; top: 225px;" data-block-id="cg07b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 641px; top: 225px;" data-block-id="cg07b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 175px; height: auto; left: 1005px; top: 222px;" data-block-id="cg07b12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>3</b> models</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 63px; top: 297px;" data-block-id="cg07b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Add BAO afterwards</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 475px; top: 297px;" data-block-id="cg07b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 558px; top: 297px;" data-block-id="cg07b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 641px; top: 297px;" data-block-id="cg07b16">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 724px; top: 297px;" data-block-id="cg07b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 175px; height: auto; left: 1005px; top: 294px;" data-block-id="cg07b18">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>4</b> models</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 63px; top: 369px;" data-block-id="cg07b19">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 24px; text-align: left;">Add lensing afterwards</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 475px; top: 369px;" data-block-id="cg07b20">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 558px; top: 369px;" data-block-id="cg07b21">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 641px; top: 369px;" data-block-id="cg07b22">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 724px; top: 369px;" data-block-id="cg07b23">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 175px; height: auto; left: 1005px; top: 366px;" data-block-id="cg07b24">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>4</b> models</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 63px; top: 441px;" data-block-id="cg07b25">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 24px; text-align: left;">Add both afterwards</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 475px; top: 441px;" data-block-id="cg07b26">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 558px; top: 441px;" data-block-id="cg07b27">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 641px; top: 441px;" data-block-id="cg07b28">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 724px; top: 441px;" data-block-id="cg07b29">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 807px; top: 441px;" data-block-id="cg07b30">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 72px; height: 36px; left: 890px; top: 441px;" data-block-id="cg07b31">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 72 36"><rect class="shape-element" x="0" y="0" width="72" height="36" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 175px; height: auto; left: 1005px; top: 438px;" data-block-id="cg07b32">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>6</b> models</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg07b33">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg07b34">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>17 matching models   →   4 with the same BAO update as flat ΛCDM</b></div>
+  </div>
+<aside class="notes">Take page 27 as the reference. Require no missing component and no extra component. Then restore stage information. This finds 17 model configurations, but only four put lensing in the primary fit and add just BAO later. These route counts are a feature of this grid. We cannot measure an algorithmic effect by comparing different models.</aside></section>
+<section data-id="cg08" data-title="How far does BAO move H₀?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg08b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg08b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>07    /    FOUR MATCHED UPDATES</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg08b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>How far does BAO move H₀?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg08b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg08b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   pp. 26–27, 62–63, 282–283, 246–247   ·   central values, km s⁻¹ Mpc⁻¹</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg08b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>08</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 60px; top: 148px;" data-block-id="cg08b7">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 23px; text-align: left;">Plik TTTEEE + low-ℓ T and E + lensing   →   reweight by the 2018 BAO bundle</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 303px; height: auto; left: 71px; top: 218px;" data-block-id="cg08b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Model</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 273px; height: auto; left: 386px; top: 218px;" data-block-id="cg08b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>Primary H₀</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 258px; height: auto; left: 671px; top: 218px;" data-block-id="cg08b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>With BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 253px; height: auto; left: 941px; top: 218px;" data-block-id="cg08b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: left;"><b>ΔH₀</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 303px; height: auto; left: 71px; top: 275px;" data-block-id="cg08b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">Flat ΛCDM</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 273px; height: auto; left: 386px; top: 275px;" data-block-id="cg08b13">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.36 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 258px; height: auto; left: 671px; top: 275px;" data-block-id="cg08b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.66 ± 0.42</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 253px; height: auto; left: 941px; top: 275px;" data-block-id="cg08b15">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>+0.30</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 2px; height: 38px; left: 1060px; top: 272px;" data-block-id="cg08b16">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 2 38"><rect class="shape-element" x="0" y="0" width="2" height="38" fill="#506981"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 132px; height: 16px; left: 1060px; top: 283px;" data-block-id="cg08b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 132 16"><rect class="shape-element" x="0" y="0" width="132" height="16" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 55px; left: 60px; top: 330px;" data-block-id="cg08b18">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 55"><rect class="shape-element" x="0" y="0" width="1160" height="55" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 303px; height: auto; left: 71px; top: 340px;" data-block-id="cg08b19">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">+ A<sub>L</sub> (smoothing)</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 273px; height: auto; left: 386px; top: 340px;" data-block-id="cg08b20">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">68.16 ± 0.70</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 258px; height: auto; left: 671px; top: 340px;" data-block-id="cg08b21">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">68.15 ± 0.49</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 253px; height: auto; left: 941px; top: 340px;" data-block-id="cg08b22">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>−0.01</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 2px; height: 38px; left: 1060px; top: 337px;" data-block-id="cg08b23">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 2 38"><rect class="shape-element" x="0" y="0" width="2" height="38" fill="#506981"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 4px; height: 16px; left: 1056px; top: 348px;" data-block-id="cg08b24">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 4 16"><rect class="shape-element" x="0" y="0" width="4" height="16" fill="#A44018"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 303px; height: auto; left: 71px; top: 405px;" data-block-id="cg08b25">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">+ r</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 273px; height: auto; left: 386px; top: 405px;" data-block-id="cg08b26">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.40 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 258px; height: auto; left: 671px; top: 405px;" data-block-id="cg08b27">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.69 ± 0.43</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 253px; height: auto; left: 941px; top: 405px;" data-block-id="cg08b28">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>+0.29</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 2px; height: 38px; left: 1060px; top: 402px;" data-block-id="cg08b29">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 2 38"><rect class="shape-element" x="0" y="0" width="2" height="38" fill="#506981"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 127px; height: 16px; left: 1060px; top: 413px;" data-block-id="cg08b30">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 127 16"><rect class="shape-element" x="0" y="0" width="127" height="16" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 303px; height: auto; left: 71px; top: 470px;" data-block-id="cg08b31">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">+ running + r</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 273px; height: auto; left: 386px; top: 470px;" data-block-id="cg08b32">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.44 ± 0.54</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 258px; height: auto; left: 671px; top: 470px;" data-block-id="cg08b33">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">67.73 ± 0.43</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 253px; height: auto; left: 941px; top: 470px;" data-block-id="cg08b34">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>+0.29</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 2px; height: 38px; left: 1060px; top: 467px;" data-block-id="cg08b35">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 2 38"><rect class="shape-element" x="0" y="0" width="2" height="38" fill="#506981"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 127px; height: 16px; left: 1060px; top: 478px;" data-block-id="cg08b36">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 127 16"><rect class="shape-element" x="0" y="0" width="127" height="16" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg08b37">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg08b38">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>With A<sub>L</sub> free, the interval narrows even as the central value barely moves.</b></div>
+  </div>
+<aside class="notes">For each model compare a primary chain to its own BAO reweighting. In flat ΛCDM the central value increases by 0.30. With the phenomenological lensing smoothing amplitude free it hardly moves, although the uncertainty shrinks from 0.70 to 0.49. A lensing reconstruction likelihood is present in all four. This is not a detection of a dependence on A lens. These are rounded, correlated summaries, not significances.</aside></section>
+<section data-id="cg09" data-title="Which comparison is missing?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg09b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg09b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>08    /    QUERYING AN ABSENCE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg09b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Which comparison is missing?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg09b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg09b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   ΩK free, pp. 268 and 261   ·   all rows also use Plik TTTEEE + lowl + lowE</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg09b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>09</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 61px; top: 152px;" data-block-id="cg09b7">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;">Allow curvature. Request the same parent → BAO update.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 520px; height: 116px; left: 60px; top: 235px;" data-block-id="cg09b8">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 520 116"><rect class="shape-element" x="0" y="0" width="520" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 77px; top: 252px;" data-block-id="cg09b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>p. 268   ·   lensing in fit</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 77px; top: 300px;" data-block-id="cg09b10">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">63.6 +2.1 / −2.3</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 531px; height: 116px; left: 687px; top: 235px;" data-block-id="cg09b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 531 116"><rect class="shape-element" x="0" y="0" width="531" height="116" fill="#FAEEE6"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 499px; height: auto; left: 704px; top: 252px;" data-block-id="cg09b12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>lensing → post BAO</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 499px; height: auto; left: 704px; top: 300px;" data-block-id="cg09b13">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">No such heading in this PDF</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 100px; height: auto; left: 583px; top: 261px;" data-block-id="cg09b14">
+    <div class="sl-block-content" style="z-index: 10; color: #A44018; font-size: 44px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 520px; height: 116px; left: 60px; top: 385px;" data-block-id="cg09b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 520 116"><rect class="shape-element" x="0" y="0" width="520" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 77px; top: 402px;" data-block-id="cg09b16">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>p. 260   ·   BAO in fit</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 488px; height: auto; left: 77px; top: 450px;" data-block-id="cg09b17">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">67.88 ± 0.68</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 531px; height: 116px; left: 687px; top: 385px;" data-block-id="cg09b18">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 531 116"><rect class="shape-element" x="0" y="0" width="531" height="116" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 499px; height: auto; left: 704px; top: 402px;" data-block-id="cg09b19">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>p. 261   ·   post lensing</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 499px; height: auto; left: 704px; top: 450px;" data-block-id="cg09b20">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">67.86 ± 0.65</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 100px; height: auto; left: 583px; top: 410px;" data-block-id="cg09b21">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 44px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg09b22">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg09b23">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>The endpoint exists. The requested update path is absent.</b></div>
+  </div>
+<aside class="notes">Why is curvature absent from the previous slide? Page 268 has lensing in the primary run. Page 261 reaches the desired final data with the opposite operation: BAO in the fit, then post lensing. The two published summaries can still be compared, but one is not the BAO reweighting of the other. The gap is relative to the question and this PDF. Never infer that a chain cannot exist elsewhere.</aside></section>
+<section data-id="cg10" data-title="Across papers, even the baseline moves" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg10b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg10b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>09    /    A CROSS-RELEASE EXAMPLE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg10b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Across papers, even the baseline moves</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg10b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg10b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">DESI 2024 VI · arXiv:2404.03002, main + CamSpec appendix   /   DESI DR2 · arXiv:2503.14738v3, Table V</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg10b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>10</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 61px; top: 161px;" data-block-id="cg10b7">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;">DESI BAO + CMB, flat ΛCDM    ·    H₀  [km s⁻¹ Mpc⁻¹]</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 315px; height: auto; left: 71px; top: 248px;" data-block-id="cg10b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 22px; text-align: left;"><b>Selection</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 398px; top: 248px;" data-block-id="cg10b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 22px; text-align: left;"><b>DR1</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 294px; height: auto; left: 698px; top: 248px;" data-block-id="cg10b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 22px; text-align: left;"><b>DR2</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 201px; height: auto; left: 1004px; top: 248px;" data-block-id="cg10b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 22px; text-align: left;"><b>ΔH₀</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 315px; height: auto; left: 71px; top: 311px;" data-block-id="cg10b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">Main results</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 398px; top: 311px;" data-block-id="cg10b13">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">67.97 ± 0.38</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 294px; height: auto; left: 698px; top: 311px;" data-block-id="cg10b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">68.17 ± 0.28</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 201px; height: auto; left: 1004px; top: 311px;" data-block-id="cg10b15">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 26px; text-align: left;"><b>+0.20</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 300px; height: auto; left: 398px; top: 353px;" data-block-id="cg10b16">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 19px; text-align: left;">Plik</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 300px; height: auto; left: 698px; top: 353px;" data-block-id="cg10b17">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 19px; text-align: left;">CamSpec</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 315px; height: auto; left: 71px; top: 423px;" data-block-id="cg10b18">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">Match family</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 398px; top: 423px;" data-block-id="cg10b19">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">67.73 ± 0.36</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 294px; height: auto; left: 698px; top: 423px;" data-block-id="cg10b20">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;">68.17 ± 0.28</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 201px; height: auto; left: 1004px; top: 423px;" data-block-id="cg10b21">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 26px; text-align: left;"><b>+0.44</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 300px; height: auto; left: 398px; top: 465px;" data-block-id="cg10b22">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 19px; text-align: left;">CamSpec · appendix</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 300px; height: auto; left: 698px; top: 465px;" data-block-id="cg10b23">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 19px; text-align: left;">CamSpec</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg10b24">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg10b25">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Lensing code also changed. Neither difference isolates the BAO release.</b></div>
+  </div>
+<aside class="notes">Now leave the Planck archive. How much did DESI DR2 move H0 in flat ΛCDM with CMB? Using the main results gives +0.20. Retrieving the CamSpec alternative from the DR1 appendix gives +0.44 instead. The Planck and ACT lensing implementation also changed. Neither comparison isolates BAO. The ontology tells us what to hold fixed and which differences remain.</aside></section>
+<section data-id="cg11" data-title="When is a tension calculation justified?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg11b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg11b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>10    /    SHARED OBSERVATIONS</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg11b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>When is a tension calculation justified?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg11b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg11b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 VI · Table 2   /   DESI DR2 · Table V   /   illustrative Gaussian calculation only</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg11b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>11</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 550px; height: 116px; left: 60px; top: 157px;" data-block-id="cg11b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 550 116"><rect class="shape-element" x="0" y="0" width="550" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 518px; height: auto; left: 77px; top: 174px;" data-block-id="cg11b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>Planck 2018   ·   Plik PR3</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 518px; height: auto; left: 77px; top: 222px;" data-block-id="cg11b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">67.36 ± 0.54   ·   CMB + lensing</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 555px; height: 116px; left: 665px; top: 157px;" data-block-id="cg11b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 555 116"><rect class="shape-element" x="0" y="0" width="555" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 523px; height: auto; left: 682px; top: 174px;" data-block-id="cg11b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>DESI DR2   ·   CamSpec PR4</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 523px; height: auto; left: 682px; top: 222px;" data-block-id="cg11b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">68.17 ± 0.28   ·   BAO + CMB</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 60px; top: 310px;" data-block-id="cg11b13">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 33px; text-align: center;"><b>Var(ΔH₀) = Var(H₁) + Var(H₂) − 2 Cov(H₁, H₂)</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 60px; top: 403px;" data-block-id="cg11b14">
+    <div class="sl-block-content" style="z-index: 10; color: #A44018; font-size: 28px; text-align: center;">Assume zero covariance:   <b>1.33 σ</b>     ·     Shared Planck observations:   <b>review</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg11b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg11b16">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>The graph can flag a covariance question. It cannot supply the covariance.</b></div>
+  </div>
+<aside class="notes">A naive comparison of 67.36 and 68.17 gives 1.33 if we set the covariance to zero. But both inferences use Planck observations. Different likelihoods and release identifiers can mask the overlap. In a Gaussian approximation we need the covariance of the estimates. An overlap edge is a reason to investigate, not an estimate of covariance. Even no recorded overlap is not evidence of independence.</aside></section>
+<section data-id="cg12" data-title="What would we publish with a chain?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg12b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg12b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>11    /    RO-CRATE   ·   JOINT WEAK LENSING AND 21 CM INTENSITY MAPPING</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg12b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>What would we publish with a chain?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg12b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg12b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">CosmoOnto · ro-crate-metadata.json · #joint-lss-inference-run   /   illustrative files, no survey result</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg12b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>12</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 350px; height: 116px; left: 60px; top: 165px;" data-block-id="cg12b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 350 116"><rect class="shape-element" x="0" y="0" width="350" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 318px; height: auto; left: 77px; top: 182px;" data-block-id="cg12b8">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>Euclid weak lensing</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 318px; height: auto; left: 77px; top: 230px;" data-block-id="cg12b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">Shear correlations</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 350px; height: 116px; left: 60px; top: 318px;" data-block-id="cg12b10">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 350 116"><rect class="shape-element" x="0" y="0" width="350" height="116" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 318px; height: auto; left: 77px; top: 335px;" data-block-id="cg12b11">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 25px; text-align: left;"><b>SKAO 21 cm IM</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 318px; height: auto; left: 77px; top: 383px;" data-block-id="cg12b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">H I power spectrum</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 68px; height: auto; left: 415px; top: 262px;" data-block-id="cg12b13">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 42px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 356px; height: 269px; left: 490px; top: 165px;" data-block-id="cg12b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 356 269"><rect class="shape-element" x="0" y="0" width="356" height="269" fill="#EAF2FA"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 510px; top: 186px;" data-block-id="cg12b15">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 27px; text-align: left;"><b>Joint inference</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 510px; top: 247px;" data-block-id="cg12b16">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 22px; text-align: left;">Flat ΛCDM · CLASS<br>Gaussian likelihood<br>MCMC settings</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 320px; height: auto; left: 510px; top: 373px;" data-block-id="cg12b17">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 22px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">config/priors.yaml</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 68px; height: auto; left: 850px; top: 262px;" data-block-id="cg12b18">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 42px; text-align: center;">→</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 296px; height: 116px; left: 924px; top: 165px;" data-block-id="cg12b19">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 296 116"><rect class="shape-element" x="0" y="0" width="296" height="116" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 264px; height: auto; left: 941px; top: 182px;" data-block-id="cg12b20">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Samples</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 264px; height: auto; left: 941px; top: 230px;" data-block-id="cg12b21">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">chains.hdf5</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 296px; height: 116px; left: 924px; top: 318px;" data-block-id="cg12b22">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 296 116"><rect class="shape-element" x="0" y="0" width="296" height="116" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 264px; height: auto; left: 941px; top: 335px;" data-block-id="cg12b23">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Constraints</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 264px; height: auto; left: 941px; top: 383px;" data-block-id="cg12b24">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 20px; text-align: left;">Ωm  ·  σ₈  ·  S₈</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 61px; top: 472px;" data-block-id="cg12b25">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 23px; text-align: left;">Demo with placeholder data   ·   one JSON-LD record links inputs, settings and outputs.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg12b26">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg12b27">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Starting from S₈, which prior file and which two inputs produced it?</b></div>
+  </div>
+<aside class="notes">Switch from reconstructing Planck to producing a record at run time. This is the joint weak-lensing and 21 cm intensity-mapping demo from the abstract. Its survey products and outputs are placeholders. Ask which prior file produced an S8 result. The JSON-LD CreateAction connects both input summaries, the CLASS configuration, priors and sampler to the outputs. RO-Crate packages the files and identifiers; CosmoOnto supplies the domain relations. The same record could also point to a parent chain.</aside></section>
+<section data-id="cg13" data-title="Which parts can we automate today?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg13b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg13b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>12    /    A WORKING PROTOTYPE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg13b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Which parts can we automate today?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg13b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg13b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">CosmoOnto · 2018 baseline tables only   /   SHACL structure checks   /   local, reproducible queries</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg13b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>13</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 375px; height: auto; left: 60px; top: 173px;" data-block-id="cg13b7">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 65px; text-align: left;"><b>31,807</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 380px; height: auto; left: 60px; top: 275px;" data-block-id="cg13b8">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;"><b>table rows</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 385px; height: auto; left: 60px; top: 324px;" data-block-id="cg13b9">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 20px; text-align: left;">including nuisance terms</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 375px; height: auto; left: 452px; top: 173px;" data-block-id="cg13b10">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 65px; text-align: left;"><b>2,336</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 380px; height: auto; left: 452px; top: 275px;" data-block-id="cg13b11">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;"><b>two-sided intervals</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 385px; height: auto; left: 452px; top: 324px;" data-block-id="cg13b12">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 20px; text-align: left;">eight selected parameters</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 375px; height: auto; left: 844px; top: 173px;" data-block-id="cg13b13">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 65px; text-align: left;"><b>8</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 380px; height: auto; left: 844px; top: 275px;" data-block-id="cg13b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;"><b>H₀ lower limits</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 385px; height: auto; left: 844px; top: 324px;" data-block-id="cg13b15">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 20px; text-align: left;">kept outside σ calculations</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1160px; height: auto; left: 60px; top: 423px;" data-block-id="cg13b16">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 27px; text-align: left;">A parser reads cells. An agent proposes labels. A scientist checks the match.</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg13b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg13b18">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>A valid graph can still encode a wrong scientific assumption.</b></div>
+  </div>
+<aside class="notes">The values are read deterministically from the PDF layout, not generated by a language model. We keep raw tokens and bounding boxes. Only eight explicitly mapped symbols enter this numerical projection. Eight H0 lower limits are separate, not Gaussian points. Agents can suggest symbol mappings or missing provenance; a human must evaluate the science. Shapes check structure; they cannot establish scientific independence.</aside></section>
+<section data-id="cg14" data-title="What should travel with a number?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg14b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg14b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>13    /    TAKEAWAY</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg14b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>What should travel with a number?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg14b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg14b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Santiago Casas   ·   CosmoGold 2026   ·   IAP Paris   ·   18 December</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg14b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>14</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 800px; height: auto; left: 62px; top: 161px;" data-block-id="cg14b7">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 31px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">…_lensing_<b>post_BAO</b></span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 825px; height: auto; left: 62px; top: 260px;" data-block-id="cg14b8">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 30px; text-align: left;"><b>Which observations entered?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 825px; height: auto; left: 62px; top: 334px;" data-block-id="cg14b9">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 30px; text-align: left;"><b>Which assumptions were fixed?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 825px; height: auto; left: 62px; top: 408px;" data-block-id="cg14b10">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 30px; text-align: left;"><b>Which earlier result did we update?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="image" style="width: 246px; height: 246px; left: 913px; top: 162px;" data-block-id="cg14b11">
+    <div class="sl-block-content" style="z-index: 10;"><img data-src="img/explorer-qr.png" alt="Public H0 literature explorer" style="object-fit: contain; width: 100%; height: 100%;"></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 370px; height: auto; left: 850px; top: 425px;" data-block-id="cg14b12">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 21px; text-align: center;">H₀ literature explorer</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 390px; height: auto; left: 840px; top: 465px;" data-block-id="cg14b13">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">santicasas.space/cosmoonto/H0graph/</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg14b14">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg14b15">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Publish the parent analysis and the change alongside the constraint.</b></div>
+  </div>
+<aside class="notes">Return to the first question. The word post told us how to find four matched updates and one missing path. My request: when you publish a constraint, also publish its parent and what changed. Which relation would your pipeline need that our record misses? The QR is the separate public H0 literature explorer, not the new local Planck grid.</aside></section>
+<section data-id="cg15" data-title="All 17 models at the same endpoint" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg15b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg15b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>BACKUP    /    PARAMETER DEPENDENCE</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg15b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>All 17 models at the same endpoint</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg15b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg15b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">Planck 2018 · Cosmological Parameter Tables · 68% v2   ·   H₀ in km s⁻¹ Mpc⁻¹   ·   common final components; correlated results</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg15b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>15</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 395px; top: 153px;" data-block-id="cg15b7">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 369px; top: 596px;" data-block-id="cg15b8">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">62</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 497px; top: 153px;" data-block-id="cg15b9">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 471px; top: 596px;" data-block-id="cg15b10">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">64</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 599px; top: 153px;" data-block-id="cg15b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 573px; top: 596px;" data-block-id="cg15b12">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">66</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 701px; top: 153px;" data-block-id="cg15b13">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 675px; top: 596px;" data-block-id="cg15b14">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">68</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 803px; top: 153px;" data-block-id="cg15b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 777px; top: 596px;" data-block-id="cg15b16">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">70</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1px; height: 440px; left: 905px; top: 153px;" data-block-id="cg15b17">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 440"><rect class="shape-element" x="0" y="0" width="1" height="440" fill="#D7E1EC"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 52px; height: auto; left: 879px; top: 596px;" data-block-id="cg15b18">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 16px; text-align: center;">72</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 148px;" data-block-id="cg15b19">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 43px; height: 3px; left: 662px; top: 159px;" data-block-id="cg15b20">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 43 3"><rect class="shape-element" x="0" y="0" width="43" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 679px; top: 155px;" data-block-id="cg15b21">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 148px;" data-block-id="cg15b22">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.66 ± 0.42   ·   p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 174px;" data-block-id="cg15b23">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_Alens</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 50px; height: 3px; left: 684px; top: 185px;" data-block-id="cg15b24">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 50 3"><rect class="shape-element" x="0" y="0" width="50" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 704px; top: 181px;" data-block-id="cg15b25">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 174px;" data-block-id="cg15b26">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">68.15 ± 0.49   ·   p. 63</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 200px;" data-block-id="cg15b27">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_alpha1</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 48px; height: 3px; left: 662px; top: 211px;" data-block-id="cg15b28">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 48 3"><rect class="shape-element" x="0" y="0" width="48" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 682px; top: 207px;" data-block-id="cg15b29">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 200px;" data-block-id="cg15b30">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.73 +0.44 / −0.50   ·   p. 81</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 226px;" data-block-id="cg15b31">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_mnu</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 50px; height: 3px; left: 669px; top: 237px;" data-block-id="cg15b32">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 50 3"><rect class="shape-element" x="0" y="0" width="50" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 687px; top: 233px;" data-block-id="cg15b33">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 226px;" data-block-id="cg15b34">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.83 +0.53 / −0.46   ·   p. 106</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 252px;" data-block-id="cg15b35">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nnu</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 112px; height: 3px; left: 609px; top: 263px;" data-block-id="cg15b36">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 112 3"><rect class="shape-element" x="0" y="0" width="112" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 660px; top: 259px;" data-block-id="cg15b37">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 252px;" data-block-id="cg15b38">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.3 ± 1.1   ·   p. 142</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 278px;" data-block-id="cg15b39">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nnu_meffsterile</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 56px; height: 3px; left: 657px; top: 289px;" data-block-id="cg15b40">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 56 3"><rect class="shape-element" x="0" y="0" width="56" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 687px; top: 285px;" data-block-id="cg15b41">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 278px;" data-block-id="cg15b42">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.82 +0.41 / −0.69   ·   p. 166</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 304px;" data-block-id="cg15b43">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nnu_mnu</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 112px; height: 3px; left: 609px; top: 315px;" data-block-id="cg15b44">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 112 3"><rect class="shape-element" x="0" y="0" width="112" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 660px; top: 311px;" data-block-id="cg15b45">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 304px;" data-block-id="cg15b46">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.3 ± 1.1   ·   p. 183</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 330px;" data-block-id="cg15b47">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nnu_nrun</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 133px; height: 3px; left: 568px; top: 341px;" data-block-id="cg15b48">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 133 3"><rect class="shape-element" x="0" y="0" width="133" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 630px; top: 337px;" data-block-id="cg15b49">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 330px;" data-block-id="cg15b50">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">66.7 ± 1.3   ·   p. 189</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 356px;" data-block-id="cg15b51">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nnu_yhe</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 163px; height: 3px; left: 579px; top: 367px;" data-block-id="cg15b52">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 163 3"><rect class="shape-element" x="0" y="0" width="163" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 655px; top: 363px;" data-block-id="cg15b53">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 356px;" data-block-id="cg15b54">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.2 ± 1.6   ·   p. 205</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 382px;" data-block-id="cg15b55">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nrun</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 43px; height: 3px; left: 663px; top: 393px;" data-block-id="cg15b56">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 43 3"><rect class="shape-element" x="0" y="0" width="43" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 679px; top: 389px;" data-block-id="cg15b57">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 382px;" data-block-id="cg15b58">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.67 ± 0.42   ·   p. 221</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 408px;" data-block-id="cg15b59">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nrun_nrunrun</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 45px; height: 3px; left: 660px; top: 419px;" data-block-id="cg15b60">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 45 3"><rect class="shape-element" x="0" y="0" width="45" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 678px; top: 415px;" data-block-id="cg15b61">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 408px;" data-block-id="cg15b62">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.64 ± 0.44   ·   p. 229</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 434px;" data-block-id="cg15b63">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_nrun_r</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 44px; height: 3px; left: 665px; top: 445px;" data-block-id="cg15b64">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 44 3"><rect class="shape-element" x="0" y="0" width="44" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 682px; top: 441px;" data-block-id="cg15b65">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 434px;" data-block-id="cg15b66">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.73 ± 0.43   ·   p. 247</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 460px;" data-block-id="cg15b67">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_omegak</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 66px; height: 3px; left: 661px; top: 471px;" data-block-id="cg15b68">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 66 3"><rect class="shape-element" x="0" y="0" width="66" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 689px; top: 467px;" data-block-id="cg15b69">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 460px;" data-block-id="cg15b70">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.86 ± 0.65   ·   p. 261</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 486px;" data-block-id="cg15b71">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_r</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 44px; height: 3px; left: 663px; top: 497px;" data-block-id="cg15b72">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 44 3"><rect class="shape-element" x="0" y="0" width="44" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 680px; top: 493px;" data-block-id="cg15b73">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 486px;" data-block-id="cg15b74">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.69 ± 0.43   ·   p. 283</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 512px;" data-block-id="cg15b75">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_w</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 138px; height: 3px; left: 660px; top: 523px;" data-block-id="cg15b76">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 138 3"><rect class="shape-element" x="0" y="0" width="138" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 727px; top: 519px;" data-block-id="cg15b77">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 512px;" data-block-id="cg15b78">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">68.6 +1.3 / −1.4   ·   p. 299</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 538px;" data-block-id="cg15b79">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_w_wa</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 250px; height: 3px; left: 410px; top: 549px;" data-block-id="cg15b80">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 250 3"><rect class="shape-element" x="0" y="0" width="250" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 543px; top: 545px;" data-block-id="cg15b81">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 538px;" data-block-id="cg15b82">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">65.0 +2.2 / −2.7   ·   p. 315</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 321px; height: auto; left: 62px; top: 564px;" data-block-id="cg15b83">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_yhe</span></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 49px; height: 3px; left: 656px; top: 575px;" data-block-id="cg15b84">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 49 3"><rect class="shape-element" x="0" y="0" width="49" height="3" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 10px; height: 10px; left: 676px; top: 571px;" data-block-id="cg15b85">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10"><rect class="shape-element" x="0" y="0" width="10" height="10" fill="#006D65"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 272px; height: auto; left: 955px; top: 564px;" data-block-id="cg15b86">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 17px; text-align: left;">67.60 ± 0.48   ·   p. 337</div>
+  </div>
+<aside class="notes">Each point is a published summary with its 68% interval. The graph query selects by final components, without matching the workflow. The rows have different models and priors. Do not average them.</aside></section>
+<section data-id="cg16" data-title="One tag, two lensing likelihoods" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg16b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg16b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>BACKUP    /    DISAMBIGUATION</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg16b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>One tag, two lensing likelihoods</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg16b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg16b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">ESA · Cosmological Parameters, 2018 notes   /   CosmoMC settings_planck_2018.py</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg16b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>16</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 62px; top: 181px;" data-block-id="cg16b7">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 29px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_plikHM_TTTEEE_lowl_lowE_lensing</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 62px; top: 242px;" data-block-id="cg16b8">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;"><b>lensing.ini</b>   ·   Joint fit with CMB spectra</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 62px; top: 354px;" data-block-id="cg16b9">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 29px; text-align: left;"><span style="font-family:DejaVu Sans Mono,monospace">base_lensing_lenspriors_theta</span></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1150px; height: auto; left: 62px; top: 415px;" data-block-id="cg16b10">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 26px; text-align: left;"><b>lensonly.ini</b>   ·   Marginalised over theory CMB spectra</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg16b11">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg16b12">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Same reconstruction, different likelihood treatment.</b></div>
+  </div>
+<aside class="notes">These are grid examples, not both in the baseline PDF. The distinction is conditional on the presence of CMB spectra; check the configuration for unusual combinations. The lensing reconstruction is not an independent second measurement merely because the likelihood changes.</aside></section>
+<section data-id="cg17" data-title="What exactly was matched?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg17b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg17b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>BACKUP    /    REPRODUCIBILITY</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg17b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>What exactly was matched?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg17b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg17b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">kg/pla/page27.rq   ·   kg/pla/results/baseline.ttl   ·   the published baseline PDF defines the search space</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg17b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>17</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 71px; top: 175px;" data-block-id="cg17b7">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Reference</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 843px; height: auto; left: 371px; top: 175px;" data-block-id="cg17b8">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">All seven likelihood components on p. 27</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 71px; top: 259px;" data-block-id="cg17b9">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Set equality</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 843px; height: auto; left: 371px; top: 259px;" data-block-id="cg17b10">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">No extra component; no missing component</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 71px; top: 343px;" data-block-id="cg17b11">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Stage</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 843px; height: auto; left: 371px; top: 343px;" data-block-id="cg17b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">BAO added later; lensing already sampled</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 288px; height: auto; left: 71px; top: 427px;" data-block-id="cg17b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 24px; text-align: left;"><b>Parent</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 843px; height: auto; left: 371px; top: 427px;" data-block-id="cg17b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 24px; text-align: left;">Remove the post suffix and require its published table</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg17b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg17b16">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Unreported assumptions stay unknown. Equality applies to encoded components.</b></div>
+  </div>
+<aside class="notes">The executable query uses two NOT EXISTS clauses to implement set equality. Then it checks membership in the post stage. Seven likelihoods: Plik, Commander, SimAll, lensing, BOSS DR12, MGS, 6dFGS. This does not resolve implicit model priors or estimate the effective sample size after reweighting.</aside></section>
+<section data-id="cg18" data-title="Where does the evidence stop?" data-background-color="#FFFFFF">
+  <div class="sl-block" data-block-type="shape" style="width: 1280px; height: 8px; left: 0px; top: 0px;" data-block-id="cg18b1">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 8"><rect class="shape-element" x="0" y="0" width="1280" height="8" fill="#00549f"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1120px; height: auto; left: 60px; top: 34px;" data-block-id="cg18b2">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 17px; text-align: left;"><b>BACKUP    /    SOURCE TRAIL</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1170px; height: auto; left: 60px; top: 72px;" data-block-id="cg18b3">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 40px; text-align: left;"><b>Where does the evidence stop?</b></div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 2px; left: 60px; top: 652px;" data-block-id="cg18b4">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 2"><rect class="shape-element" x="0" y="0" width="1160" height="2" fill="#D8E2ED"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1070px; height: auto; left: 60px; top: 668px;" data-block-id="cg18b5">
+    <div class="sl-block-content" style="z-index: 10; color: #506981; font-size: 15px; text-align: left;">ESA Planck Legacy Archive   ·   CosmoMC 83f00ac   ·   DESI 2024 VI and DESI DR2 cosmology</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 90px; height: auto; left: 1130px; top: 666px;" data-block-id="cg18b6">
+    <div class="sl-block-content" style="z-index: 10; color: #00549f; font-size: 17px; text-align: right;"><b>18</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 298px; height: auto; left: 71px; top: 173px;" data-block-id="cg18b7">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 23px; text-align: left;"><b>Vocabulary</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 838px; height: auto; left: 381px; top: 173px;" data-block-id="cg18b8">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 23px; text-align: left;">PLA Cosmological Parameters · revision 14657</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 298px; height: auto; left: 71px; top: 256px;" data-block-id="cg18b9">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 23px; text-align: left;"><b>Numerical source</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 838px; height: auto; left: 381px; top: 256px;" data-block-id="cg18b10">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 23px; text-align: left;">Baseline_params_table_2018_68pc_v2.pdf · 14 May 2019</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 298px; height: auto; left: 71px; top: 339px;" data-block-id="cg18b11">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 23px; text-align: left;"><b>Operations</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 838px; height: auto; left: 381px; top: 339px;" data-block-id="cg18b12">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 23px; text-align: left;">CosmoMC · settings_planck_2018.py and batch3/BAO.ini</div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 298px; height: auto; left: 71px; top: 422px;" data-block-id="cg18b13">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 23px; text-align: left;"><b>DESI comparison</b></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 838px; height: auto; left: 381px; top: 422px;" data-block-id="cg18b14">
+    <div class="sl-block-content" style="z-index: 10; color: #172d47; font-size: 23px; text-align: left;">arXiv:2404.03002 · arXiv:2503.14738v3</div>
+  </div>
+  <div class="sl-block" data-block-type="shape" style="width: 1160px; height: 78px; left: 60px; top: 550px;" data-block-id="cg18b15">
+    <div class="sl-block-style" style="z-index: 1; opacity: 1;"><div class="sl-block-content" data-shape-type="rectangle" style="z-index: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1160 78"><rect class="shape-element" x="0" y="0" width="1160" height="78" fill="#E1F4F0"></rect></svg></div></div>
+  </div>
+  <div class="sl-block" data-block-type="text" style="width: 1114px; height: auto; left: 83px; top: 571px;" data-block-id="cg18b16">
+    <div class="sl-block-content" style="z-index: 10; color: #006D65; font-size: 25px; text-align: left;"><b>Reconstruction from published tables; posterior samples were not refitted.</b></div>
+  </div>
+<aside class="notes">The baseline PDF is one product of a larger archive. The 16 illustrative configurations are distinct from the 332 documented headings. Detailed overlaps and per-run settings need expert confirmation. Double-check any new mapping before using it for scientific inference.</aside></section>
+
+</div></div>
+<script>
+var SLConfig = {"deck": {"id": 1, "slug": "cosmogold-2026-12-18", "title": "Towards the Ontology of Cosmology", "description": "CosmoGold \u00b7 Paris, 18 Dec 2026", "width": 1280, "height": 720, "margin": 0.05, "notes": {}, "theme_font": "montserrat", "font_typekit": null, "font_google": null, "user": {"username": "santiagocasas", "name": "Santiago Casas"}}, "theme": {"font_typekit": null, "font_google": null}};
+SLConfig.fonts_url = 'lib/fonts/';
+</script>
+<script src="lib/reveal.js"></script>
+<script src="lib/reveal-plugins.js"></script>
+<script src="lib/offline.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280, height: 720, margin: 0.05,
+  hash: true, controls: true, progress: true, mouseWheel: false,
+  showNotes: false, slideNumber: false, fragmentInURL: true,
+  autoSlide: 0, autoSlideStoppable: true,
+  autoAnimateMatcher: SL.deck.AutoAnimate.matcher,
+  center: false, shuffle: false, loop: false, rtl: false,
+  navigationMode: 'default', transition: 'slide', backgroundTransition: 'slide',
+  highlight: { escapeHTML: false },
+  plugins: [ RevealZoom, RevealNotes, RevealMarkdown, RevealHighlight ]
+});
+</script>
+</body></html>

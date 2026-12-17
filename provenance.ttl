@@ -657,3 +657,246 @@ agent:openai-astra-fast a aiprov:AIAgent ;
         "kg/pla/results/shared-data.md", "kg/shapes/pla-shapes.ttl", "tests/test_pla.py", "ontology/cosmo-onto.ttl",
         "ontology/cosmo-context.jsonld", "ro-crate-metadata.json" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:pla-table-2026-12-16> .
+
+<urn:cosmoonto:direction:pla-cosmogold-2026-12-16> a prov:Entity ;
+    rdfs:label "Extend PR 5 in a separate worktree and build a Planck-first CosmoGold talk with the Münster SlideHouse machinery."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:pla-cosmogold-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Compared PLA definitions with the archive and inspected CosmoMC settings, distinguished filtering from reweighting, linked published headings and selected PDF cells, and built the explorer, query, tests and presentation. Parent links are reconstructed; scientific interpretation remains with the author."@en ;
+    prov:used <urn:cosmoonto:direction:pla-cosmogold-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:pla-cosmogold-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/pla_2018.yaml", "kg/pla/build_pla.py", "kg/pla/pla-2018.ttl", "kg/pla/README.md",
+        "kg/pla/analyses.csv", "kg/pla/table_cells.py", "kg/pla/baseline.py", "kg/pla/page27.rq", "kg/pla/explorer.html",
+        "kg/pla/results/tables.jsonl.gz", "kg/pla/results/baseline.ttl", "kg/pla/results/index.html",
+        "kg/shapes/pla-shapes.ttl", "ontology/cosmo-onto.ttl", "ontology/cosmo-context.jsonld", "ro-crate-metadata.json",
+        "tests/test_planck_baseline.py", "talks/cosmogold-2026-12-18/build.py", "talks/cosmogold-2026-12-18/munster.py",
+        "talks/cosmogold-2026-12-18/speaker-notes.md", "talks/cosmogold-2026-12-18/README.md",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/grid.svg",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:pla-cosmogold-2026-12-16> .
+
+<urn:cosmoonto:direction:cosmogold-combined-2026-12-16> a prov:Entity ;
+    rdfs:label "Use the PR 1 CosmoGold talk as the main deck, limit Planck to two slides and dissect one chain alongside a linked screenshot of its table."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:cosmogold-combined-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Imported the PR 1 SlideHouse deck at 81083b4, inserted two Planck slides with notes, highlighted the heading and H0 row on page 27, removed draft placeholders, kept the longer Planck deck separately and exported the combined PDF."@en ;
+    prov:used <urn:cosmoonto:direction:cosmogold-combined-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:cosmogold-combined-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/README.md", "talks/cosmogold-2026-12-18/build.py",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/planck-p27.png",
+        "talks/cosmogold-2026-12-18/slides_planck-2026-12-18/index.html", "talks/cosmogold-2026-12-18/planck-notes.md",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:cosmogold-combined-2026-12-16> .
+
+<urn:cosmoonto:direction:analysis-map-2026-12-16> a prov:Entity ;
+    rdfs:label "Recreate the slide 23 map of distance-ladder and CMB/BAO analyses."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:analysis-map-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Extended the existing renderer to export vector and raster maps from the constraint graph and checked the rendered node and edge counts."@en ;
+    prov:used <urn:cosmoonto:direction:analysis-map-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:analysis-map-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/constraints/draw_graph.py", "docs/figures/analysis-map.svg",
+        "docs/figures/analysis-map.pdf", "docs/figures/analysis-map.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:analysis-map-2026-12-16> .
+
+<urn:cosmoonto:direction:map-slide-2026-12-16> a prov:Entity ;
+    rdfs:label "Move the annotated analysis map from backup into the main CosmoGold talk."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:map-slide-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Labelled the three graph components, highlighted 14 analyses using DESI DR2 BAO, added speaker notes and inspected the exported slide."@en ;
+    prov:used <urn:cosmoonto:direction:map-slide-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:map-slide-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/analysis-map.svg",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:map-slide-2026-12-16> .
+
+<urn:cosmoonto:direction:shorten-bao-2026-12-16> a prov:Entity ;
+    rdfs:label "Condense slides 5 and 6 for a mixed cosmology audience."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:shorten-bao-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Used the Planck example to introduce two DESI comparisons on one slide, revised speaker notes and checked the exported slide."@en ;
+    prov:used <urn:cosmoonto:direction:shorten-bao-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:shorten-bao-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:shorten-bao-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-demo-2026-12-16> a prov:Entity ;
+    rdfs:label "Demonstrate archive-level comparisons to Antony Lewis in light of his existing Cobaya and GetDist scripts."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-demo-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Added matched post-processing pairs, model coverage and chain-pair CSV export to the Planck explorer. Checked browser navigation and compared tabulated optical depths across the reionization cut."@en ;
+    prov:used <urn:cosmoonto:direction:planck-demo-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-demo-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/explorer.html", "kg/pla/results/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-demo-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-reference-2026-12-16> a prov:Entity ;
+    rdfs:label "Give the explorer plain-language presets relative to any selected analysis."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-reference-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Added reference selection by page and result, dynamic final-input and parent-chain queries, and a comparison starting point based on the selection."@en ;
+    prov:used <urn:cosmoonto:direction:planck-reference-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-reference-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/explorer.html", "kg/pla/results/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-reference-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-audit-2026-12-16> a prov:Entity ;
+    rdfs:label "Consolidate DeepSeek candidates and make the page 245 tensor classification understandable by hand."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-audit-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Joined candidate annotations to table rows, compared proposed sampled tags to the model basis, expanded the exact-symbol projection and added a page-level audit view. Checked the tensor example against the Planck glossary."@en ;
+    prov:used <urn:cosmoonto:direction:planck-audit-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-audit-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/annotations.py", "kg/pla/baseline.py", "kg/pla/explorer.html",
+        "kg/pla/results/annotations.jsonl.gz", "kg/pla/results/index.html",
+        "kg/pla/results/baseline.ttl", "kg/pla/README.md", "tests/test_planck_baseline.py" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-audit-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-fonts-2026-12-16> a prov:Entity ;
+    rdfs:label "Investigate the author's observation about bold labels, extract typography and show the GetDist source evidence in the talk and a standalone figure."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-fonts-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Extracted label weights and fonts from the Planck PDF, compared them with AI roles and illustrated helium and tensor rows alongside the pinned GetDist types.py rule. Exported and inspected slide 15."@en ;
+    prov:used <urn:cosmoonto:direction:planck-fonts-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-fonts-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/typography.py", "kg/pla/baseline.py", "kg/pla/explorer.html",
+        "kg/pla/results/label-fonts.jsonl.gz", "kg/pla/results/index.html", "kg/pla/README.md",
+        "tests/test_planck_baseline.py", "docs/figures/getdist_fonts.py", "docs/figures/getdist-types.svg",
+        "docs/figures/getdist-types.pdf", "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/getdist-types.svg",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-fonts-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-roles-2026-12-16> a prov:Entity ;
+    rdfs:label "Show parameter roles across models, compare arbitrary analyses and explain the benefit of shared definitions, with only a brief early helium and typography example."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-roles-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Encoded model-specific roles and baseline settings, built the Parameters comparison with secondary AI diagnostics, and revised the CosmoGold deck to contrast BAO reweighting with separate fits."@en ;
+    prov:used <urn:cosmoonto:direction:planck-roles-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-roles-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "kg/pla/baseline.py", "kg/pla/explorer.html", "kg/pla/results/baseline.ttl",
+        "kg/pla/results/index.html", "kg/pla/README.md", "tests/test_planck_baseline.py",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-roles-2026-12-16> .
+
+<urn:cosmoonto:direction:planck-headings-2026-12-16> a prov:Entity ;
+    rdfs:label "Make the exact Planck headings on pages 27 and 106 the central example and explain the 17 matching tables."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:planck-headings-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Checked the naming rules on page 1, contrasted the headings and four sampling routes, moved DESI examples to backup and exported the revised PDF."@en ;
+    prov:used <urn:cosmoonto:direction:planck-headings-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:planck-headings-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:planck-headings-2026-12-16> .
+
+<urn:cosmoonto:direction:cosmogold-design-2026-12-16> a prov:Entity ;
+    rdfs:label "Give the CosmoGold slides more distinctive typography and colors beyond RWTH blue, with logos only on the title."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<urn:cosmoonto:activity:cosmogold-design-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Restyled the editable deck with local IBM Plex fonts and blue, berry and teal accents, simplified comparison layouts and exported the 31-page PDF. Checked font embedding, rendered layouts and preservation of speaker notes."@en ;
+    prov:used <urn:cosmoonto:direction:cosmogold-design-2026-12-16> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:cosmogold-design-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/lib/fonts/plex/",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:cosmogold-design-2026-12-16> .
+
+<urn:cosmoonto:direction:ontology-pdg-2026-12-16> a prov:Entity ;
+    rdfs:label "Explain ontology alongside philosophy, glossaries, controlled vocabularies and taxonomies, and deepen the scientific examples using the PDG API."@en .
+
+<urn:cosmoonto:activity:ontology-pdg-2026-12-16> a aiprov:AuthoringPass ;
+    rdfs:label "Added a Planck terminology slide, illustrated the PDG Python API with two 2026 Q007 summary records, clarified provenance and overlap claims, expanded scientific detail and exported the 32-page deck."@en ;
+    prov:used <urn:cosmoonto:direction:ontology-pdg-2026-12-16>, <https://pdgapi.lbl.gov/summaries/Q007/2026> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-16"^^xsd:date .
+
+<urn:cosmoonto:files:ontology-pdg-2026-12-16> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:ontology-pdg-2026-12-16> .
+
+<urn:cosmoonto:direction:redhot-meta-2026-12-17> a prov:Entity ;
+    rdfs:label "Frame the talk around my involvement in RedH0T and meta-analysis of cosmological tensions: investigate inconsistencies and robustness before interpreting discrepancies as evidence for extended models."@en .
+
+<urn:cosmoonto:activity:redhot-meta-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Reworked the opening and closing around precision, red-teaming and comparative inference. Tabulated four matched Planck BAO updates from the archived tables, clarified what shared definitions add to Python analysis and moved supporting material to backup. Exported the PDF."@en ;
+    prov:used <urn:cosmoonto:direction:redhot-meta-2026-12-17>, <https://cordis.europa.eu/project/id/101225120> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:redhot-meta-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:redhot-meta-2026-12-17> .
+
+<urn:cosmoonto:direction:pages-2026-12-17> a prov:Entity ;
+    rdfs:label "Publish the Planck and H₀ demos from CosmoOnto through GitHub Actions, add a landing page and link the demos and repository from the talk. Build and open the site directly in the worktree with make docs and include an automatically regenerated ontology reference."@en .
+
+<urn:cosmoonto:activity:pages-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Prepared a Pages build from both compilations and the Turtle ontology using pyLODE, checked local navigation, updated the editable deck and decoded the demo and repository QR codes from the exported PDF."@en ;
+    prov:used <urn:cosmoonto:direction:pages-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:pages-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath ".github/workflows/pages.yml", "scripts/build_pages.py", "docs/pages/index.html", "README.md", "Makefile",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/planck-qr.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/h0-qr.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/repo-qr.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:pages-2026-12-17> .

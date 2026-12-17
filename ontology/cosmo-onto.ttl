@@ -257,12 +257,12 @@ cosmo:derivedFrom a owl:ObjectProperty ;
   rdfs:comment "Relates a derived parameter, constraint, or data product to the entity from which it was derived." ;
   skos:definition "Relates a derived parameter, constraint, or data product to the entity from which it was derived."@en .
 
-cosmo:degenerateWith a owl:ObjectProperty, owl:SymmetricProperty ;
+cosmo:degenerateWith a owl:ObjectProperty, owl:SymmetricProperty, owl:IrreflexiveProperty ;
   rdfs:domain cosmo:CosmologicalParameter ;
   rdfs:range cosmo:CosmologicalParameter ;
   rdfs:label "degenerate with" ;
-  rdfs:comment "Relates two parameters whose effects on observables are partially confounded in an inference context." ;
-  skos:definition "Relates two parameters whose effects on observables are partially confounded in an inference context."@en .
+  rdfs:comment "Relates two distinct parameters whose effects on observables are partially confounded within a given inference context (data, likelihood and model). Symmetric, but neither transitive nor reflexive: H0 degenerate with Omega_m in the CMB and Omega_m degenerate with sigma8 in weak lensing says nothing about H0 and sigma8." ;
+  skos:definition "Relates two distinct parameters whose effects on observables are partially confounded within a given inference context (data, likelihood and model). Symmetric, but neither transitive nor reflexive: H0 degenerate with Omega_m in the CMB and Omega_m degenerate with sigma8 in weak lensing says nothing about H0 and sigma8."@en .
 
 cosmo:assumesModel a owl:ObjectProperty ;
   rdfs:subPropertyOf prov:used ;
@@ -422,7 +422,9 @@ cosmo:fiducialValue a owl:DatatypeProperty ;
 
 cosmo:derivedFrom a owl:TransitiveProperty .
 
-cosmo:degenerateWith owl:propertyChainAxiom ( cosmo:degenerateWith cosmo:degenerateWith ) .
+# cosmo:degenerateWith carries no property chain (decision of 17 Dec 2026): the chain
+# made it transitive, and with symmetry that forces every degenerate parameter to be
+# degenerate with itself and merges degeneracies from different probes into one block.
 
 # cosmo:inTensionWith carries no transitivity and no property chain (decision of 11 Dec 2026):
 # tension is not transitive, and whether a metric counts as a tension needs a numerical

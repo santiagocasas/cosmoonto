@@ -1,5 +1,30 @@
 # CosmoOnto v0.2 Demo RO-Crate
 
+[CosmoOnto demos](https://santiagocasas.github.io/cosmoonto/) ·
+[Planck 2018 tables](https://santiagocasas.github.io/cosmoonto/planck/) ·
+[H₀ tension explorer](https://santiagocasas.github.io/cosmoonto/h0/) ·
+[Ontology reference](https://santiagocasas.github.io/cosmoonto/ontology/)
+
+### Publishing the demos
+
+Select **Settings → Pages → Source → GitHub Actions** once. Each push to `main`
+rebuilds the site. To publish an existing revision of `main`, use **Actions →
+CosmoOnto Pages → Run workflow**. The workflow uploads only the landing page
+and two standalone explorers plus the ontology reference. No copy in a personal website repository is needed.
+
+Edit `docs/pages/index.html` for the landing page, `kg/pla/explorer.html` for
+Planck, or `docs/explorer/template.html` for H₀. The build reads the Planck
+index and three `kg/pla/results/*.jsonl.gz` archives, and regenerates the H₀
+graph from `kg/constraints/h0_w0wa.yaml`. It needs no API keys or local PDF.
+Run `make docs` from the repository root to rebuild and open `docs/_site/index.html`
+in your default browser. `make site` builds without opening a browser. Both use
+the same build script as Pages and refresh the generated graphs and explorers.
+Every build generates `docs/_site/ontology/index.html` directly from
+`ontology/cosmo-onto.ttl` with pyLODE. Run `make pylode` to refresh the separate
+standalone snapshot in `docs/pylode/cosmo-onto.html`.
+
+### Demo crate
+
 This is a small, self-contained RO-Crate demo for the paper draft "Towards an Ontology of Cosmological Inference".
 
 It shows the idea that a cosmological inference result is not only a data file, but a linked research object containing:

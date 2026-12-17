@@ -1,15 +1,22 @@
-.PHONY: help docs pylode graph clean
+.PHONY: help docs site pylode graph clean
 
 help:
 	@echo "CosmoOnto targets:"
-	@echo "  make docs      - generate pyLODE HTML docs"
-	@echo "  make pylode    - generate pyLODE HTML docs (same as docs)"
+	@echo "  make docs      - rebuild and open the CosmoOnto website"
+	@echo "  make site      - rebuild the website without opening a browser"
+	@echo "  make pylode    - generate pyLODE HTML docs"
 	@echo "  make graph     - generate ontology class hierarchy PNG"
 	@echo "  make clean     - remove generated docs"
 
-docs pylode:
+docs: site
+	xdg-open "$(CURDIR)/docs/_site/index.html"
+
+site:
+	uv run -q --no-project --with 'rdflib>=7,<8' --with 'PyYAML>=6,<7' --with pylode==3.6.1 python scripts/build_pages.py docs/_site
+
+pylode:
 	mkdir -p docs/pylode
-	python3 -m pylode ontology/cosmo-onto.ttl -o docs/pylode/cosmo-onto.html -p ontpub -c true
+	uv run -q --no-project --with pylode==3.6.1 python -m pylode ontology/cosmo-onto.ttl -o docs/pylode/cosmo-onto.html -p ontpub -c true
 	@echo "pyLODE docs: docs/pylode/cosmo-onto.html"
 
 graph:

@@ -1,4 +1,5 @@
 .sisyphus/
+/docs/_site/
 *.zip
 *.Zone.Identifier
 data/chains/

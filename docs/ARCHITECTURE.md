@@ -118,7 +118,7 @@ Line counts are of the tracked files at `86693a6`.
 | `README.md` | 28 | **Stale.** Still titled "CosmoOnto v0.2 Demo RO-Crate". Describes only the crate; no mention of the KG, queries, reasoning demo or pipeline. |
 | `draft/cosmo-onto-paper-draft.md` | 382 | Markdown paper draft, 9 sections. Two unresolved `[TODO]` citation markers. |
 | `references/attributes.md` | 97 | Notes on attribution. |
-| `docs/pylode/cosmo-onto.html` | 3126 | Generated ontology reference documentation. Rebuild with `make docs`. |
+| `docs/pylode/cosmo-onto.html` | 3126 | Generated ontology reference documentation. Rebuild with `make pylode`. |
 | `docs/cosmo-onto-hierarchy.png` | — | Class hierarchy diagram. Rebuild with `make graph`. |
 | `docs/cosmo-onto-graph.png` | — | Full-graph diagram. |
 | `Makefile` | 21 | Four targets: `docs`, `pylode`, `graph`, `clean`. No target for queries, reasoning, tests or the pipeline. |
@@ -371,7 +371,7 @@ Where to look, by question.
 - Add a crate file → update both `hasPart` and `@graph`.
 - Change a term → update all three of the TTL, the external context, and the
   inline context.
-- Edit the ontology → rerun `make docs`.
+- Edit the ontology → rerun `make pylode`.
 - Edit anything JSON → `python -m json.tool` it.
 - `inTensionWith` is never hand-asserted in source data; it comes only from
   `kg/rules/in-tension.rq`.

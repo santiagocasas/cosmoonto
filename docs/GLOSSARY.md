@@ -321,7 +321,7 @@ and other tools render `cosmo:Survey` rather than inventing `ns1:Survey`.
 A documentation generator: reads an OWL file, emits a browsable HTML reference.
 It relies on `rdfs:label` and `rdfs:comment` being present on every term — which
 is why `PLAN.md` WP1 insisted on annotating all of them.
-*In this repo:* `make docs` → `docs/pylode/cosmo-onto.html` (3126 lines).
+*In this repo:* `make pylode` → `docs/pylode/cosmo-onto.html` (3126 lines).
 
 **w3id.org**
 A community-run permanent-identifier service. You submit a pull request adding

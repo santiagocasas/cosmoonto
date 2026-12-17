@@ -52,8 +52,9 @@ Real output:
 
 ```
 CosmoOnto targets:
-  make docs      - generate pyLODE HTML docs
-  make pylode    - generate pyLODE HTML docs (same as docs)
+  make docs      - rebuild and open the CosmoOnto website
+  make site      - rebuild the website without opening a browser
+  make pylode    - generate pyLODE HTML docs
   make graph     - generate ontology class hierarchy PNG
   make clean     - remove generated docs
 ```
@@ -103,18 +104,18 @@ contradicts. Treat that printed text as stale commentary, not as results.
 ### 2.3 Regenerate the ontology reference documentation
 
 ```bash
-make docs
+make pylode
 ```
 
 which runs
 
 ```bash
-.venv/bin/python -m pylode ontology/cosmo-onto.ttl \
+uv run -q --no-project --with pylode==3.6.1 python -m pylode ontology/cosmo-onto.ttl \
     -o docs/pylode/cosmo-onto.html -p ontpub -c true
 ```
 
-Exit 0; produces a 121,667-byte HTML file. Run this after **any** edit to the
-ontology — the committed HTML is a generated artefact and goes stale silently.
+This refreshes the committed standalone HTML snapshot. `make docs` and GitHub
+Pages generate their own reference directly from the Turtle source.
 
 ### 2.4 Regenerate the class-hierarchy diagram
 
@@ -756,7 +757,7 @@ reconcile `pyproject.toml`'s `version = "0.1.0"` with the ontology's 0.3.
 ```bash
 # works
 make help
-make docs                                     # → docs/pylode/cosmo-onto.html
+make pylode                                   # → docs/pylode/cosmo-onto.html
 make graph                                    # → PNG (+ spurious ontology.dot diff)
 .venv/bin/python kg/demo_reasoning.py         # 454 → 1217 triples
 .venv/bin/python -m json.tool ro-crate-metadata.json > /tmp/opencode/v.json
@@ -773,7 +774,7 @@ bash scripts/fetch_chains.sh
 pytest                                        # no tests/
 ```
 
-After editing, in order: ontology → `make docs`; any JSON → `json.tool`; a term
+After editing, in order: ontology → `make pylode`; any JSON → `json.tool`; a term
 → update TTL *and* both contexts; a crate file → update `hasPart` *and*
 `@graph`.
 

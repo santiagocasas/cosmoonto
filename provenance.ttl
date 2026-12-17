@@ -8,6 +8,390 @@
 # This graph discloses substantial AI assistance. It is not intended to model
 # the scientific provenance of the cosmology results themselves.
 
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-backup-prune-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author listed backup slides to delete: 22, 27, 28, 29.1-29.3, 30, 31, the chapter dividers up to 34, 38 and 53."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-backup-prune-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted backup sections take-home, daily-project-evidence, s06, access-stack, s11, cost-stack, s28, s18, s32, s13 and s53. Chromium layout check: 61 slides, 20 main stops, no out-of-canvas blocks or duplicate block IDs."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-backup-prune-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-thanks-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete slide 18 and rework the final slide: no photo, ORCID logo with full iD, LinkedIn and GitHub as on the title slide, his website, no AI for Science or Lightcone lines, a more inviting question line, and the thanks in German."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-thanks-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted s31; rewrote s37 as 'Vielen Dank!' with ORCID, LinkedIn, GitHub, www.santicasas.space and RWTH/ERC logos. Chromium layout check: 75 slides, 20 main stops, no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-thanks-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-conclusion-links-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete slide 18, add a conclusion slide inspired by Lanusse & Parker's 'Science That Compounds' text (which he pasted) plus ontologies, and add a final slide with all links written out in full for Zoom screenshots."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-conclusion-links-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted s34, moved take-home to backup, added conclusion and all-links slides before s37 (all links collected from the main route plus the agentic-tools gift). Chromium layout check: 76 slides, 21 main stops, no out-of-canvas blocks; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-conclusion-links-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-onto-two-slides-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to reduce the ontology part to two slides for a non-technical audience, combining slides s41+s43 and s44+s48 with the knowledge graph and some text of s46, and to keep all other ontology slides in the backup for a talk next week."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-onto-two-slides-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added slides onto-what and onto-why-now after h0swarm-bridge in slides_muenster-2026-12-10/index.html; moved s33 and ontology-results-stack after the Backup divider; original slides left unchanged. Chromium layout check: no out-of-canvas blocks or duplicate block IDs; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-onto-two-slides-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-h0swarm-story-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a punchy H0swarm story on slide 15: back as a cosmologist on the Hubble tension in an ERC project, finding an agent swarm attacking it like open maths problems, his two new screenshots shown smaller, and the question of how to check the agents and their concepts, hinting at ontologies."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-h0swarm-story-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote section h0swarm-bridge (incl. the author's note that his two agents run in smolmachines) in slides_muenster-2026-12-10/index.html with the author's two H0 swarm screenshots (copied to img/h0swarm-home-2026-12-10.png and img/h0swarm-live-2026-12-10.png); snapshot numbers read from the author's screenshot. Chromium layout check: no out-of-canvas blocks. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-h0swarm-story-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-initiatives-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a two-part slide on two initiatives he is part of, AI for Science (aiforscience.eu, page text supplied) and Lightcone Research with ASTRA, framed as complementary efforts with a hint towards the closing ontology slides."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-initiatives-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added vertical stack initiatives-stack (initiatives-afs, initiatives-astra) before h0swarm-bridge in slides_muenster-2026-12-10/index.html; downloaded the AI for Science, Lightcone and ASTRA logos from their public websites into img/. Lightcone and ASTRA facts and the shortened astra.yaml excerpt were taken from lightconeresearch.org/projects and astra-spec.org/latest on 10 Dec 2026. Chromium layout check: no out-of-canvas blocks or duplicate block IDs across 73 slides; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-initiatives-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-ara-detail-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete slides 13.3 and 13.4 (ARA trace example and limitations) to shorten the talk."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-delete-ara-detail-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted sections s25 and s26 from slides_muenster-2026-12-10/index.html. Chromium layout check run. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-ara-detail-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-ara-slide-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a new ARA slide: the idea in brief, his use of it as a skill tracing work into a dev branch of cosmicjellyfish via AGENTS.md, the ARA trace figure published with cosmicjellyfish, and grey credits linking the repository and arXiv:2611.38546."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-ara-slide-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added section ara-cosmicjellyfish as first slide of research-record-stack in slides_muenster-2026-12-10/index.html; copied the figure to img/ara-trace-cosmicjellyfish.png. Checked the ARA section of cosmicjellyfish AGENTS.md locally and the arXiv:2611.38546 title on arxiv.org. Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-ara-slide-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-prov-demo-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author decided not to run a provenance demo and asked to delete the slide-13 stack."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-delete-prov-demo-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted demo-provenance-stack (s21, demo-prov-1, demo-prov-2) from slides_muenster-2026-12-10/index.html. Chromium layout check: 72 slides, no out-of-canvas blocks or duplicate block IDs."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-prov-demo-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-traceable-fai2r-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a 'Traceable science' divider before the F(AI)2R slide, a more pedagogical F(AI)2R slide without unexplained jargon such as PROV-O, and supplied the workflow figure from the paper."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-traceable-fai2r-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added divider traceable-divider before s20 and rewrote s20 (problem, logbook idea, plain-language verification levels 0-6, refusal box, workflow figure img/fai2r-workflow.png). Ladder updated to the 7-rung version in the noheton/f-ai2-r README fetched 10 Dec 2026. Chromium layout check: no out-of-canvas blocks; screenshots inspected. Follow-up at the author's request (no live demo; stress ORCID for an RDM audience): removed the demo reference, added an ORCID box based on the README's init --orcid description, moved the install line under the figure; credit line now states the author's information that Florian Krebs is at DLR (author's previous employer) and part of HMC and FDM efforts. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-traceable-fai2r-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-cloe-live-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete all slides of section 11 (CLOE pull requests with gh, chat-task demos, bots)."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-delete-cloe-live-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted cloe-live-stack (cloe-live, demo-triage-1, demo-triage-2, s29) from slides_muenster-2026-12-10/index.html. Chromium layout check run. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-cloe-live-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-reminders-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to move the Matrix and Element logos to the Hermes setup slide and to mention his daily workflow: Hermes on a VPS sends an 8:00 Matrix reminder of the day's tasks from a local copy of his calendar."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-hermes-reminders-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Moved the logo blocks from hermes-flow to hermes-install and added a daily-use box to hermes-flow based on the author's description. Chromium layout check: no out-of-canvas blocks across 78 slides; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-reminders-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-logos-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author supplied Hermes, Element and Matrix logos and a Hermes terminal screenshot, and asked for the screenshot on its own slide with a little text and the logos elsewhere."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-hermes-logos-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Copied the images into slides_muenster-2026-12-10/img/, added the Hermes, Matrix and Element logos to slide hermes-flow and a new slide hermes-terminal with the screenshot and four bullets. Chromium layout check: no out-of-canvas blocks across 78 slides; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-logos-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-simplify-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to simplify the Hermes section: introduce Hermes and its differences from OpenCode (messaging gateways, self-learning, autonomy, tools), mention Matrix briefly, plan a phone demo on cosmicjellyfish issues and a new PR checked with OpenCode/gh, and show his configuration console-style."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-hermes-simplify-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Replaced hermes-setup-stack with three slides (hermes-flow comparison and Matrix note, daily-phone demo plan, hermes-install configuration from Hermes docs and the agentic-tools systemd unit); removed matrix-setup-live and s54. Checked Hermes docs, Uni Münster chat service (Mattermost) and open cosmicjellyfish issues on 10 Dec 2026. Chromium layout check: 77 slides, no out-of-canvas blocks. Not reviewed by the author yet; demo not rehearsed."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hermes-simplify-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-demo-skills-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete slides 10 and 11 (the OpenCode demo stack and the older skills stack)."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-delete-demo-skills-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted sections demo-plan-stack and skills-stack (11 slides) from slides_muenster-2026-12-10/index.html. Chromium layout check: 79 slides, 21 main stops, no out-of-canvas blocks. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-delete-demo-skills-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-worktree-merge-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to delete the worktrees slide and add git worktree to the skills slide: PRs stay isolated, gh, OpenCode works on several at once."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-worktree-merge-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Deleted section daily-worktrees; added a git worktree bullet and notes to connected-skills. Chromium layout check: no out-of-canvas blocks. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-worktree-merge-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-smol-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a compressed smolmachines vertical slide reusing the two earlier smolmachine slides, with the smolmachines logo and link, noting that joining agent swarms can be dangerous (prompt injection) and that a microVM isolates the agent."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-smol-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added slide connected-smol (9.5) to connected-stack; recoloured the author's img/smolmachines.svg to img/smolmachines-logo-blue.svg; moved smol-remote and smol-boundaries after the Backup divider. Facts reused from the earlier slides and their notes (dotfiles smolmachine OVERVIEW.md); not re-tested. Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-smol-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-anytype-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for an Anytype slide: explain MCP as a standard offered by many services, compare Anytype to Obsidian or Notion, show his personal knowledge graph screenshot, and say it helps track daily and weekly work, with OpenCode knowing via his CLOE skills where he codes."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-anytype-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added slide connected-anytype (9.4) to connected-stack in slides_muenster-2026-12-10/index.html; copied the author's screenshot to img/anytype-graph-2026-12-10.png. MCP server command taken from the author's OpenCode config. Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-anytype-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-agentsmd-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked the AGENTS.md slide to explain its need in large collaborations (unchecked agent-written commits), mention desloppify and ponytail, and link the CLOE cloelib AGENTS.md and the cloe-org wiki on agentic coding practices."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-agentsmd-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote slide s12 and moved it into connected-stack as slide 9.3: collaboration rationale, CLOE links, desloppify and ponytail, and an excerpt from cloelib AGENTS.md fetched on 10 Dec 2026. Ponytail checked on GitHub and in an independent JetBrains test (notes only). On the author's request, also homogenized the daily-connected table (equal row styles, tool names in one blue). Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-agentsmd-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-connected-skills-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to make 'tools I connect to OpenCode' slide 9 with Skills as a prominent row, AGENTS.md via /init, SSH combined with smolmachines and containers, and a vertical skills slide covering skills.sh (his screenshot), his agentic-tools repo, easy skill creation, the cloe-pr-review skill and skills combined with the gh CLI."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-connected-skills-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Wrapped daily-connected in vertical stack connected-stack placed before daily-worktrees; rewrote the overview table (gh row merged into skills); added slide connected-skills with the skills.sh banner (img/skills-sh-banner-2026-12-10.png) and the agentic-tools logo (img/agentic-tools-logo.png). Skill list taken from agentic-tools/skills/MANIFEST.md. Chromium layout check: 89 slides, 27 main stops, no out-of-canvas blocks; screenshots inspected. Not reviewed by the author yet. Follow-up at the author's request: removed the agentic-tools link and logo (kept as a surprise for the end) and added a line on checking skills for vulnerabilities, linking skills.sh/audits (checked 10 Dec 2026: Gen Agent Trust Hub, Socket and Snyk results)."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-connected-skills-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-agentic-divider-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a chapter divider titled 'Agentic Coding and Maintenance' between slides 6 and 7."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-agentic-divider-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added divider section agentic-coding-divider before daily-projects in slides_muenster-2026-12-10/index.html, styled like s05. Chromium layout check: 88 slides, 27 main stops, no out-of-canvas blocks. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-agentic-divider-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-projects-slidehouse-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to retitle slide 7 'Fun and serious projects', explain CLOE for a non-specialist audience, remove the caption under the table, and add SlideHouse (written to replace a paid tool, used for this talk) with its logo."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-projects-slidehouse-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote slide daily-projects as a three-column table (project, what it is, agent use) with a SlideHouse row; copied logo.svg from the local slidehouse repository to img/slidehouse-logo.svg. CLOE and cosmicjellyfish descriptions taken from their local READMEs. Chromium layout check run; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-projects-slidehouse-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-saia-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a slide 5.4 on SAIA (GWDG-hosted models): academic usage, keys via AcademicCloud and saia.gwdg.de, and the model list he pasted from his dashboard."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-saia-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added section saia-models after provider-v2. Services summarised from docs.ai.gwdg.de SAIA usage page (fetched 10 Dec 2026); base URL from the author's OpenCode config; model list from the author's pasted dashboard (account email omitted). On request, added a box on GWDG commercial models (A2 Azure, A3 Claude Enterprise; from the GWDG docs pasted by the author), the A2 Germany/Europe hosting (author's statement) and the group's LiteLLM proxy after $200 spent in 2 days (author's account). Chromium layout check run; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-saia-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-blablador-why-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to state on slide 6.2 why he uses Blablador models (persistent, hosted in Germany at FZJ/HZDR, tolerant limits, overnight jobs without overspending) and to remove the separate long-tasks slide."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-blablador-why-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added a highlighted line to slide blablador-models and deleted section daily-long-jobs. On request, added the author-supplied Blablador logo (white fill recoloured to #00549F as img/blablador-logo-blue.svg) in the upper right. Limit and hosting statements follow the author's wording. Chromium layout check run. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-blablador-why-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-plan-build-colour-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for slide 6.1 to use the OpenCode colours (Plan blue, Build purple), to be more schematic, and to mention custom agents, his remote agent and compaction."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-plan-build-colour-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote slide daily-plan-build as a coloured table plus three short bullet points. The remote agent is described from the author's dotfiles (agents/remote.md, plugins/remote.ts); agent paths and the compact keybind were checked against opencode.ai docs. Chromium layout check run; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-plan-build-colour-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-models-clef-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to rewrite slide 6.1 as his daily Plan/Build routine (large-context broad models for Plan, faster models such as Sonnet or GPT Sol for Build, both paid frontier models), to add a slide on Blablador open-weight models (models page, use of aliases, alias-code, DeepSeek, MiMo, Kimi), and a slide on Clef and his clef-router script."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-models-clef-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote section daily-plan-build and added sections blablador-models and blablador-clef in slides_muenster-2026-12-10/index.html. Alias targets, contexts and stability checked against the Blablador models page on 10 Dec 2026; Clef example outputs copied from blablador/clef-router.md (author's live runs), not re-run. Chromium layout check: no out-of-canvas blocks or duplicate block IDs across 87 slides; screenshots inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-models-clef-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-blablador-docs-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked slide 5.3 to point to the Blablador documentation (API key page, models page, OpenCode and other tool guides) and to mention the opencode-blablador npm plugin as an alternative to the manual configuration."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-blablador-docs-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited slide provider-v2: smaller code block, added Blablador doc links and the plugin install command, expanded speaker notes. Plugin details checked against the Blablador OpenCode and API-access guides on 10 Dec 2026. At the author's request, also added the opencode-models-discovery plugin line and modelsDiscovery settings, shortened from his own dotfiles OpenCode config (the $schema line was dropped to save space). Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-blablador-docs-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-quick-edits-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to move the '1 · Small agents' divider to slide 3 and to merge the two OpenCode start slides into the larger one, written as a live demonstration with the slide kept as fallback."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-quick-edits-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Moved section s05 after s02; deleted s09 and rewrote first-session with its remarks and the V2 install command from opencode.ai/docs. Chromium layout check: no out-of-canvas blocks. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-quick-edits-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-reorder-projects-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to make the OpenCode introduction slide 4, move the research-projects slide after harnesses and models are explained, and move the cosmicjellyfish PR evidence slide to backup."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-reorder-projects-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Reordered sections in slides_muenster-2026-12-10/index.html: removed daily-projects-stack, placed daily-projects after the Plan/Build and Blablador model slides, moved daily-project-evidence after the Backup divider; updated the DEMO-RUNBOOK timing table. Chromium layout check run. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-reorder-projects-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-opencode-intro-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a one-sentence OpenCode introduction on slide 5.1 with the docs link, the available interfaces (CLI, desktop, mobile and others), a note that the talk focuses on the CLI, and his OpenCode terminal screenshot."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-opencode-intro-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited slide opencode-practice: added intro text and docs link, copied the screenshot to img/opencode-tui-2026-12-10.png, and placed the table next to the image. The interface list (terminal, desktop, mobile, web, SDK) was checked against opencode.ai on 10 Dec 2026. Chromium layout check: no out-of-canvas blocks; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-opencode-intro-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-five-words-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a clearer definition of 'agent' on slide 3.2 and a fifth term, MCP, noting he uses MCP for documentation lookup."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-five-words-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited slide four-words-practical in talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html: renamed to Five words, clarified harness and agent, added MCP definition. Chromium layout check: no out-of-canvas blocks or duplicate block IDs across 86 slides; screenshot inspected. Not reviewed by the author yet."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-five-words-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hirse-practice-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author approved adapting the partial HiRSE transcript: practical OpenCode controls, an M2S3OM colour-change example, real skill excerpts, installation and portability, with shorter worktree and provenance coverage."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-hirse-practice-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html directly; added practical slides and skill excerpts, removed the separate Turtle slide, updated README.md and DEMO-RUNBOOK.md. Checked current skill paths, CLI shortcuts and PR 286 status. Chromium layout check found no out-of-canvas blocks or duplicate block IDs across 86 slides; inspected representative screenshots. No live demo execution or scientific validation performed."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-hirse-practice-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
 agent:santiago-casas a aiprov:HumanAgent ;
     foaf:name "Santiago Casas" ;
     aiprov:affiliation "Deutsches Zentrum fuer Luft- und Raumfahrt e. V. (DLR)"^^xsd:string ;
@@ -900,3 +1284,236 @@ agent:openai-astra-fast a aiprov:AIAgent ;
         "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/repo-qr.png",
         "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:pages-2026-12-17> .
+
+agent:anthropic-claude-opus-5-5 a aiprov:AIAgent ;
+    aiprov:model "claude-opus-5-5"^^xsd:string ;
+    aiprov:provider "Anthropic"^^xsd:string .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-direction-2026-12-06>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for the 45-minute Münster talk (10 Dec 2026), with the title, abstract and agentic-first structure agreed in earlier sessions."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-draft-2026-12-06>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Draft a Marp slide deck with speaker notes for the Münster talk, reusing figures from the constraints/h0-w0wa branch. Draft only: slide content and figures not yet reviewed by the author."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-direction-2026-12-06> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-06"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-slides>
+    a aiprov:Artefact ;
+    aiprov:filePath "talks/muenster-2026-12-10/slides.md" ;
+    prov:wasAttributedTo agent:anthropic-claude-opus-5-5 ;
+    prov:wasGeneratedBy <https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-draft-2026-12-06> .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-rebalance-2026-12-07>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author judged the Münster draft too heavy on ontology and cosmology for that audience."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-rebalance-2026-12-07>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Cut the ontology part to a short closing (rest moved to backup), dropped the H0 opening, added slides on agent isolation, failure modes and an open-science checklist; rebuilt Marp and SlideHouse versions."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-rebalance-2026-12-07> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-07"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-theme-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author chose the SlideHouse HTML as source of truth, closed the editor, and requested a more striking theme replacing the blue styling."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-demos-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested hands-on vertical demo slides within the horizontal talk, brighter code with progressive highlighting, and confirmed the SlideHouse editor was closed."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-demos-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html directly: added six exercise slides in three vertical stacks (ontology diagnosis and controlled change, provenance refusal and human review, read-only PR triage); highlighted added prompt and command lines and increased syntax contrast. Chromium confirmed 60 slides, three stacks, exercise content within bounds, and right-arrow exit to the main talk. Demo commands were not executed; expected behaviour is not reported as observed output. Author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-demos-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-demo-focus-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested a 45-minute demonstration-led talk focused on service access, OpenCode Plan/Build, skills, agents, MCP, Hermes/Matrix and CLOE PR handling, while retaining the closing cosmology ontology and traceability topics promised in the supplied abstract."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-demo-focus-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Restructured the SlideHouse HTML into 20 main horizontal stops with optional vertical demonstrations and retained backup slides; updated OpenCode V2 examples using official docs; added service-access caveats, Matrix setup and a live gh PR workflow. Added talks/muenster-2026-12-10/DEMO-RUNBOOK.md and updated the talk README. Retained F(AI)2R, ARA and ontology closing. RWTHgpt API entitlement remains unverified. Demo services and commands were not exercised. Author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-demo-focus-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-tour-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested an agentic-coding and Lightcone tour within the existing 45-minute talk, confirmed the editor was saved and closed, and supplied the new official Blablador models catalogue."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-tour-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added four main-route tour slides and an optional Blablador catalogue slide to the SlideHouse HTML; rebalanced agenda and runbook to 45 minutes and updated README. Read the supplied Blablador catalogue and AI for Science homepage. Lightcone description uses the author's CV without adding unverified projects. No authenticated model calls or live demos performed; author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-tour-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+agent:openai-gpt-6-astra a prov:SoftwareAgent ;
+    rdfs:label "OpenAI GPT-6 Astra via OpenCode"@en .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-audience-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author approved adapting the talk to the IVV Naturwissenschaften colloquium's practical IT and research-data themes, with references to prior colloquium topics confined to speaker notes rather than audience-facing statements."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-audience-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Updated the SlideHouse HTML and DEMO-RUNBOOK.md: added presenter-only audience context, reframed the ontology introduction as research data management, introduced a plain-language H0 shared-input example ahead of optional technical slides, and documented Zoom presentation and demo-capture preparation. Smolmachine slides already follow the OpenCode demo. No live demonstrations, fallback captures or rendered layout verification performed in this revision."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-audience-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-daily-work-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested daily research workflows instead of abstract AI descriptions: multiple repositories, Plan/Build model switching, overnight Blablador tasks, worktrees, tabs, gh, Anytype MCP, SSH, instructions and phone-based Hermes use. Supplied model names, authorized read-only GitHub queries and approved incorporating cosmicjellyfish, SSSOM mapping and sellmantix."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-daily-work-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Queried GitHub PRs, contribution totals, workflow count and sellmantix README. Revised the SlideHouse HTML with project examples, linked PR evidence, personal Plan/Build model pairings, long-job practice, worktrees, connected tools and phone usage. Moved vocabulary, service catalogue and old model-mode slide to backups. Updated README and DEMO-RUNBOOK. Repository evidence does not establish AI authorship. No live demonstrations executed or screenshots collected; visual layout remains unchecked."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-daily-work-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-cost-removal-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested removing slide 4 and its subslides from the talk and placing LiteLLM alongside commercial models on slide 3; approved the proposed move to backups."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-cost-removal-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Moved cost-stack, containing s08 and s17, after the backup divider in the SlideHouse HTML. Added the LiteLLM gateway link below Claude/GPT and made the cost anecdote optional speaker notes. Updated README.md and DEMO-RUNBOOK.md to 24 main stops and removed the cost story from the opening schedule. No rendered layout check performed."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-cost-removal-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-harness-links-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested OpenCode and Hermes be identified as harnesses with their uses, German-hosted open-weight models at FZ Juelich and GWDG Goettingen, supplied preferred Blablador and GWDG documentation links, and approved a closing line naming commercial Claude and GPT models."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-harness-links-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Updated slide harness-landscape directly in the SlideHouse HTML with tool descriptions and clickable links, revised its speaker notes and updated the take-home slide with the supplied full documentation URLs. Rendered layout not checked."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-harness-links-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-career-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author requested a career-path slide with Costa Rica and Heidelberg degrees, the full city sequence including Paris and both Aachen stops, expanded DLR acronym, Euclid and CLOE, AI-community contacts, RedH0T and community links; supplied the Lightcone URL and a lensing image."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-career-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Revised slide s02 directly in the SlideHouse index.html and made img/euclid-lensing-crop.jpg from the supplied mosaic. Distinguished visible strong lensing from the weak-lensing spoken cue. Image source credit remains unconfirmed; rendered layout not checked."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-career-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-leaderboard-direction-2026-12-09>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author supplied an agent-harness leaderboard screenshot and approved adding it near the opening to introduce the many available tools and focus on the tools he uses; confirmed the editor was saved and closed."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-leaderboard-2026-12-09>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added the leaderboard slide after the introduction in talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html, copied the supplied image into the deck img directory, and updated README.md and DEMO-RUNBOOK.md. Original benchmark source URL remains unknown; no benchmark claims independently verified or rendered layout check performed."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-leaderboard-direction-2026-12-09> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-09"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-smol-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author approved two smolmachine isolation slides and an H0swarm-to-ontology bridge, confirmed two participating agents, allowed a public screenshot, highlighted the Blablador placeholder-key mechanism and requested a single Riemann icebreaker."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-smol-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Added three slides directly to talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html and updated DEMO-RUNBOOK.md. Captured the public H0swarm homepage into img/h0swarm-2026-12-08.png and read its agent instructions to distinguish existing replication rules from proposed ontology support. Deployment properties are attributed to the supplied smolmachine overview; no agents deployed, credentials accessed or security tests performed. Author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-smol-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-tools-direction-2026-12-08>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author rejected abstract AI phrasing and requested a practical talk from which attendees learn which tools exist and how to use them; approved editing toward the HiRSE-based revision before further discussion."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-tools-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited the SlideHouse HTML directly: removed the generic tour and README exercise, restored concrete HiRSE slides, promoted the DES/KiDS diagnosis, added actual skill examples and a tools table, supplied Blablador endpoint and alias, and retained a cosmology closing with graph and H0 detail. Updated talks/muenster-2026-12-10/README.md and DEMO-RUNBOOK.md. No live demonstrations or authenticated service calls performed. Further author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-tools-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-theme-2026-12-08>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Edited talks/muenster-2026-12-10/slides_muenster-2026-12-10/index.html directly: ivory, ink and copper theme, dark green chapter dividers with orbital decoration, serif display typography, cards and code styling. Inspected representative Chromium screenshots; author review pending."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-theme-direction-2026-12-08> ;
+    prov:wasAssociatedWith agent:openai-gpt-6-astra ;
+    prov:endedAtTime "2026-12-08"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-hirse-port-direction-2026-12-07>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked to compare the Münster deck with the HiRSE Small Agents deck and port as much of it as possible."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/muenster-talk-hirse-port-2026-12-07>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Ported HiRSE material into the Münster deck: title and closing photo, ORCID and LinkedIn; F(AI)2R author credit; a REFUSED slide on the provlog validator; a concrete cloelib PR-triage example dated May 2026; an automate-freely versus guardrails slide; four backup slides (SSSOM crosswalks, metadata crosswalk graph, Hermes setup, Hermes versus OpenCode). Copied the matching images and rebuilt the Marp HTML and PDF. Rebuilt the SlideHouse version too, after extending build_slidehouse.py (jpg/svg images copied, absolutely positioned photos on lead slides lifted into their own block, images inside columns, small/tiny classes). Not yet reviewed by the author."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/muenster-talk-hirse-port-direction-2026-12-07> ;
+    prov:wasAssociatedWith agent:anthropic-claude-opus-5-5 ;
+    prov:endedAtTime "2026-12-07"^^xsd:date .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/blablador-clef-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked for a summary of the AI@JSC Blablador available-models page to be kept in this repository, and for that material to be analysed with the Clef decision model (alias-clef) on the systemone endpoint; chose model routing for concrete research tasks as the question set and a new top-level blablador/ directory as its location."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/blablador-clef-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Read the Blablador model shims guide and reconciled the models guide against a live GET /v1/models (HTTP 200, 78 entries, 10 Dec 2026). Wrote blablador/models-summary.md (stable aliases, experimental aliases grouped by job, descriptive-id and numeric-prefix warning, route matrix, Clef contract, licence and gating flags). Built blablador/clef-request.json with an 11-question systemone payload (8 choice routing tasks, 2 noul red-flag checks, 1 score) and stored the single live response verbatim in blablador/clef-response.json; HTTP 200 in 0.46 s, 2805 input tokens, label_mass 1.0 on all questions. Wrote blablador/clef-answers.md with the probability table and commentary, flagging the q7 answer as wrong on licence grounds and the q2 margin as too small to treat as a decision. One run only: no variance, latency or quality testing, and no validation of the routing picks against real model output on those tasks. The author has not reviewed the files."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/blablador-clef-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:deepseek-v41-flash-1017 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
+    rdfs:label "DeepSeek V4.1 Flash 1017 via OpenCode"@en .
+
+<https://github.com/santiagocasas/cosmoonto/prov/entity/blablador-router-direction-2026-12-10>
+    a aiprov:HumanContribution ;
+    rdfs:label "The author asked that the per-model guidance on the Blablador models page (the 'Use it for' notes) be kept alongside the model data in a JSON file that anyone can reuse with alias-clef when they do not know which model to use."@en ;
+    prov:wasAttributedTo agent:santiago-casas .
+
+<https://github.com/santiagocasas/cosmoonto/prov/activity/blablador-router-2026-12-10>
+    a aiprov:AuthoringPass ;
+    rdfs:label "Re-read the models guide in full from the sdlaml host, since the ai-jsc host serves a bot wall. Wrote blablador/models.json, a routing catalogue of 44 models and 82 ids with per-model use_for, skip_if, kind, endpoint, context, weights, stability, licence and gated flags, the guide's routing table, the five stable aliases, and the Clef contract. Wrote blablador/clef-router.py (stdlib only) to render the catalogue into a systemone state, build the routing and licence questions plus an optional stability question, POST it, and report the distribution; added a --check mode that diffs the catalogue against live /v1/models. Capability tags were added to every model in the catalogue and coarsened into ten route groups, and the router gained a context filter, a runner-up group, and general fallbacks. The interface was reduced to a bare task: the whole catalogue became the candidate field, which forced a staged route because the service rejects more than 26 options per question, and questions whose answers are catalogue fields (stability, licence terms, context) were replaced by a lookup printed under the answer. Ran --check (78 live ids, 3 guide ids already gone, Qwen4-35B present but undocumented) and two live routing calls: the licence-sensitive image task now returns alias-image at 76.3 percent where the earlier prose-only run chose the non-commercial model, and a 400k-token task returns the 940k descriptive id at 83.8 percent with a fragile stability score. Added blablador/clef-router.md documenting usage, the two worked runs, drift detection and the limits. Corrected blablador/models-summary.md against the full guide and cross-referenced the router from blablador/clef-answers.md. Neither routing pick was validated against real model output on those tasks, and the author has not reviewed the files."@en ;
+    prov:used <https://github.com/santiagocasas/cosmoonto/prov/entity/blablador-router-direction-2026-12-10> ;
+    prov:wasAssociatedWith agent:deepseek-v41-flash-1017 ;
+    prov:endedAtTime "2026-12-10"^^xsd:date .
+
+<urn:cosmoonto:direction:consolidate-2026-12-17> a prov:Entity ;
+    rdfs:label "Consolidate the open PRs on local main for tomorrow's talk and leave pushing to the author."@en .
+
+<urn:cosmoonto:activity:consolidate-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Integrated Planck vocabulary with ontology 0.4 and versioned Pages publishing, retained the current CosmoGold presentation and imported the Münster talk and assistance history."@en ;
+    prov:used <urn:cosmoonto:direction:consolidate-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:consolidate-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "ontology/cosmo-onto.ttl", "docs/pylode/cosmo-onto.html", "publish/build_site.sh", "publish/README.md", "scripts/build_pages.py", ".github/workflows/pages.yml", "talks/cosmogold-2026-12-18/README.md" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:consolidate-2026-12-17> .

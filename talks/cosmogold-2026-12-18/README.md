@@ -3,11 +3,11 @@
 [Presentation PDF](slides_cosmogold-2026-12-18/slides_cosmogold-2026-12-18.pdf) ·
 [SlideHouse deck with speaker notes](slides_cosmogold-2026-12-18/index.html)
 
-The main deck is the PR #1 HTML at `81083b4` with two Planck slides after the
-conference recap. Edit `slides_cosmogold-2026-12-18/index.html` directly in
-SlideHouse. The Karim title is for a spoken tribute; the original photo
-placeholder remains in the Münster worktree. Stop at Summary (17).
-The QR opens the public literature explorer; the [Planck explorer](../../kg/pla/results/index.html) is local.
+Edit `slides_cosmogold-2026-12-18/index.html` directly in SlideHouse.
+The first 20 slides are the talk; slides 21–37 are backup.
+The Karim title is for a spoken tribute. The QR codes link to the Planck
+and H₀ explorers on GitHub Pages and to the repository. Offline copies:
+[Planck](../../kg/pla/results/index.html) and [H₀](../../docs/explorer/index.html).
 
 ## Separate Planck-only version
 

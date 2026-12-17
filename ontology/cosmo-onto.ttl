@@ -157,11 +157,18 @@ cosmo:hasComponent a owl:ObjectProperty ;
   rdfs:label "has component" ;
   rdfs:comment "A likelihood or prior specification that is part of a data combination." .
 
+cosmo:appliedByFiltering a owl:ObjectProperty ;
+  rdfs:subPropertyOf cosmo:hasComponent ;
+  rdfs:domain cosmo:DataCombination ;
+  rdfs:range cosmo:PriorSpecification ;
+  rdfs:label "applied by filtering" ;
+  rdfs:comment "Hard selection on existing samples, such as the Planck zre6p5 cut." .
+
 cosmo:addedByImportanceSampling a owl:ObjectProperty ;
   rdfs:subPropertyOf cosmo:hasComponent ;
   rdfs:domain cosmo:DataCombination ;
   rdfs:label "added by importance sampling" ;
-  rdfs:comment "A component that was not in the sampled likelihood but was added by reweighting the chain afterwards (the part after _post_ in a CosmoMC or PLA chain name)." .
+  rdfs:comment "A component added by likelihood reweighting after sampling. A separate property records hard sample filters." .
 
 cosmo:usesDataCombination a owl:ObjectProperty ;
   rdfs:subPropertyOf prov:used ;

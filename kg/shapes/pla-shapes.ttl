@@ -17,13 +17,15 @@ ex:TagShape a sh:NodeShape ;
 
 # Ontology: every component of a data combination is a likelihood or a prior, and carries the tag people use for it.
 ex:ComponentShape a sh:NodeShape ;
-  sh:targetObjectsOf cosmo:hasComponent, cosmo:addedByImportanceSampling ;
+  sh:targetObjectsOf cosmo:hasComponent, cosmo:addedByImportanceSampling, cosmo:appliedByFiltering ;
   sh:or ( [ sh:class cosmo:Likelihood ] [ sh:class cosmo:PriorSpecification ] ) ;
   sh:property [ sh:path cosmo:hasTag ; sh:minCount 1 ; sh:class skos:Concept ;
                 sh:message "A component carries at least one community tag." ] .
 
 ex:CombinationShape a sh:NodeShape ;
   sh:targetClass cosmo:DataCombination ;
+  sh:property [ sh:path cosmo:appliedByFiltering ; sh:class cosmo:PriorSpecification ;
+                sh:disjoint cosmo:addedByImportanceSampling ] ;
   sh:property [ sh:path cosmo:hasComponent ; sh:minCount 1 ;
                 sh:message "A combination samples at least one component before any importance sampling." ] .
 

@@ -5,8 +5,7 @@
 #
 # Where things come from
 #   table    : the dataset-tag table on the PLA wiki page "Cosmological Parameters"
-#              (definitions below are copied verbatim from it, as pasted by Santiago on 16 Dec 2026;
-#              the wiki host is not reachable from the cloud sandbox, so re-check against the page).
+#              (20 definitions checked against revision 14657; spacing and superscripts normalised).
 #   grid     : CosmoMC python/planck/settings_planck_2018.py, the script that generates the grid
 #              (and therefore the chain names), plus the batch3/*.ini files it points to.
 #   cosmoonto: written here. Every such text carries an editorial note saying so.
@@ -15,8 +14,8 @@
 # relations (ontology) -> chain-name grammar (convention).
 
 source:
-  table: https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters
-  grid: https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py
+  table: https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657
+  grid: https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py
 
 # --------------------------------------------------------------------------------------------
 # Taxonomy: broader groups for the tags (written by CosmoOnto)
@@ -114,10 +113,19 @@ model_tags:
   wa: {parameter: wa, definition: "Time dependence wa of the dark-energy equation of state, w(a) = w + (1 - a) wa."}
   r: {parameter: r, definition: "Tensor-to-scalar ratio r varied."}
   nrun: {parameter: nrun, definition: "Running of the scalar spectral index dns/dlnk varied."}
+  nrunrun: {parameter: nrunrun, definition: "Running of the running of the scalar spectral index varied."}
+  alpha1: {parameter: alpha1, definition: "Signed correlated CDM isocurvature fraction varied."}
+  meffsterile: {parameter: meffsterile, definition: "Effective sterile neutrino mass varied."}
+  Aphiphi: {parameter: Aphiphi, definition: "Amplitude of the lensing potential reconstruction spectrum varied."}
   Alens: {parameter: Alens, definition: "Phenomenological lensing amplitude AL scaling the lensing of the CMB power spectra."}
   yhe: {parameter: yhe, definition: "Primordial helium fraction YP varied (not fixed by BBN consistency)."}
 
 parameters:
+  nrunrun: "Second derivative of ns with respect to ln k"
+  alpha1: "Signed correlated CDM isocurvature fraction"
+  meffsterile: "Effective sterile neutrino mass"
+  Aphiphi: "Lensing reconstruction amplitude, Aφφ"
+  sigma8: "RMS matter fluctuation in spheres of radius 8 h⁻¹ Mpc"
   zrei: "Mid-point redshift of reionisation, z_re"
   tau: "Optical depth to reionisation, τ"
   theta_MC: "Approximate angular size of the sound horizon at last scattering, 100 θMC"
@@ -200,9 +208,9 @@ products:
 
 # A prior is a restriction on parameters added to the likelihood, from the grid .ini files.
 priors:
-  zre6p5:     {tag: zre6p5, config: "zre_prior.ini: use_min_zre=6.5 (applied to Planck chains as a post-processing filter)", params: [zrei]}
+  zre6p5:     {tag: zre6p5, config: "settings_planck_2018.py: zre_importance.filter keeps zrei >= 6.5", params: [zrei], post_filter: true}
   reion:      {tag: reion, config: "reion_tau.ini: use_min_zre=6.5, zre_prior = 7 1", params: [zrei]}
-  theta:      {tag: theta, config: "prior[theta] = 1.0409 0.0006", params: [theta_MC]}
+  theta:      {tag: theta, config: "prior[theta] = 1.0409 0.0006 on 100 θMC (table PDF p. 1)", params: [theta_MC], scale: 100}
   lenspriors: {tag: lenspriors, config: "lensonly_priors.ini: prior[ns]=0.96 0.02, prior[omegabh2]=0.0222 0.0005, tau fixed 0.055, H0 40 to 100", params: [ns, ombh2, H0, tau]}
   DESpriors:  {tag: DESpriors, config: "DES_astro_priors.ini (astro parameterisation)", params: [omegam, omegab, H0, As, YP, mnu]}
 

@@ -1,23 +1,40 @@
 @prefix cosmo: <https://w3id.org/cosmo-onto#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cosmo-onto/kg/> .
 @prefix pla: <https://example.org/cosmo-onto/kg/pla/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/cosmo-onto/kg/parameter/alens> a cosmo:CosmologicalParameter ;
     rdfs:label "Lensing amplitude, AL"@en .
 
+<https://example.org/cosmo-onto/kg/parameter/alpha1> a cosmo:CosmologicalParameter ;
+    rdfs:label "Signed correlated CDM isocurvature fraction"@en .
+
+<https://example.org/cosmo-onto/kg/parameter/aphiphi> a cosmo:CosmologicalParameter ;
+    rdfs:label "Lensing reconstruction amplitude, Aφφ"@en .
+
+<https://example.org/cosmo-onto/kg/parameter/meffsterile> a cosmo:CosmologicalParameter ;
+    rdfs:label "Effective sterile neutrino mass"@en .
+
 <https://example.org/cosmo-onto/kg/parameter/nrun> a cosmo:CosmologicalParameter ;
     rdfs:label "Running of the spectral index, dns/dlnk"@en .
+
+<https://example.org/cosmo-onto/kg/parameter/nrunrun> a cosmo:CosmologicalParameter ;
+    rdfs:label "Second derivative of ns with respect to ln k"@en .
+
+<https://example.org/cosmo-onto/kg/parameter/sigma8> a cosmo:CosmologicalParameter ;
+    rdfs:label "RMS matter fluctuation in spheres of radius 8 h⁻¹ Mpc"@en .
 
 <https://example.org/cosmo-onto/kg/parameter/yhe> a cosmo:CosmologicalParameter ;
     rdfs:label "Primordial helium mass fraction, YP (as a varied parameter)"@en .
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_CamSpecHM_TTTEEE_lowl_lowE_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_CamSpecHM_TTTEEE_lowl_lowE_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'basebest' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'basebest'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/planck-camspec-hm-ttteee>,
         <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing-smica>,
@@ -31,8 +48,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_CleanedCamSpecHM_TT_lowl_lowE> a cosmo:InferenceProcess ;
     rdfs:label "base_CleanedCamSpecHM_TT_lowl_lowE" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'cleaned' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'cleaned'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/planck-camspec-hm-cleaned-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-simall-lowe-ee> ;
@@ -44,8 +61,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_DES_DESpriors_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_DES_DESpriors_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'DESastro' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'DESastro'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/des-y1-3x2pt>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing-smica> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
@@ -56,8 +73,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_DES_lenspriors> a cosmo:InferenceProcess ;
     rdfs:label "base_DES_lenspriors" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'DES' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'DES'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/des-y1-3x2pt> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/pla/likelihood/DES> ;
@@ -66,8 +83,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_DESlens_DESpriors> a cosmo:InferenceProcess ;
     rdfs:label "base_DESlens_DESpriors" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'DESastro' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'DESastro'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/des-y1-shear> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/pla/likelihood/DESlens> ;
@@ -76,8 +93,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_DESwt_DESpriors> a cosmo:InferenceProcess ;
     rdfs:label "base_DESwt_DESpriors" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'DESastro' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'DESastro'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/des-y1-ggl-clustering> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/pla/likelihood/DESwt> ;
@@ -86,8 +103,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_WMAP_post_BAO> a cosmo:InferenceProcess ;
     rdfs:label "base_WMAP_post_BAO" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'WMAP' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'WMAP'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/sdss-mgs-bao>,
@@ -101,8 +118,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_lensing_lenspriors_theta> a cosmo:InferenceProcess ;
     rdfs:label "base_lensing_lenspriors_theta" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'lensonly' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'lensonly'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/planck-lensing-smica> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
     cosmo:employsLikelihood <https://example.org/cosmo-onto/kg/pla/likelihood/lensonly> ;
@@ -112,8 +129,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_mnu_plikHM_TTTEEE_lowl_lowE_BAO_post_Pantheon18> a cosmo:InferenceProcess ;
     rdfs:label "base_mnu_plikHM_TTTEEE_lowl_lowE_BAO_post_Pantheon18" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'mnu' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'mnu'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/pantheon18-sne>,
@@ -133,8 +150,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_nnu_plikHM_TTTEEE_lowl_lowE_Riess18_post_BAO> a cosmo:InferenceProcess ;
     rdfs:label "base_nnu_plikHM_TTTEEE_lowl_lowE_Riess18_post_BAO" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'HST' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'HST'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
@@ -154,8 +171,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_JLA_post_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_JLA_post_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'geom' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'geom'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/jla-sne>,
@@ -179,8 +196,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_plikHM_TTTEEE_lowl_lowE_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_plikHM_TTTEEE_lowl_lowE_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'basebest' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'basebest'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing-smica>,
         <https://example.org/cosmo-onto/kg/data/planck-plik-hm-ttteee>,
@@ -194,8 +211,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_plikHM_TTTEEE_lowl_lowE_lensing_post_BAO> a cosmo:InferenceProcess ;
     rdfs:label "base_plikHM_TTTEEE_lowl_lowE_lensing_post_BAO" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'basebest' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'basebest'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
@@ -215,8 +232,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_plikHM_TT_lowl_reion> a cosmo:InferenceProcess ;
     rdfs:label "base_plikHM_TT_lowl_reion" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'nopoltau' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'nopoltau'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-plik-hm-tt> ;
     cosmo:assumesModel <https://example.org/cosmo-onto/kg/pla/model/base> ;
@@ -227,8 +244,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_r_plikHM_TTTEEE_lowl_lowE_BK15_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_r_plikHM_TTTEEE_lowl_lowE_BK15_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'BK15' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'BK15'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/bk15-bb>,
         <https://example.org/cosmo-onto/kg/data/planck-commander-lowl-tt>,
         <https://example.org/cosmo-onto/kg/data/planck-lensing-smica>,
@@ -244,8 +261,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/chain/base_w_wa_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_Pantheon18_post_lensing> a cosmo:InferenceProcess ;
     rdfs:label "base_w_wa_plikHM_TTTEEE_lowl_lowE_BAO_Riess18_Pantheon18_post_lensing" ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
-    rdfs:comment "Chain of the PLA 2018 grid, group 'de' in the grid script."@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "Illustrative grid configuration, group 'de'."@en ;
     prov:used <https://example.org/cosmo-onto/kg/data/6dfgs-bao>,
         <https://example.org/cosmo-onto/kg/data/boss-dr12-consensus-bao>,
         <https://example.org/cosmo-onto/kg/data/pantheon18-sne>,
@@ -269,8 +286,8 @@
 
 <https://example.org/cosmo-onto/kg/pla/prior/zre6p5> a cosmo:PriorSpecification ;
     rdfs:label "zre6p5" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
-    rdfs:comment "CosmoMC grid configuration: zre_prior.ini: use_min_zre=6.5 (applied to Planck chains as a post-processing filter)"@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "CosmoMC grid configuration: settings_planck_2018.py: zre_importance.filter keeps zrei >= 6.5"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/zre6p5> ;
     cosmo:priorOn <https://example.org/cosmo-onto/kg/parameter/zrei> .
 
@@ -280,6 +297,13 @@
     skos:inScheme pla:modelTags ;
     skos:notation "Alens" ;
     skos:prefLabel "Alens" .
+
+<https://example.org/cosmo-onto/kg/pla/tag/Aphiphi> a skos:Concept ;
+    skos:definition "Amplitude of the lensing potential reconstruction spectrum varied."@en ;
+    skos:editorialNote "Written by CosmoOnto, not taken from the PLA table."@en ;
+    skos:inScheme pla:modelTags ;
+    skos:notation "Aphiphi" ;
+    skos:prefLabel "Aphiphi" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/EE> a skos:Concept ;
     skos:definition "E-mode polarisation power spectrum only."@en ;
@@ -295,12 +319,33 @@
     skos:notation "TE" ;
     skos:prefLabel "TE" .
 
+<https://example.org/cosmo-onto/kg/pla/tag/alpha1> a skos:Concept ;
+    skos:definition "Signed correlated CDM isocurvature fraction varied."@en ;
+    skos:editorialNote "Written by CosmoOnto, not taken from the PLA table."@en ;
+    skos:inScheme pla:modelTags ;
+    skos:notation "alpha1" ;
+    skos:prefLabel "alpha1" .
+
+<https://example.org/cosmo-onto/kg/pla/tag/meffsterile> a skos:Concept ;
+    skos:definition "Effective sterile neutrino mass varied."@en ;
+    skos:editorialNote "Written by CosmoOnto, not taken from the PLA table."@en ;
+    skos:inScheme pla:modelTags ;
+    skos:notation "meffsterile" ;
+    skos:prefLabel "meffsterile" .
+
 <https://example.org/cosmo-onto/kg/pla/tag/nrun> a skos:Concept ;
     skos:definition "Running of the scalar spectral index dns/dlnk varied."@en ;
     skos:editorialNote "Written by CosmoOnto, not taken from the PLA table."@en ;
     skos:inScheme pla:modelTags ;
     skos:notation "nrun" ;
     skos:prefLabel "nrun" .
+
+<https://example.org/cosmo-onto/kg/pla/tag/nrunrun> a skos:Concept ;
+    skos:definition "Running of the running of the scalar spectral index varied."@en ;
+    skos:editorialNote "Written by CosmoOnto, not taken from the PLA table."@en ;
+    skos:inScheme pla:modelTags ;
+    skos:notation "nrunrun" ;
+    skos:prefLabel "nrunrun" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/yhe> a skos:Concept ;
     skos:definition "Primordial helium fraction YP varied (not fixed by BBN consistency)."@en ;
@@ -493,7 +538,7 @@
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/CamSpecHM_TT> a cosmo:Likelihood ;
     rdfs:label "CamSpecHM_TT" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: nonclik_v10_7_TT.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/CamSpecHM>,
         <https://example.org/cosmo-onto/kg/pla/tag/TT> .
@@ -531,7 +576,7 @@
         <https://example.org/cosmo-onto/kg/pla/tag/wa> .
 
 <https://example.org/cosmo-onto/kg/pla/tag/BK15> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/cmb-other> ;
     skos:definition "Bicep-Keck (+Planck/WMAP) 2015 analysis (arXiv:1810.05216)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -539,7 +584,7 @@
     skos:prefLabel "BK15" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/CleanedCamSpecHM> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-highl> ;
     skos:definition "Foreground-cleaned high-L Planck CamSpec spectra (cross-half-mission, 30 ≤ ℓ ≤ 2500)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -547,7 +592,7 @@
     skos:prefLabel "CleanedCamSpecHM" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/DES> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/galaxy-lensing-clustering> ;
     skos:definition "DES 1yr, cosmic shear+galaxy auto+cross"@en ;
     skos:inScheme pla:datasetTags ;
@@ -555,7 +600,7 @@
     skos:prefLabel "DES" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/DESlens> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/galaxy-lensing-clustering> ;
     skos:definition "DES 1yr, cosmic shear only"@en ;
     skos:inScheme pla:datasetTags ;
@@ -563,7 +608,7 @@
     skos:prefLabel "DESlens" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/DESpriors> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/priors> ;
     skos:definition "DES cosmological parameter priors (flat on 0.1< Ωm<0.9, 0.03<Ωb<0.07, 55<H0<91, 0.5<10⁹As<5, YP=0.245341 and, if varied, 0.05 eV< Σ mν <1 eV)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -571,7 +616,7 @@
     skos:prefLabel "DESpriors" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/DESwt> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/galaxy-lensing-clustering> ;
     skos:definition "DES 1yr, galaxy auto+cross only"@en ;
     skos:inScheme pla:datasetTags ;
@@ -579,7 +624,7 @@
     skos:prefLabel "DESwt" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/JLA> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/sne> ;
     skos:definition "Supernova data from the SDSS-II/SNLS3 Joint Light-curve Analysis"@en ;
     skos:inScheme pla:datasetTags ;
@@ -587,7 +632,7 @@
     skos:prefLabel "JLA" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/Pantheon18> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/sne> ;
     skos:definition "Supernova data from the Pantheon sample, with updated main distance file with heliocentric redshifts"@en ;
     skos:inScheme pla:datasetTags ;
@@ -595,7 +640,7 @@
     skos:prefLabel "Pantheon18" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/Riess18> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/local-h0> ;
     skos:definition "Local Hubble parameter measurement from Riess et al.(a), H0 = 73.45 ± 1.66"@en ;
     skos:inScheme pla:datasetTags ;
@@ -603,7 +648,7 @@
     skos:prefLabel "Riess18" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/WMAP> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/cmb-other> ;
     skos:definition "The full WMAP (temperature and polarization) 9-year data"@en ;
     skos:inScheme pla:datasetTags ;
@@ -611,7 +656,7 @@
     skos:prefLabel "WMAP" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/lenspriors> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/priors> ;
     skos:definition "Standard base parameters with ns = 0.96 ± 0.02, Ωbh² = 0.0222 ± 0.0005, 100>H0>40, τ=0.055"@en ;
     skos:inScheme pla:datasetTags ;
@@ -619,7 +664,7 @@
     skos:prefLabel "lenspriors" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/lowE> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-lowl> ;
     skos:definition "Low-ℓ HFI polarization EE likelihood (2 ≤ ℓ ≤ 29)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -627,7 +672,7 @@
     skos:prefLabel "lowE" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/lowl> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-lowl> ;
     skos:definition "Low-ℓ: Planck temperature only (2 ≤ ℓ ≤ 29)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -663,7 +708,7 @@
     skos:prefLabel "r" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/reion> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/priors> ;
     skos:definition "A hard prior zre > 6.5, combined with Gaussian prior zre = 7 ± 1"@en ;
     skos:inScheme pla:datasetTags ;
@@ -671,7 +716,7 @@
     skos:prefLabel "reion" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/theta> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/priors> ;
     skos:definition "θMC = 1.0409 ± 0.0006 Gaussian prior"@en ;
     skos:inScheme pla:datasetTags ;
@@ -693,7 +738,7 @@
     skos:prefLabel "wa" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/zre6p5> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/priors> ;
     skos:definition "A hard prior zre > 6.5"@en ;
     skos:inScheme pla:datasetTags ;
@@ -768,20 +813,21 @@
 
 <https://example.org/cosmo-onto/kg/pla/prior/reion> a cosmo:PriorSpecification ;
     rdfs:label "reion" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: reion_tau.ini: use_min_zre=6.5, zre_prior = 7 1"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/reion> ;
     cosmo:priorOn <https://example.org/cosmo-onto/kg/parameter/zrei> .
 
 <https://example.org/cosmo-onto/kg/pla/prior/theta> a cosmo:PriorSpecification ;
     rdfs:label "theta" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
-    rdfs:comment "CosmoMC grid configuration: prior[theta] = 1.0409 0.0006"@en ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
+    rdfs:comment "CosmoMC grid configuration: prior[theta] = 1.0409 0.0006 on 100 θMC (table PDF p. 1)"@en ;
+    ex:parameterScale 100 ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/theta> ;
     cosmo:priorOn <https://example.org/cosmo-onto/kg/parameter/theta_mc> .
 
 <https://example.org/cosmo-onto/kg/pla/tag/CamSpecHM> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-highl> ;
     skos:definition "High-ℓ Planck power spectra (CamSpec cross-half-mission, 30 ≤ ℓ ≤ 2500)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -796,7 +842,7 @@
     skos:prefLabel "TTTEEE" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/lensing> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-lensing> ;
     skos:definition "Planck lensing conservative power spectrum reconstruction likelihood"@en ;
     skos:inScheme pla:datasetTags ;
@@ -804,7 +850,7 @@
     skos:prefLabel "lensing" .
 
 <https://example.org/cosmo-onto/kg/pla/tag/plikHM> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/planck-highl> ;
     skos:definition "Baseline high-ℓ Planck power spectra (plik cross-half-mission, 30 ≤ ℓ ≤ 2508)"@en ;
     skos:inScheme pla:datasetTags ;
@@ -862,57 +908,57 @@
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/BK15> a cosmo:Likelihood ;
     rdfs:label "BK15" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: BK15.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/BK15> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/CamSpecHM_TTTEEE> a cosmo:Likelihood ;
     rdfs:label "CamSpecHM_TTTEEE" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: nonclik_v10_7_TTTEEE.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/CamSpecHM>,
         <https://example.org/cosmo-onto/kg/pla/tag/TTTEEE> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/CleanedCamSpecHM_TT> a cosmo:Likelihood ;
     rdfs:label "CleanedCamSpecHM_TT" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: nonclik_v10_7_TT_clean.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/CleanedCamSpecHM>,
         <https://example.org/cosmo-onto/kg/pla/tag/TT> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/DESlens> a cosmo:Likelihood ;
     rdfs:label "DESlens" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: DES_lensing.ini (xip xim)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/DESlens> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/DESwt> a cosmo:Likelihood ;
     rdfs:label "DESwt" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: DES_wt.ini (gammat wtheta)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/DESwt> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/JLA> a cosmo:Likelihood ;
     rdfs:label "JLA" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: JLA.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/JLA> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/WMAP> a cosmo:Likelihood ;
     rdfs:label "WMAP" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: WMAP.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/WMAP> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/plikHM_TT> a cosmo:Likelihood ;
     rdfs:label "plikHM_TT" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: plik_rd12_HM_v22_TT.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/TT>,
         <https://example.org/cosmo-onto/kg/pla/tag/plikHM> .
 
 <https://example.org/cosmo-onto/kg/pla/tag/BAO> a skos:Concept ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:broader <https://example.org/cosmo-onto/kg/pla/group/bao> ;
     skos:definition "Baryon oscillation data from DR12, MGS, and 6DF"@en ;
     skos:inScheme pla:datasetTags ;
@@ -931,7 +977,7 @@
 
 <https://example.org/cosmo-onto/kg/pla/prior/lenspriors> a cosmo:PriorSpecification ;
     rdfs:label "lenspriors" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: lensonly_priors.ini: prior[ns]=0.96 0.02, prior[omegabh2]=0.0222 0.0005, tau fixed 0.055, H0 40 to 100"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/lenspriors> ;
     cosmo:priorOn <https://example.org/cosmo-onto/kg/parameter/h0>,
@@ -951,19 +997,19 @@ pla:spectraTags a skos:ConceptScheme ;
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/DES> a cosmo:Likelihood ;
     rdfs:label "DES" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: DES.ini (xip xim gammat wtheta)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/DES> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/Pantheon18> a cosmo:Likelihood ;
     rdfs:label "Pantheon18" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: Pantheon18.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/Pantheon18> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/lensonly> a cosmo:Likelihood ;
     rdfs:label "lensonly" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: lensonly.ini (CMB-marginalised"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/lensing> .
 
@@ -992,7 +1038,7 @@ pla:spectraTags a skos:ConceptScheme ;
 
 <https://example.org/cosmo-onto/kg/pla/prior/DESpriors> a cosmo:PriorSpecification ;
     rdfs:label "DESpriors" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: DES_astro_priors.ini (astro parameterisation)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/DESpriors> ;
     cosmo:priorOn <https://example.org/cosmo-onto/kg/parameter/as>,
@@ -1026,7 +1072,7 @@ pla:spectraTags a skos:ConceptScheme ;
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/Riess18> a cosmo:Likelihood ;
     rdfs:label "Riess18" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: HST_Riess2018.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/Riess18> .
 
@@ -1076,36 +1122,36 @@ pla:spectraTags a skos:ConceptScheme ;
     cosmo:productLikelihood <https://example.org/cosmo-onto/kg/pla/likelihood/CamSpecHM_TTTEEE> ;
     cosmo:spectraSelection "TTTEEE" .
 
-pla:modelTags a skos:ConceptScheme ;
-    skos:prefLabel "Model tags"@en .
-
 <https://example.org/cosmo-onto/kg/pla/model/base> a cosmo:CosmologicalModel ;
     rdfs:label "base" ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/base> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/BAO_6DF> a cosmo:Likelihood ;
     rdfs:label "BAO_6DF" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: BAO.ini (sdss_6DF_bao)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/BAO> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/BAO_DR12> a cosmo:Likelihood ;
     rdfs:label "BAO_DR12" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: DR12_BAO_consensus.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/BAO> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/BAO_MGS> a cosmo:Likelihood ;
     rdfs:label "BAO_MGS" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: BAO.ini (sdss_MGS_bao)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/BAO> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/lensing> a cosmo:Likelihood ;
     rdfs:label "lensing" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: lensing.ini (with CMB spectra in the fit)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/lensing> .
+
+pla:modelTags a skos:ConceptScheme ;
+    skos:prefLabel "Model tags"@en .
 
 <https://example.org/cosmo-onto/kg/data/planck-lensing-smica> a cosmo:SurveyDataProduct ;
     rdfs:label "Planck SMICA lensing reconstruction, conservative range"@en ;
@@ -1138,7 +1184,7 @@ pla:modelTags a skos:ConceptScheme ;
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/plikHM_TTTEEE> a cosmo:Likelihood ;
     rdfs:label "plikHM_TTTEEE" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: plik_rd12_HM_v22_TTTEEE.ini"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/TTTEEE>,
         <https://example.org/cosmo-onto/kg/pla/tag/plikHM> .
@@ -1174,17 +1220,17 @@ pla:modelTags a skos:ConceptScheme ;
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/lowE> a cosmo:Likelihood ;
     rdfs:label "lowE" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: simall_EE.ini (SimAll 100x143)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/lowE> .
 
 <https://example.org/cosmo-onto/kg/pla/likelihood/lowl> a cosmo:Likelihood ;
     rdfs:label "lowl" ;
-    dcterms:source <https://github.com/cmbant/CosmoMC/blob/master/python/planck/settings_planck_2018.py> ;
+    dcterms:source <https://github.com/cmbant/CosmoMC/blob/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/python/planck/settings_planck_2018.py> ;
     rdfs:comment "CosmoMC grid configuration: lowl.ini (Commander)"@en ;
     cosmo:hasTag <https://example.org/cosmo-onto/kg/pla/tag/lowl> .
 
 pla:datasetTags a skos:ConceptScheme ;
-    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters> ;
+    dcterms:source <https://wiki.cosmos.esa.int/planck-legacy-archive/index.php?title=Cosmological_Parameters&oldid=14657> ;
     skos:prefLabel "Planck Legacy Archive 2018 dataset tags"@en .
 

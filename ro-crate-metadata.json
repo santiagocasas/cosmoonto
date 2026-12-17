@@ -10,6 +10,7 @@
       "spectraSelection": "cosmo:spectraSelection",
       "subsetOf": {"@id": "cosmo:subsetOf", "@type": "@id"},
       "hasComponent": {"@id": "cosmo:hasComponent", "@type": "@id"},
+      "appliedByFiltering": {"@id": "cosmo:appliedByFiltering", "@type": "@id"},
       "addedByImportanceSampling": {"@id": "cosmo:addedByImportanceSampling", "@type": "@id"},
       "usesDataCombination": {"@id": "cosmo:usesDataCombination", "@type": "@id"},
       "priorOn": {"@id": "cosmo:priorOn", "@type": "@id"},

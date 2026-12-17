@@ -78,6 +78,8 @@ def parse_chain_name(name: str, spec: dict = SPEC) -> dict:
     while i < len(tokens):
         t = tokens[i]
         if t == "post":
+            if not sampled or current is post or i == len(tokens) - 1:
+                raise ValueError(f"{name}: misplaced post")
             current = post
         elif t in spec["tags"]:
             if i + 1 < len(tokens) and tokens[i + 1] in spec["spectra_tags"]:
@@ -87,6 +89,8 @@ def parse_chain_name(name: str, spec: dict = SPEC) -> dict:
         else:
             raise ValueError(f"{name}: unknown tag {t!r}")
         i += 1
+    if not sampled:
+        raise ValueError(f"{name}: no sampled components")
     return {"model": model, "sampled": sampled, "post": post}
 
 
@@ -186,6 +190,8 @@ def build() -> Graph:
         g.add((n, RDF.type, COSMO.PriorSpecification))
         g.add((n, RDFS.label, Literal(pid)))
         g.add((n, COSMO.hasTag, tag_iri(p["tag"])))
+        if "scale" in p:
+            g.add((n, EX.parameterScale, Literal(p["scale"])))
         g.add((n, RDFS.comment, Literal(f"CosmoMC grid configuration: {p['config']}", lang="en")))
         g.add((n, DCT.source, grid))
         for par in p["params"]:
@@ -227,8 +233,9 @@ def add_chain(g: Graph, name: str, grid_group: str, grid: URIRef, spec: dict = S
     g.add((combo, RDFS.label, Literal(data_tag)))
     g.add((run, RDF.type, COSMO.InferenceProcess))
     g.add((run, RDFS.label, Literal(name)))
-    g.add((run, DCT.source, URIRef(spec["source"]["table"])))
-    g.add((run, RDFS.comment, Literal(f"Chain of the PLA 2018 grid, group '{grid_group}' in the grid script.", lang="en")))
+    if grid_group:
+        g.add((run, DCT.source, grid))
+        g.add((run, RDFS.comment, Literal(f"Illustrative grid configuration, group '{grid_group}'.", lang="en")))
     g.add((run, COSMO.assumesModel, model))
     g.add((run, COSMO.usesDataCombination, combo))
     for stage, prop in [("sampled", COSMO.hasComponent), ("post", COSMO.addedByImportanceSampling)]:
@@ -241,7 +248,8 @@ def add_chain(g: Graph, name: str, grid_group: str, grid: URIRef, spec: dict = S
                     node = like_iri(cid)
                     g.add((run, COSMO.employsLikelihood, node))
                     g.add((run, PROV.used, product_iri(spec["likelihoods"][cid]["product"])))
-                g.add((combo, prop, node))
+                is_filter = stage == "post" and spec["priors"].get(cid, {}).get("post_filter")
+                g.add((combo, COSMO.appliedByFiltering if is_filter else prop, node))
     if not any(g.objects(run, PROV.used)):
         raise ValueError(f"{name}: no data product")
     return run

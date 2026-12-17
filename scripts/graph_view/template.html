@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CosmoOnto class graph</title>
+<style>
+  :root { --bg:#fbfbfa; --panel:#ffffff; --ink:#1f2328; --muted:#5f6670; --line:#e3e3e0;
+          --cosmo:#2b6cb0; --prov:#8a8f98; --prop:#c05621; --sel:#d69e2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg);
+         display:grid; grid-template-columns:280px 1fr 360px; grid-template-rows:auto 1fr; height:100vh; }
+  header { grid-column:1/4; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel);
+           display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .v { color:var(--muted); font-size:13px; }
+  header .ctl { margin-left:auto; display:flex; gap:14px; align-items:center; font-size:13px; }
+  aside, section#detail { overflow:auto; background:var(--panel); }
+  aside { border-right:1px solid var(--line); padding:10px 8px; }
+  section#detail { border-left:1px solid var(--line); padding:14px 16px; }
+  #search { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; margin-bottom:8px; }
+  ul.tree { list-style:none; margin:0; padding-left:14px; }
+  ul.tree.root { padding-left:2px; }
+  ul.tree li > span { cursor:pointer; padding:1px 4px; border-radius:4px; display:inline-block; }
+  ul.tree li > span:hover { background:#eef3fa; }
+  ul.tree li > span.sel { background:var(--sel); color:#fff; }
+  ul.tree li > span.ext { color:var(--prov); }
+  #graph { min-width:0; min-height:0; height:100%; position:relative; overflow:hidden; }
+  h2 { font-size:18px; margin:0 0 2px; }
+  .iri { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--muted); word-break:break-all; }
+  .def { margin:10px 0 14px; }
+  h3 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 6px; }
+  .chip { display:inline-block; padding:1px 8px; margin:2px 4px 2px 0; border-radius:10px; background:#eef3fa;
+          color:var(--cosmo); cursor:pointer; font-size:13px; }
+  .chip.ext { background:#f0f1f3; color:var(--prov); }
+  .prop { margin:6px 0; font-size:13px; }
+  .prop b { color:var(--prop); font-weight:600; }
+  .tag { font-size:11px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--muted); margin-left:4px; }
+  .legend { display:flex; gap:12px; font-size:12px; color:var(--muted); }
+  .legend i { display:inline-block; width:18px; height:0; border-top:2px solid; vertical-align:middle; margin-right:4px; }
+  button { font:inherit; font-size:13px; padding:3px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">CosmoOnto</h1><span class="v" id="ver"></span>
+  <span class="legend"><span><i style="border-color:#6b7280"></i>is a</span><span><i style="border-color:var(--prop);border-top-style:dashed"></i>object property (domain to range)</span></span>
+  <span class="ctl">
+    <label><input type="checkbox" id="showProps" checked> properties</label>
+    <label><input type="checkbox" id="showProv" checked> PROV-O parents</label>
+    <label><input type="checkbox" id="focus"> neighbourhood only</label>
+    <button id="fit">Fit</button>
+  </span>
+</header>
+<aside>
+  <input id="search" placeholder="Search classes and properties">
+  <div id="tree"></div>
+</aside>
+<div id="graph"></div>
+<section id="detail"></section>
+<script>/*VIS*/</script>
+<script>
+const D = /*DATA*/;
+const byId = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+const shortToId = Object.fromEntries(D.nodes.map(n => [n.short, n.id]));
+document.getElementById('title').textContent = D.meta.title;
+document.getElementById('ver').textContent = 'version ' + D.meta.version + ' · ' + D.nodes.filter(n=>n.group==='cosmo').length + ' classes · ' + D.props.length + ' properties';
+
+const parents = {}, children = {};
+D.edges.filter(e => e.kind==='isa').forEach(e => {
+  (parents[e.from] ||= []).push(e.to); (children[e.to] ||= []).push(e.from);
+});
+
+const nodes = new vis.DataSet(), edges = new vis.DataSet();
+let selected = null;
+function nodeStyle(n, hi) {
+  const ext = n.group === 'prov';
+  return { id:n.id, label:n.label, shape:'box', margin:8,
+    color:{ background: hi ? '#d69e2e' : (ext ? '#f0f1f3' : '#e8f0fb'), border: hi ? '#b7791f' : (ext ? '#8a8f98' : '#2b6cb0'),
+            highlight:{ background:'#d69e2e', border:'#b7791f' } },
+    font:{ color: hi ? '#fff' : (ext ? '#5f6670' : '#1a365d'), face:'system-ui', size:14 } };
+}
+function visible() {
+  const showProps = document.getElementById('showProps').checked;
+  const showProv = document.getElementById('showProv').checked;
+  const focus = document.getElementById('focus').checked && selected;
+  let es = D.edges.filter(e => (e.kind==='isa' || showProps) && (showProv || (byId[e.from].group!=='prov' && byId[e.to].group!=='prov')));
+  let ns = D.nodes.filter(n => showProv || n.group!=='prov');
+  if (focus) {
+    const keep = new Set([selected]);
+    // ancestors up to the root, direct children, and property neighbours
+    let stack = [selected]; while (stack.length) { const x = stack.pop(); (parents[x]||[]).forEach(p => { if (!keep.has(p)) { keep.add(p); stack.push(p); } }); }
+    (children[selected]||[]).forEach(c => keep.add(c));
+    es.filter(e => e.kind==='prop' && (e.from===selected || e.to===selected)).forEach(e => { keep.add(e.from); keep.add(e.to); });
+    ns = ns.filter(n => keep.has(n.id));
+    es = es.filter(e => keep.has(e.from) && keep.has(e.to) && (e.kind==='isa' || e.from===selected || e.to===selected));
+  }
+  return { ns, es };
+}
+function redraw() {
+  const { ns, es } = visible();
+  nodes.clear(); edges.clear();
+  nodes.add(ns.map(n => nodeStyle(n, n.id===selected)));
+  edges.add(es.map((e,i) => e.kind==='isa'
+    ? { id:'e'+i, from:e.from, to:e.to, arrows:'to', color:{color:'#6b7280'}, width:1.5, label:'' }
+    : { id:'e'+i, from:e.from, to:e.to, arrows:'to', dashes:true, color:{color:'#c05621'}, label:e.label,
+        font:{ size:11, color:'#9c4221', strokeWidth:3, strokeColor:'#fbfbfa' }, smooth:{ type:'curvedCW', roundness:0.15 } }));
+}
+const net = new vis.Network(document.getElementById('graph'), { nodes, edges }, {
+  physics:{ solver:'forceAtlas2Based', forceAtlas2Based:{ gravitationalConstant:-70, springLength:120, avoidOverlap:0.6 }, stabilization:{ iterations:300 } },
+  interaction:{ hover:true }, edges:{ selfReference:{ size:24 } }
+});
+net.on('click', p => { if (p.nodes.length) select(p.nodes[0]); });
+
+function chip(id) {
+  const n = byId[id]; if (!n) return '';
+  return `<span class="chip ${n.group==='prov'?'ext':''}" data-id="${id}">${n.label}</span>`;
+}
+function chipShort(s) { return s && shortToId[s] ? chip(shortToId[s]) : (s ? `<span class="iri">${s}</span>` : '<span class="iri">unspecified</span>'); }
+function select(id) {
+  selected = id; const n = byId[id];
+  redraw(); if (document.getElementById('focus').checked) setTimeout(() => net.fit({animation:true}), 400);
+  else net.focus(id, { scale:1.1, animation:true });
+  document.querySelectorAll('#tree span').forEach(s => s.classList.toggle('sel', s.dataset.id===id));
+  const outP = D.props.filter(p => p.domain===n.short), inP = D.props.filter(p => p.range===n.short && p.kind==='object');
+  const pr = p => `<div class="prop"><b>${p.label}</b>${p.kind==='data'?'<span class="tag">data</span>':''}${p.chars.map(c=>`<span class="tag">${c.replace('Property','')}</span>`).join('')}${p.deprecated?'<span class="tag">deprecated</span>':''}
+     <div>${p.kind==='object' ? (p.domain===n.short ? 'to ' + chipShort(p.range) : 'from ' + chipShort(p.domain)) : 'value: <span class="iri">'+(p.range||'')+'</span>'}</div>
+     <div style="color:var(--muted)">${p.definition}</div></div>`;
+  document.getElementById('detail').innerHTML = `
+    <h2>${n.label}</h2><div class="iri">${n.id}</div>
+    ${n.alt.length ? `<div style="margin-top:6px;color:var(--muted)">Also: ${n.alt.join(', ')}</div>` : ''}
+    <div class="def">${n.definition || '<span style="color:var(--muted)">No definition (external term).</span>'}</div>
+    <h3>Superclasses</h3>${(parents[id]||[]).map(chip).join('') || '<span style="color:var(--muted)">none</span>'}
+    <h3>Subclasses</h3>${(children[id]||[]).map(chip).join('') || '<span style="color:var(--muted)">none</span>'}
+    <h3>Properties with this domain</h3>${outP.map(pr).join('') || '<span style="color:var(--muted)">none</span>'}
+    <h3>Properties with this range</h3>${inP.map(pr).join('') || '<span style="color:var(--muted)">none</span>'}`;
+  document.querySelectorAll('#detail .chip').forEach(c => c.onclick = () => select(c.dataset.id));
+}
+function propDetail(p) {
+  selected = null; redraw();
+  document.querySelectorAll('#tree span').forEach(s => s.classList.toggle('sel', s.dataset.pid===p.id));
+  document.getElementById('detail').innerHTML = `<h2>${p.label}</h2><div class="iri">${p.id}</div>
+    <div class="def">${p.definition}</div>
+    <h3>Type</h3>${p.kind==='object'?'Object property':'Datatype property'}${p.chars.map(c=>`<span class="tag">${c.replace('Property','')}</span>`).join('')}${p.deprecated?'<span class="tag">deprecated</span>':''}
+    <h3>Domain</h3>${chipShort(p.domain)}<h3>Range</h3>${p.kind==='object'?chipShort(p.range):'<span class="iri">'+(p.range||'unspecified')+'</span>'}
+    ${p.superprop.length?'<h3>Subproperty of</h3><span class="iri">'+p.superprop.join(', ')+'</span>':''}`;
+  document.querySelectorAll('#detail .chip').forEach(c => c.onclick = () => select(c.dataset.id));
+  const ids = D.edges.filter(e => e.pid===p.id).flatMap(e => [e.from, e.to]);
+  if (ids.length) net.fit({ nodes:ids, animation:true });
+}
+
+// Class tree like OLS: roots are classes without a parent
+function treeHTML(id) {
+  const n = byId[id], kids = (children[id]||[]).slice().sort((a,b)=>byId[a].label.localeCompare(byId[b].label));
+  return `<li><span data-id="${id}" class="${n.group==='prov'?'ext':''}">${n.label}</span>${kids.length?'<ul class="tree">'+kids.map(treeHTML).join('')+'</ul>':''}</li>`;
+}
+function buildTree(q) {
+  const el = document.getElementById('tree');
+  if (q) {
+    q = q.toLowerCase();
+    const cs = D.nodes.filter(n => (n.label+' '+n.short+' '+n.alt.join(' ')+' '+n.definition).toLowerCase().includes(q));
+    const ps = D.props.filter(p => (p.label+' '+p.short+' '+p.definition).toLowerCase().includes(q));
+    el.innerHTML = '<h3>Classes</h3><ul class="tree root">' + cs.map(n=>`<li><span data-id="${n.id}" class="${n.group==='prov'?'ext':''}">${n.label}</span></li>`).join('') + '</ul>'
+      + '<h3>Properties</h3><ul class="tree root">' + ps.map(p=>`<li><span data-pid="${p.id}">${p.label}</span></li>`).join('') + '</ul>';
+  } else {
+    const roots = D.nodes.filter(n => !(parents[n.id]||[]).length).sort((a,b)=>(a.group===b.group?a.label.localeCompare(b.label):a.group==='prov'?-1:1));
+    el.innerHTML = '<h3>Classes</h3><ul class="tree root">' + roots.map(n=>treeHTML(n.id)).join('') + '</ul>'
+      + '<h3>Properties</h3><ul class="tree root">' + D.props.slice().sort((a,b)=>a.label.localeCompare(b.label)).map(p=>`<li><span data-pid="${p.id}">${p.label}</span></li>`).join('') + '</ul>';
+  }
+  el.querySelectorAll('span[data-id]').forEach(s => s.onclick = () => select(s.dataset.id));
+  el.querySelectorAll('span[data-pid]').forEach(s => s.onclick = () => propDetail(D.props.find(p=>p.id===s.dataset.pid)));
+}
+document.getElementById('search').oninput = e => buildTree(e.target.value.trim());
+['showProps','showProv','focus'].forEach(k => document.getElementById(k).onchange = () => { redraw(); setTimeout(()=>net.fit({animation:true}),400); });
+document.getElementById('fit').onclick = () => net.fit({ animation:true });
+buildTree(''); redraw();
+select('https://w3id.org/cosmo-onto#ParameterConstraint'); document.getElementById('focus').checked = false;
+setTimeout(() => net.fit(), 800);
+</script>
+</body>
+</html>

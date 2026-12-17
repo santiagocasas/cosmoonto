@@ -11,7 +11,10 @@ cosmo: a owl:Ontology ;
   dcterms:creator    <https://orcid.org/0000-0002-4751-5138> ;
   dcterms:created    "2026-04-28"^^xsd:date ;
   dcterms:license    <https://creativecommons.org/licenses/by/4.0/> ;
-  dcterms:modified   "2026-12-15"^^xsd:date ;
+  dcterms:modified   "2026-12-17"^^xsd:date ;
+  dcterms:description "CosmoOnto describes how cosmological parameter constraints are produced: surveys and their data products, likelihoods, cosmological models and parameters, theory codes, samplers, priors, inference runs, posterior summaries, and the tension metrics that compare constraints. Classes specialise W3C PROV-O so that every constraint carries a provenance chain back to its data and assumptions."@en ;
+  dcterms:source     <https://github.com/santiagocasas/cosmoonto> ;
+  rdfs:seeAlso       <https://github.com/santiagocasas/cosmoonto> ;
   dcterms:title      "CosmoOnto" ;
   owl:versionInfo    "0.3" ;
   owl:versionIRI     <https://w3id.org/cosmo-onto/0.3> ;
@@ -19,6 +22,32 @@ cosmo: a owl:Ontology ;
   rdfs:label         "CosmoOnto" ;
   vann:preferredNamespacePrefix "cosmo" ;
   vann:preferredNamespaceUri   "https://w3id.org/cosmo-onto#" .
+
+# ===========================================================================
+# Declarations of reused external terms (keeps the file in the OWL 2 DL profile
+# without importing all of PROV-O, Dublin Core, VANN and SKOS)
+# ===========================================================================
+
+dcterms:created     a owl:AnnotationProperty .
+dcterms:creator     a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:license     a owl:AnnotationProperty .
+dcterms:modified    a owl:AnnotationProperty .
+dcterms:source      a owl:AnnotationProperty .
+dcterms:title       a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri    a owl:AnnotationProperty .
+skos:altLabel       a owl:AnnotationProperty .
+
+prov:Entity        a owl:Class ; rdfs:label "entity"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:Activity      a owl:Class ; rdfs:label "activity"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:Agent         a owl:Class ; rdfs:label "agent"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:Organization  a owl:Class ; rdfs:label "organization"@en ; rdfs:subClassOf prov:Agent ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:SoftwareAgent a owl:Class ; rdfs:label "software agent"@en ; rdfs:subClassOf prov:Agent ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:used              a owl:ObjectProperty ; rdfs:label "used"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:wasAssociatedWith a owl:ObjectProperty ; rdfs:label "was associated with"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:wasAttributedTo   a owl:ObjectProperty ; rdfs:label "was attributed to"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+prov:wasDerivedFrom    a owl:ObjectProperty ; rdfs:label "was derived from"@en ; rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
 
 # ===========================================================================
 # Classes
@@ -258,10 +287,9 @@ cosmo:inTensionWith a owl:ObjectProperty, owl:SymmetricProperty ;
   rdfs:comment "Relates two parameter constraints whose computed tension metric reaches a declared threshold. Never asserted by hand: it is derived by the rule in kg/rules/in-tension.rq from cosmo:TensionMetric facts, because the threshold is arithmetic that OWL cannot express. Symmetric but deliberately not transitive: A in tension with B and B in tension with C says nothing about A and C." .
 
 cosmo:tensionQuantifiedBy a owl:ObjectProperty ;
-  rdfs:domain cosmo:inTensionWith ;
   rdfs:range cosmo:TensionMetric ;
   rdfs:label "tension quantified by" ;
-  rdfs:comment "Relates a tension relation to the metric that quantifies it." .
+  rdfs:comment "Relates a parameter constraint to a tension metric that compares it with another constraint. The domain is left open on purpose until the modelling of tension relations is settled (an earlier version wrongly used the property cosmo:inTensionWith as the domain)." .
 
 cosmo:usesTensionMethod a owl:ObjectProperty ;
   rdfs:domain cosmo:TensionMetric ;

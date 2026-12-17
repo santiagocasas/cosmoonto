@@ -1,4 +1,4 @@
-.PHONY: help docs site pylode graph clean
+.PHONY: help docs site pylode graph graphview clean
 
 help:
 	@echo "CosmoOnto targets:"

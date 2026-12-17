@@ -1517,3 +1517,16 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
 <urn:cosmoonto:files:consolidate-2026-12-17> a aiprov:Artefact ;
     aiprov:filePath "ontology/cosmo-onto.ttl", "docs/pylode/cosmo-onto.html", "publish/build_site.sh", "publish/README.md", "scripts/build_pages.py", ".github/workflows/pages.yml", "talks/cosmogold-2026-12-18/README.md" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:consolidate-2026-12-17> .
+
+<urn:cosmoonto:direction:graph-pages-2026-12-17> a prov:Entity ;
+    rdfs:label "Integrate Claude's interactive ontology visualization into main and publish it alongside the explorers."@en .
+
+<urn:cosmoonto:activity:graph-pages-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Integrated the graph builder with local and Pages builds, linked the graph from the landing page and reference, adapted the layout for phones and checked class search and neighbourhood selection in Chrome."@en ;
+    prov:used <urn:cosmoonto:direction:graph-pages-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:graph-pages-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "Makefile", "README.md", "docs/pages/index.html", "scripts/build_pages.py", "scripts/graph_view/template.html", "docs/graph/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:graph-pages-2026-12-17> .

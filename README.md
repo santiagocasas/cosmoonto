@@ -3,6 +3,7 @@
 [CosmoOnto demos](https://santiagocasas.github.io/cosmoonto/) ·
 [Planck 2018 tables](https://santiagocasas.github.io/cosmoonto/planck/) ·
 [H₀ tension explorer](https://santiagocasas.github.io/cosmoonto/h0/) ·
+[Interactive ontology graph](https://santiagocasas.github.io/cosmoonto/graph/) ·
 [Ontology reference](https://santiagocasas.github.io/cosmoonto/ontology/)
 
 ### Publishing the demos
@@ -10,7 +11,11 @@
 Select **Settings → Pages → Source → GitHub Actions** once. Each push to `main`
 rebuilds the site. To publish an existing revision of `main`, use **Actions →
 CosmoOnto Pages → Run workflow**. The workflow uploads only the landing page
-and two standalone explorers plus the ontology reference. No copy in a personal website repository is needed.
+and two standalone explorers plus the interactive graph and versioned ontology reference.
+No copy in a personal website repository is needed.
+
+The graph is rebuilt from `ontology/cosmo-onto.ttl` and `scripts/graph_view/template.html`.
+Run `make graphview` for just the standalone `docs/graph/index.html`.
 
 Edit `docs/pages/index.html` for the landing page, `kg/pla/explorer.html` for
 Planck, or `docs/explorer/template.html` for H₀. The build reads the Planck

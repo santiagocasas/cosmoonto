@@ -1,58 +1,160 @@
-# CosmoOnto v0.2 Demo RO-Crate
+# CosmoOnto
 
-[CosmoOnto demos](https://santiagocasas.github.io/cosmoonto/) ·
+**An ontology for cosmological inference: which data, model, likelihood, prior and sampler stand behind a number.**
+
+[Demos](https://santiagocasas.github.io/cosmoonto/) ·
 [Planck 2018 tables](https://santiagocasas.github.io/cosmoonto/planck/) ·
 [H₀ tension explorer](https://santiagocasas.github.io/cosmoonto/h0/) ·
-[Interactive ontology graph](https://santiagocasas.github.io/cosmoonto/graph/) ·
+[Ontology graph](https://santiagocasas.github.io/cosmoonto/graph/) ·
 [Ontology reference](https://santiagocasas.github.io/cosmoonto/ontology/)
 
-### Publishing the demos
+---
 
-Select **Settings → Pages → Source → GitHub Actions** once. Each push to `main`
-rebuilds the site. To publish an existing revision of `main`, use **Actions →
-CosmoOnto Pages → Run workflow**. The workflow uploads only the landing page
-and two standalone explorers plus the interactive graph and versioned ontology reference.
-No copy in a personal website repository is needed.
+## Why
 
-The graph is rebuilt from `ontology/cosmo-onto.ttl` and `scripts/graph_view/template.html`.
-Run `make graphview` for just the standalone `docs/graph/index.html`.
+A published value such as H₀ = 67.4 ± 0.5 km/s/Mpc is not only a number. It depends on the
+data that went in, the cosmological model, the likelihoods, the priors, the theory code and
+the sampler. Papers describe these choices in prose, so asking *"which other results used the
+same BAO data?"* means reading dozens of papers by hand.
 
-Edit `docs/pages/index.html` for the landing page, `kg/pla/explorer.html` for
-Planck, or `docs/explorer/template.html` for H₀. The build reads the Planck
-index and three `kg/pla/results/*.jsonl.gz` archives, and regenerates the H₀
-graph from `kg/constraints/h0_w0wa.yaml`. It needs no API keys or local PDF.
-Run `make docs` from the repository root to rebuild and open `docs/_site/index.html`
-in your default browser. `make site` builds without opening a browser. Both use
-the same build script as Pages and refresh the generated graphs and explorers.
-Every build generates `docs/_site/ontology/index.html` directly from
-`ontology/cosmo-onto.ttl` with pyLODE. Run `make pylode` to refresh the separate
-standalone snapshot in `docs/pylode/cosmo-onto.html`.
+This matters when we ask how independent our measurements are. In our compilation of 36
+analyses of H₀ and dark energy, 14 use the same DESI DR2 BAO data product. They are not
+14 independent BAO measurements.
 
-### Demo crate
+CosmoOnto gives those choices names and rules, so that the questions can be asked of a
+graph instead of a PDF.
 
-This is a small, self-contained RO-Crate demo for the paper draft "Towards an Ontology of Cosmological Inference".
+## The idea in one example
 
-It shows the idea that a cosmological inference result is not only a data file, but a linked research object containing:
+A knowledge graph is a set of triples: subject → predicate → object.
+The ontology defines which predicates exist and what they may connect.
 
-- survey data products
-- measured observables
-- cosmological model assumptions
-- likelihoods, priors, and sampler configuration
-- theory code and sampler software agents
-- posterior samples, summaries, and parameter constraints
-- provenance links aligned with W3C PROV-O
+```turtle
+<…/chain/base_plikHM_TTTEEE_lowl_lowE_lensing_post_BAO>
+    cosmo:employsLikelihood  <…/likelihood/BAO_DR12> .
+```
 
-The crate uses the local OWL/Turtle ontology in `ontology/cosmo-onto.ttl`. The companion context in `ontology/cosmo-context.jsonld` documents the JSON-LD term mappings, while the top-level `ro-crate-metadata.json` keeps the active context inline because this is more robust in NovaCrate than loading a local external context.
+In words: this Planck fit uses the BOSS DR12 BAO likelihood. Once such facts are recorded
+for many fits, a SPARQL query returns every fit that used the same likelihood.
 
-## Demo Contents
+## How it fits together
 
-- `ro-crate-metadata.json`: primary source of truth for the RO-Crate graph.
-- `ontology/cosmo-onto.ttl`: CosmoOnto v0.2 classes, properties, PROV-O alignments, labels, and comments.
-- `data/`: dummy Euclid-like weak-lensing and SKAO-like 21cm summary products.
-- `config/`: dummy CLASS, prior, and sampler configuration files.
-- `results/`: dummy posterior samples and posterior summary.
-- `kg/`: prototype knowledge graph of published-style constraints and SPARQL queries.
+```mermaid
+flowchart LR
+    G["Glossary<br/>what does the term mean?"] --> T["Taxonomy<br/>what is a kind of what?"]
+    T --> O["Ontology<br/>how can things be related?"]
+    O --> K["Knowledge graph<br/>facts about real analyses"]
+    K --> Q["SPARQL queries,<br/>rules and shape checks"]
+```
 
-## Demo Path
+| Layer | What it is | Where |
+|---|---|---|
+| Ontology | OWL 2 vocabulary: 31 classes, 33 object properties, 10 datatype properties (v0.4), aligned with W3C PROV-O | [`ontology/cosmo-onto.ttl`](ontology/cosmo-onto.ttl) |
+| Knowledge graph | Constraints and analyses written in that vocabulary | [`kg/`](kg/) |
+| Rules | SPARQL rules, for example `inTensionWith`, plus SHACL shapes for consistency checks | [`kg/rules/`](kg/rules/), [`kg/shapes/`](kg/shapes/) |
+| Package | RO-Crate that bundles a result with its provenance | [`ro-crate-metadata.json`](ro-crate-metadata.json) |
 
-Open `ro-crate-metadata.json` in NovaCrate and inspect `#joint-lss-inference-run`. It connects input data/configuration through `object`, outputs through `result`, and records `assumesModel`, `employsLikelihood`, `usesPrior`, `usesTheoryCode`, and `usesSampler` links. The posterior summary is represented both as a file and through first-class `cosmo:ParameterConstraint` nodes.
+The ontology reuses PROV-O rather than replacing it: an inference run is a `prov:Activity`,
+its inputs are `prov:used`, and CosmoOnto adds the cosmology-specific relations on top, such
+as `assumesModel`, `employsLikelihood`, `usesPrior`, `usesSampler`, `constrains`,
+`degenerateWith` and `inTensionWith`.
+
+## Examples to explore
+
+| Example | What it shows | Link |
+|---|---|---|
+| **Planck 2018 parameter tables** | 332 published tables from the Planck Legacy Archive grid, with dataset tags such as `plikHM`, `lowE` and `BAO` mapped to likelihoods and data products. Tag meanings are the archive's own; their mapping to components is ours and still being checked. | [explore](https://santiagocasas.github.io/cosmoonto/planck/) · [`kg/pla/`](kg/pla/) |
+| **H₀ tension** | 36 analyses of H₀ and dark energy, 41 data products. Filter by model, data or tension and follow a value back to its inputs. | [explore](https://santiagocasas.github.io/cosmoonto/h0/) · [`kg/constraints/`](kg/constraints/) |
+| **Ontology graph** | Interactive view of all classes and properties. | [open](https://santiagocasas.github.io/cosmoonto/graph/) |
+| **Demo RO-Crate** | One weak-lensing and 21cm inference run, from the S₈ constraint back to its prior. | [below](#ro-crate) |
+
+## Quick start
+
+Needs [`uv`](https://docs.astral.sh/uv/) and Python ≥ 3.10. No API keys, no local PDFs.
+
+```bash
+make site        # build the website into docs/_site/
+make docs        # build and open it in your browser
+make graphview   # only the interactive ontology graph
+make pylode      # standalone ontology reference
+python -m pytest tests
+```
+
+`make site` runs the same build script as the GitHub Pages workflow. Each push to `main`
+rebuilds the site.
+
+Query the graph yourself:
+
+```bash
+python kg/run_queries.py          # the SPARQL queries in kg/queries/
+python kg/demo_reasoning.py       # a small reasoning demo
+```
+
+## Repository layout
+
+```
+ontology/    cosmo-onto.ttl, JSON-LD context
+kg/
+  constraints/   H0 and dark-energy compilation (YAML → Turtle) and figures
+  pla/           Planck Legacy Archive 2018 worked example
+  queries/       SPARQL queries and their results
+  rules/         rule-based inference (tensions)
+  shapes/        SHACL shapes
+docs/            website sources, concept notes, generated figures
+scripts/         site build, graph view, RO-Crate check and drawing
+talks/           slides for talks about the project
+tests/           pytest checks for the Planck data, shapes and rules
+provenance.ttl   record of AI assistance used in this repository
+```
+
+Longer notes: [architecture](docs/ARCHITECTURE.md) · [concepts](docs/CONCEPTS.md) ·
+[glossary](docs/GLOSSARY.md) · [runbook](docs/RUNBOOK.md) · [reading list](docs/READING.md).
+
+## RO-Crate
+
+The repository root is itself an [RO-Crate](https://www.researchobject.org/ro-crate/):
+`ro-crate-metadata.json` describes the files next to it. The crate shows a joint
+weak-lensing and 21cm inference run with its data products, configuration, model,
+likelihood, prior, sampler and the resulting constraints.
+
+<p align="center">
+  <img src="docs/figures/rocrate-slim.png" alt="Entity graph of the slim demo crate: an inference run linked to its inputs, outputs and constraints" width="900">
+</p>
+
+- `demo-crate/` is a slim version with a single run. Open it in
+  [NovaCrate](https://novacrate.datamanager.kit.edu/editor) and follow the S₈ constraint back to the
+  prior. Steps are in [`docs/RO-CRATE.md`](docs/RO-CRATE.md).
+- Check the crate offline: `python scripts/check_crate.py`.
+- Redraw the figure: `python scripts/draw_crate.py --crate demo-crate`.
+- The payload files in `data/`, `config/` and `results/` are placeholders, not real survey data.
+  The JSON-LD context is kept inline in `ro-crate-metadata.json` because NovaCrate handles it
+  more robustly than a local external context.
+
+## Status and honesty
+
+- This is a methods demonstrator, not a production data service.
+- Planck table labels were drafted with a language model and are being checked against the
+  source PDFs. Report a wrong value as an issue.
+- AI assistance used in this repository is recorded in [`provenance.ttl`](provenance.ttl).
+- The authors remain responsible for scientific claims.
+
+## Related standards and projects
+
+Other fields already share machine-readable vocabularies:
+
+- Provenance: [W3C PROV-O](https://www.w3.org/TR/prov-o/)
+- Packaging: [RO-Crate](https://www.researchobject.org/ro-crate/)
+- Languages: [RDF](https://www.w3.org/TR/rdf11-primer/), [OWL 2](https://www.w3.org/TR/owl2-overview/),
+  [SPARQL](https://www.w3.org/TR/sparql11-query/), [SHACL](https://www.w3.org/TR/shacl/),
+  [SKOS](https://www.w3.org/TR/skos-reference/)
+- Biology: [Gene Ontology](https://geneontology.org/)
+- Climate: [CF conventions](https://cfconventions.org/)
+- Astronomy: [IVOA vocabularies](https://www.ivoa.net/documents/Vocabularies/),
+  [Unified Astronomy Thesaurus](https://astrothesaurus.org/)
+- Particle physics: [PDG](https://pdg.lbl.gov/) and [HEPData](https://www.hepdata.net/)
+
+## Authors, citation, licence
+
+Santiago Casas, RWTH Aachen University. Draft: *Towards an Ontology of Cosmological Inference*.
+Code and ontology are released under the [MIT licence](LICENSE). Contributions and corrections
+are welcome through issues and pull requests.

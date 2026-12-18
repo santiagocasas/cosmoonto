@@ -1629,6 +1629,91 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
     aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:agent-slide-2026-12-18> .
 
+<urn:cosmoonto:direction:graph-views-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested a full ontology graph followed by readable close-ups of constraints, tension and a second example."@en .
+
+<urn:cosmoonto:activity:graph-views-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Arranged and captured the graph viewer’s classes and selected relations in three views, highlighting parameter constraints, tension metrics and inference processes."@en ;
+    prov:used <urn:cosmoonto:direction:graph-views-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:graph-views-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/shot-graph-view.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/zoom-constraint-view.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/zoom-inference-view.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:graph-views-2026-12-18> .
+
+<urn:cosmoonto:direction:inference-reference-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested the live InferenceProcess documentation and a direct QR link instead of the third graph view."@en .
+
+<urn:cosmoonto:activity:inference-reference-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Captured the class entry with compact spacing and its repeated definition shown once, revised slide 14 and decoded the QR from the rendered slide."@en ;
+    prov:used <urn:cosmoonto:direction:inference-reference-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:inference-reference-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/inference-reference.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/inference-qr.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:inference-reference-2026-12-18> .
+
+<urn:cosmoonto:direction:coverage-slide-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested an offline Planck Coverage slide after slide 6 with a brief explanation."@en .
+
+<urn:cosmoonto:activity:coverage-slide-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Captured the H0 matrix from the explorer, highlighted the base BAO cell and explained the matched pairs and grey cells in the deck."@en ;
+    prov:used <urn:cosmoonto:direction:coverage-slide-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:coverage-slide-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/planck-coverage.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:coverage-slide-2026-12-18> .
+
+<urn:cosmoonto:direction:closing-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested two graph and explorer slides covering agent extraction, provenance and uncertain intervals, then a community invitation and a conclusion on expert judgement, RO-Crates, future agent reasoning and the January paper."@en .
+
+<urn:cosmoonto:activity:closing-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Counted distinct arXiv IDs, reused the shared-input and H0 plots, moved extra screenshots and diagnosis to backup, and revised the closing slide and notes around community participation and expert review."@en ;
+    prov:used <urn:cosmoonto:direction:closing-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:closing-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:closing-2026-12-18> .
+
+<urn:cosmoonto:direction:novacrate-slide-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago supplied a fresh NovaCrate screenshot and requested a short RO-Crate definition, reference, links to his Münster themes and a personal AI disclosure."@en .
+
+<urn:cosmoonto:activity:novacrate-slide-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Resized the screenshot, checked the paper citation against Crossref, and connected the demo to F(AI)²R, Lightcone Research, ASTRA and decision tracking in slide 21."@en ;
+    prov:used <urn:cosmoonto:direction:novacrate-slide-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:novacrate-slide-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/novacrate-joint-run.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:novacrate-slide-2026-12-18> .
+
+<urn:cosmoonto:direction:karim-slide-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago selected the email, one sentence and five logos for his spoken tribute to Karim."@en .
+
+<urn:cosmoonto:activity:karim-slide-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Arranged the supplied images and wording on slide 2, retaining the existing speaker notes."@en ;
+    prov:used <urn:cosmoonto:direction:karim-slide-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:karim-slide-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:karim-slide-2026-12-18> .
+
 <urn:cosmoonto:direction:landing-page-2026-12-18> a prov:Entity ;
     rdfs:label "Santiago asked for a clearer, more technical landing page that defines its terms for new users and avoids buzzwords."@en .
 
@@ -1641,3 +1726,45 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
 <urn:cosmoonto:files:landing-page-2026-12-18> a aiprov:Artefact ;
     aiprov:filePath "docs/pages/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:landing-page-2026-12-18> .
+
+<urn:cosmoonto:direction:analysis-graph-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago found the analysis graph too disorganised and asked for a clearer graph view, zoomed out, with organised edges."@en .
+
+<urn:cosmoonto:activity:analysis-graph-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Replaced the force-directed analysis map with a layered graph of the six most shared data products and the 23 analyses using them, generated from the knowledge graph."@en ;
+    prov:used <urn:cosmoonto:direction:analysis-graph-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:analysis-graph-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/analysis-graph.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:analysis-graph-2026-12-18> .
+
+<urn:cosmoonto:direction:crate-plots-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago asked whether the RO-Crate works and for a graph view of it that can be opened and used in slides."@en .
+
+<urn:cosmoonto:activity:crate-plots-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Ran the offline crate check and wrote a script that draws the entity graph of the full and slim RO-Crates."@en ;
+    prov:used <urn:cosmoonto:direction:crate-plots-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:crate-plots-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "scripts/draw_crate.py",
+        "docs/figures/rocrate-slim.svg", "docs/figures/rocrate-slim.png", "docs/figures/rocrate-slim.pdf",
+        "docs/figures/rocrate-full.svg", "docs/figures/rocrate-full.png", "docs/figures/rocrate-full.pdf" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:crate-plots-2026-12-18> .
+
+<urn:cosmoonto:direction:readme-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago asked for a clearer, layered README based on the talk and the repository."@en .
+
+<urn:cosmoonto:activity:readme-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote the README with motivation, an example triple, layers, demos, quick start, layout, RO-Crate section, status and related standards."@en ;
+    prov:used <urn:cosmoonto:direction:readme-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:readme-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "README.md" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:readme-2026-12-18> .

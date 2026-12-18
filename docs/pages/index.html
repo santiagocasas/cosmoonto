@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CosmoOnto · Comparing cosmological inferences</title>
-<meta name="description" content="Explore Planck 2018 tables and Hubble constant estimates. Trace how models, data choices and shared observations shape cosmological results.">
-<meta property="og:title" content="CosmoOnto · Comparing cosmological inferences">
-<meta property="og:description" content="Which assumptions changed? Which observations do two results share? Explore two worked examples.">
+<title>CosmoOnto · Cosmological Inference Explorer with an Ontology</title>
+<meta name="description" content="CosmoOnto describes a cosmological constraint together with the data, model, likelihoods and sampler behind it, so that two results can be compared and traced. Includes Planck 2018 and H0 explorers.">
+<meta property="og:title" content="CosmoOnto · Cosmological Inference Explorer with an Ontology">
+<meta property="og:description" content="A shared vocabulary for the data, models and analysis choices behind cosmological constraints, with Planck 2018 and H0 examples.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#102941">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='teal' stroke-width='5'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--bg:oklch(99% .006 235);--ink:oklch(27% .06 248);--muted:oklch(43% .045 248);--accent:oklch(42% .085 185);--rule:oklch(80% .03 235)}
-:root[data-theme=dark]{color-scheme:dark;--bg:oklch(21% .04 248);--ink:oklch(97% .01 245);--muted:oklch(83% .03 245);--accent:oklch(84% .11 180);--rule:oklch(49% .03 235)}
+:root{color-scheme:light;--bg:oklch(99% .006 235);--ink:oklch(27% .06 248);--muted:oklch(43% .045 248);--accent:oklch(42% .085 185);--rule:oklch(80% .03 235);--panel:oklch(96% .012 235)}
+:root[data-theme=dark]{color-scheme:dark;--bg:oklch(21% .04 248);--ink:oklch(97% .01 245);--muted:oklch(83% .03 245);--accent:oklch(84% .11 180);--rule:oklch(49% .03 235);--panel:oklch(25% .04 248)}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:clamp(1rem,.9rem + .4vw,1.2rem)/1.55 system-ui,sans-serif;margin:auto;max-width:1232px;padding:0 clamp(16px,5vw,64px)}
 header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -25,14 +25,25 @@ button:hover,a:hover{color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 a:active,button:active{opacity:.75}
 .skip:not(:focus){position:absolute;left:-100vw}
-h1,h2{line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
-h1{font-size:clamp(2.2rem,1.25rem + 4vw,4.6rem);max-width:24ch;margin:clamp(40px,7vw,88px) 0 24px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,1.25rem + 4vw,4.2rem);max-width:22ch;margin:clamp(40px,7vw,80px) 0 24px}
+h2{font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);margin:0 0 16px}
+h3{font-size:1.15rem;letter-spacing:-.02em;margin:0 0 4px}
 p{color:var(--muted);max-width:65ch;margin:0}
-.demos{display:grid;gap:32px;margin:48px 0}
+.lead{color:var(--ink);font-size:1.12em;margin-bottom:16px}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+section{margin:56px 0}
+.terms{display:grid;gap:20px 32px;margin:0}
+@media(min-width:760px){.terms{grid-template-columns:repeat(2,1fr)}}
+.terms div{background:var(--panel);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 8px 8px 0}
+.terms dt{font-weight:700;color:var(--ink);margin-bottom:4px}
+.terms dd{margin:0;color:var(--muted)}
+.demos{display:grid;gap:32px;margin:0;padding:0;list-style:none}
 @media(min-width:760px){.demos{grid-template-columns:repeat(2,1fr)}}
-article{border-top:3px solid var(--accent);padding-top:24px;display:flex;flex-direction:column;align-items:start}
-h2{font-size:clamp(1.6rem,1.25rem + 1vw,2rem);margin:0 0 16px}
-article p{margin-bottom:16px}
+article{border-top:3px solid var(--accent);padding-top:20px;display:flex;flex-direction:column;align-items:start;height:100%}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+article p{margin-bottom:12px}
+article .q{color:var(--ink)}
 article a{margin-top:auto}
 footer{border-top:1px solid var(--rule);color:var(--muted)}
 </style>
@@ -42,32 +53,54 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 <header><strong>CosmoOnto</strong><nav><a href="https://github.com/santiagocasas/cosmoonto">GitHub ↗</a>
 <button type="button" id="theme" hidden>Dark mode</button></nav></header>
 <main id="main">
-<h1>What changed between two cosmological results?</h1>
-<p>CosmoOnto connects published constraints to the observations, models and analysis choices behind them. Its ontology defines those relationships so researchers can compare analyses across papers and trace results back to their sources.</p>
-<div class="demos">
-<article>
-<h2>Planck 2018</h2>
-<p>Which fits added BAO by reweighting an existing chain? Explore 332 tables, compare parameter shifts and see which quantities were fixed or varied.</p>
-<a href="planck/index.html">Explore the Planck tables →</a>
-</article>
-<article>
-<h2>The H₀ tension</h2>
-<p>Which Hubble constant estimates share observations? Pick a reference, inspect its assumptions and see how the comparison changes when you exclude known overlaps.</p>
-<a href="h0/index.html">Compare H₀ estimates →</a>
-</article>
-<article>
-<h2>Interactive ontology graph</h2>
-<p>Start with a parameter constraint and follow its links to the rest of the ontology. Select a class and turn on “neighbourhood only” to focus on its connections.</p>
+<h1>Cosmological Inference Explorer with an Ontology</h1>
+<p class="lead">A published number such as H₀ = 67.4 ± 0.5 km s⁻¹ Mpc⁻¹ depends on the data sets, the cosmological model, the likelihoods, the priors and the sampler used to obtain it. These details usually sit in paper text and in configuration files.</p>
+<p>CosmoOnto writes them down as structured, linked data. Two constraints can then be compared by their inputs, for example “which data does this fit share with that one?”, and each constraint can be traced back to its source. This is a research prototype with two worked examples, listed below.</p>
+
+<section aria-labelledby="terms">
+<h2 id="terms">Terms used on these pages</h2>
+<dl class="terms">
+<div><dt>Ontology</dt><dd>A formal list of the kinds of things in a field (classes, such as <code>Likelihood</code> or <code>ParameterConstraint</code>) and the relations allowed between them (such as <code>employsLikelihood</code>). It is written in OWL, a W3C standard language for this.</dd></div>
+<div><dt>Knowledge graph</dt><dd>A set of facts stored as triples: <em>subject → relation → object</em>. For example, a Planck fit → <code>employsLikelihood</code> → <code>BAO_DR12</code>. The ontology defines the vocabulary, and the graph holds the facts.</dd></div>
+<div><dt>Provenance</dt><dd>The record of how a result was produced: which inputs were used, which process ran, and who or what was responsible. CosmoOnto extends PROV-O, the W3C provenance ontology.</dd></div>
+<div><dt>BAO, importance sampling</dt><dd>BAO: baryon acoustic oscillations, a late-time distance measurement. A fit can add it by reweighting an existing chain (importance sampling) instead of rerunning the full analysis.</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="demos">
+<h2 id="demos">Explore</h2>
+<ol class="demos">
+<li><article>
+<div class="tag">Start here · vocabulary</div>
+<h3>Interactive ontology graph</h3>
+<p>The classes and properties of ontology v0.4 drawn as a graph. Start from <code>ParameterConstraint</code> and follow its links to likelihoods, data products and models. Select a class and switch on “neighbourhood only” to hide everything else.</p>
 <a href="graph/index.html">Explore the graph →</a>
-</article>
-<article>
-<h2>Ontology reference</h2>
-<p>How does a constraint relate to an inference, a model or a data product? Browse the classes, properties and definitions that connect them.</p>
+</article></li>
+<li><article>
+<div class="tag">Example 1 · Planck 2018</div>
+<h3>332 parameter tables</h3>
+<p>The Planck 2018 baseline grid from the Planck Legacy Archive, with each table labelled by model, data combination and sampling method.</p>
+<p class="q">Which fits added BAO by importance sampling? How much do the parameters shift?</p>
+<a href="planck/index.html">Explore the Planck tables →</a>
+</article></li>
+<li><article>
+<div class="tag">Example 2 · Hubble constant</div>
+<h3>The H₀ tension</h3>
+<p>Published H₀ estimates with their model assumptions and data sets. Pick a reference estimate and compare the others with it.</p>
+<p class="q">Which estimates use the same observations, and how does the comparison change when those pairs are excluded?</p>
+<a href="h0/index.html">Compare H₀ estimates →</a>
+</article></li>
+<li><article>
+<div class="tag">Reference</div>
+<h3>Ontology documentation</h3>
+<p>Every class and property of ontology v0.4 with its definition, domain and range, generated from the Turtle file.</p>
+<p class="q">How is a constraint related to an inference process, a model or a data product?</p>
 <a href="ontology/index.html">Browse the ontology →</a>
-</article>
-</div>
+</article></li>
+</ol>
+</section>
 </main>
-<footer>Research prototype · Source review is ongoing.
+<footer><span>Research prototype · The Planck table labels were drafted with a language model and are being checked against the source PDFs.</span>
 <a href="https://github.com/santiagocasas/cosmoonto/issues">Report a correction ↗</a></footer>
 <script>
 const toggle = document.getElementById('theme');

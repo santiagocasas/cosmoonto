@@ -1615,3 +1615,29 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
 <urn:cosmoonto:files:prov-slide-2026-12-18> a aiprov:Artefact ;
     aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:prov-slide-2026-12-18> .
+
+<urn:cosmoonto:direction:agent-slide-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested a schematic comparison of chatbot answers and ontology-guided extraction using H0swarm and the Planck helium example."@en .
+
+<urn:cosmoonto:activity:agent-slide-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Replaced the Python discussion with a screenshot and comparison, labelled the benchmark as ongoing and moved the extraction checklist to backup."@en ;
+    prov:used <urn:cosmoonto:direction:agent-slide-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:agent-slide-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:agent-slide-2026-12-18> .
+
+<urn:cosmoonto:direction:landing-page-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago asked for a clearer, more technical landing page that defines its terms for new users and avoids buzzwords."@en .
+
+<urn:cosmoonto:activity:landing-page-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Rewrote the landing page text, added definitions of ontology, knowledge graph, provenance and BAO, and described each demo by its data and the question it answers."@en ;
+    prov:used <urn:cosmoonto:direction:landing-page-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:landing-page-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "docs/pages/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:landing-page-2026-12-18> .

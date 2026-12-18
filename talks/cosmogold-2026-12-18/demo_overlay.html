@@ -1,0 +1,70 @@
+<style>
+.reveal .sl-block[data-block-id^="demo-"] {pointer-events:auto!important;cursor:pointer;z-index:100!important}
+.reveal .sl-block[data-block-id^="demo-"] .sl-block-content {pointer-events:auto!important;border:2px solid currentColor;border-radius:8px;padding:4px;background:white}
+#live {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:white}
+#live[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#live button {background:#102941;color:white;border:0;padding:10px 20px;text-align:left;cursor:pointer;font:600 16px system-ui}
+#live iframe {border:none;width:100%;height:100%}
+</style>
+<dialog id="live" aria-label="Interactive demonstration">
+  <button type="button">← Back to slides · Esc</button>
+</dialog>
+<script>
+(() => {
+  const demos = /*DEMOS*/;
+  const modal = document.getElementById("live");
+  const back = modal.querySelector("button");
+  let trigger;
+  back.onclick = () => modal.close();
+  modal.onclose = () => {
+    modal.querySelector("iframe")?.remove();
+    trigger.focus({preventScroll:true});
+  };
+  // Keep Reveal shortcuts, including its overview toggle, out of the demo.
+  window.addEventListener("keydown", event => {
+    if (!modal.open) return;
+    event.stopPropagation();
+    if (event.key === "Escape") {
+      event.preventDefault();
+      modal.close();
+    }
+  }, true);
+  function launch(block) {
+    if (modal.open) return;
+    trigger = block;
+    const key = block.dataset.blockId.slice(5);
+    const app = ({mass:"planck", overlap:"h0"})[key] || key;
+    const frame = document.createElement("iframe");
+    frame.title = app + " explorer";
+    frame.onload = () => {
+      const doc = frame.contentDocument;
+      doc.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !doc.querySelector("dialog[open]")) {
+          event.preventDefault();
+          modal.close();
+        }
+      }, true);
+      doc.querySelector('a[href="../index.html"]')?.remove();
+      const click = id => doc.getElementById(id).click();
+      if (key === "mass") { click("audit"); click("mass"); }
+      if (key === "overlap") click("hideShared");
+      if (key === "graph") click("focus");
+    };
+    frame.srcdoc = demos[app];
+    modal.showModal();
+    modal.append(frame);
+  }
+  for (const block of document.querySelectorAll('.sl-block[data-block-id^="demo-"]')) {
+    block.tabIndex = 0;
+    block.setAttribute("role","button");
+    block.onclick = () => launch(block);
+    block.onkeydown = event => {
+      if (["Enter"," "].includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        launch(block);
+      }
+    };
+  }
+})();
+</script>

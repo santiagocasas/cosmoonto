@@ -1530,3 +1530,88 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
 <urn:cosmoonto:files:graph-pages-2026-12-17> a aiprov:Artefact ;
     aiprov:filePath "Makefile", "README.md", "docs/pages/index.html", "scripts/build_pages.py", "scripts/graph_view/template.html", "docs/graph/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:graph-pages-2026-12-17> .
+
+<urn:cosmoonto:direction:interactive-talk-2026-12-17> a prov:Entity ;
+    rdfs:label "Prepare a single offline HTML presentation with playable demos and editable SlideHouse placeholders. Leave final export until the author finishes editing."@en .
+
+<urn:cosmoonto:activity:interactive-talk-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Added five demo launch blocks, a standalone exporter and a full-screen overlay. Tested a trial snapshot in offline Chrome with all five starting views and return navigation."@en ;
+    prov:used <urn:cosmoonto:direction:interactive-talk-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:interactive-talk-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/export_interactive.py", "talks/cosmogold-2026-12-18/demo_overlay.html", "talks/cosmogold-2026-12-18/README.md", "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:interactive-talk-2026-12-17> .
+
+<urn:cosmoonto:direction:demo-stills-2026-12-17> a prov:Entity ;
+    rdfs:label "Follow each live demonstration with a screenshot and QR code for use if the demo fails."@en .
+
+<urn:cosmoonto:activity:demo-stills-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Captured five explorer views and inserted editable fallback slides. Decoded the QR codes from Chrome previews."@en ;
+    prov:used <urn:cosmoonto:direction:demo-stills-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:demo-stills-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/demo-mass.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/demo-planck.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/demo-graph.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/demo-h0.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/demo-overlap.png",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/graph-qr.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:demo-stills-2026-12-17> .
+
+<urn:cosmoonto:direction:talk-logic-2026-12-17> a prov:Entity ;
+    rdfs:label "Santiago requested schematic RedH0T roles, two main Planck slides and a mathematical example of domain judgement in the ontology."@en .
+
+<urn:cosmoonto:activity:talk-logic-2026-12-17> a aiprov:AuthoringPass ;
+    rdfs:label "Reworked the team labels, moved detailed comparisons to backup, paired the archive screenshot with the demo control and illustrated the degeneracy axioms. Previewed the four revised slides in Chrome."@en ;
+    prov:used <urn:cosmoonto:direction:talk-logic-2026-12-17> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-17"^^xsd:date .
+
+<urn:cosmoonto:files:talk-logic-2026-12-17> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:talk-logic-2026-12-17> .
+
+<urn:cosmoonto:direction:talk-standards-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested the two PROV-O slides in the main talk and the earlier cross-disciplinary examples with links."@en .
+
+<urn:cosmoonto:activity:talk-standards-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Adapted the Münster examples with links, distinguished ontologies from other standards and moved both provenance diagrams into the main sequence."@en ;
+    prov:used <urn:cosmoonto:direction:talk-standards-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:talk-standards-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:talk-standards-2026-12-18> .
+
+<urn:cosmoonto:direction:conference-graph-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested an introduction to graphs using his Anytype conference image, his own talk and affiliation, and a short hosting and retention note."@en .
+
+<urn:cosmoonto:activity:conference-graph-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Inserted a slide on nodes, edges and triples with the supplied image, illustrative statements, author-supplied hosting information and notes connecting instances to ontology rules."@en ;
+    prov:used <urn:cosmoonto:direction:conference-graph-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:conference-graph-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/img/anytype-kg-cosmogold-legend.png" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:conference-graph-2026-12-18> .
+
+<urn:cosmoonto:direction:prov-slide-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested a concise introduction to provenance and W3C standards immediately after the knowledge graph example."@en .
+
+<urn:cosmoonto:activity:prov-slide-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Moved and enlarged the provenance diagram, introduced the three PROV-O concepts through questions and summarised RDF, OWL, SPARQL and SHACL."@en ;
+    prov:used <urn:cosmoonto:direction:prov-slide-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:prov-slide-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:prov-slide-2026-12-18> .

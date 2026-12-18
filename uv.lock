@@ -226,6 +226,7 @@ source = { editable = "." }
 
 [package.optional-dependencies]
 dev = [
+    { name = "owlrl" },
     { name = "pylode", version = "3.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pylode", version = "3.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "rdflib" },
@@ -234,6 +235,7 @@ dev = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "owlrl" },
     { name = "pylode", version = "3.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pylode", version = "3.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "rdflib" },
@@ -242,6 +244,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "owlrl", marker = "extra == 'dev'", specifier = ">=6.0.0" },
     { name = "pylode", marker = "extra == 'dev'", specifier = ">=2.0.0" },
     { name = "rdflib", marker = "extra == 'dev'", specifier = ">=7.0.0" },
     { name = "requests", marker = "extra == 'dev'", specifier = ">=2.31.0" },
@@ -250,6 +253,7 @@ provides-extras = ["dev"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "owlrl", specifier = ">=6.0.0" },
     { name = "pylode", specifier = ">=2.0.0" },
     { name = "rdflib", specifier = ">=7.0.0" },
     { name = "requests", specifier = ">=2.31.0" },
@@ -415,7 +419,7 @@ name = "owlrl"
 version = "7.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "rdflib", marker = "python_full_version >= '3.12'" },
+    { name = "rdflib" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cb/08/50dd7fd0c64775d3d6309f35c0cc9a9d635f392f94ee2c4f9122404f7f86/owlrl-7.6.2.tar.gz", hash = "sha256:c743f35c2d908396e77823852bb1ebbce88340cd49961493983bec42c93283a8", size = 48564, upload-time = "2026-07-08T08:38:26.462Z" }
 wheels = [

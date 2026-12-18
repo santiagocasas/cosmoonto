@@ -1702,7 +1702,7 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:novacrate-slide-2026-12-18> .
 
 <urn:cosmoonto:direction:karim-slide-2026-12-18> a prov:Entity ;
-    rdfs:label "Santiago selected the email, one sentence and five logos for his spoken tribute to Karim."@en .
+    rdfs:label "Santiago supplied Karim’s photo, email, tribute wording and five logos, requesting the photo on the left and a smaller email on the right."@en .
 
 <urn:cosmoonto:activity:karim-slide-2026-12-18> a aiprov:AuthoringPass ;
     rdfs:label "Arranged the supplied images and wording on slide 2, retaining the existing speaker notes."@en ;

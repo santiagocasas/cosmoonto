@@ -55,6 +55,8 @@
     modal.append(frame);
   }
   for (const block of document.querySelectorAll('.sl-block[data-block-id^="demo-"]')) {
+    // The source deck and PDF use public links. Here the block opens a local app.
+    block.querySelectorAll("a").forEach(link => link.replaceWith(...link.childNodes));
     block.tabIndex = 0;
     block.setAttribute("role","button");
     block.onclick = () => launch(block);

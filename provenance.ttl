@@ -1714,6 +1714,20 @@ agent:deepseek-v41-flash-1017 a prov:SoftwareAgent ;
     aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html" ;
     prov:wasGeneratedBy <urn:cosmoonto:activity:karim-slide-2026-12-18> .
 
+<urn:cosmoonto:direction:demo-links-2026-12-18> a prov:Entity ;
+    rdfs:label "Santiago requested the graph demo on slide 13 instead of 8 and public links outside the standalone presentation."@en .
+
+<urn:cosmoonto:activity:demo-links-2026-12-18> a aiprov:AuthoringPass ;
+    rdfs:label "Moved the graph trigger, linked five public destinations, and checked the source links and five embedded demos in Chrome."@en ;
+    prov:used <urn:cosmoonto:direction:demo-links-2026-12-18> ;
+    prov:wasAssociatedWith agent:openai-astra-fast ;
+    prov:endedAtTime "2026-12-18"^^xsd:date .
+
+<urn:cosmoonto:files:demo-links-2026-12-18> a aiprov:Artefact ;
+    aiprov:filePath "talks/cosmogold-2026-12-18/slides_cosmogold-2026-12-18/index.html",
+        "talks/cosmogold-2026-12-18/demo_overlay.html", "talks/cosmogold-2026-12-18/README.md" ;
+    prov:wasGeneratedBy <urn:cosmoonto:activity:demo-links-2026-12-18> .
+
 <urn:cosmoonto:direction:landing-page-2026-12-18> a prov:Entity ;
     rdfs:label "Santiago asked for a clearer, more technical landing page that defines its terms for new users and avoids buzzwords."@en .
 

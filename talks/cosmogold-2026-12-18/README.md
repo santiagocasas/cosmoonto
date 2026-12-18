@@ -4,17 +4,17 @@
 [SlideHouse deck with speaker notes](slides_cosmogold-2026-12-18/index.html)
 
 Edit `slides_cosmogold-2026-12-18/index.html` directly in SlideHouse.
-The first 25 slides include five optional screenshot fallbacks immediately
-after their live demos; slides 26–42 are backup.
+The first 22 slides are the main talk; slides 23–47 are backup.
 The Karim title is for a spoken tribute. The QR codes link to the Planck
 and H₀ explorers on GitHub Pages and to the repository. Offline copies:
 [Planck](../../kg/pla/results/index.html) and [H₀](../../docs/explorer/index.html).
 
 ## Single-file interactive delivery
 
-Save in SlideHouse first. The five **▶ Live demo** text blocks are movable
-placeholders. Keep their block IDs (`demo-mass`, `demo-planck`, `demo-graph`,
-`demo-h0`, `demo-overlap`); they become buttons only in the exported HTML.
+Save in SlideHouse first. The five **▶ Live demo** links open the public
+explorers in SlideHouse and PDF exports. Keep their block IDs (`demo-mass`,
+`demo-planck`, `demo-graph`, `demo-h0`, `demo-overlap`); the single-file
+HTML uses those IDs to open embedded demos instead.
 When the slides are final, run from the repository root:
 
 ```bash

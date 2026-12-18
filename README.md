@@ -1,12 +1,16 @@
-# CosmoOnto
+<p align="center">
+  <img src="assets/cosmoonto-logo.png" alt="CosmoOnto" width="520">
+</p>
 
-**An ontology for cosmological inference: which data, model, likelihood, prior and sampler stand behind a number.**
+<p align="center"><b>An ontology for cosmological inference: which data, model, likelihood, prior and sampler stand behind a number.</b></p>
 
-[Demos](https://santiagocasas.github.io/cosmoonto/) ·
-[Planck 2018 tables](https://santiagocasas.github.io/cosmoonto/planck/) ·
-[H₀ tension explorer](https://santiagocasas.github.io/cosmoonto/h0/) ·
-[Ontology graph](https://santiagocasas.github.io/cosmoonto/graph/) ·
-[Ontology reference](https://santiagocasas.github.io/cosmoonto/ontology/)
+<p align="center">
+<a href="https://santiagocasas.github.io/cosmoonto/">Demos</a> ·
+<a href="https://santiagocasas.github.io/cosmoonto/planck/">Planck 2018 tables</a> ·
+<a href="https://santiagocasas.github.io/cosmoonto/h0/">H₀ tension explorer</a> ·
+<a href="https://santiagocasas.github.io/cosmoonto/graph/">Ontology graph</a> ·
+<a href="https://santiagocasas.github.io/cosmoonto/ontology/">Ontology reference</a>
+</p>
 
 ---
 
@@ -158,3 +162,7 @@ Other fields already share machine-readable vocabularies:
 Santiago Casas, RWTH Aachen University. Draft: *Towards an Ontology of Cosmological Inference*.
 Code and ontology are released under the [MIT licence](LICENSE). Contributions and corrections
 are welcome through issues and pull requests.
+
+<p align="center">
+  <img src="assets/cosmoonto-emblem.png" alt="CosmoOnto emblem" width="90">
+</p>
